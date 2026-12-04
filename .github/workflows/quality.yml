@@ -40,27 +40,29 @@ jobs:
       - name: Install pinned axe-core
         run: npm install --prefix "$RUNNER_TEMP/portfolio-axe" --no-save --no-package-lock --ignore-scripts axe-core@4.10.3
       - name: Build visual reference
+        id: visual_reference
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'improvements' && github.event.before != '0000000000000000000000000000000000000000')
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" ce27a5bc98cd68c4300a084f009c7d99eb26adc7
+          git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" "$BASE_REF"
           pnpm --dir "$RUNNER_TEMP/portfolio-baseline" install --frozen-lockfile
           pnpm --dir "$RUNNER_TEMP/portfolio-baseline" build
       - name: Test responsive layout, accessibility and focus
         env:
           AXE_SOURCE: ${{ runner.temp }}/portfolio-axe/node_modules/axe-core/axe.min.js
-          VISUAL_BASELINE_DIST: ${{ runner.temp }}/portfolio-baseline/dist
+          VISUAL_BASELINE_DIST: ${{ steps.visual_reference.outcome == 'success' && format('{0}/portfolio-baseline/dist', runner.temp) || '' }}
         run: python scripts/test-browser.py
       - name: Cross-browser smoke tests
         run: |
           for browser in firefox webkit; do
             PLAYWRIGHT_BROWSER="$browser" python scripts/test-browser.py PortfolioSmokeTests.test_section_navigation_directly_reaches_target PortfolioSmokeTests.test_history_back_forward_and_deep_links PortfolioSmokeTests.test_theme_and_language_controls
           done
-      - name: Upload visual screenshots
-        if: always()
+      - name: Upload test diagnostics
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: portfolio-responsive-screenshots
-          path: |
-            artifacts/screenshots/
-            artifacts/accessibility/
+          name: test-diagnostics
+          path: artifacts/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3

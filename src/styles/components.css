@@ -1,4 +1,3 @@
-/* Shared UI components and content sections. */
 .status-pill,
 .eyebrow {
   display: inline-flex;
@@ -149,7 +148,6 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
 }
 
-
 .tech-strip {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -178,7 +176,6 @@
   white-space: nowrap;
 }
 
-/* Icon-only motion control: unobtrusive visually, with a 44px target and clear focus. */
 .tech-motion-toggle {
   display: inline-grid;
   place-items: center;
@@ -317,7 +314,7 @@
   backdrop-filter: blur(12px);
   box-shadow: var(--plastic-inset), var(--shadow-md);
 }
-/* Alternating light-theme surfaces add depth without changing the approved palette. */
+
 :root:not(.dark) .skills-grid .skill-card:nth-child(even),
 :root:not(.dark) .projects-grid .project-card:nth-child(even) {
   background:
@@ -335,15 +332,6 @@
 .about-card > p {
   max-width: var(--content-readable-wide);
 }
-.about-stats {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-
-
 
 .skills-grid {
   display: grid;
@@ -386,11 +374,6 @@
   font-size: 1.15rem;
   font-family: var(--font-display);
   color: var(--primary);
-}
-.tag-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 .tag {
   display: inline-flex;
@@ -530,7 +513,6 @@
   line-height: 1.75;
 }
 
-
 .project-evidence {
   margin: -4px 0 18px;
 }
@@ -635,7 +617,6 @@
   border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
 }
 
-/* Compact certification badges: real credential artwork plus visible labels. */
 .credential-badges {
   list-style: none;
   margin: 0;
@@ -699,12 +680,10 @@
   clip-path: inset(50%);
 }
 
-/* Contact remains an independently named section inside the footer. */
 .footer-contact {
   width: 100%;
   border-bottom: 1px solid var(--line);
 }
-
 
 .footer-contact-inner {
   width: min(var(--content-max), calc(100% - var(--content-gutter)));
@@ -828,7 +807,6 @@
   }
 }
 
-/* Full-width footer surface with text aligned to the page content grid. */
 .footer {
   width: 100%;
   margin: 0;
@@ -883,7 +861,7 @@
   transition:
     opacity var(--motion-duration-reveal) var(--motion-ease-standard),
     transform var(--motion-duration-reveal) var(--motion-ease-standard);
-  /* Keep compositing consistent with the approved visual baseline. */
+  /* Preserve reveal compositing. */
   will-change: opacity, transform;
 }
 .reveal-up.is-visible {
@@ -896,4 +874,3 @@
 .delay-2 {
   transition-delay: 150ms;
 }
-

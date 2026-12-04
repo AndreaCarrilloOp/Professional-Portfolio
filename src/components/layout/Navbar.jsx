@@ -183,12 +183,10 @@ function Navbar({ darkMode, onToggleTheme }) {
     setActiveSection(id);
     closeMenu();
 
-    // Jump directly to the destination instead of scrolling across the page.
     if (window.location.hash !== `#${id}`) {
       window.history.pushState(null, "", `#${id}`);
     }
 
-    // Focus follows navigation, including when the mobile dialog is closing.
     focusSection(section, () => { navigatingToSectionRef.current = false; });
   };
 

@@ -105,13 +105,9 @@ function Projects() {
                 {project.demo && (
                   <a
                     href={project.demo}
-                    target={project.demo.startsWith("#") ? undefined : "_blank"}
-                    rel={project.demo.startsWith("#") ? undefined : "noreferrer"}
-                    aria-label={`${t("projects.demo")}: ${t(project.titleKey)}${
-                      project.demo.startsWith("#")
-                        ? ""
-                        : `, ${t("accessibility.externalLink")}`
-                    }`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t("projects.demo")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                   >
                     <FaExternalLinkAlt aria-hidden="true" /> {t("projects.demo")}
                   </a>

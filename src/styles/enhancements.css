@@ -1,4 +1,3 @@
-/* Interaction states, responsive behavior and visual refinements. */
 @keyframes techMarquee {
   from {
     transform: translateX(0);
@@ -129,9 +128,6 @@ main:focus-visible {
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--primary) 24%, transparent));
 }
 
-
-
-
 @media (max-width: 1100px) {
   .nav-link span {
     display: none;
@@ -146,9 +142,7 @@ main:focus-visible {
   .tech-chip {
     min-width: 136px;
   }
-  .about-stats {
-    grid-template-columns: 1fr;
-  }
+
 }
 
 @media (max-width: 1024px) {
@@ -167,7 +161,7 @@ main:focus-visible {
   .two-columns, .featured-project{
     grid-template-columns: 1fr;
   }
-  
+
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -180,7 +174,7 @@ main:focus-visible {
   .constellation-canvas {
     opacity: 0.64;
   }
-  
+
   .nav-container,
   .mobile-bento-menu,
   .card {
@@ -203,14 +197,7 @@ main:focus-visible {
   .compact-section {
     padding-block: 36px;
   }
-  
-  
-  
-  
-  
-  
-  
-  
+
   .nav-container {
     min-height: 58px;
     border-radius: 18px;
@@ -269,7 +256,7 @@ main:focus-visible {
     padding: 9px 12px;
     scroll-snap-align: start;
   }
-  
+
   .skills-grid {
     grid-template-columns: 1fr;
   }
@@ -279,12 +266,11 @@ main:focus-visible {
 
 }
 
-
 @media (max-width: 375px) {
   .section-pad {
     width: min(100% - 20px, var(--content-max));
   }
-  
+
   .tech-strip {
     padding: 14px 0;
   }
@@ -350,7 +336,6 @@ main:focus-visible {
   }
 }
 
-
 @media (max-width: 480px) {
   .tech-chip {
     flex-basis: clamp(118px, 42vw, 146px);
@@ -370,7 +355,6 @@ main:focus-visible {
     padding: 11px 12px;
   }
 }
-
 
 .social-row {
   margin-top: 18px;
@@ -443,17 +427,6 @@ main:focus-visible {
   box-shadow: none;
 }
 
-.nav-link-active,
-.nav-link:hover,
-.nav-link:focus-visible {
-  background: var(--primary-soft);
-}
-
-.icon-button,
-.language-button,
-.bento-button {
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-}
 .icon-button:hover,
 .icon-button:focus-visible,
 .language-button:hover,
@@ -463,15 +436,11 @@ main:focus-visible {
   background: var(--primary-soft);
 }
 
-.bento-link {
-  background: color-mix(in srgb, var(--surface) 82%, transparent);
-}
 .bento-link:hover,
 .bento-link:focus-visible,
 .bento-link-active {
   background: var(--primary-soft);
 }
-
 
 .nav-shell {
   animation: navEntrance 520ms var(--motion-ease-standard) both;
@@ -521,7 +490,6 @@ main:focus-visible {
   transform: translateX(-50%) scaleX(0.55);
   background: color-mix(in srgb, var(--primary) 88%, var(--secondary));
 }
-
 
 .icon-button,
 .language-button,
@@ -573,7 +541,6 @@ main:focus-visible {
   text-align: left;
 }
 
-
 .bento-link svg {
   font-size: 1.05rem;
   filter: none;
@@ -621,7 +588,6 @@ main:focus-visible {
     animation: none;
   }
 }
-
 
 .hero-cta-row {
   align-items: center;
@@ -733,7 +699,6 @@ main:focus-visible {
   display: none;
 }
 
-
 .nav-link-active,
 .nav-link:hover,
 .nav-link:focus-visible {
@@ -773,7 +738,6 @@ main:focus-visible {
   }
 }
 
-/* Shared fluid navigation width. Footer inner content follows the same grid. */
 .nav-container {
   width: min(var(--content-max), calc(100% - var(--content-gutter)));
   padding-inline: clamp(16px, 2vw, 30px);
@@ -843,7 +807,6 @@ main:focus-visible {
   color: var(--secondary);
 }
 
-
 .tag,
 .tech-chip,
 .project-links a,
@@ -853,7 +816,6 @@ main:focus-visible {
   --component-accent: var(--primary);
   --component-accent-soft: var(--primary-soft);
 }
-
 
 .tech-chip:nth-child(6n + 1),
 .tag:nth-child(6n + 1) {
@@ -887,7 +849,6 @@ main:focus-visible {
   --component-accent: var(--accent-steel);
   --component-accent-soft: var(--accent-steel-soft);
 }
-
 
 .tech-chip,
 .tag,
@@ -975,8 +936,6 @@ main:focus-visible {
   color: var(--component-accent, var(--primary));
 }
 
-
-
 .btn-secondary,
 .hero-cta-secondary,
 .social-link,
@@ -1020,15 +979,11 @@ main:focus-visible {
   border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent);
 }
 
-
 .tech-strip {
   border-top-color: color-mix(in srgb, var(--accent-blue) 24%, var(--line));
   border-bottom-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--line));
 }
 
-/* Hero: balanced copy, transparent portrait and direct carousel contact */
-
-/* Satin material accents: the only neutral finishes in the interface. */
 html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .project-links a) {
   background:
     var(--plastic-gloss),
@@ -1046,9 +1001,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     var(--satin-black-gradient);
 }
 
-
-
-/* Fluid layout refinements — use the shared container instead of viewport-wide cards. */
 .section-header {
   max-width: 100%;
 }
@@ -1063,23 +1015,16 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   min-width: 0;
 }
 
-/* Compact desktop and tablet: fill the available width without crowded cards. */
 @media (min-width: 721px) and (max-width: 1100px) {
 
-  .about-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
-
-/* Preserve a useful two-column rhythm on wider phones and narrow tablets. */
 @media (min-width: 600px) and (max-width: 720px) {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Small phones: full-width readable controls and comfortably spaced cards. */
 @media (max-width: 599px) {
   .skills-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1130,7 +1075,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   overflow-wrap: anywhere;
 }
 
-/* Fluid-width technology band and expanded footer. */
 /* The main grid stays bounded for readable content, while this strip
    visually spans the viewport. The carousel itself remains scrollable on mobile. */
 .hero-section .tech-strip {
@@ -1146,7 +1090,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   min-width: 0;
 }
 
-/* Footer fills the viewport while its text follows the page grid. */
 .footer-inner {
   column-gap: clamp(18px, 3vw, 48px);
   row-gap: 12px;
@@ -1185,9 +1128,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-
-/* Portfolio clarity: quieter surfaces and stronger content hierarchy. */
-/* The technology carousel and its breakpoints intentionally remain unchanged. */
 :where(.about-card, .skill-card, .project-card) {
   border: 1px solid var(--line);
   background: var(--card);
@@ -1237,13 +1177,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 .about-card {
   padding: clamp(24px, 3vw, 36px);
 }
-
-.about-stats {
-  margin-top: 20px;
-  gap: 12px;
-}
-
-
 
 .skill-card {
   padding: clamp(18px, 2vw, 26px);
@@ -1325,13 +1258,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     max-width: 100%;
   }
 
-  .about-stats {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
-  }
 }
 
-
-/* Final specificity pass for earlier alternating and accent rules. */
 :root:not(.dark) .skills-grid .skill-card:nth-child(even),
 :root:not(.dark) .projects-grid .project-card:nth-child(even) {
   background: var(--card);
@@ -1370,7 +1298,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--muted);
 }
 
-/* Hierarchy refinement: smaller section headings, prominent hero, concise badge row. */
 .section-header .section-title {
   font-size: clamp(1.85rem, 3.2vw, 3.15rem);
   line-height: 1.12;
@@ -1416,8 +1343,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-
-/* Scan-friendly section rhythm (no technology carousel changes). */
 .section-header-left,
 .section-header-center {
   gap: 8px;
@@ -1515,8 +1440,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   outline-offset: 4px;
 }
 
-
-/* Portfolio navigation and content-density refinement. */
 .nav-contact-cta {
   display: inline-flex;
   align-items: center;
@@ -1574,7 +1497,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Content-led sections: readable spacing rather than full-viewport placeholders. */
 #about.section-pad,
 #skills.section-pad,
 #projects.section-pad {
@@ -1611,8 +1533,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-
-/* Preserve four skill cards; use readable sub-groups in the delivery card. */
 .skill-groups {
   display: grid;
   gap: 14px;
@@ -1639,10 +1559,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-
-/* Restrained editorial cards: soft corners, a fine top edge and gentle depth.
-   Informational containers stay static; only their actual links are interactive.
-   The technology marquee remains unchanged. */
 .about-card,
 .skills-grid .skill-card,
 .projects-grid .project-card {
@@ -1714,7 +1630,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   transform: scale(1.025);
 }
 
-/* Technology tags are compact, static labels—not raised pills or buttons. */
 .tag-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -1749,7 +1664,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   content: none;
 }
 
-/* Explicit targets keep the existing rounded treatment and focus indication. */
 .credential-badges .credential-badge,
 .project-links a,
 .footer-email,
@@ -1765,8 +1679,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   object-fit: contain;
 }
 
-/* Light-mode constellation contrast, with a quieter mobile presentation.
-   The dark-mode canvas remains at its existing opacity. */
 :root:not(.dark) .constellation-canvas {
   opacity: 0.92;
 }
@@ -1783,8 +1695,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Navigation refinement: text links with a small active rule rather than
-   button-like pills; real actions keep their clear control affordances. */
 .nav-links,
 .dark .nav-links {
   --nav-item-gap: clamp(28px, 2.9vw, 48px);
@@ -1807,7 +1717,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   min-width: 0;
 }
 
-/* Fine vertical dividers define larger hit areas without creating pills. */
 .nav-links > li + li::before {
   content: "";
   position: absolute;
@@ -1986,8 +1895,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Balanced desktop layout: center the three section links independently of
-   the unequal widths of the ACO logo and right-hand action controls. */
 @media (min-width: 1025px) {
   .nav-container {
     display: grid;
@@ -2019,11 +1926,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Other primary buttons keep their existing dark-theme treatment; the Hero CTA is solid. */
-
-
-/* Theme-inverse footer: midnight navy beneath steel blue, steel blue beneath midnight navy.
-   Local semantic tokens keep both variants legible without changing page tokens. */
 :root:not(.dark) .footer {
   --footer-background: var(--satin-black);
   --footer-background-raised: var(--palette-dark-card);
@@ -2087,7 +1989,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--footer-muted);
 }
 
-/* The footer identity uses theme-appropriate solid text, not the hero gradient. */
 .footer .footer-identity strong {
   color: var(--footer-text);
   background: none;
@@ -2145,8 +2046,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   line-height: 1.5;
 }
 
-/* Tertiary brand rhythm: repeated accents, never decorative buttons or large gold fills.
-   Bronze in light mode and champagne in dark mode share the same semantic token. */
 .nav-links .nav-link-active,
 .dark .nav-links .nav-link-active {
   color: var(--accent-champagne);
@@ -2181,7 +2080,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--accent-champagne);
 }
 
-/* A second, quiet layer of champagne: small cues rather than filled surfaces. */
 .hero-kicker::after {
   content: "";
   display: inline-block;
@@ -2198,7 +2096,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--accent-champagne);
 }
 
-/* Minimal engineering typography: mono only for short technical signposts, never paragraphs. */
 .hero-kicker,
 .section-header .eyebrow,
 .skill-group-label,
@@ -2216,7 +2113,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   font-family: var(--font-sans);
 }
 
-/* Four curated projects: featured architecture + three evenly sized cards. */
 @media (min-width: 1025px) {
   .projects-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2264,7 +2160,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   outline-offset: 3px;
 }
 
-/* Real architecture diagram in place of a fabricated screenshot. */
 .project-card-bookstore-rabbitmq .project-media {
   display: grid;
   place-items: center;
@@ -2317,7 +2212,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   border-inline-start: 1px solid var(--accent-champagne);
 }
 
-/* Scan-first layouts: three concise skills plus a wide, grouped delivery card. */
 @media (min-width: 1101px) {
   .skills-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2357,7 +2251,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* All three secondary projects begin with an identical media frame. */
 @media (min-width: 1025px) {
   .projects-grid .compact-project .project-media,
   .projects-grid .project-card-bookstore-rabbitmq .project-media {
@@ -2376,7 +2269,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Self-contained award symbol stays visible when a provider image cannot load. */
 .credential-art {
   position: relative;
   display: grid;
@@ -2418,8 +2310,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* High-contrast preferences use solid surfaces and stronger visual boundaries.
-   Core colors remain defined by the existing theme tokens. */
 @media (prefers-contrast: more) {
   .nav-container,
   .mobile-bento-menu,

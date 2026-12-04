@@ -40,8 +40,6 @@ def await_preview(timeout_seconds: int = 30, url: str = BASE_URL) -> None:
 class PortfolioSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        CAPTURES.mkdir(parents=True, exist_ok=True)
-        AUDITS.mkdir(parents=True, exist_ok=True)
         cls.server = subprocess.Popen(
             ["pnpm", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
             cwd=ROOT,
@@ -128,12 +126,11 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             await_preview(url=baseline_url)
             visual_dir = CAPTURES / "regression"
-            visual_dir.mkdir(parents=True, exist_ok=True)
             for width in (320, 390, 1366, 1920):
                 for theme in ("light", "dark"):
                     with self.subTest(width=width, theme=theme):
                         images = []
-                        for version, url in (("before", baseline_url), ("after", BASE_URL)):
+                        for url in (baseline_url, BASE_URL):
                             page = self.browser.new_page(
                                 viewport={"width": width, "height": 800},
                                 device_scale_factor=1, reduced_motion="reduce",
@@ -155,12 +152,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 }""")
                                 page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                                 images.append(page.screenshot(
-                                    path=str(visual_dir / f"{width}-{theme}-{version}.png"),
                                     full_page=True, animations="disabled", caret="hide",
                                 ))
                             finally:
                                 page.close()
-                        self.assertEqual(images[0] == images[1], True, f"Visual difference at {width}px in {theme} mode; inspect screenshots")
+                        if images[0] != images[1]:
+                            visual_dir.mkdir(parents=True, exist_ok=True)
+                            for version, image in zip(("before", "after"), images):
+                                (visual_dir / f"{width}-{theme}-{version}.png").write_bytes(image)
+                            self.fail(f"Visual difference at {width}px in {theme} mode; inspect screenshots")
         finally:
             server.terminate()
             server.wait(timeout=10)
@@ -275,8 +275,6 @@ class PortfolioSmokeTests(unittest.TestCase):
                         "() => document.documentElement.scrollWidth - window.innerWidth"
                     )
                     self.assertLessEqual(overflow, 1, f"horizontal overflow at {width}px")
-                    # Decode local responsive images before capturing the whole page.
-                    # Loading=lazy otherwise makes off-screen thumbnails look absent.
                     local_images = page.evaluate(
                         """async () => {
                           await document.fonts.ready;
@@ -294,9 +292,6 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertTrue(
                         all(img["loaded"] for img in local_images),
                         f"Undecoded local images at {width}px: {local_images}",
-                    )
-                    page.screenshot(
-                        path=str(CAPTURES / f"portfolio-{width}.png"), full_page=True
                     )
                 finally:
                     page.close()
@@ -629,10 +624,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                           };
                         }"""
                     )
-                    (AUDITS / f"axe-{theme}.json").write_text(
-                        json.dumps(result, ensure_ascii=False, indent=2),
-                        encoding="utf-8",
-                    )
+                    if result["violations"]:
+                        AUDITS.mkdir(parents=True, exist_ok=True)
+                        (AUDITS / f"axe-{theme}.json").write_text(
+                            json.dumps(result, ensure_ascii=False, indent=2),
+                            encoding="utf-8",
+                        )
                     failures = json.dumps(result["violations"], ensure_ascii=False, indent=2)
                     self.assertEqual(
                         result["violations"], [],

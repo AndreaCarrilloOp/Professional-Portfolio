@@ -24,3 +24,6 @@ Thumbs.db
 # Hosting metadata
 .vercel/
 .netlify/
+
+artifacts/
+__pycache__/

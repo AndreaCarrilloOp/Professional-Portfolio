@@ -1,12 +1,7 @@
-/* ACO — Azul Medianoche, Ciruela & Champagne.
- * Solid steel-blue surfaces in light mode, midnight navy in dark mode.
- * Champagne is a restrained tertiary accent; its bronze counterpart stays legible on steel blue.
- * Legacy palette-* names remain for existing component compatibility.
- */
+/* Brand palette and semantic theme tokens. */
 :root {
   color-scheme: light;
 
-  /* Immutable brand swatches. */
   --palette-ink: #121c36;
   --palette-navy: #243865;
   --palette-steel: #4b2848;
@@ -19,12 +14,10 @@
   --palette-dark-muted: #b7c7de;
   --palette-dark-card: #24314e;
   --palette-violet: #c9a7bf;
-  --palette-border: #314564;
-  --palette-white: #ffffff; /* Text on dark surfaces only, never a page background. */
+  --palette-white: #ffffff; 
   --palette-champagne: #d2b77e;
   --palette-bronze: #4b3620;
 
-  /* Defined steel-blue surfaces with navy and deep-plum text accents. */
   --bg: #96a9bf;
   --surface: color-mix(in srgb, var(--palette-ice) 55%, var(--satin-silver));
   --card: #b8c6d6;
@@ -49,7 +42,6 @@
   --focus-ring: #243865;
   --accent-champagne: #4b3620;
 
-  /* Component aliases inherit the same coordinated palette. */
   --accent-blue: #243865;
   --accent-blue-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
   --accent-cyan: #243865;
@@ -65,11 +57,7 @@
 
   --ambient-primary: color-mix(in srgb, var(--palette-steel) 12%, transparent);
   --ambient-secondary: color-mix(in srgb, var(--palette-sky) 10%, transparent);
-  --canvas-point: 75, 40, 72;
-  --canvas-line: 36, 56, 101;
-  --canvas-glow: 201, 167, 191;
 
-  /* Restrained celestial textures share all light and dark theme variables. */
   --satin-silver-gradient: linear-gradient(
     135deg,
     var(--palette-ice) 0%,
@@ -122,7 +110,6 @@
   --shadow-md: 0 16px 42px color-mix(in srgb, var(--palette-navy) 12%, transparent);
   --shadow-lg: 0 24px 64px color-mix(in srgb, var(--palette-navy) 16%, transparent);
   --shadow: var(--shadow-md);
-  --glow: color-mix(in srgb, var(--palette-sky) 16%, transparent);
 
   --radius-lg: 24px;
   --content-max: 1600px;
@@ -144,7 +131,6 @@
 .dark {
   color-scheme: dark;
 
-  /* Midnight navy surfaces with soft-plum and starlight-blue accents. */
   --bg: #0c1229;
   --surface: #24314e;
   --card: #24314e;
@@ -183,9 +169,6 @@
 
   --ambient-primary: color-mix(in srgb, var(--palette-sky) 11%, transparent);
   --ambient-secondary: color-mix(in srgb, var(--palette-violet) 8%, transparent);
-  --canvas-point: 220, 227, 238;
-  --canvas-line: 201, 167, 191;
-  --canvas-glow: 178, 199, 236;
 
   --plastic-inset:
     inset 0 1px 0 var(--surface-highlight),
@@ -222,5 +205,4 @@
   --shadow-md: 0 18px 54px color-mix(in srgb, var(--satin-black) 36%, transparent);
   --shadow-lg: 0 28px 72px color-mix(in srgb, var(--satin-black) 44%, transparent);
   --shadow: var(--shadow-md);
-  --glow: color-mix(in srgb, var(--palette-violet) 16%, transparent);
 }

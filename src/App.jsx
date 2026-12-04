@@ -33,13 +33,12 @@ function getInitialDarkMode() {
   if (documentTheme === "dark") return true;
   if (documentTheme === "light") return false;
 
-  // Storage can be unavailable in privacy-restricted browser contexts.
   try {
     const storedTheme = localStorage.getItem("theme");
     if (storedTheme === "dark") return true;
     if (storedTheme === "light") return false;
   } catch {
-    // Fall back to the OS preference.
+    // Storage may be unavailable.
   }
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches;

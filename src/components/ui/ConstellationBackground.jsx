@@ -5,7 +5,6 @@ const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
 
 const LIGHT_PALETTE = {
-  // Deep-plum stars against solid steel-blue surfaces.
   point: [75, 40, 72],
   line: [36, 56, 101],
   glow: [201, 167, 191],
@@ -245,7 +244,6 @@ export default function ConstellationBackground({ darkMode = true }) {
         context.fill();
 
         context.beginPath();
-        // One restrained champagne/bronze star per eleven existing particles.
         const starColor = index % 11 === 0 ? palette.sparkle : palette.point;
         context.fillStyle = `rgba(${starColor[0]}, ${starColor[1]}, ${starColor[2]}, ${palette.pointAlpha})`;
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);

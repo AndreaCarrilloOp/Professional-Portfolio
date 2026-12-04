@@ -129,7 +129,6 @@ test("theme, contrast and reduced-motion fallbacks remain available", () => {
   assert.match(tokens, /--bg:\s*#96a9bf/);
   assert.match(styles, /prefers-contrast: more/);
   assert.match(styles, /forced-colors: active/);
-  assert.match(styles, /Theme-inverse footer:/);
   assert.ok(existsSync(new URL("../public/branding/aco-light.svg", import.meta.url)));
   assert.ok(existsSync(new URL("../public/branding/aco-dark.svg", import.meta.url)));
 });

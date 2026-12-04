@@ -1,5 +1,4 @@
-/* Final responsive Hero layout.
-   This file is the single source of truth for Hero sizing and breakpoints. */
+/* Hero layout and breakpoints. */
 .hero-section {
   display: grid;
   align-content: center;
@@ -44,7 +43,6 @@
   max-width: 62ch;
 }
 
-.hero-focus-grid,
 .hero-actions,
 .hero-social-links {
   justify-content: flex-start;
@@ -130,7 +128,6 @@
   margin-top: 0;
 }
 
-/* Tablet landscape and compact desktop */
 @media (min-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(390px, 0.96fr);
@@ -179,7 +176,6 @@
   }
 }
 
-/* Large desktop */
 @media (min-width: 1280px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(470px, 0.96fr);
@@ -217,7 +213,6 @@
   }
 }
 
-/* Tablet portrait */
 @media (min-width: 641px) and (max-width: 899.98px) {
   .hero-section {
     width: min(var(--content-max), calc(100% - var(--content-gutter)));
@@ -249,7 +244,6 @@
     font-size: 1.05rem;
   }
 
-  .hero-focus-grid,
   .hero-actions,
   .hero-social-links {
     justify-content: flex-start;
@@ -271,7 +265,6 @@
   }
 }
 
-/* Phones */
 @media (max-width: 640px) {
   .hero-section {
     width: calc(100% - 24px);
@@ -285,7 +278,6 @@
   }
 
   .hero-copy,
-  .hero-focus-grid,
   .hero-actions,
   .hero-social-links {
     width: 100%;
@@ -372,7 +364,6 @@
   }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
   .hero-section {
     width: calc(100% - 24px);
@@ -412,7 +403,6 @@
   }
 }
 
-/* Very small phones */
 @media (max-width: 360px) {
   .hero-title {
     font-size: clamp(2.15rem, 14.2vw, 2.85rem);
@@ -438,15 +428,12 @@
   }
 }
 
-/* Match the shared page gutters on the smallest screens. */
 @media (max-width: 375px) {
   .hero-section {
     width: calc(100% - 20px);
   }
 }
 
-
-/* Editorial Hero hierarchy: role, identity, value, actions, availability. */
 .hero-copy {
   display: flex;
   flex-direction: column;
