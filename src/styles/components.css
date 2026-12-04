@@ -883,6 +883,8 @@
   transition:
     opacity var(--motion-duration-reveal) var(--motion-ease-standard),
     transform var(--motion-duration-reveal) var(--motion-ease-standard);
+  /* Keep compositing consistent with the approved visual baseline. */
+  will-change: opacity, transform;
 }
 .reveal-up.is-visible {
   opacity: 1;
