@@ -134,8 +134,10 @@ function Navbar({ darkMode, onToggleTheme }) {
   }, [open]);
 
   useEffect(() => {
-    // Restore the destination when using Back/Forward or entering with a hash.
+    // Coalesce history events so a destination is restored only once per frame.
+    let frame = 0;
     const restoreHash = () => {
+      frame = 0;
       let id = "home";
       try {
         id = decodeURIComponent(window.location.hash.slice(1)) || "home";
@@ -152,15 +154,16 @@ function Navbar({ darkMode, onToggleTheme }) {
       focusSection(section, () => { navigatingToSectionRef.current = false; });
     };
 
-    window.addEventListener("popstate", restoreHash);
-    window.addEventListener("hashchange", restoreHash);
-    // The initial document may contain a deep link.
-    if (window.location.hash) {
-      window.requestAnimationFrame(restoreHash);
-    }
+    const scheduleRestore = () => {
+      if (!frame) frame = window.requestAnimationFrame(restoreHash);
+    };
+    window.addEventListener("popstate", scheduleRestore);
+    window.addEventListener("hashchange", scheduleRestore);
+    if (window.location.hash) scheduleRestore();
     return () => {
-      window.removeEventListener("popstate", restoreHash);
-      window.removeEventListener("hashchange", restoreHash);
+      window.removeEventListener("popstate", scheduleRestore);
+      window.removeEventListener("hashchange", scheduleRestore);
+      window.cancelAnimationFrame(frame);
     };
   }, []);
 

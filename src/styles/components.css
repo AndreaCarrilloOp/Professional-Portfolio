@@ -70,8 +70,7 @@
 .bento-button,
 .btn,
 .social-link,
-.project-links a,
-.contact-link {
+.project-links a {
   touch-action: manipulation;
 }
 
@@ -100,8 +99,6 @@
 .btn:focus-visible,
 .social-link:hover,
 .social-link:focus-visible,
-.contact-link:hover,
-.contact-link:focus-visible,
 .project-links a:hover,
 .project-links a:focus-visible {
   transform: translateY(-2px);
@@ -322,9 +319,7 @@
 }
 /* Alternating light-theme surfaces add depth without changing the approved palette. */
 :root:not(.dark) .skills-grid .skill-card:nth-child(even),
-:root:not(.dark) .projects-grid .project-card:nth-child(even),
-:root:not(.dark) .cert-grid .cert-card:nth-child(even),
-:root:not(.dark) .contact-grid .contact-link:nth-child(even) {
+:root:not(.dark) .projects-grid .project-card:nth-child(even) {
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--surface-highlight) 22%, transparent), transparent 40%),
     linear-gradient(145deg, color-mix(in srgb, var(--card-alt) 94%, var(--palette-sky)), var(--card-alt));
@@ -346,24 +341,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-.about-stat {
-  padding: 14px;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 88%, var(--surface-highlight)), var(--surface-tint));
-  box-shadow: var(--plastic-shadow);
-  display: grid;
-  gap: 4px;
-}
-.about-stat strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--primary);
-}
-.about-stat small {
-  color: var(--muted);
-  font-weight: 700;
-}
+
+
+
 
 .skills-grid {
   display: grid;
@@ -383,8 +363,7 @@
 }
 
 .skill-card:hover,
-.project-card:hover,
-.cert-card:hover {
+.project-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--primary) 44%, var(--line));
   box-shadow: var(--plastic-inset), var(--shadow-lg), 0 18px 48px color-mix(in srgb, var(--primary) 8%, transparent);
@@ -402,8 +381,7 @@
   font-size: 1.4rem;
 }
 .skill-card h3,
-.project-content h3,
-.cert-card h3 {
+.project-content h3 {
   margin: 0 0 16px;
   font-size: 1.15rem;
   font-family: var(--font-display);
@@ -905,7 +883,6 @@
   transition:
     opacity var(--motion-duration-reveal) var(--motion-ease-standard),
     transform var(--motion-duration-reveal) var(--motion-ease-standard);
-  will-change: opacity, transform;
 }
 .reveal-up.is-visible {
   opacity: 1;

@@ -25,16 +25,16 @@ CAPTURES = ROOT / "artifacts" / "screenshots"
 AUDITS = ROOT / "artifacts" / "accessibility"
 
 
-def await_preview(timeout_seconds: int = 30) -> None:
+def await_preview(timeout_seconds: int = 30, url: str = BASE_URL) -> None:
     until = time.monotonic() + timeout_seconds
     while time.monotonic() < until:
         try:
-            with urlopen(BASE_URL, timeout=1) as response:
+            with urlopen(url, timeout=1) as response:
                 if response.status == 200:
                     return
         except (URLError, TimeoutError, OSError):
             time.sleep(0.25)
-    raise RuntimeError("Vite preview did not start on port 4173")
+    raise RuntimeError(f"Preview did not start: {url}")
 
 
 class PortfolioSmokeTests(unittest.TestCase):
@@ -79,6 +79,91 @@ class PortfolioSmokeTests(unittest.TestCase):
         page.goto(BASE_URL, wait_until="domcontentloaded")
         page.locator("#home-heading").wait_for()
         return page
+
+    def test_history_events_restore_once(self) -> None:
+        page = self.page_for(1366)
+        try:
+            page.evaluate("""() => {
+                window.restores = 0;
+                const scroll = Element.prototype.scrollIntoView;
+                Element.prototype.scrollIntoView = function (...args) {
+                    if (this.id === 'projects') window.restores++;
+                    return scroll.apply(this, args);
+                };
+                history.replaceState(null, '', '#projects');
+                dispatchEvent(new PopStateEvent('popstate'));
+                dispatchEvent(new HashChangeEvent('hashchange'));
+            }""")
+            page.wait_for_function("document.activeElement?.id === 'projects-heading'")
+            self.assertEqual(page.evaluate("window.restores"), 1)
+        finally:
+            page.close()
+
+    def test_theme_persists_once_per_toggle(self) -> None:
+        page = self.page_for(1366)
+        try:
+            page.evaluate("""() => {
+                window.themeWrites = 0;
+                const write = Storage.prototype.setItem;
+                Storage.prototype.setItem = function (key, value) {
+                    if (key === 'theme') window.themeWrites++;
+                    return write.call(this, key, value);
+                };
+            }""")
+            original = page.locator("html").get_attribute("data-theme")
+            page.locator(".nav-actions .icon-button").click()
+            page.wait_for_function("(theme) => document.documentElement.dataset.theme !== theme", arg=original)
+            self.assertEqual(page.evaluate("window.themeWrites"), 1)
+        finally:
+            page.close()
+
+    @unittest.skipUnless(os.environ.get("VISUAL_BASELINE_DIST"), "Visual baseline build not supplied")
+    def test_visual_regression(self) -> None:
+        baseline_url = "http://127.0.0.1:4174"
+        server = subprocess.Popen(
+            ["python", "-m", "http.server", "4174", "--bind", "127.0.0.1",
+             "--directory", os.environ["VISUAL_BASELINE_DIST"]],
+            stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+        )
+        try:
+            await_preview(url=baseline_url)
+            visual_dir = CAPTURES / "regression"
+            visual_dir.mkdir(parents=True, exist_ok=True)
+            for width in (320, 390, 1366, 1920):
+                for theme in ("light", "dark"):
+                    with self.subTest(width=width, theme=theme):
+                        images = []
+                        for version, url in (("before", baseline_url), ("after", BASE_URL)):
+                            page = self.browser.new_page(
+                                viewport={"width": width, "height": 800},
+                                device_scale_factor=1, reduced_motion="reduce",
+                                color_scheme=theme, locale="en-US",
+                            )
+                            try:
+                                page.add_init_script(f"localStorage.setItem('theme', '{theme}'); localStorage.setItem('i18nextLng', 'en');")
+                                page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url + "/") else route.abort())
+                                page.goto(url, wait_until="domcontentloaded")
+                                page.locator("#home-heading").wait_for()
+                                page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                                page.add_style_tag(content=".constellation-canvas { visibility: hidden !important; }")
+                                page.evaluate("""async () => {
+                                    await document.fonts.ready;
+                                    await Promise.all([...document.images].map(img => {
+                                        img.loading = 'eager';
+                                        return img.decode().catch(() => {});
+                                    }));
+                                }""")
+                                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                                images.append(page.screenshot(
+                                    path=str(visual_dir / f"{width}-{theme}-{version}.png"),
+                                    full_page=True, animations="disabled", caret="hide",
+                                ))
+                            finally:
+                                page.close()
+                        self.assertEqual(images[0] == images[1], True, f"Visual difference at {width}px in {theme} mode; inspect screenshots")
+        finally:
+            server.terminate()
+            server.wait(timeout=10)
 
     def test_active_section_follows_manual_scroll(self) -> None:
         page = self.page_for(1366)

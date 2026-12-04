@@ -139,6 +139,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     let height = 0;
     let particles = [];
     let isRunning = false;
+    let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
 
     const resolvePalette = () => {
@@ -257,6 +258,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const resize = () => {
+      needsResize = false;
       const rect = canvas.getBoundingClientRect();
       const nextWidth = Math.max(1, Math.round(rect.width));
       const nextHeight = Math.max(1, Math.round(rect.height));
@@ -276,7 +278,6 @@ export default function ConstellationBackground({ darkMode = true }) {
         isSmallViewport,
       );
 
-      if (prefersReducedMotion) draw();
     };
 
     const start = () => {
@@ -297,7 +298,9 @@ export default function ConstellationBackground({ darkMode = true }) {
         return;
       }
 
+      if (needsResize) resize();
       if (prefersReducedMotion) {
+        stop();
         draw();
         return;
       }
@@ -307,12 +310,6 @@ export default function ConstellationBackground({ darkMode = true }) {
 
     const handleReducedMotionChange = (event) => {
       prefersReducedMotion = event.matches;
-      if (prefersReducedMotion) {
-        stop();
-        draw();
-        return;
-      }
-
       handleVisibility();
     };
 
@@ -320,33 +317,32 @@ export default function ConstellationBackground({ darkMode = true }) {
       if (prefersReducedMotion) draw();
     };
 
-    const handleForcedColors = () => {
-      if (canDraw()) resize();
+    const handleResize = () => {
+      needsResize = true;
       handleVisibility();
     };
 
-    resize();
     handleVisibility();
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", handleResize);
     window.addEventListener(
       "portfolio-theme-palette-change",
       handlePaletteChange,
     );
     document.addEventListener("visibilitychange", handleVisibility);
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
-    forcedColorsQuery.addEventListener("change", handleForcedColors);
+    forcedColorsQuery.addEventListener("change", handleResize);
 
     return () => {
       stop();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener(
         "portfolio-theme-palette-change",
         handlePaletteChange,
       );
       document.removeEventListener("visibilitychange", handleVisibility);
       reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
-      forcedColorsQuery.removeEventListener("change", handleForcedColors);
+      forcedColorsQuery.removeEventListener("change", handleResize);
     };
   }, []);
 

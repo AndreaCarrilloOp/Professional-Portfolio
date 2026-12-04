@@ -11,7 +11,7 @@
   outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
-:where(.btn, .social-link, .project-links a, .contact-link, .cert-link, .nav-link, .bento-link, .icon-button, .language-button, .bento-button):focus-visible {
+:where(.btn, .social-link, .project-links a, .nav-link, .bento-link, .icon-button, .language-button, .bento-button):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
@@ -19,7 +19,7 @@ main:focus-visible {
   outline: none;
 }
 
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card) {
+:where(.card, .project-card, .skill-card) {
   position: relative;
   isolation: isolate;
   border-width: 1.5px;
@@ -30,8 +30,8 @@ main:focus-visible {
     linear-gradient(145deg, color-mix(in srgb, var(--surface-raised) 98%, var(--surface-soft)), color-mix(in srgb, var(--surface) 76%, var(--surface-deep))),
     var(--card);
 }
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card)::before,
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card)::after {
+:where(.card, .project-card, .skill-card)::before,
+:where(.card, .project-card, .skill-card)::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -39,11 +39,11 @@ main:focus-visible {
   pointer-events: none;
   z-index: 0;
 }
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card)::before {
+:where(.card, .project-card, .skill-card)::before {
   background: var(--plastic-bevel);
   opacity: 0.92;
 }
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card)::after {
+:where(.card, .project-card, .skill-card)::after {
   inset: 0;
   border: 1px solid color-mix(in srgb, var(--surface-highlight) 76%, transparent);
   box-shadow:
@@ -51,20 +51,18 @@ main:focus-visible {
     inset 0 -12px 22px color-mix(in srgb, var(--palette-navy) 8%, transparent);
   opacity: 0.88;
 }
-.dark :where(.card, .project-card, .cert-card, .skill-card, .contact-card)::after {
+.dark :where(.card, .project-card, .skill-card)::after {
   border-color: color-mix(in srgb, var(--surface-highlight) 58%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent),
     inset 0 -14px 26px color-mix(in srgb, var(--satin-black) 24%, transparent);
 }
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card) > * {
+:where(.card, .project-card, .skill-card) > * {
   position: relative;
   z-index: 1;
 }
 .skill-card:hover,
-.project-card:hover,
-.cert-card:hover,
-.contact-card:hover {
+.project-card:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--primary) 62%, var(--line));
   box-shadow:
@@ -74,9 +72,7 @@ main:focus-visible {
     0 0 0 1px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 .dark .skill-card:hover,
-.dark .project-card:hover,
-.dark .cert-card:hover,
-.dark .contact-card:hover {
+.dark .project-card:hover {
   box-shadow:
     var(--plastic-ridge),
     0 32px 76px color-mix(in srgb, var(--satin-black) 62%, transparent),
@@ -86,17 +82,9 @@ main:focus-visible {
 .btn,
 .social-link,
 .project-links a,
-.contact-link,
 .tech-chip,
-.highlight-list span,
-.contact-meta span,
-.project-badge,
-.cert-link,
-.hero-focus-item,
 .skill-icon,
-.cert-card .skill-icon,
-.tag,
-.about-stat {
+.tag {
   border-width: 1.5px;
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
   box-shadow: var(--plastic-shadow);
@@ -121,44 +109,28 @@ main:focus-visible {
 .btn:focus-visible,
 .social-link:hover,
 .social-link:focus-visible,
-.contact-link:hover,
-.contact-link:focus-visible,
 .project-links a:hover,
 .project-links a:focus-visible,
-.tech-chip:hover,
-.cert-link:hover,
-.cert-link:focus-visible {
+.tech-chip:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
   box-shadow: var(--plastic-shadow-strong);
 }
 .btn:active,
 .social-link:active,
-.project-links a:active,
-.contact-link:active,
-.cert-link:active {
+.project-links a:active {
   transform: translateY(-1px);
   box-shadow: var(--plastic-ridge), 0 7px 14px color-mix(in srgb, var(--palette-navy) 14%, transparent);
 }
 .tech-chip svg,
 .social-link svg,
-.contact-link > svg,
 .project-links a svg,
-.skill-icon svg,
-.cert-card .skill-icon svg {
+.skill-icon svg {
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--primary) 24%, transparent));
 }
 
 
-.dark .btn-primary:not(.hero-cta-primary) {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--palette-ice) 36%, transparent),
-    inset 0 -4px 0 color-mix(in srgb, var(--satin-black) 30%, transparent),
-    inset 1px 0 0 color-mix(in srgb, var(--palette-ice) 10%, transparent),
-    inset -1px 0 0 color-mix(in srgb, var(--satin-black) 28%, transparent),
-    0 18px 40px color-mix(in srgb, var(--primary) 22%, transparent),
-    0 5px 12px color-mix(in srgb, var(--satin-black) 36%, transparent);
-}
+
 
 @media (max-width: 1100px) {
   .nav-link span {
@@ -220,9 +192,7 @@ main:focus-visible {
   }
   .card,
   .project-card,
-  .cert-card,
-  .skill-card,
-  .contact-card {
+  .skill-card {
     box-shadow: var(--plastic-shadow);
   }
   .section-pad {
@@ -299,8 +269,7 @@ main:focus-visible {
     padding: 9px 12px;
     scroll-snap-align: start;
   }
-  .contact-grid,
-  .cert-grid,
+  
   .skills-grid {
     grid-template-columns: 1fr;
   }
@@ -327,8 +296,7 @@ main:focus-visible {
     font-size: 1.16rem;
   }
   .about-card,
-  .project-content,
-  .cert-card {
+  .project-content {
     padding: 20px;
   }
   .project-links a {
@@ -544,14 +512,6 @@ main:focus-visible {
   gap: 2px;
 }
 
-.nav-link {
-  min-height: 40px;
-  padding: 9px 11px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--muted);
-}
-
 .nav-link::after {
   left: 50%;
   right: auto;
@@ -560,14 +520,6 @@ main:focus-visible {
   height: 3px;
   transform: translateX(-50%) scaleX(0.55);
   background: color-mix(in srgb, var(--primary) 88%, var(--secondary));
-}
-
-.nav-link-active,
-.nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--text);
-  background: color-mix(in srgb, var(--primary-soft) 72%, transparent);
-  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
 
@@ -891,43 +843,30 @@ main:focus-visible {
   color: var(--secondary);
 }
 
-.hero-focus-item,
-.highlight-list span,
-.contact-meta span,
-.about-stat,
+
 .tag,
 .tech-chip,
 .project-links a,
 .social-link,
-.contact-link,
-.cert-status,
 .project-meta span,
-.project-badge,
-.skill-icon,
-.cert-card .skill-icon {
+.skill-icon {
   --component-accent: var(--primary);
   --component-accent-soft: var(--primary-soft);
 }
 
-.hero-focus-item:nth-child(3n + 1),
-.highlight-list span:nth-child(3n + 1),
-.about-stat:nth-child(3n + 1),
+
 .tech-chip:nth-child(6n + 1),
 .tag:nth-child(6n + 1) {
   --component-accent: var(--accent-blue);
   --component-accent-soft: var(--accent-blue-soft);
 }
-.hero-focus-item:nth-child(3n + 2),
-.highlight-list span:nth-child(3n + 2),
-.about-stat:nth-child(3n + 2),
+
 .tech-chip:nth-child(6n + 2),
 .tag:nth-child(6n + 2) {
   --component-accent: var(--accent-teal);
   --component-accent-soft: var(--accent-teal-soft);
 }
-.hero-focus-item:nth-child(3n),
-.highlight-list span:nth-child(3n),
-.about-stat:nth-child(3n),
+
 .tech-chip:nth-child(6n + 3),
 .tag:nth-child(6n + 3) {
   --component-accent: var(--accent-indigo);
@@ -949,15 +888,10 @@ main:focus-visible {
   --component-accent-soft: var(--accent-steel-soft);
 }
 
-.hero-focus-item,
-.highlight-list span,
-.about-stat,
+
 .tech-chip,
 .tag,
-.project-meta span,
-.project-badge,
-.cert-status,
-.contact-meta span {
+.project-meta span {
   border-color: color-mix(in srgb, var(--component-accent) 38%, var(--line));
   background:
     var(--plastic-gloss),
@@ -967,33 +901,25 @@ main:focus-visible {
 }
 
 .tech-chip svg,
-.highlight-list svg,
-.contact-link > svg,
 .social-link svg,
 .project-links a svg,
-.skill-icon svg,
-.cert-card .skill-icon svg {
+.skill-icon svg {
   color: var(--component-accent, var(--primary));
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--component-accent, var(--primary)) 24%, transparent));
 }
 
 .projects-grid .project-card:nth-child(1),
-.skills-grid .skill-card:nth-child(6n + 1),
-.cert-grid .cert-card:nth-child(2n + 1),
-.contact-grid .contact-link:nth-child(3n + 1) {
+.skills-grid .skill-card:nth-child(6n + 1) {
   --component-accent: var(--accent-blue);
   --component-accent-soft: var(--accent-blue-soft);
 }
 .projects-grid .project-card:nth-child(2),
-.skills-grid .skill-card:nth-child(6n + 2),
-.cert-grid .cert-card:nth-child(2n),
-.contact-grid .contact-link:nth-child(3n + 2) {
+.skills-grid .skill-card:nth-child(6n + 2) {
   --component-accent: var(--accent-teal);
   --component-accent-soft: var(--accent-teal-soft);
 }
 .projects-grid .project-card:nth-child(3),
-.skills-grid .skill-card:nth-child(6n + 3),
-.contact-grid .contact-link:nth-child(3n) {
+.skills-grid .skill-card:nth-child(6n + 3) {
   --component-accent: var(--accent-indigo);
   --component-accent-soft: var(--accent-indigo-soft);
 }
@@ -1010,25 +936,23 @@ main:focus-visible {
   --component-accent-soft: var(--accent-steel-soft);
 }
 
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card) {
+:where(.card, .project-card, .skill-card) {
   border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 34%, var(--surface-edge));
 }
 
-:where(.card, .project-card, .cert-card, .skill-card, .contact-card)::after {
+:where(.card, .project-card, .skill-card)::after {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--primary)) 13%, transparent),
     inset 0 -12px 22px color-mix(in srgb, var(--palette-navy) 8%, transparent);
 }
-.dark :where(.card, .project-card, .cert-card, .skill-card, .contact-card)::after {
+.dark :where(.card, .project-card, .skill-card)::after {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--primary)) 14%, transparent),
     inset 0 -14px 26px color-mix(in srgb, var(--satin-black) 24%, transparent);
 }
 
 .skill-card:hover,
-.project-card:hover,
-.cert-card:hover,
-.contact-card:hover {
+.project-card:hover {
   border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 58%, var(--line));
   box-shadow:
     var(--plastic-ridge),
@@ -1037,9 +961,7 @@ main:focus-visible {
     0 0 0 1px color-mix(in srgb, var(--component-accent, var(--primary)) 15%, transparent);
 }
 .dark .skill-card:hover,
-.dark .project-card:hover,
-.dark .cert-card:hover,
-.dark .contact-card:hover {
+.dark .project-card:hover {
   box-shadow:
     var(--plastic-ridge),
     0 32px 76px color-mix(in srgb, var(--satin-black) 60%, transparent),
@@ -1049,29 +971,16 @@ main:focus-visible {
 
 .skill-card h3,
 .project-content h3,
-.cert-card h3,
-.project-evidence-list dt,
-.cert-action {
+.project-evidence-list dt {
   color: var(--component-accent, var(--primary));
 }
 
-.btn-primary:not(.hero-cta-primary) {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--palette-ice) 38%, transparent), color-mix(in srgb, var(--palette-ice) 10%, transparent) 28%, transparent 50%),
-    var(--gradient-primary);
-  border-color: color-mix(in srgb, var(--accent-cyan) 62%, var(--primary));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--palette-ice) 52%, transparent),
-    inset 0 -4px 0 color-mix(in srgb, var(--satin-black) 22%, transparent),
-    0 18px 36px color-mix(in srgb, var(--accent-cyan) 22%, transparent),
-    0 5px 10px color-mix(in srgb, var(--palette-navy) 16%, transparent);
-}
+
 
 .btn-secondary,
 .hero-cta-secondary,
 .social-link,
-.project-links a,
-.contact-link {
+.project-links a {
   border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 36%, var(--line));
 }
 
@@ -1081,9 +990,7 @@ main:focus-visible {
 .social-link:hover,
 .social-link:focus-visible,
 .project-links a:hover,
-.project-links a:focus-visible,
-.contact-link:hover,
-.contact-link:focus-visible {
+.project-links a:focus-visible {
   color: var(--component-accent, var(--primary));
   border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 58%, var(--line));
   background:
@@ -1122,7 +1029,7 @@ main:focus-visible {
 /* Hero: balanced copy, transparent portrait and direct carousel contact */
 
 /* Satin material accents: the only neutral finishes in the interface. */
-html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .project-links a, .contact-link) {
+html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .project-links a) {
   background:
     var(--plastic-gloss),
     linear-gradient(
@@ -1139,17 +1046,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     var(--satin-black-gradient);
 }
 
-.dark .btn-primary:not(.hero-cta-primary) {
-  color: var(--on-primary);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--palette-ice) 34%, transparent),
-      color-mix(in srgb, var(--satin-silver) 10%, transparent) 30%,
-      transparent 52%
-    ),
-    var(--satin-silver-gradient);
-}
+
 
 /* Fluid layout refinements — use the shared container instead of viewport-wide cards. */
 .section-header {
@@ -1162,9 +1059,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .content-grid > *,
 .skills-grid > *,
-.projects-grid > *,
-.cert-grid > *,
-.contact-grid > * {
+.projects-grid > * {
   min-width: 0;
 }
 
@@ -1179,18 +1074,14 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 /* Preserve a useful two-column rhythm on wider phones and narrow tablets. */
 @media (min-width: 600px) and (max-width: 720px) {
-  .skills-grid,
-  .cert-grid,
-  .contact-grid {
+  .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* Small phones: full-width readable controls and comfortably spaced cards. */
 @media (max-width: 599px) {
-  .skills-grid,
-  .cert-grid,
-  .contact-grid {
+  .skills-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1198,9 +1089,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 /* Do not rely on hover effects for touch interfaces. */
 @media (hover: none) {
   .skill-card:hover,
-  .project-card:hover,
-  .cert-card:hover,
-  .contact-card:hover {
+  .project-card:hover {
     transform: none;
   }
 }
@@ -1235,7 +1124,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 /* Keep cards readable at 200–400% browser zoom. */
-.cert-content,
+
 .skill-card {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1299,19 +1188,19 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 /* Portfolio clarity: quieter surfaces and stronger content hierarchy. */
 /* The technology carousel and its breakpoints intentionally remain unchanged. */
-:where(.about-card, .skill-card, .project-card, .cert-card, .contact-card) {
+:where(.about-card, .skill-card, .project-card) {
   border: 1px solid var(--line);
   background: var(--card);
   box-shadow: var(--shadow-sm);
 }
 
-:where(.about-card, .skill-card, .project-card, .cert-card, .contact-card)::before,
-:where(.about-card, .skill-card, .project-card, .cert-card, .contact-card)::after {
+:where(.about-card, .skill-card, .project-card)::before,
+:where(.about-card, .skill-card, .project-card)::after {
   content: none;
 }
 
-:where(.about-card, .skill-card, .project-card, .cert-card, .contact-card):hover,
-.dark :where(.about-card, .skill-card, .project-card, .cert-card, .contact-card):hover {
+:where(.about-card, .skill-card, .project-card):hover,
+.dark :where(.about-card, .skill-card, .project-card):hover {
   transform: none;
   box-shadow: var(--shadow-sm);
   border-color: var(--line);
@@ -1354,28 +1243,20 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   gap: 12px;
 }
 
-.about-stat {
-  padding: 14px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
 
-.skill-card,
-.cert-card {
+
+.skill-card {
   padding: clamp(18px, 2vw, 26px);
 }
 
-.skill-icon,
-.cert-card .skill-icon {
+.skill-icon {
   box-shadow: none;
   border: 1px solid var(--line);
   background: var(--surface-soft);
 }
 
 .skill-card h3,
-.project-content h3,
-.cert-card h3 {
+.project-content h3 {
   margin-bottom: 12px;
   color: var(--text);
 }
@@ -1422,10 +1303,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .project-evidence-list div,
 .dark .project-evidence-list div {
-  border-radius: 12px;
   border-color: var(--line);
   background: var(--surface-soft);
-  box-shadow: none;
 }
 
 .project-links {
@@ -1454,17 +1333,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 /* Final specificity pass for earlier alternating and accent rules. */
 :root:not(.dark) .skills-grid .skill-card:nth-child(even),
-:root:not(.dark) .projects-grid .project-card:nth-child(even),
-:root:not(.dark) .cert-grid .cert-card:nth-child(even),
-:root:not(.dark) .contact-grid .contact-link:nth-child(even) {
+:root:not(.dark) .projects-grid .project-card:nth-child(even) {
   background: var(--card);
   border-color: var(--line);
 }
 
 .skills-grid .skill-card,
-.projects-grid .project-card,
-.cert-grid .cert-card,
-.contact-section .contact-card {
+.projects-grid .project-card {
   border-color: var(--line);
   background: var(--card);
   box-shadow: var(--shadow-sm);
@@ -1472,12 +1347,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .skills-grid .skill-card:hover,
 .projects-grid .project-card:hover,
-.cert-grid .cert-card:hover,
-.contact-section .contact-card:hover,
 .dark .skills-grid .skill-card:hover,
-.dark .projects-grid .project-card:hover,
-.dark .cert-grid .cert-card:hover,
-.dark .contact-section .contact-card:hover {
+.dark .projects-grid .project-card:hover {
   transform: none;
   border-color: var(--line);
   box-shadow: var(--shadow-sm);
@@ -1867,9 +1738,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   background: var(--surface-soft);
   box-shadow: none;
   color: var(--muted);
-  font-size: 0.79rem;
   font-weight: 600;
-  line-height: 1.45;
   cursor: default;
   text-transform: none;
   transform: none;
@@ -2151,16 +2020,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 /* Other primary buttons keep their existing dark-theme treatment; the Hero CTA is solid. */
-.dark .btn-primary:not(.hero-cta-primary) {
-  color: var(--palette-ice);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--palette-steel) 88%, var(--palette-sky)),
-    var(--palette-steel) 56%,
-    var(--palette-navy)
-  );
-  border-color: var(--palette-steel);
-}
+
 
 /* Theme-inverse footer: midnight navy beneath steel blue, steel blue beneath midnight navy.
    Local semantic tokens keep both variants legible without changing page tokens. */
@@ -2563,7 +2423,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 @media (prefers-contrast: more) {
   .nav-container,
   .mobile-bento-menu,
-  :where(.about-card, .skill-card, .project-card, .cert-card) {
+  :where(.about-card, .skill-card, .project-card) {
     backdrop-filter: none;
     border-width: 2px;
     border-color: var(--line);
@@ -2598,7 +2458,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
   .nav-container,
   .mobile-bento-menu,
-  :where(.about-card, .skill-card, .project-card, .cert-card),
+  :where(.about-card, .skill-card, .project-card),
   :root:not(.dark) .footer,
   .dark .footer {
     border: 1px solid CanvasText;

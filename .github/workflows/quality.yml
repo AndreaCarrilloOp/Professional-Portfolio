@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
           version: 9.15.0
@@ -37,9 +39,15 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
       - name: Install pinned axe-core
         run: npm install --prefix "$RUNNER_TEMP/portfolio-axe" --no-save --no-package-lock --ignore-scripts axe-core@4.10.3
+      - name: Build visual reference
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" ce27a5bc98cd68c4300a084f009c7d99eb26adc7
+          pnpm --dir "$RUNNER_TEMP/portfolio-baseline" install --frozen-lockfile
+          pnpm --dir "$RUNNER_TEMP/portfolio-baseline" build
       - name: Test responsive layout, accessibility and focus
         env:
           AXE_SOURCE: ${{ runner.temp }}/portfolio-axe/node_modules/axe-core/axe.min.js
+          VISUAL_BASELINE_DIST: ${{ runner.temp }}/portfolio-baseline/dist
         run: python scripts/test-browser.py
       - name: Cross-browser smoke tests
         run: |

@@ -11,7 +11,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/enhancements.css";
 import "./styles/hero.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Navbar from "./components/layout/Navbar";
@@ -67,7 +67,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   const themeTransitionRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyDocumentTheme(darkMode);
   }, [darkMode]);
 
@@ -81,7 +81,6 @@ function App() {
     ).matches;
 
     const commitTheme = () => {
-      applyDocumentTheme(nextDarkMode);
       flushSync(() => setDarkMode(nextDarkMode));
     };
 
