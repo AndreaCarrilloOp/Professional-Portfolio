@@ -10,7 +10,7 @@ function Footer() {
       <div className="footer-inner">
         <div className="footer-identity">
           <strong>{COPYRIGHT_NAME}</strong>
-          <small>© 2026 · {t("footer.rights")}</small>
+          <small>© {new Date().getFullYear()} · {t("footer.rights")}</small>
         </div>
         <span className="footer-credit">{t("footer.built")}</span>
       </div>

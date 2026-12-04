@@ -93,15 +93,9 @@ main,
   margin: 0 auto;
   /* Content-led sections avoid empty full-screen panels. */
   padding: clamp(44px, 4.2vw, 64px) 0;
-  scroll-margin-top: 88px;
 }
 .compact-section {
   padding-block: clamp(30px, 3.2vw, 44px);
-}
-@media (max-width: 720px) {
-  .section-pad {
-    scroll-margin-top: 80px;
-  }
 }
 .sr-only {
   position: absolute;

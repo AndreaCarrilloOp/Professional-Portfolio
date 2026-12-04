@@ -3,6 +3,16 @@ import { useTranslation } from "react-i18next";
 import { FaMoon, FaSun, FaThLarge } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
 
+function focusSection(section, onComplete) {
+  section.scrollIntoView({ block: "start", behavior: "instant" });
+  window.requestAnimationFrame(() => {
+    const heading = section.querySelector("h1, h2") || section;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    onComplete();
+  });
+}
+
 function Navbar({ darkMode, onToggleTheme }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -50,7 +60,7 @@ function Navbar({ darkMode, onToggleTheme }) {
       document.querySelectorAll("main section[id], footer #contact"),
     );
 
-    if (sections.length === 0) return undefined;
+    if (sections.length === 0 || !("IntersectionObserver" in window)) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -161,15 +171,7 @@ function Navbar({ darkMode, onToggleTheme }) {
       navigatingToSectionRef.current = true;
       setOpen(false);
       setActiveSection(id);
-      const navOffset = window.innerWidth <= 720 ? 80 : 88;
-      const top = section.getBoundingClientRect().top + window.scrollY - navOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
-      window.requestAnimationFrame(() => {
-        const target = section.querySelector("h1, h2") || section;
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        navigatingToSectionRef.current = false;
-      });
+      focusSection(section, () => { navigatingToSectionRef.current = false; });
     };
 
     window.addEventListener("popstate", restoreHash);
@@ -201,21 +203,12 @@ function Navbar({ darkMode, onToggleTheme }) {
     closeMenu();
 
     // Jump directly to the destination instead of scrolling across the page.
-    const navOffset = window.innerWidth <= 720 ? 80 : 88;
-    const destination = section.getBoundingClientRect().top + window.scrollY - navOffset;
-    window.scrollTo({ top: Math.max(0, destination), behavior: "instant" });
     if (window.location.hash !== `#${id}`) {
       window.history.pushState(null, "", `#${id}`);
     }
 
     // Focus follows navigation, including when the mobile dialog is closing.
-    window.requestAnimationFrame(() => {
-      const heading = section.querySelector("h1, h2");
-      const destinationFocus = heading || section;
-      destinationFocus.setAttribute("tabindex", "-1");
-      destinationFocus.focus({ preventScroll: true });
-      navigatingToSectionRef.current = false;
-    });
+    focusSection(section, () => { navigatingToSectionRef.current = false; });
   };
 
   return (

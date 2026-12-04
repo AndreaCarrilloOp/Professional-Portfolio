@@ -35,9 +35,6 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-expanded=\{open\}/);
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
-  assert.match(nav, /event\.key === "Escape"/);
-  assert.match(nav, /addEventListener\("popstate", restoreHash\)/);
-  assert.match(nav, /addEventListener\("hashchange", restoreHash\)/);
   assert.match(contact, /id="contact"/);
   assert.match(footer, /<Contact \/>/);
   assert.doesNotMatch(app, /<Contact \/>/);

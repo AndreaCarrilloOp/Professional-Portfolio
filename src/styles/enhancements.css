@@ -500,14 +500,6 @@ main:focus-visible {
   background: var(--primary-soft);
 }
 
-.mobile-bento-menu {
-  background: color-mix(in srgb, var(--card) 92%, var(--surface));
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--palette-navy) 10%, transparent);
-}
-.dark .mobile-bento-menu {
-  box-shadow: 0 14px 36px color-mix(in srgb, var(--satin-black) 30%, transparent);
-}
-
 .bento-link {
   background: color-mix(in srgb, var(--surface) 82%, transparent);
 }

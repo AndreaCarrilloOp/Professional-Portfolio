@@ -41,7 +41,6 @@ const buildResponsiveImage = (key, sizes) => {
   const fallback = fallbackVariants[fallbackVariants.length - 1];
 
   return {
-    kind: "responsive",
     fallback: withBaseUrl(fallback.url),
     width: fallback.width,
     height: fallback.height,

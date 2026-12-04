@@ -724,15 +724,9 @@
 /* Contact remains an independently named section inside the footer. */
 .footer-contact {
   width: 100%;
-  scroll-margin-top: 88px;
   border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 720px) {
-  .footer-contact {
-    scroll-margin-top: 80px;
-  }
-}
 
 .footer-contact-inner {
   width: min(var(--content-max), calc(100% - var(--content-gutter)));

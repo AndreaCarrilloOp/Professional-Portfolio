@@ -176,6 +176,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         ? Math.min(112, Math.max(72, width * 0.18))
         : Math.min(154, Math.max(96, width * 0.1));
 
+      const connectionDistanceSquared = connectionDistance ** 2;
       context.clearRect(0, 0, width, height);
 
       if (!prefersReducedMotion) {
@@ -197,8 +198,9 @@ export default function ConstellationBackground({ darkMode = true }) {
           const b = particles[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const distance = Math.hypot(dx, dy);
-          if (distance > connectionDistance) continue;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared > connectionDistanceSquared) continue;
+          const distance = Math.sqrt(distanceSquared);
 
           const alpha =
             (1 - distance / connectionDistance) * palette.lineAlpha;

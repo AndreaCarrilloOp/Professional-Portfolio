@@ -51,7 +51,7 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             await_preview()
             cls.playwright = sync_playwright().start()
-            cls.browser = cls.playwright.chromium.launch(headless=True)
+            cls.browser = getattr(cls.playwright, os.environ.get("PLAYWRIGHT_BROWSER", "chromium")).launch(headless=True)
         except Exception:
             cls.server.terminate()
             cls.server.wait(timeout=10)
@@ -79,6 +79,37 @@ class PortfolioSmokeTests(unittest.TestCase):
         page.goto(BASE_URL, wait_until="domcontentloaded")
         page.locator("#home-heading").wait_for()
         return page
+
+    def test_content_without_intersection_observer(self) -> None:
+        page = self.browser.new_page(reduced_motion="no-preference")
+        try:
+            page.add_init_script("delete window.IntersectionObserver")
+            page.goto(BASE_URL)
+            page.wait_for_function("""() => [...document.querySelectorAll('.reveal-up')].length > 0 &&
+                [...document.querySelectorAll('.reveal-up')].every(el => el.classList.contains('is-visible'))""")
+        finally:
+            page.close()
+
+    def test_profile_image_fallback(self) -> None:
+        page = self.browser.new_page(viewport={"width": 1366, "height": 800}, reduced_motion="reduce")
+        try:
+            # Block only the first selected image; allow the subsequent fallback request.
+            blocked = False
+            def fail_first(route):
+                nonlocal blocked
+                if not blocked:
+                    blocked = True
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/profile-*.webp", fail_first)
+            page.goto(BASE_URL)
+            page.wait_for_function("""() => {
+                const img = document.querySelector('.portrait-image');
+                return img?.dataset.fallbackApplied === 'true' && img.complete && img.naturalWidth > 0;
+            }""")
+        finally:
+            page.close()
 
     def test_brand_logo_uses_theme_assets_and_home_link(self) -> None:
         for width in (390, 1366):

@@ -30,23 +30,11 @@ function Projects() {
                   aria-label={`${t("projects.viewFullImage")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                 >
                   <picture>
-                    {project.image.kind === "responsive" && (
-                      <>
-                        {project.image.avifSrcSet && (
-                          <source
-                            type="image/avif"
-                            srcSet={project.image.avifSrcSet}
-                            sizes={project.image.sizes}
-                          />
-                        )}
-                        {project.image.webpSrcSet && (
-                          <source
-                            type="image/webp"
-                            srcSet={project.image.webpSrcSet}
-                            sizes={project.image.sizes}
-                          />
-                        )}
-                      </>
+                    {project.image.avifSrcSet && (
+                      <source type="image/avif" srcSet={project.image.avifSrcSet} sizes={project.image.sizes} />
+                    )}
+                    {project.image.webpSrcSet && (
+                      <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     )}
                     <img
                       src={project.image.fallback}
