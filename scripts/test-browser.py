@@ -80,6 +80,43 @@ class PortfolioSmokeTests(unittest.TestCase):
         page.locator("#home-heading").wait_for()
         return page
 
+    def test_active_section_follows_manual_scroll(self) -> None:
+        page = self.page_for(1366)
+        try:
+            for section in ("projects", "skills", "about"):
+                page.locator("#" + section).evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 100)")
+                page.wait_for_function(
+                    "(id) => document.querySelector('.nav-links a[href=\"#' + id + '\"]')?.getAttribute('aria-current') === 'location'",
+                    arg=section,
+                )
+        finally:
+            page.close()
+
+    def test_forced_colors_stops_canvas(self) -> None:
+        page = self.browser.new_page(reduced_motion="no-preference", forced_colors="active")
+        try:
+            page.add_init_script("""(() => {
+                window.canvasDraws = 0;
+                const original = CanvasRenderingContext2D.prototype.clearRect;
+                CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+                    window.canvasDraws++;
+                    return original.apply(this, args);
+                };
+            })()""")
+            page.goto(BASE_URL)
+            page.locator("#home-heading").wait_for()
+            page.wait_for_timeout(150)
+            self.assertEqual(page.evaluate("window.canvasDraws"), 0)
+            page.emulate_media(forced_colors="none")
+            page.wait_for_function("window.canvasDraws > 0")
+            page.emulate_media(forced_colors="active")
+            page.wait_for_timeout(100)
+            count = page.evaluate("window.canvasDraws")
+            page.wait_for_timeout(150)
+            self.assertEqual(page.evaluate("window.canvasDraws"), count)
+        finally:
+            page.close()
+
     def test_content_without_intersection_observer(self) -> None:
         page = self.browser.new_page(reduced_motion="no-preference")
         try:

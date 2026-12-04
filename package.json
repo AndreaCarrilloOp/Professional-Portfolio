@@ -12,7 +12,7 @@
     "build": "vite build && node scripts/generate-deploy-files.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check": "pnpm lint && pnpm contrast && pnpm test:static && pnpm build",
+    "check": "pnpm lint && pnpm contrast && pnpm test:static && pnpm build && node scripts/check-deploy.mjs",
     "contrast": "node scripts/check-contrast.mjs",
     "test:static": "node --test scripts/check-site.mjs"
   },

@@ -25,24 +25,31 @@ function Navbar({ darkMode, onToggleTheme }) {
   const navigatingToSectionRef = useRef(false);
 
   useEffect(() => {
-    let ticking = false;
+    const sections = Array.from(document.querySelectorAll("main section[id], footer #contact"));
+    let frame = 0;
 
-    const updateScrolled = () => {
-      const nextScrolled = window.scrollY > 12;
-      setScrolled((current) => (current === nextScrolled ? current : nextScrolled));
-      ticking = false;
+    const updateNavigation = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 12);
+      const line = window.innerHeight * 0.35;
+      const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
+      const atBottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atBottom ? sections.at(-1)?.id ?? "home" : active?.id ?? "home");
     };
 
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateScrolled);
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateNavigation);
     };
 
-    updateScrolled();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", onScroll);
+    updateNavigation();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -51,35 +58,6 @@ function Navbar({ darkMode, onToggleTheme }) {
     };
     window.addEventListener("resize", closeOnResize);
     return () => window.removeEventListener("resize", closeOnResize);
-  }, []);
-
-  useEffect(() => {
-    // Track all sections, including anchors that are deliberately absent
-    // from the compact navigation, so hidden links never appear active.
-    const sections = Array.from(
-      document.querySelectorAll("main section[id], footer #contact"),
-    );
-
-    if (sections.length === 0 || !("IntersectionObserver" in window)) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0.2, 0.35, 0.55],
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {

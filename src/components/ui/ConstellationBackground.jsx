@@ -130,6 +130,9 @@ export default function ConstellationBackground({ darkMode = true }) {
       "(prefers-reduced-motion: reduce)",
     );
 
+    const forcedColorsQuery = window.matchMedia("(forced-colors: active)");
+    const canDraw = () => !document.hidden && !forcedColorsQuery.matches;
+
     let animationFrame = 0;
     let previousFrameTime = 0;
     let width = 0;
@@ -161,6 +164,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const draw = (timestamp = performance.now()) => {
+      if (!canDraw()) return;
       // Limit background-only rendering to 30 fps to reduce CPU work.
       // Keep motion speed stable even when frames are skipped.
       if (isRunning && !prefersReducedMotion && timestamp - previousFrameTime < FRAME_INTERVAL_MS) {
@@ -276,7 +280,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const start = () => {
-      if (isRunning) return;
+      if (isRunning || !canDraw()) return;
       isRunning = true;
       draw();
     };
@@ -288,7 +292,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const handleVisibility = () => {
-      if (document.hidden) {
+      if (!canDraw()) {
         stop();
         return;
       }
@@ -309,16 +313,20 @@ export default function ConstellationBackground({ darkMode = true }) {
         return;
       }
 
-      start();
+      handleVisibility();
     };
 
     const handlePaletteChange = () => {
       if (prefersReducedMotion) draw();
     };
 
+    const handleForcedColors = () => {
+      if (canDraw()) resize();
+      handleVisibility();
+    };
+
     resize();
-    if (prefersReducedMotion) draw();
-    else start();
+    handleVisibility();
 
     window.addEventListener("resize", resize);
     window.addEventListener(
@@ -327,6 +335,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     );
     document.addEventListener("visibilitychange", handleVisibility);
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
+    forcedColorsQuery.addEventListener("change", handleForcedColors);
 
     return () => {
       stop();
@@ -337,6 +346,7 @@ export default function ConstellationBackground({ darkMode = true }) {
       );
       document.removeEventListener("visibilitychange", handleVisibility);
       reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
+      forcedColorsQuery.removeEventListener("change", handleForcedColors);
     };
   }, []);
 
