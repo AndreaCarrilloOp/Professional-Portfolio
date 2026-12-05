@@ -46,11 +46,11 @@
     ]
   },
   "scrabble": {
-    "png": [
+    "webp": [
       {
         "width": 1300,
         "height": 915,
-        "url": "/images/responsive/scrabble-1300.png"
+        "url": "/images/responsive/scrabble-1300.webp"
       }
     ]
   },
@@ -103,11 +103,11 @@
     ]
   },
   "distributedLibrary": {
-    "png": [
+    "webp": [
       {
         "width": 1919,
         "height": 937,
-        "url": "/images/responsive/distributed-library.png"
+        "url": "/images/responsive/distributed-library.webp"
       }
     ]
   }
