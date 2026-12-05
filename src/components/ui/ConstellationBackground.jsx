@@ -140,6 +140,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     let isRunning = false;
     let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
+    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "" };
 
     const resolvePalette = () => {
       const transition = paletteTransitionRef.current;
@@ -175,6 +176,13 @@ export default function ConstellationBackground({ darkMode = true }) {
       previousFrameTime = timestamp;
       const movementScale = Math.min(2.5, elapsed / FRAME_REFERENCE_MS);
       const palette = resolvePalette();
+      if (colors.palette !== palette) {
+        colors.palette = palette;
+        colors.line = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, `;
+        colors.glow = `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`;
+        colors.point = `rgba(${palette.point[0]}, ${palette.point[1]}, ${palette.point[2]}, ${palette.pointAlpha})`;
+        colors.sparkle = `rgba(${palette.sparkle[0]}, ${palette.sparkle[1]}, ${palette.sparkle[2]}, ${palette.pointAlpha})`;
+      }
       const isSmallViewport = width <= 720;
       const connectionDistance = isSmallViewport
         ? Math.min(112, Math.max(72, width * 0.18))
@@ -196,6 +204,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         }
       }
 
+      context.lineWidth = palette.lineWidth;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j += 1) {
@@ -211,8 +220,7 @@ export default function ConstellationBackground({ darkMode = true }) {
           context.beginPath();
           context.moveTo(a.x, a.y);
           context.lineTo(b.x, b.y);
-          context.strokeStyle = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, ${alpha})`;
-          context.lineWidth = palette.lineWidth;
+          context.strokeStyle = `${colors.line}${alpha})`;
           context.stroke();
         }
       }
@@ -232,10 +240,7 @@ export default function ConstellationBackground({ darkMode = true }) {
           particle.y,
           glowRadius,
         );
-        gradient.addColorStop(
-          0,
-          `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`,
-        );
+        gradient.addColorStop(0, colors.glow);
         gradient.addColorStop(1, "transparent");
 
         context.beginPath();
@@ -244,8 +249,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         context.fill();
 
         context.beginPath();
-        const starColor = index % 11 === 0 ? palette.sparkle : palette.point;
-        context.fillStyle = `rgba(${starColor[0]}, ${starColor[1]}, ${starColor[2]}, ${palette.pointAlpha})`;
+        context.fillStyle = index % 11 === 0 ? colors.sparkle : colors.point;
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
         context.fill();
       }
