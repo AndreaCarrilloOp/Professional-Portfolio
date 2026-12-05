@@ -30,23 +30,11 @@ function Projects() {
                   aria-label={`${t("projects.viewFullImage")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                 >
                   <picture>
-                    {project.image.kind === "responsive" && (
-                      <>
-                        {project.image.avifSrcSet && (
-                          <source
-                            type="image/avif"
-                            srcSet={project.image.avifSrcSet}
-                            sizes={project.image.sizes}
-                          />
-                        )}
-                        {project.image.webpSrcSet && (
-                          <source
-                            type="image/webp"
-                            srcSet={project.image.webpSrcSet}
-                            sizes={project.image.sizes}
-                          />
-                        )}
-                      </>
+                    {project.image.avifSrcSet && (
+                      <source type="image/avif" srcSet={project.image.avifSrcSet} sizes={project.image.sizes} />
+                    )}
+                    {project.image.webpSrcSet && (
+                      <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     )}
                     <img
                       src={project.image.fallback}
@@ -117,13 +105,9 @@ function Projects() {
                 {project.demo && (
                   <a
                     href={project.demo}
-                    target={project.demo.startsWith("#") ? undefined : "_blank"}
-                    rel={project.demo.startsWith("#") ? undefined : "noreferrer"}
-                    aria-label={`${t("projects.demo")}: ${t(project.titleKey)}${
-                      project.demo.startsWith("#")
-                        ? ""
-                        : `, ${t("accessibility.externalLink")}`
-                    }`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t("projects.demo")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                   >
                     <FaExternalLinkAlt aria-hidden="true" /> {t("projects.demo")}
                   </a>

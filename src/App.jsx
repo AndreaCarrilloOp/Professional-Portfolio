@@ -1,6 +1,4 @@
-/* Fontsource bundles only these Latin WOFF2 subsets; no runtime CDN dependency. */
 import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-sans/latin-700.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
@@ -11,7 +9,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/enhancements.css";
 import "./styles/hero.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Navbar from "./components/layout/Navbar";
@@ -33,13 +31,12 @@ function getInitialDarkMode() {
   if (documentTheme === "dark") return true;
   if (documentTheme === "light") return false;
 
-  // Storage can be unavailable in privacy-restricted browser contexts.
   try {
     const storedTheme = localStorage.getItem("theme");
     if (storedTheme === "dark") return true;
     if (storedTheme === "light") return false;
   } catch {
-    // Fall back to the OS preference.
+    // Storage may be unavailable.
   }
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -67,7 +64,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   const themeTransitionRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyDocumentTheme(darkMode);
   }, [darkMode]);
 
@@ -81,7 +78,6 @@ function App() {
     ).matches;
 
     const commitTheme = () => {
-      applyDocumentTheme(nextDarkMode);
       flushSync(() => setDarkMode(nextDarkMode));
     };
 
@@ -137,7 +133,7 @@ function App() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       revealItems.forEach((item) => item.classList.add("is-visible"));
       return undefined;
     }

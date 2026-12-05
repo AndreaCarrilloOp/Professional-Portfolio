@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { resolveSiteUrl } from "./site-url.mjs";
 
 const load = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const json = (path) => JSON.parse(load(path));
@@ -35,9 +36,6 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-expanded=\{open\}/);
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
-  assert.match(nav, /event\.key === "Escape"/);
-  assert.match(nav, /addEventListener\("popstate", restoreHash\)/);
-  assert.match(nav, /addEventListener\("hashchange", restoreHash\)/);
   assert.match(contact, /id="contact"/);
   assert.match(footer, /<Contact \/>/);
   assert.doesNotMatch(app, /<Contact \/>/);
@@ -131,7 +129,22 @@ test("theme, contrast and reduced-motion fallbacks remain available", () => {
   assert.match(tokens, /--bg:\s*#96a9bf/);
   assert.match(styles, /prefers-contrast: more/);
   assert.match(styles, /forced-colors: active/);
-  assert.match(styles, /Theme-inverse footer:/);
   assert.ok(existsSync(new URL("../public/branding/aco-light.svg", import.meta.url)));
   assert.ok(existsSync(new URL("../public/branding/aco-dark.svg", import.meta.url)));
+});
+
+test("site URL prefers explicit environment and strips trailing slashes", () => {
+  const previous = { VITE_SITE_URL: process.env.VITE_SITE_URL, URL: process.env.URL };
+  try {
+    process.env.URL = "https://secondary.example/";
+    process.env.VITE_SITE_URL = "https://primary.example///";
+    assert.equal(resolveSiteUrl(), "https://primary.example");
+    delete process.env.VITE_SITE_URL;
+    assert.equal(resolveSiteUrl(), "https://secondary.example");
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });

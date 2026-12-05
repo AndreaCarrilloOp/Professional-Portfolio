@@ -1,10 +1,8 @@
 {
   "nav": {
-    "home": "Home",
     "about": "About",
     "skills": "Skills",
     "projects": "Projects",
-    "certifications": "Certifications",
     "contact": "Contact"
   },
   "hero": {
@@ -16,10 +14,6 @@
     "descriptionHighlight": "end-to-end web applications",
     "descriptionTail": "from interfaces and APIs to databases, with a focus on quality and automation.",
     "techLabel": "TECHNOLOGIES I WORK WITH",
-    "focusLabel": "Focus areas",
-    "focusOne": "Backend and APIs",
-    "focusTwo": "Databases",
-    "focusThree": "Automation and testing",
     "techHint": "Swipe to see more",
     "primaryActionsLabel": "Primary portfolio actions",
     "socialLabel": "Professional profiles",
@@ -32,15 +26,6 @@
     "eyebrow": "About Me",
     "title": "Practical software development",
     "description": "I am a software developer with an Information Systems background. I work on web applications, backend services, and databases.",
-    "statOneValue": "Backend",
-    "statOneLabel": "APIs and integration",
-    "statTwoValue": "Data",
-    "statTwoLabel": "SQL and persistence",
-    "statThreeValue": "Full Stack",
-    "statThreeLabel": "Interfaces and services",
-    "highlightOne": "Clear and maintainable code",
-    "highlightTwo": "Responsive and accessible design",
-    "highlightThree": "Documentation and version control",
     "approach": "I focus on solving problems through maintainable code, system integration, testing, and documentation."
   },
   "skills": {
@@ -65,14 +50,6 @@
       "delivery": "Deployment and automation",
       "testing": "Testing",
       "versionControl": "Version control"
-    },
-    "tools": {
-      "title": "Tools",
-      "description": "Development and collaboration tools."
-    },
-    "testing": {
-      "title": "Testing & quality",
-      "description": "Tests to verify application behavior."
     }
   },
   "projects": {
@@ -82,11 +59,8 @@
     "repo": "GitHub",
     "demo": "Demo",
     "evidenceCta": "View technical evidence",
-    "featured": "Featured project",
     "roles": {
       "frontend": "Frontend / UI Developer",
-      "fullstack": "Full Stack Junior",
-      "backend": "Backend / C++ Logic",
       "wasm": "C++ / WebAssembly Development",
       "distributed": "Distributed systems"
     },
@@ -97,11 +71,6 @@
       "problem": "Bring an academic C++ word game to the browser without duplicating its rules engine.",
       "contribution": "Built the C++ game engine, integrated Emscripten and WebAssembly, and developed a responsive web interface.",
       "imageAlt": "Scrabble Web Edition screenshot showing a 15 × 15 board with bonus squares and a local multiplayer new-game form."
-    },
-    "status": {
-      "published": "Published",
-      "completed": "Completed",
-      "inProgress": "In progress"
     },
     "labels": {
       "problem": "Problem",
@@ -139,9 +108,7 @@
     "eyebrow": "Credentials",
     "title": "Certifications",
     "description": "Verifiable credentials from Microsoft and GitHub.",
-    "approved": "Approved",
-    "viewCredential": "View credential",
-    "credentialPending": "Certification earned · verification link pending"
+    "viewCredential": "View credential"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -150,9 +117,6 @@
     "email": "Primary email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "availability": "Junior opportunities",
-    "location": "Costa Rica",
-    "mode": "Remote / hybrid",
     "channelsLabel": "Contact channels"
   },
   "footer": {
@@ -164,7 +128,6 @@
     "dark": "Dark mode"
   },
   "language": {
-    "label": "Language",
     "switchTo": "Switch language to {{language}}",
     "es": "Spanish",
     "en": "English"
@@ -174,7 +137,6 @@
     "openMenu": "Open mobile navigation",
     "closeMenu": "Close mobile navigation",
     "mainNavigation": "Main navigation",
-    "primaryLinks": "Primary links",
     "mobileNavigation": "Mobile navigation",
     "externalLink": "opens in a new tab",
     "brandHome": "Andrea Carrillo, go to home"

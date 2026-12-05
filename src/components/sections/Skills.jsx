@@ -9,11 +9,11 @@ function Skills() {
     <section id="skills" className="section-pad" aria-labelledby="skills-heading">
       <SectionHeader headingId="skills-heading" eyebrowKey="skills.eyebrow" titleKey="skills.title" descriptionKey="skills.description" />
       <div className="skills-grid">
-        {SKILLS.map(({ id, icon: Icon, titleKey, items, groups }) => (
+        {SKILLS.map(({ id, icon: Icon, titleKey, descriptionKey, items, groups }) => (
           <article key={id} className={`skill-card skill-card-${id} card reveal-up`}>
             <div className="skill-icon"><Icon aria-hidden="true" /></div>
             <h3>{t(titleKey)}</h3>
-            <p className="skill-description">{t(`skills.${id}.description`)}</p>
+            <p className="skill-description">{t(descriptionKey)}</p>
             {groups ? (
               <div className="skill-groups">
                 {groups.map((group) => (

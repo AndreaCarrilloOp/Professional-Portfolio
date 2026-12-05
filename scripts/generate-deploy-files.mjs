@@ -1,13 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-function normalizeSiteUrl(value) {
-  return String(value || "https://andreacarrillo-portafolio.netlify.app").replace(/\/+$/, "");
-}
+import { resolveSiteUrl } from "./site-url.mjs";
 
-const siteUrl = normalizeSiteUrl(
-  process.env.VITE_SITE_URL || process.env.URL || "https://andreacarrillo-portafolio.netlify.app",
-);
+const siteUrl = resolveSiteUrl();
 const outputDirectory = resolve("dist");
 
 await mkdir(outputDirectory, { recursive: true });

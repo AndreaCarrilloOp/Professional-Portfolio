@@ -1,10 +1,5 @@
 {
   "petshop": {
-    "aspectRatio": 2,
-    "original": {
-      "width": 1600,
-      "height": 800
-    },
     "webp": [
       {
         "width": 480,
@@ -51,25 +46,15 @@
     ]
   },
   "scrabble": {
-    "aspectRatio": 1.4207650273224044,
-    "original": {
-      "width": 1300,
-      "height": 915
-    },
-    "png": [
+    "webp": [
       {
         "width": 1300,
         "height": 915,
-        "url": "/images/responsive/scrabble-1300.png"
+        "url": "/images/responsive/scrabble-1300.webp"
       }
     ]
   },
   "profileLight": {
-    "aspectRatio": 1,
-    "original": {
-      "width": 1200,
-      "height": 1200
-    },
     "webp": [
       {
         "width": 320,
@@ -94,11 +79,6 @@
     ]
   },
   "profileDark": {
-    "aspectRatio": 1,
-    "original": {
-      "width": 1200,
-      "height": 1200
-    },
     "webp": [
       {
         "width": 320,
@@ -123,16 +103,11 @@
     ]
   },
   "distributedLibrary": {
-    "aspectRatio": 2.048025613660619,
-    "original": {
-      "width": 1919,
-      "height": 937
-    },
-    "png": [
+    "webp": [
       {
         "width": 1919,
         "height": 937,
-        "url": "/images/responsive/distributed-library.png"
+        "url": "/images/responsive/distributed-library.webp"
       }
     ]
   }

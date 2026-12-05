@@ -25,23 +25,21 @@ CAPTURES = ROOT / "artifacts" / "screenshots"
 AUDITS = ROOT / "artifacts" / "accessibility"
 
 
-def await_preview(timeout_seconds: int = 30) -> None:
+def await_preview(timeout_seconds: int = 30, url: str = BASE_URL) -> None:
     until = time.monotonic() + timeout_seconds
     while time.monotonic() < until:
         try:
-            with urlopen(BASE_URL, timeout=1) as response:
+            with urlopen(url, timeout=1) as response:
                 if response.status == 200:
                     return
         except (URLError, TimeoutError, OSError):
             time.sleep(0.25)
-    raise RuntimeError("Vite preview did not start on port 4173")
+    raise RuntimeError(f"Preview did not start: {url}")
 
 
 class PortfolioSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        CAPTURES.mkdir(parents=True, exist_ok=True)
-        AUDITS.mkdir(parents=True, exist_ok=True)
         cls.server = subprocess.Popen(
             ["pnpm", "preview", "--host", "127.0.0.1", "--port", "4173", "--strictPort"],
             cwd=ROOT,
@@ -51,7 +49,7 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             await_preview()
             cls.playwright = sync_playwright().start()
-            cls.browser = cls.playwright.chromium.launch(headless=True)
+            cls.browser = getattr(cls.playwright, os.environ.get("PLAYWRIGHT_BROWSER", "chromium")).launch(headless=True)
         except Exception:
             cls.server.terminate()
             cls.server.wait(timeout=10)
@@ -79,6 +77,161 @@ class PortfolioSmokeTests(unittest.TestCase):
         page.goto(BASE_URL, wait_until="domcontentloaded")
         page.locator("#home-heading").wait_for()
         return page
+
+    def test_history_events_restore_once(self) -> None:
+        page = self.page_for(1366)
+        try:
+            page.evaluate("""() => {
+                window.restores = 0;
+                const scroll = Element.prototype.scrollIntoView;
+                Element.prototype.scrollIntoView = function (...args) {
+                    if (this.id === 'projects') window.restores++;
+                    return scroll.apply(this, args);
+                };
+                history.replaceState(null, '', '#projects');
+                dispatchEvent(new PopStateEvent('popstate'));
+                dispatchEvent(new HashChangeEvent('hashchange'));
+            }""")
+            page.wait_for_function("document.activeElement?.id === 'projects-heading'")
+            self.assertEqual(page.evaluate("window.restores"), 1)
+        finally:
+            page.close()
+
+    def test_theme_persists_once_per_toggle(self) -> None:
+        page = self.page_for(1366)
+        try:
+            page.evaluate("""() => {
+                window.themeWrites = 0;
+                const write = Storage.prototype.setItem;
+                Storage.prototype.setItem = function (key, value) {
+                    if (key === 'theme') window.themeWrites++;
+                    return write.call(this, key, value);
+                };
+            }""")
+            original = page.locator("html").get_attribute("data-theme")
+            page.locator(".nav-actions .icon-button").click()
+            page.wait_for_function("(theme) => document.documentElement.dataset.theme !== theme", arg=original)
+            self.assertEqual(page.evaluate("window.themeWrites"), 1)
+        finally:
+            page.close()
+
+    @unittest.skipUnless(os.environ.get("VISUAL_BASELINE_DIST"), "Visual baseline build not supplied")
+    def test_visual_regression(self) -> None:
+        baseline_url = "http://127.0.0.1:4174"
+        server = subprocess.Popen(
+            ["python", "-m", "http.server", "4174", "--bind", "127.0.0.1",
+             "--directory", os.environ["VISUAL_BASELINE_DIST"]],
+            stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+        )
+        try:
+            await_preview(url=baseline_url)
+            visual_dir = CAPTURES / "regression"
+            for width in (320, 390, 1366, 1920):
+                for theme in ("light", "dark"):
+                    with self.subTest(width=width, theme=theme):
+                        images = []
+                        for url in (baseline_url, BASE_URL):
+                            page = self.browser.new_page(
+                                viewport={"width": width, "height": 800},
+                                device_scale_factor=1, reduced_motion="reduce",
+                                color_scheme=theme, locale="en-US",
+                            )
+                            try:
+                                page.add_init_script(f"localStorage.setItem('theme', '{theme}'); localStorage.setItem('i18nextLng', 'en');")
+                                page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(url + "/") else route.abort())
+                                page.goto(url, wait_until="domcontentloaded")
+                                page.locator("#home-heading").wait_for()
+                                page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                                page.add_style_tag(content=".constellation-canvas { visibility: hidden !important; }")
+                                page.evaluate("""async () => {
+                                    await document.fonts.ready;
+                                    await Promise.all([...document.images].map(img => {
+                                        img.loading = 'eager';
+                                        return img.decode().catch(() => {});
+                                    }));
+                                }""")
+                                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                                images.append(page.screenshot(
+                                    full_page=True, animations="disabled", caret="hide",
+                                ))
+                            finally:
+                                page.close()
+                        if images[0] != images[1]:
+                            visual_dir.mkdir(parents=True, exist_ok=True)
+                            for version, image in zip(("before", "after"), images):
+                                (visual_dir / f"{width}-{theme}-{version}.png").write_bytes(image)
+                            self.fail(f"Visual difference at {width}px in {theme} mode; inspect screenshots")
+        finally:
+            server.terminate()
+            server.wait(timeout=10)
+
+    def test_active_section_follows_manual_scroll(self) -> None:
+        page = self.page_for(1366)
+        try:
+            for section in ("projects", "skills", "about"):
+                page.locator("#" + section).evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 100)")
+                page.wait_for_function(
+                    "(id) => document.querySelector('.nav-links a[href=\"#' + id + '\"]')?.getAttribute('aria-current') === 'location'",
+                    arg=section,
+                )
+        finally:
+            page.close()
+
+    def test_forced_colors_stops_canvas(self) -> None:
+        page = self.browser.new_page(reduced_motion="no-preference", forced_colors="active")
+        try:
+            page.add_init_script("""(() => {
+                window.canvasDraws = 0;
+                const original = CanvasRenderingContext2D.prototype.clearRect;
+                CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+                    window.canvasDraws++;
+                    return original.apply(this, args);
+                };
+            })()""")
+            page.goto(BASE_URL)
+            page.locator("#home-heading").wait_for()
+            page.wait_for_timeout(150)
+            self.assertEqual(page.evaluate("window.canvasDraws"), 0)
+            page.emulate_media(forced_colors="none")
+            page.wait_for_function("window.canvasDraws > 0")
+            page.emulate_media(forced_colors="active")
+            page.wait_for_timeout(100)
+            count = page.evaluate("window.canvasDraws")
+            page.wait_for_timeout(150)
+            self.assertEqual(page.evaluate("window.canvasDraws"), count)
+        finally:
+            page.close()
+
+    def test_content_without_intersection_observer(self) -> None:
+        page = self.browser.new_page(reduced_motion="no-preference")
+        try:
+            page.add_init_script("delete window.IntersectionObserver")
+            page.goto(BASE_URL)
+            page.wait_for_function("""() => [...document.querySelectorAll('.reveal-up')].length > 0 &&
+                [...document.querySelectorAll('.reveal-up')].every(el => el.classList.contains('is-visible'))""")
+        finally:
+            page.close()
+
+    def test_profile_image_fallback(self) -> None:
+        page = self.browser.new_page(viewport={"width": 1366, "height": 800}, reduced_motion="reduce")
+        try:
+            # Block only the first selected image; allow the subsequent fallback request.
+            blocked = False
+            def fail_first(route):
+                nonlocal blocked
+                if not blocked:
+                    blocked = True
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/profile-*.webp", fail_first)
+            page.goto(BASE_URL)
+            page.wait_for_function("""() => {
+                const img = document.querySelector('.portrait-image');
+                return img?.dataset.fallbackApplied === 'true' && img.complete && img.naturalWidth > 0;
+            }""")
+        finally:
+            page.close()
 
     def test_brand_logo_uses_theme_assets_and_home_link(self) -> None:
         for width in (390, 1366):
@@ -122,8 +275,6 @@ class PortfolioSmokeTests(unittest.TestCase):
                         "() => document.documentElement.scrollWidth - window.innerWidth"
                     )
                     self.assertLessEqual(overflow, 1, f"horizontal overflow at {width}px")
-                    # Decode local responsive images before capturing the whole page.
-                    # Loading=lazy otherwise makes off-screen thumbnails look absent.
                     local_images = page.evaluate(
                         """async () => {
                           await document.fonts.ready;
@@ -141,9 +292,6 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertTrue(
                         all(img["loaded"] for img in local_images),
                         f"Undecoded local images at {width}px: {local_images}",
-                    )
-                    page.screenshot(
-                        path=str(CAPTURES / f"portfolio-{width}.png"), full_page=True
                     )
                 finally:
                     page.close()
@@ -476,10 +624,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                           };
                         }"""
                     )
-                    (AUDITS / f"axe-{theme}.json").write_text(
-                        json.dumps(result, ensure_ascii=False, indent=2),
-                        encoding="utf-8",
-                    )
+                    if result["violations"]:
+                        AUDITS.mkdir(parents=True, exist_ok=True)
+                        (AUDITS / f"axe-{theme}.json").write_text(
+                            json.dumps(result, ensure_ascii=False, indent=2),
+                            encoding="utf-8",
+                        )
                     failures = json.dumps(result["violations"], ensure_ascii=False, indent=2)
                     self.assertEqual(
                         result["violations"], [],

@@ -1,10 +1,8 @@
 {
   "nav": {
-    "home": "Inicio",
     "about": "Sobre mí",
     "skills": "Habilidades",
     "projects": "Proyectos",
-    "certifications": "Certificaciones",
     "contact": "Contacto"
   },
   "hero": {
@@ -16,10 +14,6 @@
     "descriptionHighlight": "aplicaciones web de extremo a extremo",
     "descriptionTail": "desde interfaces y APIs hasta bases de datos, con enfoque en calidad y automatización.",
     "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
-    "focusLabel": "Áreas de enfoque",
-    "focusOne": "Backend y APIs",
-    "focusTwo": "Bases de datos",
-    "focusThree": "Automatización y pruebas",
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
     "socialLabel": "Perfiles profesionales",
@@ -32,15 +26,6 @@
     "eyebrow": "Sobre mí",
     "title": "Desarrollo de software con enfoque práctico",
     "description": "Soy desarrolladora de software con formación en Sistemas de Información. Trabajo con aplicaciones web, servicios backend y bases de datos.",
-    "statOneValue": "Backend",
-    "statOneLabel": "APIs e integración",
-    "statTwoValue": "Datos",
-    "statTwoLabel": "SQL y persistencia",
-    "statThreeValue": "Full Stack",
-    "statThreeLabel": "Interfaces y servicios",
-    "highlightOne": "Código claro y mantenible",
-    "highlightTwo": "Diseño responsive y accesible",
-    "highlightThree": "Documentación y control de versiones",
     "approach": "Me enfoco en resolver problemas mediante código mantenible, integración de sistemas, pruebas y documentación."
   },
   "skills": {
@@ -65,14 +50,6 @@
       "delivery": "Despliegue y automatización",
       "testing": "Pruebas",
       "versionControl": "Control de versiones"
-    },
-    "tools": {
-      "title": "Herramientas",
-      "description": "Herramientas de trabajo y colaboración."
-    },
-    "testing": {
-      "title": "Pruebas y calidad",
-      "description": "Pruebas para validar comportamiento."
     }
   },
   "projects": {
@@ -82,11 +59,8 @@
     "repo": "GitHub",
     "demo": "Demo",
     "evidenceCta": "Ver evidencia técnica",
-    "featured": "Proyecto destacado",
     "roles": {
       "frontend": "Frontend / UI Developer",
-      "fullstack": "Full Stack Junior",
-      "backend": "Backend / Lógica C++",
       "wasm": "Desarrollo C++ / WebAssembly",
       "distributed": "Sistemas distribuidos"
     },
@@ -97,11 +71,6 @@
       "problem": "Llevar la lógica de un juego académico en C++ al navegador sin duplicar su motor de reglas.",
       "contribution": "Desarrollo del motor en C++, integración mediante Emscripten y WebAssembly, y construcción de la interfaz web responsive.",
       "imageAlt": "Captura de Scrabble Web Edition: tablero de 15 × 15 casillas con bonificaciones y formulario de nueva partida para jugadores locales."
-    },
-    "status": {
-      "published": "Publicado",
-      "completed": "Completado",
-      "inProgress": "En desarrollo"
     },
     "labels": {
       "problem": "Problema",
@@ -139,9 +108,7 @@
     "eyebrow": "Credenciales",
     "title": "Certificaciones",
     "description": "Credenciales verificables de Microsoft y GitHub.",
-    "approved": "Aprobada",
-    "viewCredential": "Ver credencial",
-    "credentialPending": "Certificación aprobada · enlace de verificación pendiente"
+    "viewCredential": "Ver credencial"
   },
   "contact": {
     "eyebrow": "Contacto",
@@ -150,9 +117,6 @@
     "email": "Correo principal",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "availability": "Oportunidades junior",
-    "location": "Costa Rica",
-    "mode": "Remoto / híbrido",
     "channelsLabel": "Canales de contacto"
   },
   "footer": {
@@ -164,7 +128,6 @@
     "dark": "Modo oscuro"
   },
   "language": {
-    "label": "Idioma",
     "switchTo": "Cambiar idioma a {{language}}",
     "es": "español",
     "en": "inglés"
@@ -174,7 +137,6 @@
     "openMenu": "Abrir navegación móvil",
     "closeMenu": "Cerrar navegación móvil",
     "mainNavigation": "Navegación principal",
-    "primaryLinks": "Enlaces principales",
     "mobileNavigation": "Navegación móvil",
     "externalLink": "abre en una pestaña nueva",
     "brandHome": "Andrea Carrillo, ir al inicio"

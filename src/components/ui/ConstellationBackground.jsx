@@ -5,7 +5,6 @@ const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
 
 const LIGHT_PALETTE = {
-  // Deep-plum stars against solid steel-blue surfaces.
   point: [75, 40, 72],
   line: [36, 56, 101],
   glow: [201, 167, 191],
@@ -130,13 +129,18 @@ export default function ConstellationBackground({ darkMode = true }) {
       "(prefers-reduced-motion: reduce)",
     );
 
+    const forcedColorsQuery = window.matchMedia("(forced-colors: active)");
+    const canDraw = () => !document.hidden && !forcedColorsQuery.matches;
+
     let animationFrame = 0;
     let previousFrameTime = 0;
     let width = 0;
     let height = 0;
     let particles = [];
     let isRunning = false;
+    let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
+    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "" };
 
     const resolvePalette = () => {
       const transition = paletteTransitionRef.current;
@@ -161,6 +165,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const draw = (timestamp = performance.now()) => {
+      if (!canDraw()) return;
       // Limit background-only rendering to 30 fps to reduce CPU work.
       // Keep motion speed stable even when frames are skipped.
       if (isRunning && !prefersReducedMotion && timestamp - previousFrameTime < FRAME_INTERVAL_MS) {
@@ -171,11 +176,19 @@ export default function ConstellationBackground({ darkMode = true }) {
       previousFrameTime = timestamp;
       const movementScale = Math.min(2.5, elapsed / FRAME_REFERENCE_MS);
       const palette = resolvePalette();
+      if (colors.palette !== palette) {
+        colors.palette = palette;
+        colors.line = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, `;
+        colors.glow = `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`;
+        colors.point = `rgba(${palette.point[0]}, ${palette.point[1]}, ${palette.point[2]}, ${palette.pointAlpha})`;
+        colors.sparkle = `rgba(${palette.sparkle[0]}, ${palette.sparkle[1]}, ${palette.sparkle[2]}, ${palette.pointAlpha})`;
+      }
       const isSmallViewport = width <= 720;
       const connectionDistance = isSmallViewport
         ? Math.min(112, Math.max(72, width * 0.18))
         : Math.min(154, Math.max(96, width * 0.1));
 
+      const connectionDistanceSquared = connectionDistance ** 2;
       context.clearRect(0, 0, width, height);
 
       if (!prefersReducedMotion) {
@@ -191,22 +204,23 @@ export default function ConstellationBackground({ darkMode = true }) {
         }
       }
 
+      context.lineWidth = palette.lineWidth;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j += 1) {
           const b = particles[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const distance = Math.hypot(dx, dy);
-          if (distance > connectionDistance) continue;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared > connectionDistanceSquared) continue;
+          const distance = Math.sqrt(distanceSquared);
 
           const alpha =
             (1 - distance / connectionDistance) * palette.lineAlpha;
           context.beginPath();
           context.moveTo(a.x, a.y);
           context.lineTo(b.x, b.y);
-          context.strokeStyle = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, ${alpha})`;
-          context.lineWidth = palette.lineWidth;
+          context.strokeStyle = `${colors.line}${alpha})`;
           context.stroke();
         }
       }
@@ -226,10 +240,7 @@ export default function ConstellationBackground({ darkMode = true }) {
           particle.y,
           glowRadius,
         );
-        gradient.addColorStop(
-          0,
-          `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`,
-        );
+        gradient.addColorStop(0, colors.glow);
         gradient.addColorStop(1, "transparent");
 
         context.beginPath();
@@ -238,9 +249,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         context.fill();
 
         context.beginPath();
-        // One restrained champagne/bronze star per eleven existing particles.
-        const starColor = index % 11 === 0 ? palette.sparkle : palette.point;
-        context.fillStyle = `rgba(${starColor[0]}, ${starColor[1]}, ${starColor[2]}, ${palette.pointAlpha})`;
+        context.fillStyle = index % 11 === 0 ? colors.sparkle : colors.point;
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
         context.fill();
       }
@@ -251,6 +260,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const resize = () => {
+      needsResize = false;
       const rect = canvas.getBoundingClientRect();
       const nextWidth = Math.max(1, Math.round(rect.width));
       const nextHeight = Math.max(1, Math.round(rect.height));
@@ -270,11 +280,10 @@ export default function ConstellationBackground({ darkMode = true }) {
         isSmallViewport,
       );
 
-      if (prefersReducedMotion) draw();
     };
 
     const start = () => {
-      if (isRunning) return;
+      if (isRunning || !canDraw()) return;
       isRunning = true;
       draw();
     };
@@ -286,12 +295,14 @@ export default function ConstellationBackground({ darkMode = true }) {
     };
 
     const handleVisibility = () => {
-      if (document.hidden) {
+      if (!canDraw()) {
         stop();
         return;
       }
 
+      if (needsResize) resize();
       if (prefersReducedMotion) {
+        stop();
         draw();
         return;
       }
@@ -301,40 +312,39 @@ export default function ConstellationBackground({ darkMode = true }) {
 
     const handleReducedMotionChange = (event) => {
       prefersReducedMotion = event.matches;
-      if (prefersReducedMotion) {
-        stop();
-        draw();
-        return;
-      }
-
-      start();
+      handleVisibility();
     };
 
     const handlePaletteChange = () => {
       if (prefersReducedMotion) draw();
     };
 
-    resize();
-    if (prefersReducedMotion) draw();
-    else start();
+    const handleResize = () => {
+      needsResize = true;
+      handleVisibility();
+    };
 
-    window.addEventListener("resize", resize);
+    handleVisibility();
+
+    window.addEventListener("resize", handleResize);
     window.addEventListener(
       "portfolio-theme-palette-change",
       handlePaletteChange,
     );
     document.addEventListener("visibilitychange", handleVisibility);
     reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
+    forcedColorsQuery.addEventListener("change", handleResize);
 
     return () => {
       stop();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener(
         "portfolio-theme-palette-change",
         handlePaletteChange,
       );
       document.removeEventListener("visibilitychange", handleVisibility);
       reducedMotionQuery.removeEventListener("change", handleReducedMotionChange);
+      forcedColorsQuery.removeEventListener("change", handleResize);
     };
   }, []);
 

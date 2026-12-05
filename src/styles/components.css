@@ -1,4 +1,3 @@
-/* Shared UI components and content sections. */
 .status-pill,
 .eyebrow {
   display: inline-flex;
@@ -40,7 +39,7 @@
   margin: 0 0 16px;
   font-size: clamp(1.4rem, 2.2vw, 2rem);
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 .hero-description {
   max-width: var(--content-readable);
@@ -70,8 +69,7 @@
 .bento-button,
 .btn,
 .social-link,
-.project-links a,
-.contact-link {
+.project-links a {
   touch-action: manipulation;
 }
 
@@ -100,8 +98,6 @@
 .btn:focus-visible,
 .social-link:hover,
 .social-link:focus-visible,
-.contact-link:hover,
-.contact-link:focus-visible,
 .project-links a:hover,
 .project-links a:focus-visible {
   transform: translateY(-2px);
@@ -152,7 +148,6 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
 }
 
-
 .tech-strip {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -181,7 +176,6 @@
   white-space: nowrap;
 }
 
-/* Icon-only motion control: unobtrusive visually, with a 44px target and clear focus. */
 .tech-motion-toggle {
   display: inline-grid;
   place-items: center;
@@ -320,11 +314,9 @@
   backdrop-filter: blur(12px);
   box-shadow: var(--plastic-inset), var(--shadow-md);
 }
-/* Alternating light-theme surfaces add depth without changing the approved palette. */
+
 :root:not(.dark) .skills-grid .skill-card:nth-child(even),
-:root:not(.dark) .projects-grid .project-card:nth-child(even),
-:root:not(.dark) .cert-grid .cert-card:nth-child(even),
-:root:not(.dark) .contact-grid .contact-link:nth-child(even) {
+:root:not(.dark) .projects-grid .project-card:nth-child(even) {
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--surface-highlight) 22%, transparent), transparent 40%),
     linear-gradient(145deg, color-mix(in srgb, var(--card-alt) 94%, var(--palette-sky)), var(--card-alt));
@@ -339,30 +331,6 @@
 }
 .about-card > p {
   max-width: var(--content-readable-wide);
-}
-.about-stats {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.about-stat {
-  padding: 14px;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 88%, var(--surface-highlight)), var(--surface-tint));
-  box-shadow: var(--plastic-shadow);
-  display: grid;
-  gap: 4px;
-}
-.about-stat strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--primary);
-}
-.about-stat small {
-  color: var(--muted);
-  font-weight: 700;
 }
 
 .skills-grid {
@@ -383,8 +351,7 @@
 }
 
 .skill-card:hover,
-.project-card:hover,
-.cert-card:hover {
+.project-card:hover {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--primary) 44%, var(--line));
   box-shadow: var(--plastic-inset), var(--shadow-lg), 0 18px 48px color-mix(in srgb, var(--primary) 8%, transparent);
@@ -402,17 +369,11 @@
   font-size: 1.4rem;
 }
 .skill-card h3,
-.project-content h3,
-.cert-card h3 {
+.project-content h3 {
   margin: 0 0 16px;
   font-size: 1.15rem;
   font-family: var(--font-display);
   color: var(--primary);
-}
-.tag-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 .tag {
   display: inline-flex;
@@ -552,7 +513,6 @@
   line-height: 1.75;
 }
 
-
 .project-evidence {
   margin: -4px 0 18px;
 }
@@ -657,7 +617,6 @@
   border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
 }
 
-/* Compact certification badges: real credential artwork plus visible labels. */
 .credential-badges {
   list-style: none;
   margin: 0;
@@ -721,17 +680,9 @@
   clip-path: inset(50%);
 }
 
-/* Contact remains an independently named section inside the footer. */
 .footer-contact {
   width: 100%;
-  scroll-margin-top: 88px;
   border-bottom: 1px solid var(--line);
-}
-
-@media (max-width: 720px) {
-  .footer-contact {
-    scroll-margin-top: 80px;
-  }
 }
 
 .footer-contact-inner {
@@ -856,7 +807,6 @@
   }
 }
 
-/* Full-width footer surface with text aligned to the page content grid. */
 .footer {
   width: 100%;
   margin: 0;
@@ -911,6 +861,7 @@
   transition:
     opacity var(--motion-duration-reveal) var(--motion-ease-standard),
     transform var(--motion-duration-reveal) var(--motion-ease-standard);
+  /* Preserve reveal compositing. */
   will-change: opacity, transform;
 }
 .reveal-up.is-visible {
@@ -923,4 +874,3 @@
 .delay-2 {
   transition-delay: 150ms;
 }
-

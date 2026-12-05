@@ -20,6 +20,9 @@ function Hero({ darkMode }) {
     }
 
     event.currentTarget.dataset.fallbackApplied = "true";
+    event.currentTarget.parentElement?.querySelectorAll("source").forEach((source) => {
+      source.removeAttribute("srcset");
+    });
     event.currentTarget.src = profileImage.errorFallback;
   };
 

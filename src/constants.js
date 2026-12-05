@@ -41,7 +41,6 @@ const buildResponsiveImage = (key, sizes) => {
   const fallback = fallbackVariants[fallbackVariants.length - 1];
 
   return {
-    kind: "responsive",
     fallback: withBaseUrl(fallback.url),
     width: fallback.width,
     height: fallback.height,
@@ -124,7 +123,6 @@ export const SKILLS = [
     icon: FaCloud,
     titleKey: "skills.cloud.title",
     descriptionKey: "skills.cloud.description",
-    items: ["Docker", "Azure", "GitHub Actions", "Netlify", "pytest", "Postman", "Git", "GitHub"],
     groups: [
       { labelKey: "skills.cloud.delivery", items: ["Docker", "Azure", "Netlify", "GitHub Actions"] },
       { labelKey: "skills.cloud.testing", items: ["pytest", "Postman"] },
@@ -152,7 +150,6 @@ export const PROJECTS = [
     roleKey: "projects.roles.distributed",
     techs: ["Vue 3", "Microservices", "PostgreSQL", "Cloudflare D1"],
     featured: true,
-    statusKey: "projects.status.published",
   },
   {
     id: "scrabble",
@@ -168,7 +165,6 @@ export const PROJECTS = [
     year: "2024–2026",
     roleKey: "projects.roles.wasm",
     techs: ["C++17", "WebAssembly", "Emscripten", "JavaScript"],
-    statusKey: "projects.status.published",
   },
   {
     id: "bookstore-rabbitmq",
@@ -183,7 +179,6 @@ export const PROJECTS = [
     year: "2026",
     roleKey: "projects.roles.distributed",
     techs: ["Vue 3", "RabbitMQ", "MongoDB Atlas", "Serverless"],
-    statusKey: "projects.status.published",
   },
   {
     id: "petshop",
@@ -198,7 +193,6 @@ export const PROJECTS = [
     year: "2025",
     roleKey: "projects.roles.frontend",
     techs: ["Bootstrap", "HTML", "CSS", "JavaScript"],
-    statusKey: "projects.status.published",
   },
 ];
 
