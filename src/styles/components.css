@@ -39,7 +39,7 @@
   margin: 0 0 16px;
   font-size: clamp(1.4rem, 2.2vw, 2rem);
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 .hero-description {
   max-width: var(--content-readable);
