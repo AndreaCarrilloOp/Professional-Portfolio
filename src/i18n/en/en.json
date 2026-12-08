@@ -57,7 +57,7 @@
     "title": "Selected projects",
     "description": "Four Full Stack projects spanning distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
     "repo": "GitHub",
-    "demo": "Demo",
+    "demo": "View demo",
     "evidenceCta": "View technical evidence",
     "roles": {
       "frontend": "Frontend / UI Developer",
