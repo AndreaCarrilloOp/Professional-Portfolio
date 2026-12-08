@@ -52,6 +52,9 @@ test("floating return to top retains keyboard focus and reduced motion", () => {
   assert.match(control, /heading.focus\(\{ preventScroll: true \}\)/);
   assert.match(control, /prefers-reduced-motion: reduce/);
   assert.match(control, /window.scrollTo/);
+  assert.match(control, /footer\.getBoundingClientRect\(\)\.top <= window\.innerHeight/);
+  assert.match(control, /setVisible\([^\n]+&& !footerReached\)/);
+  assert.match(control, /new IntersectionObserver\(schedule\)/);
   assert.match(css, /\.back-to-top\[hidden\]\s*\{\s*display: none;/);
 });
 

@@ -7,19 +7,28 @@ function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const footer = document.querySelector("footer");
     let frame = 0;
     const update = () => {
       frame = 0;
-      setVisible(window.scrollY > window.innerHeight * 0.75);
+      const footerReached = footer && footer.getBoundingClientRect().top <= window.innerHeight;
+      setVisible(window.scrollY > window.innerHeight * 0.75 && !footerReached);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
+    // Also react to layout changes that bring the footer into view.
+    const observer = footer && "IntersectionObserver" in window
+      ? new IntersectionObserver(schedule)
+      : null;
+    observer?.observe(footer);
+
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.cancelAnimationFrame(frame);
