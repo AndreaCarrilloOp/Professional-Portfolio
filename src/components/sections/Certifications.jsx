@@ -1,12 +1,10 @@
-import { useState } from "react";
 import { FaAward, FaExternalLinkAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { CERTIFICATIONS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
+import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 
 function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) {
-  const [imageReady, setImageReady] = useState(false);
-
   return (
     <li>
       <a
@@ -20,16 +18,13 @@ function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) 
         <span className="credential-art" aria-hidden="true">
           <FaAward className="credential-fallback" />
           {badgeImage && (
-            <img
+            <ImageWithSkeleton
               src={badgeImage}
-              className={imageReady ? "credential-logo-ready" : ""}
               width="60"
               height="60"
               loading="lazy"
               decoding="async"
               alt=""
-              onLoad={(event) => setImageReady(event.currentTarget.naturalWidth > 0)}
-              onError={() => setImageReady(false)}
             />
           )}
         </span>
