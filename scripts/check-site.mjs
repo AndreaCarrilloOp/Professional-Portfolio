@@ -89,6 +89,19 @@ test("technology carousel uses uniform pill and sequence spacing", () => {
   assert.match(sequence, /padding-inline-end:\s*var\(--tech-gap\);/);
 });
 
+test("project actions share compact flexible dimensions without mobile forced stacking", () => {
+  const css = load("src/styles/components.css");
+  const enhancements = load("src/styles/enhancements.css");
+  const group = css.match(/\.project-links\s*\{([^}]+)\}/)?.[1] ?? "";
+  const action = [...css.matchAll(/\.project-links a\s*\{([^}]+)\}/g)].find((match) => match[1].includes("flex: 1 1"))?.[1] ?? "";
+  assert.match(group, /flex-wrap:\s*wrap;/);
+  assert.match(group, /gap:\s*0\.5rem;/);
+  assert.match(action, /flex:\s*1 1 7rem;/);
+  assert.match(action, /min-inline-size:\s*min\(100%, 7rem\);/);
+  assert.match(action, /min-height:\s*var\(--target-size\);/);
+  assert.doesNotMatch(enhancements, /\.project-links a\s*\{[^}]*\bwidth:\s*100%/);
+});
+
 test("project and profile image fallbacks exist", () => {
   const manifest = json("src/assets/responsive-images.json");
   for (const key of ["profileLight", "profileDark", "scrabble", "petshop", "distributedLibrary"]) {

@@ -262,9 +262,6 @@ main:focus-visible {
   .project-content {
     padding: 20px;
   }
-  .project-links a {
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -310,13 +307,6 @@ main:focus-visible {
   }
   .constellation-canvas {
     opacity: 0.48;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-links a {
-    width: 100%;
-    justify-content: center;
   }
 }
 
@@ -2060,7 +2050,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .projects-grid .project-links .project-demo-link {
-  gap: 8px;
   color: var(--accent-champagne);
 }
 
