@@ -1451,7 +1451,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 #about.section-pad,
 #skills.section-pad,
 #projects.section-pad {
-  padding-block: clamp(44px, 4.2vw, 62px);
+  min-block-size: calc(100vh - var(--nav-clearance));
+  min-block-size: calc(100dvh - var(--nav-clearance));
+  padding-block: clamp(28px, 3.2vw, 48px);
 }
 
 .certifications-section.section-pad {
