@@ -81,7 +81,6 @@ main:focus-visible {
 .btn,
 .social-link,
 .project-links a,
-.tech-chip,
 .skill-icon,
 .tag {
   border-width: 1.5px;
@@ -109,8 +108,7 @@ main:focus-visible {
 .social-link:hover,
 .social-link:focus-visible,
 .project-links a:hover,
-.project-links a:focus-visible,
-.tech-chip:hover {
+.project-links a:focus-visible {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
   box-shadow: var(--plastic-shadow-strong);
@@ -136,11 +134,7 @@ main:focus-visible {
     padding: 10px;
   }
   .tech-track {
-    gap: 14px;
     animation-duration: 20s;
-  }
-  .tech-chip {
-    min-width: 136px;
   }
 
 }
@@ -242,7 +236,7 @@ main:focus-visible {
     width: max-content;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 20px;
     animation: none;
     padding-inline: 2px 18px;
   }
@@ -250,10 +244,7 @@ main:focus-visible {
     display: none;
   }
   .tech-chip {
-    flex: 0 0 clamp(124px, 38vw, 154px);
-    min-width: 0;
-    max-width: none;
-    padding: 9px 12px;
+    padding: 9px 4px;
     scroll-snap-align: start;
   }
 
@@ -275,8 +266,7 @@ main:focus-visible {
     padding: 14px 0;
   }
   .tech-chip {
-    flex-basis: 118px;
-    padding: 8px 10px;
+    padding: 8px 4px;
   }
   .tech-chip svg {
     font-size: 1.16rem;
@@ -337,9 +327,6 @@ main:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .tech-chip {
-    flex-basis: clamp(118px, 42vw, 146px);
-  }
   .project-links a {
     width: 100%;
     justify-content: center;
@@ -850,7 +837,6 @@ main:focus-visible {
   --component-accent-soft: var(--accent-steel-soft);
 }
 
-.tech-chip,
 .tag,
 .project-meta span {
   border-color: color-mix(in srgb, var(--component-accent) 38%, var(--line));
@@ -979,7 +965,7 @@ main:focus-visible {
   border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent);
 }
 
-.tech-strip {
+.tech-strip-row {
   border-top-color: color-mix(in srgb, var(--accent-blue) 24%, var(--line));
   border-bottom-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--line));
 }
@@ -1085,7 +1071,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .hero-section .tech-strip-header,
-.hero-section .tech-carousel {
+.hero-section .tech-strip-row {
   width: 100%;
   min-width: 0;
 }
@@ -2408,39 +2394,3 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Technology carousel: bare icon + label, preserving the existing accent colors. */
-.hero-section .tech-strip .tech-chip,
-.hero-section .tech-strip .tech-chip:hover {
-  min-width: 0;
-  flex-shrink: 0;
-  padding: 10px 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-  cursor: default;
-}
-.hero-section .tech-strip .tech-track {
-  gap: clamp(20px, 3vw, 38px);
-}
-.hero-section .tech-strip .tech-carousel {
-  width: auto;
-}
-.hero-section .tech-strip .tech-motion-toggle {
-  display: inline-grid;
-}
-@media (max-width: 720px) {
-  .hero-section .tech-strip .tech-chip {
-    flex: 0 0 auto;
-    padding: 9px 4px;
-  }
-  .hero-section .tech-strip .tech-track {
-    gap: 20px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-section .tech-strip .tech-motion-toggle {
-    display: inline-grid;
-  }
-}
