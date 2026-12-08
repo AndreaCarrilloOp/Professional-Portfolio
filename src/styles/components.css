@@ -889,3 +889,43 @@
 .delay-2 {
   transition-delay: 150ms;
 }
+
+/* A quiet, keyboard-accessible return to the beginning of the page. */
+.back-to-top {
+  position: fixed;
+  z-index: 40;
+  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--accent-champagne);
+  box-shadow: none;
+  text-decoration: none;
+}
+.back-to-top[hidden] {
+  display: none;
+}
+.back-to-top svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.back-to-top:hover {
+  background: var(--surface);
+  color: var(--accent-champagne);
+}
+.back-to-top:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .back-to-top {
+    color: LinkText;
+    background: Canvas;
+    border-color: LinkText;
+  }
+}

@@ -41,6 +41,20 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.doesNotMatch(app, /<Contact \/>/);
 });
 
+test("floating return to top retains keyboard focus and reduced motion", () => {
+  const app = load("src/App.jsx");
+  const control = load("src/components/ui/BackToTop.jsx");
+  const css = load("src/styles/components.css");
+  assert.match(app, /<BackToTop \/>/);
+  assert.match(control, /href="#home"/);
+  assert.match(control, /hidden=\{!visible\}/);
+  assert.match(control, /aria-label=\{t\("accessibility.backToTop"\)\}/);
+  assert.match(control, /heading.focus\(\{ preventScroll: true \}\)/);
+  assert.match(control, /prefers-reduced-motion: reduce/);
+  assert.match(control, /window.scrollTo/);
+  assert.match(css, /\.back-to-top\[hidden\]\s*\{\s*display: none;/);
+});
+
 test("hero carousel stays accessible without duplicated announcements", () => {
   const hero = load("src/components/sections/Hero.jsx");
   const css = load("src/styles/components.css") + load("src/styles/enhancements.css");

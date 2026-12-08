@@ -133,6 +133,7 @@
   },
   "accessibility": {
     "skipToContent": "Saltar al contenido principal",
+    "backToTop": "Volver al inicio",
     "openMenu": "Abrir navegación móvil",
     "closeMenu": "Cerrar navegación móvil",
     "mainNavigation": "Navegación principal",

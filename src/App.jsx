@@ -20,6 +20,7 @@ import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 import Certifications from "./components/sections/Certifications";
 import ConstellationBackground from "./components/ui/ConstellationBackground";
+import BackToTop from "./components/ui/BackToTop";
 
 const THEME_COLORS = {
   light: "#96A9BF",
@@ -171,6 +172,7 @@ function App() {
         <Certifications />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }
