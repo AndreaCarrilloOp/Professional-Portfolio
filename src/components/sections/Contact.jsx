@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { EMAIL, SOCIAL_LINKS } from "../../constants";
+import StableText from "../ui/StableText";
 
 function Contact() {
   const { t } = useTranslation();
@@ -11,9 +12,9 @@ function Contact() {
     <section id="contact" className="footer-contact" aria-labelledby="contact-heading">
       <div className="footer-contact-inner">
         <div className="footer-contact-intro">
-          <span className="eyebrow">{t("contact.eyebrow")}</span>
-          <h2 id="contact-heading" className="footer-contact-title">{t("contact.title")}</h2>
-          <p>{t("contact.description")}</p>
+          <span className="eyebrow"><StableText translationKey="contact.eyebrow" /></span>
+          <h2 id="contact-heading" className="footer-contact-title"><StableText translationKey="contact.title" /></h2>
+          <p><StableText translationKey="contact.description" /></p>
         </div>
         <div className="footer-contact-actions">
           <a className="footer-email" href={emailLink.href} aria-label={`${t("contact.email")}: ${EMAIL}`}>

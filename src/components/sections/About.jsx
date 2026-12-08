@@ -1,9 +1,7 @@
-import { useTranslation } from "react-i18next";
+import StableText from "../ui/StableText";
 import SectionHeader from "../ui/SectionHeader";
 
 function About() {
-  const { t } = useTranslation();
-
   return (
     <section id="about" className="section-pad" aria-labelledby="about-heading">
       <div className="content-grid two-columns">
@@ -14,8 +12,8 @@ function About() {
           align="left"
         />
         <div className="about-card card reveal-up">
-          <p>{t("about.description")}</p>
-          <p>{t("about.approach")}</p>
+          <p><StableText translationKey="about.description" /></p>
+          <p><StableText translationKey="about.approach" /></p>
         </div>
       </div>
     </section>

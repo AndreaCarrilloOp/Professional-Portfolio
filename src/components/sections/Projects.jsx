@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { FaExternalLinkAlt, FaGithub, FaRegPlayCircle } from "react-icons/fa";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
+import StableText from "../ui/StableText";
 
 function Projects() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ function Projects() {
                   href={project.image.fallback}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t("projects.viewFullImage")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
+                  aria-label={`${t("projects.viewFullImage")}: $<StableText translationKey={project.titleKey} />, ${t("accessibility.externalLink")}`}
                 >
                   <picture>
                     {project.image.avifSrcSet && (
@@ -50,7 +51,7 @@ function Projects() {
                 </a>
               ) : (
                 <div className="project-architecture">
-                  <p className="project-architecture-heading">{t("projects.architectureLabel")}</p>
+                  <p className="project-architecture-heading"><StableText translationKey={"projects.architectureLabel"} /></p>
                   <ol className="project-architecture-flow">
                     {project.architecture.map((layer) => (
                       <li key={layer}>{layer}</li>
@@ -64,23 +65,23 @@ function Projects() {
                 <span>{t(project.roleKey)} · {project.year}</span>
               </div>
               <h3>{t(project.titleKey)}</h3>
-              <p>{t(project.descriptionKey)}</p>
+              <p><StableText translationKey={project.descriptionKey} /></p>
               <details className="project-evidence" name="project-evidence">
                 <summary>
-                  <span>{t("projects.evidenceCta")}</span>
+                  <span><StableText translationKey={"projects.evidenceCta"} /></span>
                 </summary>
                 <dl className="project-evidence-list">
                   <div>
-                    <dt>{t("projects.labels.problem")}</dt>
-                    <dd>{t(project.problemKey)}</dd>
+                    <dt><StableText translationKey={"projects.labels.problem"} /></dt>
+                    <dd><StableText translationKey={project.problemKey} /></dd>
                   </div>
                   <div>
-                    <dt>{t("projects.labels.contribution")}</dt>
-                    <dd>{t(project.contributionKey)}</dd>
+                    <dt><StableText translationKey={"projects.labels.contribution"} /></dt>
+                    <dd><StableText translationKey={project.contributionKey} /></dd>
                   </div>
                   <div>
-                    <dt>{t("projects.labels.outcome")}</dt>
-                    <dd>{t(project.outcomeKey)}</dd>
+                    <dt><StableText translationKey={"projects.labels.outcome"} /></dt>
+                    <dd><StableText translationKey={project.outcomeKey} /></dd>
                   </div>
                 </dl>
               </details>

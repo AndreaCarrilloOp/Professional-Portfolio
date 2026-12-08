@@ -948,3 +948,18 @@
     border-color: LinkText;
   }
 }
+
+/* Reserve the natural height of the longer translation at the current width. */
+.stable-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stable-text > .stable-text-variant {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+.stable-text > .stable-text-variant[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
