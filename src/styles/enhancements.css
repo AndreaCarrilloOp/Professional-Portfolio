@@ -2078,6 +2078,28 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--accent-champagne);
 }
 
+.projects-grid .project-links .project-demo-link {
+  gap: 8px;
+  min-width: 0;
+  padding-inline: 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent-champagne);
+  transform: none;
+}
+
+.projects-grid .project-links .project-demo-link svg {
+  color: currentColor;
+  filter: none;
+}
+
+.projects-grid .project-links .project-demo-link:hover,
+.projects-grid .project-links .project-demo-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero-kicker,
 .section-header .eyebrow,
 .skill-group-label,
