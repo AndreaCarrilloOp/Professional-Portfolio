@@ -3,12 +3,12 @@
     "about": "Sobre mí",
     "skills": "Habilidades",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contáctame"
   },
   "hero": {
     "eyebrow": "Desarrolladora Full Stack",
     "ctaProjects": "Ver proyectos",
-    "ctaContact": "Contactar",
+    "ctaContact": "Contáctame",
     "status": "Abierta a oportunidades",
     "descriptionLead": "Desarrollo",
     "descriptionHighlight": "aplicaciones web de extremo a extremo",
@@ -139,7 +139,7 @@
     "mainNavigation": "Navegación principal",
     "mobileNavigation": "Navegación móvil",
     "externalLink": "abre en una pestaña nueva",
-    "brandHome": "Andrea Carrillo, ir al inicio"
+    "brandHome": "Andrea Carrillo Oporto, ir al inicio"
   },
   "seo": {
     "title": "Andrea Carrillo Oporto | Desarrolladora Full Stack",

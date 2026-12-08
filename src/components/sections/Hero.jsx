@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaArrowRight, FaPause, FaPlay, FaRegCircle } from "react-icons/fa";
 import {
+  COPYRIGHT_NAME,
   PROFILE_IMAGE_DARK,
   PROFILE_IMAGE_LIGHT,
   SOCIAL_LINKS,
@@ -57,6 +58,7 @@ function Hero({ darkMode }) {
           <h1 id="home-heading" className="hero-title">
             <span className="hero-name-first">Andrea</span>
             <span className="hero-name-last">Carrillo</span>
+            <span className="hero-name-last">Oporto</span>
           </h1>
           <p className="hero-description">
             {t("hero.descriptionLead")} {" "}
@@ -90,8 +92,8 @@ function Hero({ darkMode }) {
                     className="social-link"
                     aria-label={
                       isExternal
-                        ? `${label}: Andrea Carrillo, ${t("accessibility.externalLink")}`
-                        : `${label}: Andrea Carrillo`
+                        ? `${label}: ${COPYRIGHT_NAME}, ${t("accessibility.externalLink")}`
+                        : `${label}: ${COPYRIGHT_NAME}`
                     }
                   >
                     <Icon aria-hidden="true" />
@@ -115,7 +117,7 @@ function Hero({ darkMode }) {
                 <img
                   className="portrait-image"
                   src={profileImage.fallback}
-                  alt="Andrea Carrillo"
+                  alt={COPYRIGHT_NAME}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
