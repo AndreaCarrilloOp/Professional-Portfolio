@@ -3,7 +3,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - var(--tech-gap) / 2));
+    transform: translateX(calc(-100% / var(--tech-copies)));
   }
 }
 :focus-visible {
@@ -235,11 +235,9 @@ main:focus-visible {
     width: max-content;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: var(--tech-gap);
     animation: none;
-    padding-inline: 2px 18px;
   }
-  .tech-track .tech-chip[aria-hidden="true"] {
+  .tech-track .tech-sequence[aria-hidden="true"] {
     display: none;
   }
   .tech-chip {
@@ -299,7 +297,7 @@ main:focus-visible {
     width: max-content;
     justify-content: flex-start;
   }
-  .tech-track .tech-chip[aria-hidden="true"] {
+  .tech-track .tech-sequence[aria-hidden="true"] {
     display: none;
   }
   .tech-carousel {
@@ -1018,8 +1016,12 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   scroll-behavior: smooth;
 }
 
-.tech-carousel:focus-within .tech-track {
-  animation-play-state: paused;
+.tech-carousel:focus-visible .tech-track {
+  animation: none;
+}
+
+.tech-carousel:focus-visible .tech-sequence[aria-hidden="true"] {
+  display: none;
 }
 
 @media (hover: none) {
@@ -1032,7 +1034,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     mask-image: none;
   }
 
-  .tech-carousel .tech-chip[aria-hidden="true"] {
+  .tech-carousel .tech-sequence[aria-hidden="true"] {
     display: none;
   }
 }

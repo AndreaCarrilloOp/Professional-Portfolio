@@ -51,7 +51,11 @@ test("hero carousel stays accessible without duplicated announcements", () => {
   assert.match(css, /\.tech-motion-toggle \{/);
   assert.match(hero, /aria-controls="technology-marquee"/);
   assert.match(css, /tech-carousel-paused/);
-  assert.ok(hero.includes("-clone"));
+  assert.match(hero, /Math\.ceil\(carousel\.clientWidth \/ sequenceWidth\) \+ 1/);
+  assert.match(hero, /new ResizeObserver\(updateCopies\)/);
+  assert.match(hero, /aria-hidden=\{index > 0 \? true : undefined\}/);
+  assert.match(css, /translateX\(calc\(-100% \/ var\(--tech-copies\)\)\)/);
+  assert.match(css, /\.tech-sequence\[aria-hidden="true"\]/);
   assert.match(hero, /aria-hidden="true"/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });

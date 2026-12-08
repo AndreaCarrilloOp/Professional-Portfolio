@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaArrowRight, FaPause, FaPlay, FaRegCircle } from "react-icons/fa";
 import {
@@ -11,6 +11,29 @@ import {
 function Hero({ darkMode }) {
   const { t } = useTranslation();
   const [isMarqueePaused, setMarqueePaused] = useState(false);
+  const [marqueeCopies, setMarqueeCopies] = useState(3);
+  const carouselRef = useRef(null);
+  const sequenceRef = useRef(null);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const sequence = sequenceRef.current;
+    if (!carousel || !sequence) return;
+
+    const updateCopies = () => {
+      const sequenceWidth = sequence.getBoundingClientRect().width;
+      if (sequenceWidth > 0) {
+        // Keep enough copies to cover the viewport after one sequence moves out.
+        setMarqueeCopies(Math.max(2, Math.ceil(carousel.clientWidth / sequenceWidth) + 1));
+      }
+    };
+
+    updateCopies();
+    const observer = new ResizeObserver(updateCopies);
+    observer.observe(carousel);
+    observer.observe(sequence);
+    return () => observer.disconnect();
+  }, []);
   const heroSocialLinks = SOCIAL_LINKS.filter(({ id }) => id !== "email");
   const profileImage = darkMode ? PROFILE_IMAGE_DARK : PROFILE_IMAGE_LIGHT;
 
@@ -118,22 +141,31 @@ function Hero({ darkMode }) {
         <div className="tech-strip-row">
           <div
             id="technology-marquee"
+            ref={carouselRef}
             className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
             tabIndex={0}
             role="region"
             aria-label={t("hero.techLabel")}
+            onBlur={(event) => {
+              if (!window.matchMedia("(hover: none), (max-width: 720px), (prefers-reduced-motion: reduce)").matches) {
+                event.currentTarget.scrollLeft = 0;
+              }
+            }}
           >
-            <div className="tech-track">
-              {TECH_STACK.map(({ id, label, icon: Icon }) => (
-                <div className="tech-chip" key={id}>
-                  <Icon aria-hidden="true" />
-                  <small>{label}</small>
-                </div>
-              ))}
-              {TECH_STACK.map(({ id, label, icon: Icon }) => (
-                <div className="tech-chip" key={`${id}-clone`} aria-hidden="true">
-                  <Icon aria-hidden="true" />
-                  <small>{label}</small>
+            <div className="tech-track" style={{ "--tech-copies": marqueeCopies }}>
+              {Array.from({ length: marqueeCopies }, (_, index) => (
+                <div
+                  key={index}
+                  className="tech-sequence"
+                  ref={index === 0 ? sequenceRef : null}
+                  aria-hidden={index > 0 ? true : undefined}
+                >
+                  {TECH_STACK.map(({ id, label, icon: Icon }) => (
+                    <div className="tech-chip" key={id}>
+                      <Icon aria-hidden="true" />
+                      <small>{label}</small>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>

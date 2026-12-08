@@ -237,9 +237,15 @@
   display: flex;
   align-items: center;
   --tech-gap: clamp(12px, 1.5vw, 20px);
-  gap: var(--tech-gap);
   width: max-content;
   animation: techMarquee 24s linear infinite;
+}
+.tech-sequence {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--tech-gap);
+  padding-inline-end: var(--tech-gap);
 }
 .tech-carousel:hover .tech-track,
 .tech-carousel:focus-within .tech-track,
