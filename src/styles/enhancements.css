@@ -241,7 +241,6 @@ main:focus-visible {
     display: none;
   }
   .tech-chip {
-    padding: 9px 12px;
     scroll-snap-align: start;
   }
 
@@ -259,12 +258,6 @@ main:focus-visible {
     width: min(100% - 20px, var(--content-max));
   }
 
-  .tech-chip {
-    padding: 8px 10px;
-  }
-  .tech-chip svg {
-    font-size: 1.16rem;
-  }
   .about-card,
   .project-content {
     padding: 20px;

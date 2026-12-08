@@ -60,6 +60,18 @@ test("hero carousel stays accessible without duplicated announcements", () => {
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
+test("technology carousel uses uniform pill and sequence spacing", () => {
+  const css = load("src/styles/components.css");
+  const chip = css.match(/\.tech-chip\s*\{([^}]+)\}/)?.[1] ?? "";
+  const sequence = css.match(/\.tech-sequence\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.match(css, /--tech-gap:\s*1rem;/);
+  assert.match(chip, /flex:\s*0 0 10\.5rem;/);
+  assert.match(chip, /inline-size:\s*10\.5rem;/);
+  assert.match(chip, /block-size:\s*2\.75rem;/);
+  assert.match(sequence, /gap:\s*var\(--tech-gap\);/);
+  assert.match(sequence, /padding-inline-end:\s*var\(--tech-gap\);/);
+});
+
 test("project and profile image fallbacks exist", () => {
   const manifest = json("src/assets/responsive-images.json");
   for (const key of ["profileLight", "profileDark", "scrabble", "petshop", "distributedLibrary"]) {
