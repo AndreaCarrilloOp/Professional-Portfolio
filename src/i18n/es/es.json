@@ -11,7 +11,7 @@
     "ctaContact": "Contáctame",
     "status": "Abierta a oportunidades",
     "descriptionLead": "Desarrollo",
-    "descriptionHighlight": "aplicaciones web de extremo a extremo",
+    "descriptionHighlight": "aplicaciones web Full Stack,",
     "descriptionTail": "desde interfaces y APIs hasta bases de datos, con enfoque en calidad y automatización.",
     "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
     "techHint": "Desliza para ver más",
@@ -24,17 +24,17 @@
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "title": "Desarrollo de software con enfoque práctico",
+    "title": "Desarrollo de software práctico",
     "description": "Soy desarrolladora de software con formación en Sistemas de Información. Trabajo con aplicaciones web, servicios backend y bases de datos.",
-    "approach": "Me enfoco en resolver problemas mediante código mantenible, integración de sistemas, pruebas y documentación."
+    "approach": "Resuelvo problemas con código mantenible, integración de sistemas, pruebas y documentación."
   },
   "skills": {
     "eyebrow": "Especialidades",
     "title": "Habilidades técnicas",
-    "description": "Cuatro áreas que resumen mi trabajo en frontend, backend, datos y entrega de software.",
+    "description": "Cuatro áreas de trabajo: frontend, backend, datos y entrega de software.",
     "frontend": {
       "title": "Frontend",
-      "description": "Interfaces responsive y accesibles."
+      "description": "Interfaces adaptables y accesibles."
     },
     "backend": {
       "title": "Backend y APIs",
@@ -42,7 +42,7 @@
     },
     "databases": {
       "title": "Bases de datos",
-      "description": "Modelado SQL, NoSQL y servicios administrados."
+      "description": "Modelado SQL, NoSQL y bases de datos administradas."
     },
     "cloud": {
       "title": "Cloud, DevOps y calidad",
@@ -55,7 +55,7 @@
   "projects": {
     "eyebrow": "Proyectos",
     "title": "Proyectos seleccionados",
-    "description": "Cuatro proyectos de desarrollo Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
+    "description": "Cuatro proyectos Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
     "evidenceCta": "Ver evidencia técnica",
@@ -66,10 +66,10 @@
     },
     "scrabble": {
       "title": "Scrabble · Web Edition",
-      "description": "Juego de palabras con motor de reglas en C++17 adaptado al navegador mediante WebAssembly. Incluye tablero 15 × 15, casillas de bonificación y partidas locales para 2 a 4 jugadores.",
-      "outcome": "Juego disponible en GitHub Pages, con motor compartido entre consola y navegador y pruebas para ambas versiones.",
-      "problem": "Llevar la lógica de un juego académico en C++ al navegador sin duplicar su motor de reglas.",
-      "contribution": "Desarrollo del motor en C++, integración mediante Emscripten y WebAssembly, y construcción de la interfaz web responsive.",
+      "description": "Juego de palabras con motor de reglas C++17 adaptado al navegador con WebAssembly. Tablero de 15 × 15, bonificaciones y partidas locales de 2 a 4 jugadores.",
+      "outcome": "Juego en GitHub Pages con motor compartido entre consola y navegador, y pruebas para ambas versiones.",
+      "problem": "Adaptar un juego académico en C++ al navegador sin duplicar su motor de reglas.",
+      "contribution": "Desarrollo del motor C++, integración con Emscripten y WebAssembly, e interfaz web adaptable.",
       "imageAlt": "Captura de Scrabble Web Edition: tablero de 15 × 15 casillas con bonificaciones y formulario de nueva partida para jugadores locales."
     },
     "labels": {
@@ -80,27 +80,27 @@
     "viewFullImage": "Ampliar captura",
     "distributedLibrary": {
       "title": "Plataforma de Biblioteca Distribuida",
-      "description": "Arquitectura distribuida con cuatro microfrontends, microservicios independientes y persistencia en PostgreSQL, Cloudflare D1 y Turso.",
-      "problem": "Integrar módulos de libros, autores, editoriales y reseñas que operan como servicios independientes.",
+      "description": "Arquitectura distribuida con cuatro microfrontends, microservicios independientes y datos en PostgreSQL, Cloudflare D1 y Turso.",
+      "problem": "Integrar módulos de libros, autores, editoriales y reseñas como servicios independientes.",
       "contribution": "Implementación e integración de interfaces web, endpoints serverless, bases de datos independientes y navegación entre entidades.",
-      "outcome": "Plataforma académica desplegada con shell de integración y servicios publicados por separado.",
+      "outcome": "Plataforma académica desplegada con un shell de integración y servicios publicados por separado.",
       "imageAlt": "Vista previa de la plataforma de biblioteca distribuida y su interfaz integrada mediante un shell web."
     },
     "technologiesLabel": "Tecnologías utilizadas",
     "architectureLabel": "Flujo de escritura asíncrona",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Catálogo distribuido con operaciones de lectura en MongoDB y escrituras asíncronas mediante colas RabbitMQ, implementado con Vue 3 y funciones serverless.",
-      "problem": "Gestionar libros, autores y editoriales evitando acoplar las escrituras a la persistencia directa.",
+      "description": "Catálogo distribuido con lecturas en MongoDB y escrituras asíncronas por colas RabbitMQ, creado con Vue 3 y funciones serverless.",
+      "problem": "Gestionar libros, autores y editoriales sin acoplar las escrituras a la persistencia directa.",
       "contribution": "Integración de interfaces Vue, endpoints Netlify Functions, tres colas de entidades y procesadores de tareas.",
       "outcome": "Aplicación publicada con API independiente, mensajería asíncrona y persistencia en MongoDB Atlas."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Aplicación web responsiva para organizar un catálogo de productos para mascotas con navegación clara y una experiencia consistente en distintos tamaños de pantalla.",
-      "outcome": "Sitio publicado con estructura clara, navegación simple y experiencia consistente en mobile/desktop.",
-      "problem": "Catálogo estático que necesitaba mejor jerarquía visual, orden de productos y navegación sencilla.",
-      "contribution": "Maquetación responsive, estructura de secciones, componentes visuales reutilizables y publicación en GitHub Pages."
+      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas.",
+      "outcome": "Sitio publicado con estructura clara, navegación sencilla y experiencia consistente en móvil y escritorio.",
+      "problem": "Mejorar la jerarquía visual, el orden de productos y la navegación de un catálogo estático.",
+      "contribution": "Diseño adaptable, estructura de secciones, componentes reutilizables y publicación en GitHub Pages."
     },
     "moreOnGithub": "Ver más proyectos en GitHub"
   },
@@ -113,7 +113,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Conversemos",
-    "description": "Abierta a oportunidades como desarrolladora Full Stack en Costa Rica o remoto.",
+    "description": "Abierta a oportunidades Full Stack en Costa Rica o en modalidad remota.",
     "email": "Correo principal",
     "github": "GitHub",
     "linkedin": "LinkedIn",

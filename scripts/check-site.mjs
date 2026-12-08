@@ -24,6 +24,48 @@ test("Spanish and English expose the same translation keys", () => {
   }
 });
 
+test("visible bilingual paragraphs keep comparable text lengths", () => {
+  const spanish = json("src/i18n/es/es.json");
+  const english = json("src/i18n/en/en.json");
+  const keys = [
+    "about.description",
+    "about.approach",
+    "skills.description",
+    "skills.frontend.description",
+    "skills.backend.description",
+    "skills.databases.description",
+    "skills.cloud.description",
+    "projects.description",
+    "projects.scrabble.description",
+    "projects.scrabble.problem",
+    "projects.scrabble.contribution",
+    "projects.scrabble.outcome",
+    "projects.distributedLibrary.description",
+    "projects.distributedLibrary.problem",
+    "projects.distributedLibrary.contribution",
+    "projects.distributedLibrary.outcome",
+    "projects.bookstore.description",
+    "projects.bookstore.problem",
+    "projects.bookstore.contribution",
+    "projects.bookstore.outcome",
+    "projects.petshop.description",
+    "projects.petshop.problem",
+    "projects.petshop.contribution",
+    "projects.petshop.outcome",
+    "certifications.description",
+    "contact.description"
+  ];
+  const get = (locale, key) => key.split(".").reduce((value, part) => value[part], locale);
+  const hero = (locale) => ["descriptionLead", "descriptionHighlight", "descriptionTail"]
+    .map((key) => locale.hero[key]).join(" ");
+  const pairs = keys.map((key) => [key, get(spanish, key), get(english, key)]);
+  pairs.push(["hero.description", hero(spanish), hero(english)]);
+  for (const [key, es, en] of pairs) {
+    // A text-length budget is a proxy for visual consistency, not a line-count guarantee.
+    assert.ok(Math.abs(es.length - en.length) <= Math.max(8, Math.max(es.length, en.length) * 0.15), key);
+  }
+});
+
 test("navigation and contact retain accessible landmarks and keyboard handling", () => {
   const app = load("src/App.jsx");
   const nav = load("src/components/layout/Navbar.jsx");
