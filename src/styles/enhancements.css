@@ -1432,8 +1432,15 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   padding-block: clamp(28px, 3.2vw, 48px);
 }
 
-.certifications-section.section-pad {
-  padding-block: clamp(30px, 3.2vw, 44px);
+/* Credentials are part of the About destination, not a second viewport. */
+#about.section-pad {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 6vh, 72px);
+}
+
+#about .certifications-section {
+  min-inline-size: 0;
 }
 
 .skills-grid {

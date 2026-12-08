@@ -41,7 +41,7 @@ function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-pad compact-section certifications-section"
+      className="certifications-section"
       aria-labelledby="certifications-heading"
     >
       <SectionHeader

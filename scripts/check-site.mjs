@@ -264,3 +264,18 @@ test("selective skeletons preserve image loading priorities", () => {
   assert.match(css, /imageSkeletonPulse/);
   assert.doesNotMatch(projects, /\$<StableText/);
 });
+
+test("certifications share the About navigation destination", () => {
+  const app = load("src/App.jsx");
+  const about = load("src/components/sections/About.jsx");
+  const certifications = load("src/components/sections/Certifications.jsx");
+  const nav = load("src/components/layout/Navbar.jsx");
+  const css = load("src/styles/enhancements.css");
+  assert.match(app, /<About \/>/);
+  assert.doesNotMatch(app, /<Certifications \/>/);
+  assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
+  assert.match(certifications, /className="certifications-section"/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
+  assert.match(css, /#about\.section-pad\s*\{[^}]*gap:\s*clamp\(32px, 6vh, 72px\)/);
+});

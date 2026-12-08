@@ -25,7 +25,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   const navigatingToSectionRef = useRef(false);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main section[id], footer #contact"));
+    const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
     let frame = 0;
 
     const updateNavigation = () => {
@@ -150,7 +150,7 @@ function Navbar({ darkMode, onToggleTheme }) {
 
       navigatingToSectionRef.current = true;
       setOpen(false);
-      setActiveSection(id);
+      setActiveSection(section.closest("main > section[id]")?.id ?? id);
       focusSection(section, () => { navigatingToSectionRef.current = false; });
     };
 

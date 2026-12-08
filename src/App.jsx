@@ -18,7 +18,6 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
-import Certifications from "./components/sections/Certifications";
 import ConstellationBackground from "./components/ui/ConstellationBackground";
 import BackToTop from "./components/ui/BackToTop";
 
@@ -169,7 +168,6 @@ function App() {
         <Projects />
         <Skills />
         <About />
-        <Certifications />
       </main>
       <Footer />
       <BackToTop />

@@ -1,5 +1,6 @@
 import StableText from "../ui/StableText";
 import SectionHeader from "../ui/SectionHeader";
+import Certifications from "./Certifications";
 
 function About() {
   return (
@@ -16,6 +17,7 @@ function About() {
           <p><StableText translationKey="about.approach" /></p>
         </div>
       </div>
+      <Certifications />
     </section>
   );
 }
