@@ -8,6 +8,8 @@ import {
   SOCIAL_LINKS,
   TECH_STACK,
 } from "../../constants";
+import ImageWithSkeleton from "../ui/ImageWithSkeleton";
+import StableText from "../ui/StableText";
 
 function Hero({ darkMode }) {
   const { t } = useTranslation();
@@ -40,7 +42,7 @@ function Hero({ darkMode }) {
 
   const handleProfileImageError = (event) => {
     if (!profileImage.errorFallback || event.currentTarget.dataset.fallbackApplied === "true") {
-      return;
+      return false;
     }
 
     event.currentTarget.dataset.fallbackApplied = "true";
@@ -48,6 +50,7 @@ function Hero({ darkMode }) {
       source.removeAttribute("srcset");
     });
     event.currentTarget.src = profileImage.errorFallback;
+    return true;
   };
 
   return (
@@ -61,9 +64,9 @@ function Hero({ darkMode }) {
             <span className="hero-name-last">Oporto</span>
           </h1>
           <p className="hero-description">
-            {t("hero.descriptionLead")} {" "}
-            <strong>{t("hero.descriptionHighlight")}</strong>{" "}
-            {t("hero.descriptionTail")}
+            <StableText renderText={(translate) => (
+              <>{translate("hero.descriptionLead")}{" "}<strong>{translate("hero.descriptionHighlight")}</strong>{" "}{translate("hero.descriptionTail")}</>
+            )} />
           </p>
 
           <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>
@@ -105,7 +108,7 @@ function Hero({ darkMode }) {
           </div>
         </div>
 
-        <div className="hero-visual reveal-up delay-1">
+        <div className="hero-visual">
           <div className="portrait-card">
             <div className="portrait-card-shell">
               <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
@@ -114,7 +117,7 @@ function Hero({ darkMode }) {
                   srcSet={profileImage.webpSrcSet}
                   sizes={profileImage.sizes}
                 />
-                <img
+                <ImageWithSkeleton
                   className="portrait-image"
                   src={profileImage.fallback}
                   alt={COPYRIGHT_NAME}
