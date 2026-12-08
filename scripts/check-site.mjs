@@ -238,3 +238,29 @@ test("site URL prefers explicit environment and strips trailing slashes", () => 
     }
   }
 });
+
+test("primary sections reserve the available viewport", () => {
+  const base = load("src/styles/base.css");
+  const css = load("src/styles/enhancements.css");
+  assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
+  assert.match(base, /min-block-size: 100dvh/);
+  assert.match(css, /min-block-size: calc\(100dvh - var\(--nav-clearance\)\)/);
+});
+
+test("selective skeletons preserve image loading priorities", () => {
+  const hero = load("src/components/sections/Hero.jsx");
+  const projects = load("src/components/sections/Projects.jsx");
+  const certifications = load("src/components/sections/Certifications.jsx");
+  const image = load("src/components/ui/ImageWithSkeleton.jsx");
+  const css = load("src/styles/components.css");
+  for (const section of [hero, projects, certifications]) assert.match(section, /<ImageWithSkeleton/);
+  assert.match(hero, /fetchPriority="high"/);
+  assert.match(projects, /loading="lazy"/);
+  assert.match(certifications, /loading="lazy"/);
+  assert.match(image, /image\.complete/);
+  assert.match(image, /naturalWidth/);
+  assert.match(image, /retrying \? "loading" : "error"/);
+  assert.doesNotMatch(image, /setTimeout|setInterval/);
+  assert.match(css, /imageSkeletonPulse/);
+  assert.doesNotMatch(projects, /\$<StableText/);
+});
