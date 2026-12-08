@@ -149,7 +149,7 @@
 }
 
 .tech-strip {
-  padding: clamp(16px, 2.4vw, 20px) 0;
+  padding: 0;
   min-width: 0;
 }
 .tech-strip-header {
@@ -161,14 +161,14 @@
 }
 .tech-strip-header > span {
   display: block;
-  color: var(--muted);
+  color: var(--accent-champagne);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.055em;
 }
 .tech-swipe-hint {
   display: none;
-  color: var(--primary);
+  color: var(--accent-champagne);
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -176,7 +176,8 @@
 
 .tech-strip-row {
   display: flex;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid color-mix(in srgb, var(--accent-champagne) 65%, var(--line));
+  background: color-mix(in srgb, var(--surface-raised) 92%, var(--palette-champagne));
   padding-block: 8px;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
@@ -190,9 +191,9 @@
   height: 44px;
   margin-inline-start: 0;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--accent-champagne) 70%, var(--line));
   border-radius: 8px;
-  color: var(--muted);
+  color: var(--accent-champagne);
   background: transparent;
   box-shadow: none;
   cursor: pointer;
@@ -205,8 +206,7 @@
 }
 
 .tech-motion-toggle:hover {
-  color: var(--accent-champagne);
-  background: var(--surface-soft);
+  background: color-mix(in srgb, var(--surface-raised) 88%, var(--palette-champagne));
 }
 
 .tech-motion-toggle:focus-visible {
