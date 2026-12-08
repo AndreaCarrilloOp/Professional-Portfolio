@@ -149,8 +149,6 @@
 }
 
 .tech-strip {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   padding: clamp(16px, 2.4vw, 20px) 0;
   min-width: 0;
 }
@@ -178,6 +176,8 @@
 
 .tech-strip-row {
   display: flex;
+  border-block: 1px solid var(--line);
+  padding-block: 8px;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
   min-width: 0;
@@ -190,7 +190,7 @@
   height: 44px;
   margin-inline-start: 0;
   padding: 0;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--muted);
   background: transparent;
@@ -215,13 +215,14 @@
   outline-offset: 2px;
 }
 
-/* Keep the explicit pause control reachable across device sizes. */
+@media (hover: none), (max-width: 720px), (prefers-reduced-motion: reduce) {
+  .tech-motion-toggle { display: none; }
+}
 
 .tech-carousel {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  width: 100%;
   max-width: 100%;
   overflow: hidden;
   mask-image: linear-gradient(
@@ -235,7 +236,7 @@
 .tech-track {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 20px);
+  gap: clamp(20px, 3vw, 38px);
   width: max-content;
   animation: techMarquee 24s linear infinite;
 }
