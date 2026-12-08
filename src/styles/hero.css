@@ -125,7 +125,33 @@
 .tech-strip {
   position: relative;
   z-index: 4;
+  display: flex;
+  flex-direction: column;
   margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .hero-copy {
+    /* Reserve the lower-left area for the technology label. */
+    margin-block-end: 42px;
+  }
+
+  .hero-section .tech-strip-header {
+    position: absolute;
+    inset-block-end: calc(100% + 12px);
+    inset-inline-start: max(12px, calc((100vw - var(--content-max)) / 2), calc(var(--content-gutter) / 2));
+    width: auto;
+    max-width: 46%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 899.98px) {
+  /* Keep the portrait directly on the band when the hero stacks. */
+  .tech-strip-header {
+    order: 1;
+    margin-block: 12px 0;
+  }
 }
 
 @media (min-width: 900px) {
@@ -346,11 +372,6 @@
   .portrait-card img,
   .theme-profile-image .portrait-image {
     transform: scale(1.01);
-  }
-
-  .tech-strip {
-    padding-top: 14px;
-    padding-bottom: 14px;
   }
 
   .tech-strip-header {
