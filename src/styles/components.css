@@ -159,7 +159,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .tech-strip-header > span {
   display: block;
@@ -176,13 +176,19 @@
   white-space: nowrap;
 }
 
+.tech-strip-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+  min-width: 0;
+}
 .tech-motion-toggle {
   display: inline-grid;
   place-items: center;
   flex: 0 0 44px;
   width: 44px;
   height: 44px;
-  margin-inline-start: auto;
+  margin-inline-start: 0;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -209,12 +215,12 @@
   outline-offset: 2px;
 }
 
-@media (hover: none), (max-width: 720px), (prefers-reduced-motion: reduce) {
-  .tech-motion-toggle { display: none; }
-}
+/* Keep the explicit pause control reachable across device sizes. */
 
 .tech-carousel {
   position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
@@ -246,18 +252,13 @@
   flex: 0 0 auto;
   color: var(--muted);
   font-weight: 700;
-  padding: 10px 14px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 70%, transparent));
-  box-shadow: var(--plastic-shadow);
-  min-width: 150px;
-  transition: var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.tech-chip:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--primary) 38%, var(--line));
-  box-shadow: var(--plastic-inset), var(--shadow-md);
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-width: 0;
+  transition: none;
 }
 .tech-chip svg {
   color: var(--primary);
