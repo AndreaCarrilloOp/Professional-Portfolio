@@ -120,8 +120,7 @@
     "channelsLabel": "Canales de contacto"
   },
   "footer": {
-    "built": "Diseñado y desarrollado con React + Vite",
-    "rights": "Todos los derechos reservados."
+    "built": "Diseñado y desarrollado con React + Vite"
   },
   "theme": {
     "light": "Modo claro",

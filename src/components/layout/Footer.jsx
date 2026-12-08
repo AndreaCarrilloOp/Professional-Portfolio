@@ -9,8 +9,7 @@ function Footer() {
       <Contact />
       <div className="footer-inner">
         <div className="footer-identity">
-          <strong>{COPYRIGHT_NAME}</strong>
-          <small>© {new Date().getFullYear()} · {t("footer.rights")}</small>
+          <small>© {new Date().getFullYear()} · <strong>{COPYRIGHT_NAME}</strong></small>
         </div>
         <span className="footer-credit">{t("footer.built")}</span>
       </div>
