@@ -29,7 +29,8 @@
   font-size: clamp(3.2rem, 6.4vw, 5.8rem);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.18em;
+  column-gap: 0.18em;
+  row-gap: 0;
 }
 .hero-name-last {
   color: var(--primary);

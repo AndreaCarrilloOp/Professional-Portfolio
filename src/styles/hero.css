@@ -321,8 +321,7 @@
     flex-wrap: wrap;
     margin-bottom: 12px;
     font-size: clamp(2.55rem, 13vw, 3.8rem);
-    line-height: 0.96;
-    gap: 0.08em;
+    column-gap: 0.08em;
   }
 
   .hero-name-first,
@@ -479,7 +478,7 @@
   box-sizing: border-box;
   margin: 0 0 clamp(18px, 2.3vw, 26px);
   padding-inline-end: clamp(8px, 1.1vw, 16px);
-  line-height: 1.05;
+  line-height: 0.98;
   overflow: visible;
 }
 
