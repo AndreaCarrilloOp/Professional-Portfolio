@@ -161,14 +161,14 @@
 }
 .tech-strip-header > span {
   display: block;
-  color: var(--accent-champagne);
+  color: var(--muted);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.055em;
 }
 .tech-swipe-hint {
   display: none;
-  color: var(--accent-champagne);
+  color: var(--muted);
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -176,8 +176,8 @@
 
 .tech-strip-row {
   display: flex;
-  border-block: 1px solid color-mix(in srgb, var(--accent-champagne) 65%, var(--line));
-  background: color-mix(in srgb, var(--surface-raised) 92%, var(--palette-champagne));
+  border-block: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  background: var(--surface-raised);
   padding-block: 8px;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
@@ -191,9 +191,9 @@
   height: 44px;
   margin-inline-start: 0;
   padding: 0;
-  border: 1px solid color-mix(in srgb, var(--accent-champagne) 70%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   border-radius: 8px;
-  color: var(--accent-champagne);
+  color: var(--muted);
   background: transparent;
   box-shadow: none;
   cursor: pointer;
@@ -202,15 +202,15 @@
 .tech-motion-toggle svg {
   width: 0.94rem;
   height: 0.94rem;
-  color: currentColor;
+  color: var(--accent-champagne);
 }
 
 .tech-motion-toggle:hover {
-  background: color-mix(in srgb, var(--surface-raised) 88%, var(--palette-champagne));
+  background: var(--surface-soft);
 }
 
 .tech-motion-toggle:focus-visible {
-  color: var(--accent-champagne);
+  color: var(--muted);
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -236,7 +236,8 @@
 .tech-track {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 3vw, 38px);
+  --tech-gap: clamp(12px, 1.5vw, 20px);
+  gap: var(--tech-gap);
   width: max-content;
   animation: techMarquee 24s linear infinite;
 }
@@ -253,16 +254,16 @@
   flex: 0 0 auto;
   color: var(--muted);
   font-weight: 700;
-  padding: 10px 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 9px 15px;
+  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border-radius: 999px;
+  background: var(--surface-raised);
   box-shadow: none;
   min-width: 0;
   transition: none;
 }
 .tech-chip svg {
-  color: var(--primary);
+  color: var(--accent-champagne);
   font-size: 1.35rem;
 }
 .tech-chip small {

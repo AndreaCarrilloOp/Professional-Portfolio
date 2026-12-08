@@ -3,7 +3,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - 10px));
+    transform: translateX(calc(-50% - var(--tech-gap) / 2));
   }
 }
 :focus-visible {
@@ -119,7 +119,6 @@ main:focus-visible {
   transform: translateY(-1px);
   box-shadow: var(--plastic-ridge), 0 7px 14px color-mix(in srgb, var(--palette-navy) 14%, transparent);
 }
-.tech-chip svg,
 .social-link svg,
 .project-links a svg,
 .skill-icon svg {
@@ -236,7 +235,7 @@ main:focus-visible {
     width: max-content;
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 20px;
+    gap: var(--tech-gap);
     animation: none;
     padding-inline: 2px 18px;
   }
@@ -244,7 +243,7 @@ main:focus-visible {
     display: none;
   }
   .tech-chip {
-    padding: 9px 4px;
+    padding: 9px 12px;
     scroll-snap-align: start;
   }
 
@@ -263,7 +262,7 @@ main:focus-visible {
   }
 
   .tech-chip {
-    padding: 8px 4px;
+    padding: 8px 10px;
   }
   .tech-chip svg {
     font-size: 1.16rem;
@@ -792,7 +791,6 @@ main:focus-visible {
 }
 
 .tag,
-.tech-chip,
 .project-links a,
 .social-link,
 .project-meta span,
@@ -801,34 +799,28 @@ main:focus-visible {
   --component-accent-soft: var(--primary-soft);
 }
 
-.tech-chip:nth-child(6n + 1),
 .tag:nth-child(6n + 1) {
   --component-accent: var(--accent-blue);
   --component-accent-soft: var(--accent-blue-soft);
 }
 
-.tech-chip:nth-child(6n + 2),
 .tag:nth-child(6n + 2) {
   --component-accent: var(--accent-teal);
   --component-accent-soft: var(--accent-teal-soft);
 }
 
-.tech-chip:nth-child(6n + 3),
 .tag:nth-child(6n + 3) {
   --component-accent: var(--accent-indigo);
   --component-accent-soft: var(--accent-indigo-soft);
 }
-.tech-chip:nth-child(6n + 4),
 .tag:nth-child(6n + 4) {
   --component-accent: var(--accent-cyan);
   --component-accent-soft: var(--accent-cyan-soft);
 }
-.tech-chip:nth-child(6n + 5),
 .tag:nth-child(6n + 5) {
   --component-accent: var(--accent-violet);
   --component-accent-soft: var(--accent-violet-soft);
 }
-.tech-chip:nth-child(6n),
 .tag:nth-child(6n) {
   --component-accent: var(--accent-steel);
   --component-accent-soft: var(--accent-steel-soft);
@@ -844,7 +836,6 @@ main:focus-visible {
       color-mix(in srgb, var(--surface-raised) 70%, transparent));
 }
 
-.tech-chip svg,
 .social-link svg,
 .project-links a svg,
 .skill-icon svg {
@@ -1059,13 +1050,16 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   width: 100vw;
   max-width: none;
   margin-inline: calc(50% - 50vw);
-  padding-inline: max(12px, calc((100vw - var(--content-max)) / 2), calc(var(--content-gutter) / 2));
+  --tech-inset: max(12px, calc((100vw - var(--content-max)) / 2), calc(var(--content-gutter) / 2));
 }
 
 .hero-section .tech-strip-header,
 .hero-section .tech-strip-row {
   width: 100%;
   min-width: 0;
+}
+.hero-section .tech-strip-row {
+  padding-inline: var(--tech-inset);
 }
 
 .footer-inner {
@@ -1080,7 +1074,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 @media (max-width: 720px) {
   .hero-section .tech-strip {
-    padding-inline: 12px;
+    --tech-inset: 12px;
   }
 
   .footer-contact-inner,
@@ -2072,13 +2066,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .projects-grid .project-links .project-demo-link {
   gap: 8px;
-  min-width: 0;
-  padding-inline: 10px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
   color: var(--accent-champagne);
-  transform: none;
 }
 
 .projects-grid .project-links .project-demo-link svg {
