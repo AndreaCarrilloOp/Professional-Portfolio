@@ -2,14 +2,14 @@
   box-sizing: border-box;
 }
 html {
-
+  --nav-clearance: 88px;
   scroll-behavior: auto;
-  scroll-padding-top: 88px;
+  scroll-padding-top: var(--nav-clearance);
   background: var(--bg);
 }
 @media (max-width: 720px) {
   html {
-    scroll-padding-top: 80px;
+    --nav-clearance: 80px;
   }
 }
 body {
@@ -94,6 +94,14 @@ main,
 }
 .compact-section {
   padding-block: clamp(30px, 3.2vw, 44px);
+}
+/* Primary destinations occupy at least the visible screen, without clipping. */
+main > :is(#home, #projects, #skills, #about) {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+#home {
+  scroll-margin-block-start: calc(-1 * var(--nav-clearance));
 }
 .sr-only {
   position: absolute;
