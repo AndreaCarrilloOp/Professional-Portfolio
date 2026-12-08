@@ -3,6 +3,7 @@ import { FaExternalLinkAlt, FaGithub, FaRegPlayCircle } from "react-icons/fa";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
 import StableText from "../ui/StableText";
+import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 
 function Projects() {
   const { t } = useTranslation();
@@ -28,7 +29,7 @@ function Projects() {
                   href={project.image.fallback}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t("projects.viewFullImage")}: $<StableText translationKey={project.titleKey} />, ${t("accessibility.externalLink")}`}
+                  aria-label={`${t("projects.viewFullImage")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                 >
                   <picture>
                     {project.image.avifSrcSet && (
@@ -37,7 +38,7 @@ function Projects() {
                     {project.image.webpSrcSet && (
                       <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     )}
-                    <img
+                    <ImageWithSkeleton
                       src={project.image.fallback}
                       alt={t(project.imageAltKey || project.titleKey)}
                       loading="lazy"
@@ -64,7 +65,7 @@ function Projects() {
               <div className="project-meta">
                 <span>{t(project.roleKey)} · {project.year}</span>
               </div>
-              <h3>{t(project.titleKey)}</h3>
+              <h3><StableText translationKey={project.titleKey} /></h3>
               <p><StableText translationKey={project.descriptionKey} /></p>
               <details className="project-evidence" name="project-evidence">
                 <summary>
