@@ -2407,3 +2407,40 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     background: none;
   }
 }
+
+/* Technology carousel: bare icon + label, preserving the existing accent colors. */
+.hero-section .tech-strip .tech-chip,
+.hero-section .tech-strip .tech-chip:hover {
+  min-width: 0;
+  flex-shrink: 0;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+.hero-section .tech-strip .tech-track {
+  gap: clamp(20px, 3vw, 38px);
+}
+.hero-section .tech-strip .tech-carousel {
+  width: auto;
+}
+.hero-section .tech-strip .tech-motion-toggle {
+  display: inline-grid;
+}
+@media (max-width: 720px) {
+  .hero-section .tech-strip .tech-chip {
+    flex: 0 0 auto;
+    padding: 9px 4px;
+  }
+  .hero-section .tech-strip .tech-track {
+    gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .tech-strip .tech-motion-toggle {
+    display: inline-grid;
+  }
+}
