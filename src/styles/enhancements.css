@@ -262,9 +262,6 @@ main:focus-visible {
     width: min(100% - 20px, var(--content-max));
   }
 
-  .tech-strip {
-    padding: 14px 0;
-  }
   .tech-chip {
     padding: 8px 4px;
   }
@@ -963,11 +960,6 @@ main:focus-visible {
       color-mix(in srgb, var(--accent-cyan-soft) 78%, var(--surface-highlight)),
       color-mix(in srgb, var(--accent-blue-soft) 54%, transparent));
   border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent);
-}
-
-.tech-strip-row {
-  border-top-color: color-mix(in srgb, var(--accent-blue) 24%, var(--line));
-  border-bottom-color: color-mix(in srgb, var(--accent-cyan) 24%, var(--line));
 }
 
 html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .project-links a) {
