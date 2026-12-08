@@ -84,6 +84,29 @@ for (const [themeName, block] of Object.entries(themes)) {
   }
 }
 
+// Match the opaque sRGB mixtures used by secondary CTA interaction states.
+function mixHex(foreground, background, weight) {
+  const channels = (hex) => hex.slice(1).match(/.{2}/g).map((value) => Number.parseInt(value, 16));
+  const front = channels(foreground);
+  const back = channels(background);
+  return "#" + front.map((value, index) => Math.round(value * weight + back[index] * (1 - weight)).toString(16).padStart(2, "0")).join("");
+}
+
+for (const [themeName, block] of Object.entries(themes)) {
+  console.log("\n" + themeName.toUpperCase() + " SECONDARY CTA STATES");
+  const primary = readHexToken(block, "primary");
+  const surface = readHexToken(block, "surface-raised");
+  for (const [state, weight] of [["normal", 0], ["navigation", 0.06], ["hover/focus", 0.10], ["active", 0.15]]) {
+    const background = mixHex(primary, surface, weight);
+    for (const [label, token, minimum] of [["text", "text", 4.5], ["champagne", "accent-champagne", 4.5], ["border", weight >= 0.10 ? "primary" : "line", 3]]) {
+      const ratio = contrast(readHexToken(block, token), background);
+      const passes = ratio >= minimum;
+      failed ||= !passes;
+      console.log(`${passes ? "PASS" : "FAIL"}  ${ratio.toFixed(2)}:1  ${state} / ${label} (minimum ${minimum}:1)`);
+    }
+  }
+}
+
 const satinSilver = readHexToken(themes.light, "satin-silver");
 const satinBlack = readHexToken(themes.light, "satin-black");
 const satinRatio = contrast(satinSilver, satinBlack);
