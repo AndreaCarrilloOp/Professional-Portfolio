@@ -107,7 +107,7 @@ function Hero({ darkMode }) {
       </div>
 
       <div
-        className="tech-strip reveal-up delay-2"
+        className="tech-strip"
         role="group"
         aria-label={t("hero.techLabel")}
       >
