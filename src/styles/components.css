@@ -708,9 +708,14 @@
   border-bottom: 1px solid var(--line);
 }
 
+.footer-contact-inner,
+.footer-inner {
+  width: auto;
+  margin-inline-start: var(--footer-content-inset);
+  margin-inline-end: max(var(--footer-content-inset), var(--back-to-top-clearance));
+}
+
 .footer-contact-inner {
-  width: min(var(--content-max), calc(100% - var(--content-gutter)));
-  margin-inline: auto;
   padding-block: clamp(28px, 3vw, 42px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
@@ -831,6 +836,7 @@
 }
 
 .footer {
+  --footer-content-inset: max(calc(var(--content-gutter) / 2), calc((100% - var(--content-max)) / 2));
   width: 100%;
   margin: 0;
   color: var(--muted);
@@ -838,8 +844,6 @@
 }
 
 .footer-inner {
-  width: min(var(--content-max), calc(100% - var(--content-gutter)));
-  margin-inline: auto;
   padding-block: 16px 22px;
   display: flex;
   align-items: center;
@@ -898,11 +902,17 @@
   transition-delay: 150ms;
 }
 
+/* Share the fixed control's clearance with the footer content. */
+.app-shell {
+  --back-to-top-inset: max(16px, env(safe-area-inset-right, 0px));
+  --back-to-top-clearance: calc(var(--target-size) + var(--back-to-top-inset) + 12px);
+}
+
 /* A quiet, keyboard-accessible return to the beginning of the page. */
 .back-to-top {
   position: fixed;
   z-index: 40;
-  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  inset-inline-end: var(--back-to-top-inset);
   inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
   display: grid;
   place-items: center;

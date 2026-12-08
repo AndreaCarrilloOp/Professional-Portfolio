@@ -1062,9 +1062,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     --tech-inset: 12px;
   }
 
-  .footer-contact-inner,
-  .footer-inner {
-    width: calc(100% - 24px);
+  .footer {
+    --footer-content-inset: 12px;
   }
 
   .footer-inner {
@@ -1079,9 +1078,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 @media (max-width: 375px) {
-  .footer-contact-inner,
-  .footer-inner {
-    width: calc(100% - 20px);
+  .footer {
+    --footer-content-inset: 10px;
   }
 }
 
