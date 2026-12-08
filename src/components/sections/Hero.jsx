@@ -124,18 +124,18 @@ function Hero({ darkMode }) {
             aria-label={t("hero.techLabel")}
           >
             <div className="tech-track">
-            {TECH_STACK.map(({ id, label, icon: Icon }) => (
-              <div className="tech-chip" key={id}>
-                <Icon aria-hidden="true" />
-                <small>{label}</small>
-              </div>
-            ))}
-            {TECH_STACK.map(({ id, label, icon: Icon }) => (
-              <div className="tech-chip" key={`${id}-clone`} aria-hidden="true">
-                <Icon aria-hidden="true" />
-                <small>{label}</small>
-              </div>
-            ))}
+              {TECH_STACK.map(({ id, label, icon: Icon }) => (
+                <div className="tech-chip" key={id}>
+                  <Icon aria-hidden="true" />
+                  <small>{label}</small>
+                </div>
+              ))}
+              {TECH_STACK.map(({ id, label, icon: Icon }) => (
+                <div className="tech-chip" key={`${id}-clone`} aria-hidden="true">
+                  <Icon aria-hidden="true" />
+                  <small>{label}</small>
+                </div>
+              ))}
             </div>
           </div>
           <button
@@ -144,7 +144,6 @@ function Hero({ darkMode }) {
             aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             aria-controls="technology-marquee"
-            aria-pressed={isMarqueePaused}
             onClick={() => setMarqueePaused((paused) => !paused)}
           >
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
