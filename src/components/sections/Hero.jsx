@@ -114,25 +114,16 @@ function Hero({ darkMode }) {
         <div className="tech-strip-header">
           <span>{t("hero.techLabel")}</span>
           <small className="tech-swipe-hint">{t("hero.techHint")}</small>
-          <button
-            type="button"
-            className="tech-motion-toggle"
-            aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            aria-controls="technology-marquee"
-            onClick={() => setMarqueePaused((paused) => !paused)}
-          >
-            {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
-          </button>
         </div>
-        <div
-          id="technology-marquee"
-          className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
-          tabIndex={0}
-          role="region"
-          aria-label={t("hero.techLabel")}
-        >
-          <div className="tech-track">
+        <div className="tech-strip-row">
+          <div
+            id="technology-marquee"
+            className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
+            tabIndex={0}
+            role="region"
+            aria-label={t("hero.techLabel")}
+          >
+            <div className="tech-track">
             {TECH_STACK.map(({ id, label, icon: Icon }) => (
               <div className="tech-chip" key={id}>
                 <Icon aria-hidden="true" />
@@ -145,7 +136,19 @@ function Hero({ darkMode }) {
                 <small>{label}</small>
               </div>
             ))}
+            </div>
           </div>
+          <button
+            type="button"
+            className="tech-motion-toggle"
+            aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
+            title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
+            aria-controls="technology-marquee"
+            aria-pressed={isMarqueePaused}
+            onClick={() => setMarqueePaused((paused) => !paused)}
+          >
+            {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
+          </button>
         </div>
       </div>
     </section>
