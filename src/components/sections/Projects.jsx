@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub, FaRegPlayCircle } from "react-icons/fa";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
 
@@ -104,12 +104,13 @@ function Projects() {
                 )}
                 {project.demo && (
                   <a
+                    className="project-demo-link"
                     href={project.demo}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${t("projects.demo")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                   >
-                    <FaExternalLinkAlt aria-hidden="true" /> {t("projects.demo")}
+                    <FaRegPlayCircle aria-hidden="true" /> {t("projects.demo")}
                   </a>
                 )}
               </div>
