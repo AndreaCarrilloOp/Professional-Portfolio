@@ -687,8 +687,42 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def assert_availability_readable(self, page, language: str, curved_expected: bool) -> None:
+        status = page.locator(".hero-availability")
+        active = status.locator(".stable-text-variant:not([aria-hidden])")
+        curved = status.locator(".availability-text")
+        expected = "Disponible para oportunidades" if language == "es" else "Available for opportunities"
+        self.assertEqual(active.text_content(), expected)
+        self.assertEqual(curved.get_attribute("aria-hidden"), "true")
+        self.assertEqual(curved.locator("textPath").text_content(), expected)
+        self.assertEqual(curved.is_visible(), curved_expected)
+        self.assertEqual(status.evaluate("el => getComputedStyle(el).fontWeight"), "600")
+        self.assertEqual(status.evaluate("el => getComputedStyle(el).fontSize"), page.locator("html").evaluate("el => getComputedStyle(el).fontSize"))
+        self.assertEqual(status.evaluate("el => getComputedStyle(el, '::before').content"), "none")
+        self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
+        visible = curved.locator("text") if curved_expected else active
+        box = visible.bounding_box()
+        visual = page.locator(".hero-visual").bounding_box()
+        band = page.locator(".tech-strip").bounding_box()
+        self.assertIsNotNone(box)
+        self.assertGreater(box["width"], 0)
+        self.assertGreater(box["height"], 0)
+        self.assertGreaterEqual(box["x"], visual["x"] - 2)
+        self.assertLessEqual(box["x"] + box["width"], visual["x"] + visual["width"] + 2)
+        self.assertLessEqual(box["y"] + box["height"], band["y"] + 1)
+        if curved_expected:
+            self.assertEqual(curved.get_attribute("viewBox"), "0 0 360 44")
+            self.assertEqual(curved.locator("textPath").get_attribute("startOffset"), "3%")
+            self.assertTrue(curved.evaluate("el => el.querySelector('text').getComputedTextLength() <= el.querySelector('path').getTotalLength() * 0.97"))
+            self.assertEqual(curved.evaluate("el => getComputedStyle(el).strokeWidth"), "3px")
+            self.assertTrue(curved.evaluate("el => getComputedStyle(el).paintOrder.startsWith('stroke')"))
+        else:
+            self.assertEqual(status.locator(".availability-readable").evaluate("el => getComputedStyle(el).position"), "static")
+            self.assertTrue(active.evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
+            self.assertGreaterEqual(box["y"], page.locator(".portrait-card").bounding_box()["y"] + page.locator(".portrait-card").bounding_box()["height"] - 1)
+
     def test_availability_orbit_stays_readable_and_inside_portrait(self) -> None:
-        for width in (320, 390, 768, 1366, 1920):
+        for width in (320, 390, 640, 768, 1366, 1920):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
@@ -701,56 +735,57 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 page.locator(".language-button").click()
                             page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
                             page.evaluate("document.fonts.ready")
+                            self.assert_availability_readable(page, language, width >= 1200)
                             status = page.locator(".hero-availability")
+                            self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundColor"), "rgba(0, 0, 0, 0)")
                             rear = page.locator(".availability-orbit-back")
                             front = page.locator(".availability-orbit-front")
                             self.assertEqual(rear.get_attribute("aria-hidden"), "true")
                             self.assertEqual(front.get_attribute("aria-hidden"), "true")
                             self.assertEqual(front.locator(".availability-indicator").count(), 1)
-                            self.assertEqual(page.locator(".availability-badge").count(), 0)
                             for key in ("x", "y", "width", "height"):
                                 self.assertAlmostEqual(rear.bounding_box()[key], front.bounding_box()[key], delta=1)
                             self.assertEqual(rear.evaluate("el => getComputedStyle(el).zIndex"), "1")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).zIndex"), "3")
-                            active = status.locator(".stable-text-variant:not([aria-hidden])")
-                            expected = "Disponible para oportunidades" if language == "es" else "Available for opportunities"
-                            self.assertEqual(active.text_content(), expected)
-                            curved = status.locator(".availability-text")
-                            self.assertEqual(curved.get_attribute("aria-hidden"), "true")
-                            self.assertTrue(curved.is_visible())
-                            self.assertEqual(curved.locator("textPath").text_content(), expected)
-                            self.assertEqual(curved.get_attribute("viewBox"), "0 0 248 40")
-                            self.assertEqual(curved.locator("path").get_attribute("d"), "M6 22 Q96 40 236 12")
-                            self.assertEqual(curved.locator("textPath").get_attribute("startOffset"), "8%")
-                            self.assertEqual(curved.locator("text").get_attribute("text-anchor"), "start")
-                            self.assertTrue(curved.evaluate("el => el.querySelector('text').getComputedTextLength() <= el.querySelector('path').getTotalLength() * 0.92"))
-                            self.assertEqual(status.evaluate("el => getComputedStyle(el, '::before').content"), "none")
-                            self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
-                            self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundColor"), "rgba(0, 0, 0, 0)")
-                            box = status.bounding_box()
-                            portrait = page.locator(".portrait-card").bounding_box()
-                            band = page.locator(".tech-strip").bounding_box()
-                            self.assertGreaterEqual(box["x"], portrait["x"] - 1)
-                            self.assertLessEqual(box["x"] - portrait["x"], 8)
-                            self.assertLessEqual(box["x"] + box["width"], portrait["x"] + portrait["width"] + 1)
-                            self.assertLessEqual(box["y"] + box["height"], band["y"] + 1)
-                            orbit = front.bounding_box()
-                            self.assertGreaterEqual(orbit["x"], portrait["x"] - 1)
-                            self.assertLessEqual(orbit["x"] + orbit["width"], portrait["x"] + portrait["width"] + 1)
-                            # The SVG viewBox contains empty space above the curved glyphs.
-                            # Measure the visible glyphs rather than requiring its empty box to clear the orbit.
-                            glyphs = curved.locator("text").bounding_box()
-                            self.assertGreaterEqual(glyphs["y"], orbit["y"] + orbit["height"] - 12)
-                            self.assertGreaterEqual(orbit["width"], portrait["width"] * 0.6)
-                            self.assertLessEqual(orbit["width"] * 0.62, portrait["width"] * 0.5 + 1)
-                            self.assertIn("62%", front.evaluate("el => getComputedStyle(el).maskImage"))
-                            marker = front.locator(".availability-indicator").bounding_box()
-                            marker_gap = glyphs["y"] - (marker["y"] + marker["height"] / 2)
-                            self.assertGreaterEqual(marker_gap, -6)
-                            self.assertLessEqual(marker_gap, 30)
-                            self.assertLessEqual(glyphs["y"] + glyphs["height"], band["y"] + 1)
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).strokeWidth"), "1.2px")
-                            self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none' && getComputedStyle(node, '::before').animationName === 'none')"))
+                            self.assertIn("62%", front.evaluate("el => getComputedStyle(el).maskImage"))
+                            self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none')"))
+                finally:
+                    page.close()
+
+    def test_availability_text_resize_spacing_and_forced_colors(self) -> None:
+        # 640px and 320px approximate a 1280px viewport at 200% and 400% zoom.
+        # Root font enlargement separately checks text-only resizing.
+        for width, root_size, forced, spacing, curved_expected in (
+            (1366, "100%", "none", True, True),
+            (640, "100%", "none", True, False),
+            (320, "100%", "none", True, False),
+            (1366, "200%", "none", True, False),
+            (320, "200%", "none", True, False),
+            (1366, "100%", "active", True, False),
+        ):
+            with self.subTest(width=width, root_size=root_size, forced=forced):
+                page = self.page_for(width)
+                try:
+                    page.emulate_media(forced_colors=forced)
+                    page.add_style_tag(content="html { font-size: " + root_size + " !important; }")
+                    if spacing:
+                        page.add_style_tag(content="""
+                            .hero-availability, .hero-availability * {
+                                line-height: 1.5 !important;
+                                letter-spacing: 0.12em !important;
+                                word-spacing: 0.16em !important;
+                            }
+                            .hero-availability { margin-block-end: 2em !important; }
+                        """)
+                    for language in ("es", "en"):
+                        if not page.locator("html").get_attribute("lang").startswith(language):
+                            page.locator(".language-button").click()
+                        page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
+                        page.evaluate("document.fonts.ready")
+                        self.assert_availability_readable(page, language, curved_expected)
+                        if forced == "active":
+                            self.assertNotEqual(page.locator(".hero-availability").evaluate("el => getComputedStyle(el).backgroundColor"), "rgba(0, 0, 0, 0)")
                 finally:
                     page.close()
 

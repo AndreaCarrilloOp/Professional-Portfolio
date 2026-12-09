@@ -51,6 +51,7 @@
 .hero-visual {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
   display: grid;
   place-items: end center;
   width: min(100%, 540px);
@@ -629,24 +630,29 @@
   stroke-width: 2.5;
 }
 
-/* The shallow curve is visual only; the same status remains available as text.
-   A thin local glyph outline preserves separation from the portrait. */
-.portrait-card .hero-availability {
-  position: absolute;
-  inset-inline-start: 2px;
-  inset-block-end: 6px;
+/* Use real, wrapping text by default. Only overlay the decorative curve
+   when the portrait has room for its full rem-scaled width. */
+.hero-visual .hero-availability {
+  position: relative;
+  justify-self: start;
   z-index: 4;
-  width: 15.75rem;
-  max-width: calc(100% - 12px);
+  width: 100%;
+  min-inline-size: 0;
   margin: 0;
+  padding: 0.25rem 2px 0.5rem;
   color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 400;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.availability-readable {
+  display: block;
 }
 
 .availability-text {
-  display: block;
+  display: none;
   inline-size: 100%;
   block-size: auto;
   overflow: visible;
@@ -659,16 +665,38 @@
   pointer-events: none;
 }
 
+@media (min-width: 75em) and (forced-colors: none) {
+  @container (min-width: 23rem) {
+    .hero-visual .hero-availability {
+      position: absolute;
+      inset-inline-start: 2px;
+      inset-block-end: 6px;
+      width: 22.5rem;
+      padding: 0;
+    }
+
+    .availability-readable {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .availability-text {
+      display: block;
+      /* The viewBox scales with rem; keep glyphs at 16 user units. */
+      font-size: 16px;
+    }
+  }
+}
+
 @media (max-width: 480px) {
   .availability-orbit {
     inline-size: 80%;
     inset-block-end: 36px;
-  }
-
-  .portrait-card .hero-availability {
-    inset-inline-start: 2px;
-    width: 14.25rem;
-    max-width: calc(100% - 10px);
   }
 }
 
@@ -683,23 +711,9 @@
     stroke: Canvas;
   }
 
-  .portrait-card .hero-availability {
+  .hero-visual .hero-availability {
     color: CanvasText;
     background: Canvas;
-  }
-
-  .availability-text {
-    display: none;
-  }
-
-  .hero-availability .availability-readable {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
   }
 }
 

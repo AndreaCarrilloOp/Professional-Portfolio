@@ -148,20 +148,20 @@ function Hero({ darkMode }) {
               <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
               <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
             </svg>
-            <p className="hero-availability">
-              <span className="availability-readable sr-only">
-                <StableText translationKey="hero.status" />
-              </span>
-              <svg className="availability-text" viewBox="0 0 248 40" aria-hidden="true" focusable="false">
-                <defs>
-                  <path id="availability-text-curve" d="M6 22 Q96 40 236 12" />
-                </defs>
-                <text textAnchor="start">
-                  <textPath href="#availability-text-curve" startOffset="8%">{t("hero.status")}</textPath>
-                </text>
-              </svg>
-            </p>
           </div>
+          <p className="hero-availability">
+            <span className="availability-readable">
+              <StableText translationKey="hero.status" />
+            </span>
+            <svg className="availability-text" viewBox="0 0 360 44" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="availability-text-curve" d="M6 24 Q145 45 350 14" />
+              </defs>
+              <text textAnchor="start">
+                <textPath href="#availability-text-curve" startOffset="3%">{t("hero.status")}</textPath>
+              </text>
+            </svg>
+          </p>
         </div>
       </div>
 
