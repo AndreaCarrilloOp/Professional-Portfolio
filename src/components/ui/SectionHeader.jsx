@@ -1,13 +1,10 @@
 import StableText from "./StableText";
 
-function SectionHeader({ eyebrowKey, titleKey, descriptionKey, align = "left", headingId, headingAs: Heading = "h2" }) {
-  const alignmentClass =
-    align === "left" ? "section-header-left" : "section-header-center";
-
+function SectionHeader({ eyebrowKey, titleKey, descriptionKey, headingId }) {
   return (
-    <div className={`section-header ${alignmentClass}`}>
+    <div className="section-header section-header-left">
       <span className="eyebrow"><StableText translationKey={eyebrowKey} /></span>
-      <Heading id={headingId} className="section-title"><StableText translationKey={titleKey} /></Heading>
+      <h2 id={headingId} className="section-title"><StableText translationKey={titleKey} /></h2>
       {descriptionKey && (
         <p className="section-description"><StableText translationKey={descriptionKey} /></p>
       )}

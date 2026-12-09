@@ -11,7 +11,6 @@ function About() {
             headingId="about-heading"
             eyebrowKey="about.eyebrow"
             titleKey="about.title"
-            align="left"
           />
           <div className="about-body">
             <p className="about-intro"><StableText translationKey="about.intro" /></p>

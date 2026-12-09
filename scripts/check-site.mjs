@@ -461,8 +461,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
-  assert.match(header, /headingAs: Heading = "h2"/);
-  assert.match(header, /<Heading id=\{headingId\}/);
+  assert.match(header, /<h2 id=\{headingId\}/);
+  assert.doesNotMatch(header, /headingAs|section-header-center/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*start;[^}]*gap:\s*var\(--section-gap\) clamp\(24px, 4vw, 64px\);/);

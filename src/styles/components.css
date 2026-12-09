@@ -1,4 +1,3 @@
-.status-pill,
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -9,13 +8,6 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: 0.76rem;
-}
-.status-pill {
-  margin-bottom: 24px;
-}
-.status-pill svg {
-  color: var(--primary);
-  filter: drop-shadow(0 0 9px var(--primary));
 }
 .hero-title,
 .section-title {
@@ -305,10 +297,6 @@
   align-items: flex-start;
   text-align: left;
 }
-.section-header-center {
-  align-items: center;
-  text-align: center;
-}
 .section-title {
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4rem);
@@ -322,14 +310,6 @@
 }
 .section-header-left .section-description {
   margin-left: 0;
-}
-.content-grid {
-  display: grid;
-  gap: clamp(28px, 3.2vw, 48px);
-  align-items: center;
-}
-.two-columns {
-  grid-template-columns: 0.95fr 1.05fr;
 }
 .card {
   border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line));

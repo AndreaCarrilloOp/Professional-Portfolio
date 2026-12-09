@@ -151,7 +151,7 @@ main:focus-visible {
   .bento-button {
     display: inline-flex;
   }
-  .two-columns, .featured-project{
+  .featured-project {
     grid-template-columns: 1fr;
   }
 
@@ -324,13 +324,6 @@ main:focus-visible {
 }
 .featured-project .project-content p {
   font-size: clamp(1rem, 1.25vw, 1.08rem);
-}
-
-.status-pill {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
 }
 
 .nav-container {
@@ -715,11 +708,6 @@ main:focus-visible {
   filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent-cyan) 24%, transparent));
 }
 
-.status-pill svg {
-  color: var(--accent-teal);
-  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent-teal) 42%, transparent));
-}
-
 .hero-description strong,
 .section-description strong {
   color: var(--secondary);
@@ -904,18 +892,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     var(--satin-black-gradient);
 }
 
-.section-header-center .section-description {
-  max-width: min(100%, 75ch);
-}
-
-.content-grid > *,
 .skills-grid > *,
 .projects-grid > * {
   min-width: 0;
-}
-
-@media (min-width: 721px) and (max-width: 1100px) {
-
 }
 
 /* Do not rely on hover effects for touch interfaces. */
@@ -1174,6 +1153,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 .section-header .section-title {
   font-size: clamp(1.85rem, 3.2vw, 3.15rem);
   line-height: 1.12;
+  max-width: 28ch;
+  text-wrap: balance;
 }
 
 .section-header .eyebrow {
@@ -1191,11 +1172,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   margin-inline: 0;
   max-width: 60ch;
   text-align: left;
-}
-
-.section-header .section-title {
-  max-width: 28ch;
-  text-wrap: balance;
 }
 
 .skills-grid .skill-card {
@@ -1220,12 +1196,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 @media (max-width: 720px) {
-  .section-header-left,
-  .section-header-center {
-    align-items: flex-start;
-    text-align: left;
-  }
-
   .section-header .section-title {
     max-width: 100%;
   }
