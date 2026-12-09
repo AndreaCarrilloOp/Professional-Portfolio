@@ -248,7 +248,7 @@ test("primary sections frame desktop anchors and retain natural content growth",
   assert.doesNotMatch(css, /\.section-pad\b/);
   assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
   assert.match(components, /\.section-header\s*\{[^}]*gap:\s*var\(--section-header-gap\);[^}]*margin-block-end:\s*var\(--section-gap\)/);
-  assert.match(components, /\.contact-inner\s*\{[^}]*display:\s*grid;/);
+  assert.match(css, /\.contact-inner,\s*\.about-layout\s*\{[^}]*display:\s*grid;/);
 });
 
 test("native image loading preserves priorities and credential fallbacks", () => {
@@ -452,7 +452,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
-  assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout,\s*\.contact-inner\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(7\.5rem, 0\.75fr\) minmax\(0, 1\.65fr\)/);
   assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
@@ -626,4 +626,15 @@ test("projects link to technical documentation without duplicate disclosures", (
       assert.ok(!["problem", "contribution", "outcome"].some(key => key in copy[id]));
     }
   }
+});
+
+test("contact shares the profile grid and keeps all channels in accessible rows", () => {
+  const contact = load("src/components/sections/Contact.jsx");
+  const css = load("src/styles/enhancements.css");
+  const components = load("src/styles/components.css");
+  assert.match(contact, /<section className="contact-actions" aria-labelledby="contact-channels-heading">/);
+  assert.match(contact, /<h3 id="contact-channels-heading" className="section-title">/);
+  assert.match(contact, /className="contact-links"/);
+  assert.match(css, /#contact \.contact-actions,\s*#about \.certifications-section\s*\{[^}]*grid-column: 2;[^}]*grid-row: 2 \/ span 2;/);
+  assert.match(components, /\.contact-email,\s*\.contact-socials a\s*\{[^}]*min-height: 64px;/);
 });

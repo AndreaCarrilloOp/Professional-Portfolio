@@ -552,6 +552,49 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_contact_matches_profile_layout_and_keeps_footer_separate(self) -> None:
+        for width, height in ((390, 844), (900, 800), (1366, 900), (1920, 1080)):
+            with self.subTest(width=width):
+                page = self.page_for(width, height)
+                try:
+                    if width >= 1025:
+                        page.locator('.nav-contact-cta[href="#contact"]').click()
+                    else:
+                        page.locator(".bento-button").click()
+                        page.locator('.bento-contact-cta[href="#contact"]').click()
+                    self.assert_heading_in_view(page, "#contact-heading")
+                    page.evaluate("document.fonts.ready")
+                    for language in ("es", "en"):
+                        if not page.locator("html").get_attribute("lang").startswith(language):
+                            page.locator(".language-button").click()
+                        layout = page.evaluate("""() => {
+                            const box = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+                            return {
+                                eyebrow: box('#contact .eyebrow'),
+                                title: box('#contact-heading'),
+                                channels: box('#contact-channels-heading'),
+                                description: box('.contact-intro p'),
+                                links: box('.contact-links'),
+                                contact: box('#contact'),
+                                about: box('#about'),
+                                footer: box('footer.footer'),
+                            };
+                        }""")
+                        self.assertAlmostEqual(layout["contact"]["left"], layout["about"]["left"], delta=1)
+                        self.assertGreaterEqual(layout["title"]["top"], layout["eyebrow"]["bottom"] - 1)
+                        if width >= 900:
+                            self.assertAlmostEqual(layout["title"]["bottom"], layout["channels"]["bottom"], delta=2)
+                            self.assertAlmostEqual(layout["description"]["top"], layout["links"]["top"], delta=2)
+                        else:
+                            self.assertGreaterEqual(layout["channels"]["top"], layout["description"]["bottom"] - 1)
+                        if width >= 1025:
+                            self.assertGreaterEqual(layout["footer"]["top"], height - 1)
+                    self.assertEqual(page.locator(".contact-links a").count(), 3)
+                    self.assertEqual(page.locator("footer #contact").count(), 0)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                finally:
+                    page.close()
+
     def test_sections_use_content_led_heights(self) -> None:
         """Desktop sections frame anchor destinations, with natural overflow."""
         page = self.page_for(1366, height=900)
