@@ -28,16 +28,20 @@
     "resume": "Reanudar"
   },
   "about": {
+    "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
-    "educationLabel": "Formación",
-    "education": "Bachillerato en Ingeniería en Sistemas.",
-    "focusLabel": "Especialización",
+    "intro": "Mi formación en Ingeniería en Sistemas y mi interés por resolver problemas mediante la tecnología orientan mi trabajo hacia soluciones funcionales, eficientes y mantenibles.",
+    "focusLabel": "Enfoque",
     "focus": "Backend, datos y automatización.",
-    "philosophyLabel": "Filosofía de ingeniería",
-    "philosophy": "Software simple, confiable y mantenible."
+    "engineeringLabel": "Ingeniería",
+    "engineering": "Simplicidad, calidad del código y pruebas.",
+    "growthLabel": "Evolución",
+    "growth": "Aprendizaje continuo y mejora técnica."
   },
   "skills": {
+    "eyebrow": "Especialidades",
     "title": "Habilidades técnicas",
+    "description": "Cuatro áreas de trabajo: frontend, backend, datos y entrega de software.",
     "frontend": {
       "title": "Frontend",
       "description": "Interfaces adaptables y accesibles."
@@ -59,7 +63,9 @@
     }
   },
   "projects": {
+    "eyebrow": "Portafolio",
     "title": "Proyectos",
+    "description": "Cuatro proyectos Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
     "roles": {

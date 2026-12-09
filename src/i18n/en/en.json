@@ -28,16 +28,20 @@
     "resume": "Resume"
   },
   "about": {
+    "eyebrow": "Professional profile",
     "title": "About Me",
-    "educationLabel": "Education",
-    "education": "Bachelor’s degree in Systems Engineering.",
-    "focusLabel": "Specialization",
+    "intro": "My background in Systems Engineering and interest in solving problems through technology guide my work toward functional, efficient and maintainable solutions.",
+    "focusLabel": "Focus",
     "focus": "Backend, data and automation.",
-    "philosophyLabel": "Engineering philosophy",
-    "philosophy": "Simple, reliable and maintainable software."
+    "engineeringLabel": "Engineering",
+    "engineering": "Simplicity, code quality and testing.",
+    "growthLabel": "Growth",
+    "growth": "Continuous learning and technical growth."
   },
   "skills": {
+    "eyebrow": "Expertise",
     "title": "Technical skills",
+    "description": "Four areas of focus: frontend, backend, data, and software delivery.",
     "frontend": {
       "title": "Frontend",
       "description": "Responsive and accessible interfaces."
@@ -59,7 +63,9 @@
     }
   },
   "projects": {
+    "eyebrow": "Portfolio",
     "title": "Projects",
+    "description": "Four Full Stack projects: distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
     "repo": "GitHub",
     "demo": "View demo",
     "roles": {

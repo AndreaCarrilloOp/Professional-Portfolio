@@ -294,12 +294,34 @@
 }
 
 .section-header {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  gap: var(--section-header-gap);
   margin-block-end: var(--section-gap);
 }
 
+.section-header-left {
+  align-items: flex-start;
+  text-align: left;
+}
+.section-header-center {
+  align-items: center;
+  text-align: center;
+}
 .section-title {
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4rem);
+}
+.section-description {
+  max-width: var(--content-readable-wide);
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 1.06rem;
+}
+.section-header-left .section-description {
+  margin-left: 0;
 }
 .content-grid {
   display: grid;

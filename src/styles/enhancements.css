@@ -720,7 +720,8 @@ main:focus-visible {
   filter: drop-shadow(0 0 9px color-mix(in srgb, var(--accent-teal) 42%, transparent));
 }
 
-.hero-description strong {
+.hero-description strong,
+.section-description strong {
   color: var(--secondary);
 }
 
@@ -903,6 +904,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     var(--satin-black-gradient);
 }
 
+.section-header-center .section-description {
+  max-width: min(100%, 75ch);
+}
+
 .content-grid > *,
 .skills-grid > *,
 .projects-grid > * {
@@ -1040,6 +1045,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   text-wrap: balance;
 }
 
+.section-description,
 .project-content > p {
   max-width: 68ch;
   line-height: 1.65;
@@ -1170,6 +1176,23 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   line-height: 1.12;
 }
 
+.section-header .eyebrow {
+  color: var(--accent-champagne);
+  font-size: 0.73rem;
+  letter-spacing: 0.065em;
+}
+
+.section-header .section-description {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.section-header-left .section-description {
+  margin-inline: 0;
+  max-width: 60ch;
+  text-align: left;
+}
+
 .section-header .section-title {
   max-width: 28ch;
   text-wrap: balance;
@@ -1197,6 +1220,12 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 @media (max-width: 720px) {
+  .section-header-left,
+  .section-header-center {
+    align-items: flex-start;
+    text-align: left;
+  }
+
   .section-header .section-title {
     max-width: 100%;
   }
@@ -1256,7 +1285,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Compact professional profile and credentials share heading and content rows. */
+/* Editorial profile and credentials: aligned headings and readable rows. */
 .about-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1264,22 +1293,23 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   gap: var(--section-gap) clamp(24px, 4vw, 64px);
 }
 
-.about-profile,
-#about .certifications-section {
+.about-profile {
   display: grid;
   gap: var(--section-gap);
   min-inline-size: 0;
 }
 
-#about .about-profile > .section-header,
-#about .certifications-section .section-title {
+#about .about-profile > .section-header {
   margin: 0;
 }
 
 .about-body {
   display: grid;
-  gap: var(--section-gap);
+  gap: var(--section-header-gap);
   min-inline-size: 0;
+}
+
+.about-intro {
   max-inline-size: 65ch;
   margin: 0;
   color: var(--text);
@@ -1288,50 +1318,101 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   overflow-wrap: anywhere;
 }
 
-.about-body > div {
+.about-copy {
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--text);
+}
+
+.about-copy > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 9rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--section-header-gap) var(--section-gap);
+  min-inline-size: 0;
+  padding-block: 0.75rem;
+}
+
+.about-copy > div + div {
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+.about-copy > div:last-child {
+  padding-block-end: 0;
+}
+
+.about-copy dt {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.about-copy dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#about .certifications-section {
   min-inline-size: 0;
 }
 
-.about-body dt {
-  font-weight: 600;
-}
-
-.about-body dd {
-  margin: 0;
-  color: var(--muted);
-}
-
 #about .certifications-section .section-title {
+  margin: 0 0 var(--section-gap);
   font-size: clamp(1.35rem, 2.1vw, 1.9rem);
 }
 
+/* Share the eyebrow, heading and content rows on wide screens.
+   Only the profile occupies the first row; both headings end on the second. */
 @media (min-width: 900px) {
   @supports (grid-template-rows: subgrid) {
     .about-layout {
-      grid-template-rows: auto auto;
+      grid-template-rows: auto auto auto;
+      row-gap: var(--section-header-gap);
     }
 
-    .about-profile,
-    #about .certifications-section {
-      grid-row: 1 / span 2;
+    .about-profile {
+      grid-row: 1 / span 3;
+      grid-template-rows: subgrid;
+      row-gap: normal;
+    }
+
+    #about .about-profile > .section-header {
+      display: grid;
+      grid-row: span 2;
       grid-template-rows: subgrid;
       row-gap: normal;
     }
 
     #about .certifications-section {
+      display: grid;
       grid-column: 2;
+      grid-row: 2 / span 2;
+      grid-template-rows: subgrid;
     }
 
-    #about .about-profile > .section-header,
+    #about .about-profile .section-title,
     #about .certifications-section .section-title {
       align-self: end;
+      margin-block-end: 0;
     }
 
     .about-body,
     #about .credential-badges {
+      padding-block-start: calc(var(--section-gap) - var(--section-header-gap));
       align-self: start;
+    }
+  }
+
+  @supports not (grid-template-rows: subgrid) {
+    #about .certifications-section {
+      padding-block-start: calc(1.2375rem + var(--section-header-gap));
     }
   }
 }
@@ -1339,6 +1420,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 @media (max-width: 899.98px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .about-copy > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-header-gap);
   }
 }
 
@@ -1858,6 +1946,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   line-height: 1.5;
 }
 
+.section-header .eyebrow,
 .skill-group-label {
   font-size: 0.825rem;
   line-height: 1.5;
@@ -1922,6 +2011,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .hero-kicker,
+.section-header .eyebrow,
 .skill-group-label,
 .project-meta span,
 .dark .project-meta span,

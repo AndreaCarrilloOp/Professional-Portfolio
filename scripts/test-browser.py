@@ -518,7 +518,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             arg=selector,
         )
 
-    def test_compact_about_and_section_headings(self) -> None:
+    def test_about_headings_share_a_row_without_content_beside_eyebrow(self) -> None:
         for width in (320, 390, 768, 900, 1100, 1366, 1920):
             with self.subTest(width=width):
                 page = self.page_for(width)
@@ -527,63 +527,59 @@ class PortfolioSmokeTests(unittest.TestCase):
                     for language in ("es", "en"):
                         if not page.locator("html").get_attribute("lang").startswith(language):
                             page.locator(".language-button").click()
-                        page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
-                        self.assertEqual(page.locator("#about dl.about-body").count(), 1)
-                        self.assertEqual(page.locator("#about .about-body > div").count(), 3)
-                        self.assertEqual(page.locator("#about .about-body dt").count(), 3)
-                        self.assertEqual(page.locator("#about .about-body dd").count(), 3)
-                        self.assertEqual(page.locator("#about .about-body p, #about .about-body hr").count(), 0)
-                        self.assertEqual(page.locator("#about .about-body .stable-text-variant:not([aria-hidden])").count(), 6)
-                        labels = page.locator("#about .about-body dt .stable-text-variant:not([aria-hidden])").all_text_contents()
-                        self.assertEqual(labels, ["Formación", "Especialización", "Filosofía de ingeniería"] if language == "es" else ["Education", "Specialization", "Engineering philosophy"])
-                        self.assertEqual(page.locator("main .section-header .eyebrow, main .section-header .section-description").count(), 0)
-                        for heading in ("about", "projects", "skills"):
-                            self.assertEqual(page.locator(f"#{heading}-heading").evaluate("el => el.tagName"), "H2")
+                        page.wait_for_function(
+                            "lang => document.documentElement.lang.startsWith(lang)",
+                            arg=language,
+                        )
                         layout = page.evaluate("""() => {
                           const box = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
                           return {
+                            eyebrow: box('#about .eyebrow'),
                             profile: box('#about-heading'),
                             credentials: box('#certifications-heading'),
-                            body: box('.about-body'),
-                            bodyFits: document.querySelector('.about-body').scrollWidth <= document.querySelector('.about-body').clientWidth + 1,
-                            blocks: [...document.querySelectorAll('.about-body > div')].map(el => {
-                              const label = el.querySelector('dt');
-                              const description = el.querySelector('dd');
-                              return {label: label.getBoundingClientRect().toJSON(),
-                                description: description.getBoundingClientRect().toJSON(),
-                                weight: getComputedStyle(label).fontWeight,
-                                border: getComputedStyle(el).borderBlockStartWidth,
-                                fits: el.scrollWidth <= el.clientWidth + 1};
-                            }),
+                            intro: box('.about-intro'),
+                            profileContent: box('.about-copy'),
+                            introWidth: document.querySelector('.about-intro').clientWidth,
+                            introScroll: document.querySelector('.about-intro').scrollWidth,
                             badges: box('.credential-badges'),
+                            linksTop: box('.credential-badge').top,
                             columns: getComputedStyle(document.querySelector('.about-layout')).gridTemplateColumns.split(' ').map(parseFloat),
+                            rows: [...document.querySelectorAll('.about-copy > div')].map(el => ({
+                              width: el.clientWidth, scroll: el.scrollWidth,
+                              columns: getComputedStyle(el).gridTemplateColumns.split(' ').map(parseFloat)
+                            })),
                             links: [...document.querySelectorAll('.credential-badge')].map(el => ({
                               width: el.clientWidth, scroll: el.scrollWidth, height: el.getBoundingClientRect().height
                             })),
                           };
                         }""")
-                        self.assertTrue(layout["bodyFits"])
-                        self.assertGreaterEqual(layout["body"]["top"], layout["profile"]["bottom"] - 1)
-                        self.assertEqual(len(layout["blocks"]), 3)
-                        for block in layout["blocks"]:
-                            self.assertTrue(block["fits"])
-                            self.assertEqual(block["weight"], "600")
-                            self.assertEqual(block["border"], "0px")
-                            self.assertAlmostEqual(block["label"]["left"], block["description"]["left"], delta=1)
-                            self.assertGreaterEqual(block["description"]["top"], block["label"]["bottom"] - 1)
-                        for previous, current in zip(layout["blocks"], layout["blocks"][1:]):
-                            self.assertGreater(current["label"]["top"], previous["description"]["bottom"])
+                        self.assertGreaterEqual(layout["profile"]["top"], layout["eyebrow"]["bottom"] - 1)
+                        self.assertEqual(len(layout["rows"]), 3)
+                        self.assertEqual(page.locator("#about .about-copy dt").count(), 3)
+                        self.assertEqual(page.locator("#about .about-copy dd").count(), 3)
+                        intro = page.locator(".about-intro .stable-text-variant:not([aria-hidden])")
+                        self.assertEqual(intro.get_attribute("lang"), language)
+                        self.assertGreater(len(intro.text_content()), 100)
+                        self.assertLessEqual(layout["introScroll"], layout["introWidth"] + 1)
+                        self.assertGreaterEqual(layout["intro"]["top"], layout["profile"]["bottom"] - 1)
+                        self.assertGreaterEqual(layout["profileContent"]["top"], layout["intro"]["bottom"] - 1)
                         self.assertEqual(len(layout["links"]), 3)
+                        for row in layout["rows"]:
+                            self.assertLessEqual(row["scroll"], row["width"] + 1)
+                            self.assertEqual(len(row["columns"]), 1 if width < 600 else 2)
+                            if width >= 600:
+                                self.assertLessEqual(row["columns"][0], 144.5)
                         for link in layout["links"]:
                             self.assertGreaterEqual(link["height"], 64)
                             self.assertLessEqual(link["scroll"], link["width"] + 1)
                         if width >= 900:
                             self.assertAlmostEqual(layout["columns"][0], layout["columns"][1], delta=1)
+                            self.assertGreaterEqual(layout["credentials"]["top"], layout["eyebrow"]["bottom"] - 1)
                             self.assertAlmostEqual(layout["profile"]["bottom"], layout["credentials"]["bottom"], delta=2)
-                            self.assertAlmostEqual(layout["body"]["top"], layout["badges"]["top"], delta=2)
+                            self.assertAlmostEqual(layout["intro"]["top"], layout["linksTop"], delta=2)
                             self.assertGreater(layout["credentials"]["left"], layout["profile"]["left"])
                         else:
-                            self.assertGreaterEqual(layout["credentials"]["top"], layout["body"]["bottom"] - 1)
+                            self.assertGreaterEqual(layout["credentials"]["top"], layout["profileContent"]["bottom"] - 1)
                 finally:
                     page.close()
 
