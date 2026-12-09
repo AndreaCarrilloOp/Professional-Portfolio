@@ -59,10 +59,6 @@ function Hero({ darkMode }) {
         <div className="hero-copy reveal-up">
           <div className="hero-intro">
             <p className="hero-kicker"><StableText translationKey="hero.eyebrow" /></p>
-            <p className="status-pill hero-availability">
-              <span className="availability-indicator" aria-hidden="true" />
-              <StableText translationKey="hero.status" />
-            </p>
           </div>
           <h1 id="home-heading" className="hero-title">
             <span className="hero-name-first">Andrea</span>
@@ -133,6 +129,10 @@ function Hero({ darkMode }) {
                 />
               </picture>
             </div>
+            <p className="hero-availability">
+              <span className="availability-indicator" aria-hidden="true" />
+              <StableText translationKey="hero.status" />
+            </p>
           </div>
         </div>
       </div>

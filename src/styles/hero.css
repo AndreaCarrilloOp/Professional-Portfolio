@@ -514,13 +514,21 @@
   margin-top: 14px;
 }
 
-.hero-copy .hero-availability {
+.portrait-card .hero-availability {
+  position: absolute;
+  inset-inline-start: 8px;
+  inset-block-end: clamp(16px, 3vw, 32px);
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  padding-inline-start: 4px;
-  max-width: 100%;
+  padding: 9px 14px;
+  box-sizing: border-box;
+  max-width: calc(100% - 16px);
+  background: var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  box-shadow: var(--shadow-sm);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -564,6 +572,13 @@
 }
 
 @media (forced-colors: active) {
+  .portrait-card .hero-availability {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
   .availability-indicator {
     background: CanvasText;
     box-shadow: none;
