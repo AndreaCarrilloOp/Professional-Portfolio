@@ -68,25 +68,6 @@ function Projects() {
                 <span>{t(project.roleKey)} · {project.year}</span>
               </div>
               <p><StableText translationKey={project.descriptionKey} /></p>
-              <details className="project-evidence" name="project-evidence">
-                <summary>
-                  <span><StableText translationKey={"projects.evidenceCta"} /></span>
-                </summary>
-                <dl className="project-evidence-list">
-                  <div>
-                    <dt><StableText translationKey={"projects.labels.problem"} /></dt>
-                    <dd><StableText translationKey={project.problemKey} /></dd>
-                  </div>
-                  <div>
-                    <dt><StableText translationKey={"projects.labels.contribution"} /></dt>
-                    <dd><StableText translationKey={project.contributionKey} /></dd>
-                  </div>
-                  <div>
-                    <dt><StableText translationKey={"projects.labels.outcome"} /></dt>
-                    <dd><StableText translationKey={project.outcomeKey} /></dd>
-                  </div>
-                </dl>
-              </details>
               <ul className="tag-cloud" aria-label={t("projects.technologiesLabel")}>
                 {project.techs.map((tech) => (
                   <li className="tag" key={tech}>

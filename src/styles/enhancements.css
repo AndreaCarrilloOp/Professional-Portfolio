@@ -290,16 +290,6 @@ main:focus-visible {
   }
 }
 
-@media (max-width: 640px) {
-  .project-evidence-list {
-    gap: 10px;
-  }
-
-  .project-evidence-list div {
-    padding: 11px 12px;
-  }
-}
-
 .social-row {
   margin-top: 18px;
   gap: 12px;
@@ -320,9 +310,6 @@ main:focus-visible {
   justify-content: flex-start;
 }
 .compact-project .project-content p {
-  margin-bottom: 14px;
-}
-.compact-project .project-evidence {
   margin-bottom: 14px;
 }
 .compact-project .tag-cloud {
@@ -853,8 +840,7 @@ main:focus-visible {
 }
 
 .skill-card h3,
-.project-content h3,
-.project-evidence-list dt {
+.project-content h3 {
   color: var(--component-accent, var(--primary));
 }
 
@@ -1127,12 +1113,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   margin-bottom: 16px;
 }
 
-.project-evidence-list div,
-.dark .project-evidence-list div {
-  border-color: var(--line);
-  background: var(--surface-soft);
-}
-
 .project-links {
   margin-top: 18px;
 }
@@ -1237,10 +1217,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 .project-content > p {
   max-width: 58ch;
   line-height: 1.65;
-}
-
-.project-evidence summary {
-  font-weight: 700;
 }
 
 @media (max-width: 720px) {
@@ -1470,12 +1446,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .skill-icon svg {
   filter: none;
-}
-
-.project-evidence-list div,
-.dark .project-evidence-list div {
-  border-radius: 0;
-  box-shadow: none;
 }
 
 .projects-grid .project-card:hover .project-media img {
@@ -1946,12 +1916,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .project-meta span,
 .dark .project-meta span,
-.projects-grid .project-evidence-list dt,
 .skill-group-label {
   color: var(--accent-champagne);
 }
 
-.projects-grid .project-evidence summary::before,
 .projects-grid .project-links a svg,
 .credential-badges .credential-code {
   color: var(--accent-champagne);
@@ -2297,7 +2265,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     color: LinkText;
   }
 
-  :where(a, button, summary):focus-visible,
+  :where(a, button):focus-visible,
   .footer .footer-email:focus-visible,
   .footer .footer-socials a:focus-visible {
     outline: 3px solid Highlight;

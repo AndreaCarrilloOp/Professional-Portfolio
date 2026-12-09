@@ -69,7 +69,6 @@
     "description": "Cuatro proyectos Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
-    "evidenceCta": "Ver evidencia técnica",
     "roles": {
       "frontend": "Frontend / UI Developer",
       "wasm": "Desarrollo C++ / WebAssembly",
@@ -78,40 +77,23 @@
     "scrabble": {
       "title": "Scrabble · Web Edition",
       "description": "Juego de palabras con motor de reglas C++17 adaptado al navegador con WebAssembly. Tablero de 15 × 15, bonificaciones y partidas locales de 2 a 4 jugadores.",
-      "outcome": "Juego en GitHub Pages con motor compartido entre consola y navegador, y pruebas para ambas versiones.",
-      "problem": "Adaptar un juego académico en C++ al navegador sin duplicar su motor de reglas.",
-      "contribution": "Desarrollo del motor C++, integración con Emscripten y WebAssembly, e interfaz web adaptable.",
       "imageAlt": "Captura de Scrabble Web Edition: tablero de 15 × 15 casillas con bonificaciones y formulario de nueva partida para jugadores locales."
-    },
-    "labels": {
-      "problem": "Problema",
-      "contribution": "Aporte",
-      "outcome": "Resultado"
     },
     "viewFullImage": "Ampliar captura",
     "distributedLibrary": {
       "title": "Plataforma de Biblioteca Distribuida",
       "description": "Arquitectura distribuida con cuatro microfrontends, microservicios independientes y datos en PostgreSQL, Cloudflare D1 y Turso.",
-      "problem": "Integrar módulos de libros, autores, editoriales y reseñas como servicios independientes.",
-      "contribution": "Implementación e integración de interfaces web, endpoints serverless, bases de datos independientes y navegación entre entidades.",
-      "outcome": "Plataforma académica desplegada con un shell de integración y servicios publicados por separado.",
       "imageAlt": "Vista previa de la plataforma de biblioteca distribuida y su interfaz integrada mediante un shell web."
     },
     "technologiesLabel": "Tecnologías utilizadas",
     "architectureLabel": "Flujo de escritura asíncrona",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Catálogo distribuido con lecturas en MongoDB y escrituras asíncronas por colas RabbitMQ, creado con Vue 3 y funciones serverless.",
-      "problem": "Gestionar libros, autores y editoriales sin acoplar las escrituras a la persistencia directa.",
-      "contribution": "Integración de interfaces Vue, endpoints Netlify Functions, tres colas de entidades y procesadores de tareas.",
-      "outcome": "Aplicación publicada con API independiente, mensajería asíncrona y persistencia en MongoDB Atlas."
+      "description": "Catálogo distribuido con lecturas en MongoDB y escrituras asíncronas por colas RabbitMQ, creado con Vue 3 y funciones serverless."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas.",
-      "outcome": "Sitio publicado con estructura clara, navegación sencilla y experiencia consistente en móvil y escritorio.",
-      "problem": "Mejorar la jerarquía visual, el orden de productos y la navegación de un catálogo estático.",
-      "contribution": "Diseño adaptable, estructura de secciones, componentes reutilizables y publicación en GitHub Pages."
+      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas."
     },
     "moreOnGithub": "Ver más proyectos en GitHub"
   },

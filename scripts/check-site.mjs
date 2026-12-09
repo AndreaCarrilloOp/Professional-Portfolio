@@ -609,3 +609,24 @@ test("project grids retain responsive columns and compact media", () => {
   assert.match(projects, /<div className="project-content">\s*<h3>/);
   assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*transition:\s*none;/);
 });
+
+test("projects link to technical documentation without duplicate disclosures", () => {
+  const projects = load("src/components/sections/Projects.jsx");
+  const constants = load("src/constants.js");
+  const css = load("src/styles/components.css") + load("src/styles/enhancements.css");
+  assert.doesNotMatch(projects, /<details\b|<summary\b|project-evidence/);
+  assert.doesNotMatch(constants, /(?:problem|contribution|outcome)Key:/);
+  assert.doesNotMatch(css, /project-evidence/);
+  assert.match(projects, /href=\{project.repo\}/);
+  assert.match(projects, /href=\{project.demo\}/);
+  assert.match(projects, /project.techs.map/);
+  assert.match(projects, /translationKey=\{project.descriptionKey\}/);
+  for (const language of ["es", "en"]) {
+    const copy = json("src/i18n/" + language + "/" + language + ".json").projects;
+    assert.ok(!("evidenceCta" in copy) && !("labels" in copy));
+    for (const id of ["distributedLibrary", "scrabble", "bookstore", "petshop"]) {
+      assert.ok(copy[id].title && copy[id].description);
+      assert.ok(!["problem", "contribution", "outcome"].some(key => key in copy[id]));
+    }
+  }
+});

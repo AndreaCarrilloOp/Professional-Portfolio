@@ -69,7 +69,6 @@
     "description": "Four Full Stack projects: distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
     "repo": "GitHub",
     "demo": "View demo",
-    "evidenceCta": "View technical evidence",
     "roles": {
       "frontend": "Frontend / UI Developer",
       "wasm": "C++ / WebAssembly Development",
@@ -78,40 +77,23 @@
     "scrabble": {
       "title": "Scrabble · Web Edition",
       "description": "Word game with a C++17 rules engine adapted for the browser using WebAssembly. A 15 × 15 board, bonus squares, and local games for 2–4 players.",
-      "outcome": "Game available on GitHub Pages with a shared console and browser engine and tests for both versions.",
-      "problem": "Adapt an academic C++ word game to the browser without duplicating its rules engine.",
-      "contribution": "Built the C++ engine, integrated Emscripten and WebAssembly, and created a responsive web interface.",
       "imageAlt": "Scrabble Web Edition screenshot showing a 15 × 15 board with bonus squares and a local multiplayer new-game form."
-    },
-    "labels": {
-      "problem": "Problem",
-      "contribution": "Contribution",
-      "outcome": "Outcome"
     },
     "viewFullImage": "View full-size screenshot",
     "distributedLibrary": {
       "title": "Distributed Library Platform",
       "description": "Distributed architecture with four microfrontends, independent microservices, and data in PostgreSQL, Cloudflare D1, and Turso.",
-      "problem": "Integrate modules for books, authors, publishers, and reviews as independent services.",
-      "contribution": "Implemented and integrated web interfaces, serverless endpoints, independent databases, and navigation between entities.",
-      "outcome": "Academic platform deployed with an integration shell and separately published services.",
       "imageAlt": "Preview of the distributed library platform integrated through its web application shell."
     },
     "technologiesLabel": "Technologies used",
     "architectureLabel": "Asynchronous write pipeline",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Distributed catalog with MongoDB reads and asynchronous writes via RabbitMQ queues, built with Vue 3 and serverless functions.",
-      "problem": "Manage books, authors, and publishers without coupling writes to direct database persistence.",
-      "contribution": "Integrated Vue interfaces, endpoints via Netlify Functions, three entity queues, and task processors.",
-      "outcome": "Published application with an independent API, asynchronous messaging, and data stored in MongoDB Atlas."
+      "description": "Distributed catalog with MongoDB reads and asynchronous writes via RabbitMQ queues, built with Vue 3 and serverless functions."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Responsive web application for a catalog of pet products, with clear navigation and a consistent experience across screen sizes.",
-      "outcome": "Published site with clear structure, simple navigation, and a consistent mobile and desktop experience.",
-      "problem": "Improve the visual hierarchy, product organization, and navigation of a static catalog.",
-      "contribution": "Responsive layout, section structure, reusable visual components, and publishing on GitHub Pages."
+      "description": "Responsive web application for a catalog of pet products, with clear navigation and a consistent experience across screen sizes."
     },
     "moreOnGithub": "View more projects on GitHub"
   },

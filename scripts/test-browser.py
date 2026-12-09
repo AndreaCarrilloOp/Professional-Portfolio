@@ -663,6 +663,25 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_projects_link_to_documentation_without_disclosures(self) -> None:
+        page = self.page_for(1366)
+        try:
+            cards = page.locator(".projects-grid .project-card")
+            self.assertEqual(cards.count(), 4)
+            for card in cards.all():
+                self.assertEqual(card.locator("details, summary").count(), 0)
+                self.assertEqual(card.locator("h3").count(), 1)
+                self.assertEqual(card.locator(".project-content > p").count(), 1)
+                self.assertGreater(card.locator(".tag-cloud .tag").count(), 0)
+                self.assertEqual(card.locator(".project-media").count(), 1)
+                repo = card.locator('.project-links a[href^="https://github.com/"]')
+                self.assertEqual(repo.count(), 1)
+                self.assertEqual(repo.get_attribute("target"), "_blank")
+                self.assertEqual(card.locator(".project-demo-link").count(), 1)
+            self.assertEqual(page.locator(".projects-more-link").count(), 1)
+        finally:
+            page.close()
+
     def test_hero_social_links_include_email(self) -> None:
         for width in (320, 390, 1366):
             with self.subTest(width=width):
