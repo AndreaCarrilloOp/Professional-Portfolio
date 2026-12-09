@@ -353,7 +353,7 @@
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 20px);
+  gap: var(--section-gap);
 }
 .skill-card {
   padding: 24px;
@@ -412,7 +412,7 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
+  gap: var(--section-gap);
   min-width: 0;
 }
 .project-card {
@@ -687,6 +687,8 @@
 }
 
 .footer-contact-intro {
+  display: grid;
+  gap: var(--section-header-gap);
   min-width: 0;
 }
 
@@ -696,7 +698,7 @@
   letter-spacing: -0.02em;
   font-size: clamp(1.75rem, 2.8vw, 2.55rem);
   line-height: 1.15;
-  margin: 10px 0;
+  margin: 0;
 }
 
 .footer-contact-intro p {
@@ -781,7 +783,7 @@
 @media (max-width: 760px) {
   .footer-contact-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: var(--section-gap);
   }
 
   .footer-contact-actions {

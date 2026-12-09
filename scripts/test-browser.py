@@ -627,25 +627,30 @@ class PortfolioSmokeTests(unittest.TestCase):
                 page = self.page_for(width, height)
                 try:
                     page.evaluate("document.fonts.ready")
-                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section')].map(section => {
+                    rhythm = 24 if width >= 1025 else 20 if width >= 641 else 16
+                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section, #contact .footer-contact-inner')].map(section => {
                         const style = getComputedStyle(section);
                         const box = section.getBoundingClientRect();
-                        return {id: section.id, min: parseFloat(style.minBlockSize) || 0,
+                        return {id: section.id || 'contact', min: parseFloat(style.minBlockSize) || 0,
                             start: parseFloat(style.paddingBlockStart), end: parseFloat(style.paddingBlockEnd),
                             top: box.top, bottom: box.bottom};
                     })""")
-                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills"])
+                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills", "contact"])
                     for item in layout:
-                        if width >= 1025:
-                            clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
-                            minimum = height if item["id"] == "home" else 0 if item["id"] == "about" else height - clearance
-                            self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
-                        else:
-                            self.assertEqual(item["min"], 0, item["id"])
-                        self.assertLessEqual(item["end"], 24.5, item["id"])
+                        minimum = height if item["id"] == "home" and width >= 1025 else 0
+                        self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
+                        self.assertAlmostEqual(item["end"], rhythm, delta=0.5, msg=item["id"])
+                        if item["id"] != "home":
+                            self.assertAlmostEqual(item["start"], rhythm, delta=0.5, msg=item["id"])
                     for previous, current in zip(layout, layout[1:]):
                         gap = current["top"] - previous["bottom"] + previous["end"] + current["start"]
-                        self.assertLessEqual(gap, 73 if width >= 1025 else 49)
+                        # Contact includes the footer's one-pixel separator.
+                        self.assertAlmostEqual(gap, 2 * rhythm, delta=2, msg=current["id"])
+                    for selector in (".projects-grid", ".skills-grid"):
+                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), rhythm, delta=0.5)
+                    for selector in ("#projects .section-header", "#skills .section-header"):
+                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).marginBlockEnd)"), rhythm, delta=0.5)
+                    self.assertAlmostEqual(page.locator(".footer-contact-intro").evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), 8, delta=0.5)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                 finally:
                     page.close()

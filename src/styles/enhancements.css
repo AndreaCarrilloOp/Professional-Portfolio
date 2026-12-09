@@ -1295,7 +1295,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .about-profile {
   display: grid;
-  gap: clamp(18px, 2vw, 28px);
+  gap: var(--section-gap);
   min-inline-size: 0;
 }
 
@@ -1348,7 +1348,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 #about .certifications-section .section-title {
-  margin: 0 0 12px;
+  margin: 0 0 var(--section-gap);
   font-size: clamp(1.35rem, 2.1vw, 1.9rem);
 }
 
@@ -1389,7 +1389,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
     .about-copy,
     #about .credential-badges {
-      padding-block-start: var(--section-header-gap);
+      padding-block-start: calc(var(--section-gap) - var(--section-header-gap));
     }
 
     .about-copy {
@@ -1407,10 +1407,11 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 @media (max-width: 899.98px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--section-gap);
   }
 
   #about .certifications-section {
-    padding-block-start: 20px;
+    padding-block-start: var(--section-gap);
     border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   }
 

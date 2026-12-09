@@ -101,20 +101,11 @@ main,
   scroll-margin-block-start: calc(-1 * var(--nav-clearance));
 }
 
-/* Frame the larger desktop sections while keeping About and Contact compact.
-   Minimums leave longer content free to grow, including at browser zoom. */
+/* Only the introductory cover has a viewport minimum.
+   All subsequent sections follow their content and the shared rhythm. */
 @media (min-width: 1025px) {
   main > #home {
     min-block-size: 100svh;
-  }
-
-  main > #projects,
-  main > #skills {
-    min-block-size: calc(100svh - var(--nav-clearance));
-  }
-
-  main > section[id]:not(#home) {
-    padding-block-start: clamp(24px, 4vh, 48px);
   }
 }
 .sr-only {

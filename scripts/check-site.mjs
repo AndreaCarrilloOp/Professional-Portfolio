@@ -232,7 +232,7 @@ test("site URL prefers explicit environment and strips trailing slashes", () => 
   }
 });
 
-test("primary sections frame desktop anchors and retain natural content growth", () => {
+test("primary sections share vertical rhythm and retain natural content growth", () => {
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   const hero = load("src/styles/hero.css");
@@ -240,11 +240,20 @@ test("primary sections frame desktop anchors and retain natural content growth",
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
   assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
-  assert.match(base, /main > #projects,\s*main > #skills\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
-  assert.doesNotMatch(base, /main > (?:#about|section\[id\]:not\(#home\))\s*\{[^}]*min-block-size:/);
+  assert.doesNotMatch(base, /main > #(?:about|projects|skills)\b/);
+  assert.doesNotMatch(base, /main > section\[id\]:not\(#home\)/);
   assert.doesNotMatch(base, /\.footer\s*\{[^}]*min-block-size:/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
-  assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
+  assert.match(tokens, /--section-space: 1rem;/);
+  assert.match(tokens, /--section-gap: var\(--section-space\);/);
+  assert.match(tokens, /--section-header-gap: 0\.5rem;/);
+  assert.match(tokens, /@media \(min-width: 641px\)\s*\{\s*:root\s*\{[^}]*--section-space: 1\.25rem;/);
+  assert.match(tokens, /@media \(min-width: 1025px\)\s*\{\s*:root\s*\{[^}]*--section-space: 1\.5rem;/);
+  for (const grid of ["skills", "projects"]) {
+    assert.match(components, new RegExp("\\." + grid + "-grid\\s*\\{[^}]*gap:\\s*var\\(--section-gap\\)"));
+  }
+  assert.match(components, /\.footer-contact-intro\s*\{[^}]*gap:\s*var\(--section-header-gap\)/);
+  assert.match(css, /\.about-profile\s*\{[^}]*gap:\s*var\(--section-gap\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.doesNotMatch(css, /\.section-pad\b/);
   assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
