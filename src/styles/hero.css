@@ -616,9 +616,7 @@
   border-inline-start: 2px solid var(--status-available);
   box-shadow: var(--shadow-sm);
   transform-origin: left center;
-  animation:
-    availabilityEntrance 850ms cubic-bezier(0.22, 1, 0.36, 1) both,
-    availabilityFlag 2s ease-in-out 850ms 2;
+  animation: availabilityFlag 1.8s ease-in-out 2;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -629,7 +627,6 @@
 }
 
 .availability-indicator {
-  position: relative;
   display: inline-block;
   flex: 0 0 0.5rem;
   inline-size: 0.5rem;
@@ -641,38 +638,15 @@
     0 0 10px color-mix(in srgb, var(--status-available) 24%, transparent);
 }
 
-.availability-indicator::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border: 1px solid color-mix(in srgb, var(--status-available) 72%, transparent);
-  border-radius: inherit;
-  opacity: 0;
-  animation: availabilityPulse 2.5s ease-out 2;
-}
-
-@keyframes availabilityEntrance {
-  from { transform: translateY(8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-/* A stronger flag-like sway around the left edge without moving the layout. */
+/* Anchor the left edge and keep the text readable during the short sway. */
 @keyframes availabilityFlag {
-  0%, 100% { transform: translateY(0) rotate(0) skewY(0); }
-  25% { transform: translateY(-3px) rotate(-2.5deg) skewY(-1deg); }
-  50% { transform: translateY(0) rotate(0) skewY(0); }
-  75% { transform: translateY(2px) rotate(1.5deg) skewY(0.75deg); }
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(1.5deg); }
 }
 
-@keyframes availabilityPulse {
-  0% { transform: scale(0.8); opacity: 0.55; }
-  70% { transform: scale(1.8); opacity: 0.12; }
-  100% { transform: scale(2.1); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait-card .hero-availability,
-  .availability-indicator::after { animation: none; }
+@media (prefers-reduced-motion: reduce), print {
+  .portrait-card .hero-availability { animation: none; }
 }
 
 @media (forced-colors: active) {
@@ -688,10 +662,6 @@
     background: CanvasText;
     box-shadow: none;
     forced-color-adjust: none;
-  }
-  .availability-indicator::after {
-    animation: none;
-    border-color: CanvasText;
   }
 }
 
