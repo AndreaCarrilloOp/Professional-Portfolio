@@ -330,7 +330,10 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.equal(json("src/i18n/es/es.json").hero.status, "Disponible para oportunidades");
   assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
   const availability = css.slice(css.indexOf("/* Two aligned orbital arcs"), css.indexOf(".hero-meta .hero-social-links", css.indexOf("/* Two aligned orbital arcs")));
-  assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:animation(?:-[\w-]+)?|will-change|border-radius)\s*:/);
+  assert.match(availability, /@media screen and \(prefers-reduced-motion: no-preference\) and \(forced-colors: none\)\s*\{\s*\.availability-indicator\s*\{\s*animation: availability-marker-pulse 1\.8s ease-in-out 2;/);
+  assert.match(availability, /@keyframes availability-marker-pulse\s*\{\s*50% \{ transform: scale\(1\.3\); \}/);
+  assert.equal((availability.match(/\banimation\s*:/g) || []).length, 1);
+  assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:will-change|border-radius)\s*:/);
   assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.hero-visual \.hero-availability\s*\{[^}]*color:\s*CanvasText;[^}]*background:\s*Canvas;/);
 });
 

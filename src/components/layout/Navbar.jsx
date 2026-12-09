@@ -206,7 +206,6 @@ function Navbar({ darkMode, onToggleTheme }) {
     i18n.changeLanguage(i18n.language?.startsWith("es") ? "en" : "es");
   };
 
-  const closeMenu = () => setOpen(false);
   const nextLanguage = i18n.language?.startsWith("es") ? "en" : "es";
 
   const handleNavClick = (event, id) => {

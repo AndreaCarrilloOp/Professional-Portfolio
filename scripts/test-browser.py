@@ -826,6 +826,32 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_availability_marker_pulses_only_with_motion_allowed(self) -> None:
+        page = self.page_for(1366)
+        try:
+            marker = page.locator(".availability-indicator")
+            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
+            page.emulate_media(reduced_motion="no-preference")
+            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "availability-marker-pulse")
+            timing = marker.evaluate("""el => {
+                const animation = el.getAnimations()[0];
+                animation.pause();
+                animation.currentTime = 900;
+                return { duration: animation.effect.getTiming().duration,
+                         iterations: animation.effect.getTiming().iterations,
+                         scale: new DOMMatrix(getComputedStyle(el).transform).a };
+            }""")
+            self.assertEqual(timing["duration"], 1800)
+            self.assertEqual(timing["iterations"], 2)
+            self.assertAlmostEqual(timing["scale"], 1.3, delta=0.02)
+            self.assertTrue(page.locator(".availability-text").evaluate("el => getComputedStyle(el).animationName === 'none'"))
+            page.emulate_media(forced_colors="active")
+            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
+            page.emulate_media(forced_colors="none", reduced_motion="reduce")
+            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
+        finally:
+            page.close()
+
     def test_skip_link_remains_keyboard_accessible_at_large_text(self) -> None:
         page = self.page_for(320)
         try:
