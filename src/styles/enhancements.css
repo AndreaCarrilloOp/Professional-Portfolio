@@ -2013,7 +2013,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .mobile-bento-menu .bento-link-active svg,
-.hero-meta .status-pill svg,
 .credential-external {
   color: var(--accent-champagne);
 }

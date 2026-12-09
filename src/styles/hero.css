@@ -311,11 +311,6 @@
     width: 100%;
   }
 
-  .status-pill {
-    margin-bottom: 18px;
-    font-size: 0.82rem;
-  }
-
   .hero-title {
     display: flex;
     flex-wrap: wrap;
@@ -502,30 +497,32 @@
 }
 
 .hero-copy .hero-cta-row {
-  margin-top: clamp(22px, 2.6vw, 30px);
+  margin-top: clamp(12px, 1.5vw, 18px);
 }
 
 .hero-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 22px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
-.hero-meta .status-pill {
+.hero-copy .hero-availability {
   display: inline-flex;
   align-items: center;
-  margin: 0;
+  margin: 16px 0 0;
   font-size: 0.82rem;
   line-height: 1.5;
   letter-spacing: 0.025em;
   white-space: normal;
 }
 
-.hero-meta .status-pill svg {
+.hero-copy .hero-availability svg {
   flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: var(--accent-champagne);
+  filter: none;
 }
 
 .hero-meta .hero-social-links {
@@ -561,15 +558,11 @@
     line-height: 1.6;
   }
 
-  .hero-meta {
-    margin-top: 18px;
-    gap: 10px 18px;
+  .hero-copy .hero-availability {
+    margin-top: 12px;
   }
-}
 
-@media (max-width: 375px) {
   .hero-meta {
-    align-items: flex-start;
-    flex-direction: column;
+    margin-top: 12px;
   }
 }

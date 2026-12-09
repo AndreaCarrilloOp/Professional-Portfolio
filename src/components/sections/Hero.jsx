@@ -69,6 +69,11 @@ function Hero({ darkMode }) {
             )} />
           </p>
 
+          <p className="status-pill hero-availability">
+            <FaRegCircle aria-hidden="true" />
+            <StableText translationKey="hero.status" />
+          </p>
+
           <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>
             <a href="#projects" className="btn btn-primary hero-cta-primary">
               <span>{t("hero.ctaProjects")}</span>
@@ -80,9 +85,6 @@ function Hero({ darkMode }) {
           </div>
 
           <div className="hero-meta">
-            <p className="status-pill">
-              <FaRegCircle aria-hidden="true" /> {t("hero.status")}
-            </p>
             <div className="social-row hero-social-links" role="group" aria-label={t("hero.socialLabel")}>
               {heroSocialLinks.map(({ id, label, href, icon: Icon }) => {
                 const isExternal = !href.startsWith("mailto");
