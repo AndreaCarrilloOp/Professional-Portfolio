@@ -4,7 +4,7 @@ import { CERTIFICATIONS } from "../../constants";
 import StableText from "../ui/StableText";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 
-function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) {
+function CredentialBadge({ title, displayTitle, issuer, code, badgeImage, credentialUrl, linkLabel }) {
   return (
     <li>
       <a
@@ -12,6 +12,7 @@ function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) 
         href={credentialUrl}
         target="_blank"
         rel="noopener noreferrer"
+        title={title}
       >
         <span className="credential-art" aria-hidden="true">
           <FaAward className="credential-fallback" />
@@ -27,8 +28,9 @@ function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) 
           )}
         </span>
         <span className="credential-info">
-          <span className="credential-name" lang="en">{title}</span>
           <span className="credential-code">{code}</span>
+          <span className="credential-name" lang="en">{displayTitle}</span>
+          <span className="credential-issuer">{issuer}</span>
           <span className="sr-only">{linkLabel}</span>
         </span>
         <FaExternalLinkAlt aria-hidden="true" className="credential-external" />
@@ -49,10 +51,12 @@ function Certifications() {
       <h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" /></h3>
 
       <ul className="credential-badges">
-        {CERTIFICATIONS.map(({ id, title, code, badgeImage, credentialUrl }) => (
+        {CERTIFICATIONS.map(({ id, title, displayTitle, issuer, code, badgeImage, credentialUrl }) => (
           <CredentialBadge
             key={id}
             title={title}
+            displayTitle={displayTitle}
+            issuer={issuer}
             code={code}
             badgeImage={badgeImage}
             credentialUrl={credentialUrl}

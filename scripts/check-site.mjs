@@ -489,7 +489,7 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.equal((about.match(/<dt>/g) || []).length, 3);
   assert.equal((about.match(/<dd>/g) || []).length, 3);
   assert.match(about, /about.educationLabel[\s\S]*about.education[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.practicesLabel[\s\S]*about.practices/);
-  assert.match(cert, /<span className="credential-name" lang="en">\{title\}<\/span>/);
+  assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
   assert.match(cert, /<span className="credential-code">\{code\}<\/span>/);
@@ -518,4 +518,24 @@ test("Hero hides the stopped typing control without removing its space or keyboa
   assert.match(role, /ref=\{controlRef\}/);
   assert.match(css, /\.hero-typing-stop\[aria-disabled="true"\]\s*\{\s*visibility:\s*hidden;/);
   assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 44px;/);
+});
+
+test("Credential microcards group Microsoft first and retain official destinations", () => {
+  const constants = load("src/constants.js");
+  const cert = load("src/components/sections/Certifications.jsx");
+  const css = load("src/styles/components.css");
+  const enhancements = load("src/styles/enhancements.css");
+  const entries = constants.slice(constants.indexOf("export const CERTIFICATIONS = ["));
+  assert.deepEqual(Array.from(entries.matchAll(/code: "([^"]+)"/g), match => match[1]), ["AZ-900", "SC-900", "GH-900"]);
+  assert.deepEqual(Array.from(entries.matchAll(/issuer: "([^"]+)"/g), match => match[1]), ["Microsoft", "Microsoft", "GitHub"]);
+  assert.match(cert, /className="credential-code">\{code\}<\/span>\s*<span className="credential-name" lang="en">\{displayTitle\}<\/span>\s*<span className="credential-issuer">\{issuer\}<\/span>/);
+  assert.match(cert, /title=\{title\}/);
+  assert.match(cert, /<FaExternalLinkAlt aria-hidden="true" className="credential-external"/);
+  assert.match(css, /\.credential-badges\s*\{[^}]*gap:\s*10px;/);
+  assert.doesNotMatch(css, /\.credential-badges > li \+ li/);
+  assert.match(css, /\.credential-badge\s*\{[^}]*border:\s*1px solid var\(--line\);[^}]*border-radius:\s*10px;[^}]*background:\s*var\(--surface-raised\);/);
+  assert.match(css, /\.credential-issuer\s*\{[^}]*color:\s*var\(--muted\)/);
+  assert.match(css, /\.credential-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
+  assert.match(enhancements, /\.projects-more-link \.projects-more-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
+  assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.credential-badge\s*\{[^}]*border-color:\s*LinkText;/);
 });

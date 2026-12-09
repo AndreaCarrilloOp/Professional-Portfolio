@@ -648,14 +648,11 @@
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .credential-badges > li {
   min-width: 0;
-}
-
-.credential-badges > li + li {
-  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 
 .credential-badge {
@@ -665,7 +662,10 @@
   gap: 12px;
   min-inline-size: 0;
   min-block-size: 64px;
-  padding: 8px 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
   color: var(--text);
   text-decoration: none;
 }
@@ -681,6 +681,17 @@
   font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+.credential-issuer {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.credential-badge:hover,
+.credential-badge:focus-visible {
+  border-color: var(--primary);
 }
 
 .credential-badge:hover .credential-name,
@@ -701,9 +712,21 @@
 }
 
 .credential-external {
-  width: 14px;
-  height: 14px;
+  width: 0.78rem;
+  height: 0.78rem;
   justify-self: end;
+}
+
+@media (forced-colors: active) {
+  .credential-badge {
+    background: Canvas;
+    color: LinkText;
+    border-color: LinkText;
+  }
+
+  .credential-badge:focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 .footer-contact {
