@@ -316,7 +316,10 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /availability-orbit-front[\s\S]*?availability-satellite-front/);
   assert.match(css, /\.availability-orbit\s*\{[^}]*inset-block-end:\s*clamp\(36px, 3\.2vw, 40px\);/);
   assert.match(css, /\.availability-arc\s*\{[^}]*mask-image:\s*linear-gradient\(to right, #000 34%, transparent 62%\);/);
-  assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;/);
+  assert.match(css, /\.availability-arc-rear\s*\{[^}]*mask-image:\s*none;[^}]*color:\s*var\(--accent-silver\);/);
+  assert.match(hero, /<linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">[\s\S]*?<stop offset="85%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="93%" stopColor="currentColor" stopOpacity="0\.45" \/>[\s\S]*?<stop offset="97%" stopColor="currentColor" stopOpacity="0" \/>/);
+  assert.match(hero, /stroke="url\(#availability-rear-fade\)"/);
+  assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;[^}]*opacity:\s*0\.55;/);
   assert.match(css, /\.portrait-card picture\s*\{[^}]*z-index:\s*2;/);
   assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
   assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);/);

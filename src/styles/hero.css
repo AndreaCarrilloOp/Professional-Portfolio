@@ -615,10 +615,13 @@
 /* Keep the existing arc fade, but let the moving marker remain visible. */
 .availability-arc {
   mask-image: linear-gradient(to right, #000 34%, transparent 62%);
+  overflow: visible;
 }
 
-.availability-arc {
-  overflow: visible;
+/* A faint, short return trace is painted only on the rear path. */
+.availability-arc-rear {
+  mask-image: none;
+  color: var(--accent-silver);
 }
 
 .availability-orbit-back {
@@ -781,6 +784,10 @@
   .availability-orbit {
     stroke: CanvasText;
     forced-color-adjust: none;
+  }
+
+  .availability-arc-rear {
+    color: CanvasText;
   }
 
   .availability-indicator {

@@ -824,6 +824,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).zIndex"), "3")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).strokeWidth"), "1.2px")
                             self.assertIn("62%", front.locator(".availability-arc").evaluate("el => getComputedStyle(el).maskImage"))
+                            rear_arc = rear.locator(".availability-arc-rear")
+                            self.assertEqual(rear_arc.evaluate("el => getComputedStyle(el).maskImage"), "none")
+                            self.assertIn("availability-rear-fade", rear_arc.locator("path").evaluate("el => getComputedStyle(el).stroke"))
+                            self.assertEqual(rear_arc.locator("stop").evaluate_all("nodes => nodes.map(el => parseFloat(getComputedStyle(el).stopOpacity))"), [1, 0, 0, 0.45, 0])
+                            self.assertAlmostEqual(float(rear.evaluate("el => getComputedStyle(el).opacity")), 0.55)
                             self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none')"))
                 finally:
                     page.close()
