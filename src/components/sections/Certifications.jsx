@@ -51,7 +51,7 @@ function Certifications() {
       className="certifications-section"
       aria-labelledby="certifications-heading"
     >
-      <h2 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" /></h2>
+      <h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" /></h3>
 
       <ul className="credential-badges">
         {CERTIFICATIONS.map(({ id, title, displayTitle, issuer, code, badgeImage, credentialUrl }) => (

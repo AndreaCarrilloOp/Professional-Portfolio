@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { resolveSiteUrl } from "./site-url.mjs";
-import { ROUTES, routeId, legacyRouteId, pageMetadata } from "../src/routes.mjs";
 
 const load = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const json = (path) => JSON.parse(load(path));
@@ -64,15 +63,15 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   const contact = load("src/components/sections/Contact.jsx");
   const footer = load("src/components/layout/Footer.jsx");
   assert.match(app, /className="skip-link" href="#main-content"/);
-  assert.match(app, /<main id="main-content" tabIndex="-1"/);
+  assert.match(app, /<main id="main-content" tabIndex="-1">/);
   assert.match(nav, /<ul className="nav-links">/);
-  assert.match(nav, /aria-current=\{isActive \? "page" : undefined\}/);
+  assert.match(nav, /aria-current=\{isActive \? "location" : undefined\}/);
   assert.match(nav, /aria-expanded=\{open\}/);
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
   assert.match(contact, /id="contact"/);
-  assert.doesNotMatch(footer, /<Contact \/>/);
-  assert.match(app, /<Contact \/>/);
+  assert.match(footer, /<Contact \/>/);
+  assert.doesNotMatch(app, /<Contact \/>/);
 });
 
 test("floating return to top retains keyboard focus and reduced motion", () => {
@@ -80,7 +79,7 @@ test("floating return to top retains keyboard focus and reduced motion", () => {
   const control = load("src/components/ui/BackToTop.jsx");
   const css = load("src/styles/components.css");
   assert.match(app, /<BackToTop \/>/);
-  assert.match(control, /href="#main-content"/);
+  assert.match(control, /href="#home"/);
   assert.match(control, /hidden=\{!visible\}/);
   assert.match(control, /aria-label=\{t\("accessibility.backToTop"\)\}/);
   assert.match(control, /heading.focus\(\{ preventScroll: true \}\)/);
@@ -279,10 +278,13 @@ test("certifications share the About navigation destination", () => {
   const app = load("src/App.jsx");
   const about = load("src/components/sections/About.jsx");
   const certifications = load("src/components/sections/Certifications.jsx");
+  const nav = load("src/components/layout/Navbar.jsx");
   assert.match(app, /<About \/>/);
   assert.doesNotMatch(app, /<Certifications \/>/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
   assert.match(certifications, /className="certifications-section"/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
 });
 
 test("availability uses a decorative theme-aware indicator and limited motion", () => {
@@ -390,7 +392,7 @@ test("typing is limited to the professional title and contact heading", () => {
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
   assert.match(hero, /<HeroTyping \/>/);
-  assert.match(contact, /<h1 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
+  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
   assert.doesNotMatch(hero, /\bdata-typing\b/);
   assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
   for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
@@ -416,29 +418,32 @@ test("primary section order matches desktop and mobile navigation", () => {
   const nav = load("src/components/layout/Navbar.jsx");
   const about = load("src/components/sections/About.jsx");
   const hero = load("src/components/sections/Hero.jsx");
-  for (const id of Object.keys(ROUTES)) assert.ok(app.includes(`view.id === "${id}" &&`), id);
+  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
   const items = constants.match(/export const NAV_ITEMS = \[([\s\S]*?)\];/)?.[1] ?? "";
   assert.deepEqual(Array.from(items.matchAll(/id: "([^"]+)"/g), (match) => match[1]), ["about", "projects", "skills"]);
   assert.match(nav, /<ul className="nav-links">\s*\{NAV_ITEMS\.map/);
   assert.match(nav, /<ul className="bento-grid">\s*\{NAV_ITEMS\.map/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
   assert.match(nav, /ref=\{index === 0 \? firstMobileLinkRef : undefined\}/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
-  assert.match(hero, /href="\/projects\/"/);
-  assert.match(hero, /href="\/contact\/"/);
+  assert.match(hero, /href="#projects"/);
+  assert.match(hero, /href="#contact"/);
 });
 
 test("About is compact, bilingual and responsive without separating credentials", () => {
   const about = load("src/components/sections/About.jsx");
   const certifications = load("src/components/sections/Certifications.jsx");
   const header = load("src/components/ui/SectionHeader.jsx");
+  const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<Certifications \/>/);
   assert.doesNotMatch(about, /about-card/);
-  assert.match(certifications, /<h2 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h2>/);
+  assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
   assert.match(header, /headingAs: Heading = "h2"/);
   assert.match(header, /<Heading id=\{headingId\}/);
-  assert.match(about, /headingAs="h1"/);
+  assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*start;/);
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
@@ -449,6 +454,9 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /@media \(max-width: 599\.98px\), \(min-width: 900px\) and \(max-width: 1099\.98px\)\s*\{\s*\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.15rem, 1\.4vw, 1\.4rem\)/);
   assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;/);
+  assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
+  assert.match(nav, /const line = clearance \+ 24;/);
+  assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
   assert.equal(json("src/i18n/es/es.json").about.title, "Sobre mí");
   assert.equal(json("src/i18n/en/en.json").about.title, "About Me");
 });
@@ -564,19 +572,11 @@ test("About copy stays concise and bilingual", () => {
   }
 });
 
-test("route paths and legacy links share one navigation model", () => {
-  const app = load("src/App.jsx");
-  assert.deepEqual(Object.values(ROUTES), ["/", "/about/", "/projects/", "/skills/", "/contact/"]);
-  for (const [id, path] of Object.entries(ROUTES)) {
-    assert.equal(routeId(path), id);
-    assert.equal(legacyRouteId("/", "#" + id), id);
-    assert.ok(pageMetadata(id, json("src/i18n/es/es.json")).description);
-  }
-  assert.equal(routeId("/unknown"), undefined);
-  assert.equal(legacyRouteId("/", "#certifications"), "about");
-  assert.equal(legacyRouteId("/projects/", "#main-content"), undefined);
-  assert.match(app, /history\.pushState/);
-  assert.match(app, /addEventListener\("popstate"/);
+test("explicit anchor navigation retains the target until scrolling or resizing", () => {
+  const nav = load("src/components/layout/Navbar.jsx");
+  assert.match(nav, /const anchorScrollRef = useRef\(null\)/);
+  assert.match(nav, /if \(navigatingToSectionRef.current\) return;/);
+  assert.match(nav, /anchorScrollRef.current = window.scrollY;\s*setActiveSection\(id\)/);
 });
 
 test("Hero exposes GitHub, LinkedIn and email in shared contact order", () => {
@@ -599,7 +599,7 @@ test("project grids retain responsive columns and compact media", () => {
   const projects = load("src/components/sections/Projects.jsx");
   assert.match(css, /\.projects-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(enhanced, /height: clamp\(220px, 19vw, 260px\)/);
-  assert.match(projects, /<div className="project-content">\s*<h2>/);
+  assert.match(projects, /<div className="project-content">\s*<h3>/);
   assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*transition:\s*none;/);
 });
 

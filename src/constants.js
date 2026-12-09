@@ -21,7 +21,6 @@ import {
 } from "react-icons/si";
 import { TbBrandCpp } from "react-icons/tb";
 import responsiveImages from "./assets/responsive-images.json";
-import { ROUTES } from "./routes.mjs";
 
 const BASE_URL_PREFIX = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 
@@ -51,7 +50,7 @@ const buildResponsiveImage = (key, sizes) => {
   };
 };
 
-const PROFILE_IMAGE_SIZES = "(max-width: 480px) 90vw, (max-width: 900px) 380px, 460px";
+const PROFILE_IMAGE_SIZES = "(max-width: 480px) 90vw, (max-width: 900px) 420px, (max-width: 1280px) 500px, 560px";
 
 const profileImageLight = buildResponsiveImage("profileLight", PROFILE_IMAGE_SIZES);
 const profileImageDark = buildResponsiveImage("profileDark", PROFILE_IMAGE_SIZES);
@@ -73,9 +72,9 @@ export const EMAIL_URL = `mailto:${EMAIL}`;
 export const COPYRIGHT_NAME = "Andrea Carrillo Oporto";
 
 export const NAV_ITEMS = [
-  { id: "about", labelKey: "nav.about", href: ROUTES.about, icon: FaUser },
-  { id: "projects", labelKey: "nav.projects", href: ROUTES.projects, icon: FaBriefcase },
-  { id: "skills", labelKey: "nav.skills", href: ROUTES.skills, icon: FaLayerGroup },
+  { id: "about", labelKey: "nav.about", href: "#about", icon: FaUser },
+  { id: "projects", labelKey: "nav.projects", href: "#projects", icon: FaBriefcase },
+  { id: "skills", labelKey: "nav.skills", href: "#skills", icon: FaLayerGroup },
 ];
 
 export const SOCIAL_LINKS = [

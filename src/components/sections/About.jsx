@@ -8,7 +8,7 @@ function About() {
       <div className="about-layout">
         <div className="about-profile">
           <SectionHeader
-            headingAs="h1" headingId="about-heading"
+            headingId="about-heading"
             eyebrowKey="about.eyebrow"
             titleKey="about.title"
             align="left"

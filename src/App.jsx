@@ -17,8 +17,6 @@ import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
-import Contact from "./components/sections/Contact";
-import { ROUTES, routeId, legacyRouteId, pageMetadata } from "./routes.mjs";
 import Projects from "./components/sections/Projects";
 import ConstellationBackground from "./components/ui/ConstellationBackground";
 import BackToTop from "./components/ui/BackToTop";
@@ -65,57 +63,6 @@ function App() {
   const { i18n, t } = useTranslation();
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   const themeTransitionRef = useRef(false);
-  const [view, setView] = useState(() => ({
-    id: legacyRouteId(window.location.pathname, window.location.hash) ?? routeId(window.location.pathname) ?? "home",
-    focus: window.location.pathname !== "/" || Boolean(legacyRouteId(window.location.pathname, window.location.hash)),
-  }));
-
-  useEffect(() => {
-    const previous = window.history.scrollRestoration;
-    window.history.scrollRestoration = "manual";
-    const restore = () => {
-      const legacy = legacyRouteId(window.location.pathname, window.location.hash);
-      if (legacy) window.history.replaceState(null, "", ROUTES[legacy] + window.location.search);
-      setView({ id: legacy ?? routeId(window.location.pathname) ?? "home", focus: true });
-    };
-    const onHashChange = () => {
-      if (legacyRouteId(window.location.pathname, window.location.hash)) restore();
-    };
-    if (legacyRouteId(window.location.pathname, window.location.hash)) restore();
-    window.addEventListener("popstate", restore);
-    window.addEventListener("hashchange", onHashChange);
-    return () => {
-      window.history.scrollRestoration = previous;
-      window.removeEventListener("popstate", restore);
-      window.removeEventListener("hashchange", onHashChange);
-    };
-  }, []);
-
-  const navigate = (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest("a[href]");
-    if (!link || link.target || link.hasAttribute("download")) return;
-    const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin || url.hash || url.search) return;
-    const id = routeId(url.pathname);
-    if (!id) return;
-    event.preventDefault();
-    if (window.location.pathname !== ROUTES[id] || window.location.hash) {
-      window.history.pushState(null, "", ROUTES[id]);
-    }
-    setView({ id, focus: true });
-  };
-
-  useEffect(() => {
-    if (!view.focus) return;
-    const frame = window.requestAnimationFrame(() => {
-      const heading = document.querySelector("#main-content h1");
-      heading?.setAttribute("tabindex", "-1");
-      heading?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [view]);
 
   useLayoutEffect(() => {
     applyDocumentTheme(darkMode);
@@ -158,18 +105,14 @@ function App() {
   useEffect(() => {
     const isSpanish = i18n.language?.startsWith("es");
     document.documentElement.lang = isSpanish ? "es" : "en";
-    const locale = i18n.getResourceBundle(isSpanish ? "es" : "en", "translation");
-    const { title, description } = pageMetadata(view.id, locale);
-    document.title = title;
+    document.title = t("seo.title");
 
     const setMeta = (selector, content) => {
       document.querySelector(selector)?.setAttribute("content", content);
     };
 
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const canonicalUrl = new URL(ROUTES[view.id], canonical?.href || window.location.href).href;
-    canonical?.setAttribute("href", canonicalUrl);
-    setMeta('meta[property="og:url"]', canonicalUrl);
+    const description = t("seo.description");
+    const title = t("seo.title");
     const imageAlt = t("seo.imageAlt");
 
     setMeta('meta[name="description"]', description);
@@ -180,7 +123,7 @@ function App() {
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image:alt"]', imageAlt);
-  }, [i18n, i18n.language, t, view.id]);
+  }, [i18n.language, t]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(".reveal-up, [data-typing]");
@@ -214,21 +157,20 @@ function App() {
 
     revealItems.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, [view.id]);
+  }, []);
 
   return (
-    <div className="app-shell" onClick={navigate}>
+    <div className="app-shell">
       <a className="skip-link" href="#main-content">
         {t("accessibility.skipToContent")}
       </a>
       <ConstellationBackground darkMode={darkMode} />
-      <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} activeSection={view.id} />
-      <main id="main-content" tabIndex="-1" className={view.id === "contact" ? "footer contact-view" : undefined}>
-        {view.id === "home" && <Hero darkMode={darkMode} />}
-        {view.id === "about" && <About />}
-        {view.id === "projects" && <Projects />}
-        {view.id === "skills" && <Skills />}
-        {view.id === "contact" && <Contact />}
+      <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
+      <main id="main-content" tabIndex="-1">
+        <Hero darkMode={darkMode} />
+        <About />
+        <Projects />
+        <Skills />
       </main>
       <Footer />
       <BackToTop />
