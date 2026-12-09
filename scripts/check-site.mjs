@@ -304,7 +304,10 @@ test("constellation proximity lighting reuses the render loop without cursor con
   const base = load("src/styles/base.css");
   assert.match(canvas, /const FRAME_INTERVAL_MS = 1000 \/ 30;/);
   assert.match(canvas, /const HOVER_RADIUS = 160;/);
-  assert.match(canvas, /const LIGHT_PALETTE = \{[^}]*glow: \[75, 54, 32\][^}]*glowAlpha: 0\.24,/);
+  assert.match(canvas, /const LIGHT_PALETTE = \{[^}]*glow: \[239, 230, 210\][^}]*glowEdge: \[239, 230, 210\][^}]*glowAlpha: 0\.08,\s*hoverGlowAlpha: 0\.6,/);
+  assert.match(canvas, /const DARK_PALETTE = \{[^}]*glow: \[178, 199, 236\][^}]*glowEdge: \[0, 0, 0\][^}]*glowAlpha: 0\.1,\s*hoverGlowAlpha: 0\.175,/);
+  assert.match(canvas, /interpolateValue\(palette\.glowAlpha, palette\.hoverGlowAlpha, influence\)/);
+  assert.match(canvas, /gradient\.addColorStop\(1, colors\.glowEdge\)/);
   assert.match(canvas, /const DARK_PALETTE = \{[^}]*glow: \[178, 199, 236\][^}]*glowAlpha: 0\.1,/);
   assert.match(canvas, /const HOVER_LIGHT_GAIN = 0\.55;/);
   assert.match(canvas, /Math\.exp\(-elapsed \/ 80\)/);

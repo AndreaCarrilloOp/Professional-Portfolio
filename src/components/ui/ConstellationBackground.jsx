@@ -10,10 +10,12 @@ const HOVER_LIGHT_GAIN = 0.55;
 const LIGHT_PALETTE = {
   point: [36, 51, 79],
   line: [36, 56, 101],
-  glow: [75, 54, 32],
+  glow: [239, 230, 210], // pale champagne, mixed with the existing white token
+  glowEdge: [239, 230, 210],
   sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
   lineAlpha: 0.27,
-  glowAlpha: 0.24,
+  glowAlpha: 0.08,
+  hoverGlowAlpha: 0.6,
   pointAlpha: 0.84,
   lineWidth: 1,
 };
@@ -22,9 +24,11 @@ const DARK_PALETTE = {
   point: [220, 227, 238],
   line: [184, 198, 214],
   glow: [178, 199, 236],
+  glowEdge: [0, 0, 0], // preserve the original transparent endpoint
   sparkle: [210, 183, 126], // muted champagne for occasional highlighted stars
   lineAlpha: 0.14,
   glowAlpha: 0.1,
+  hoverGlowAlpha: 0.175,
   pointAlpha: 0.78,
   lineWidth: 0.75,
 };
@@ -96,9 +100,11 @@ function interpolatePalette(from, to, progress) {
     point: mixChannel(from.point, to.point),
     line: mixChannel(from.line, to.line),
     glow: mixChannel(from.glow, to.glow),
+    glowEdge: mixChannel(from.glowEdge, to.glowEdge),
     sparkle: mixChannel(from.sparkle, to.sparkle),
     lineAlpha: interpolateValue(from.lineAlpha, to.lineAlpha, progress),
     glowAlpha: interpolateValue(from.glowAlpha, to.glowAlpha, progress),
+    hoverGlowAlpha: interpolateValue(from.hoverGlowAlpha, to.hoverGlowAlpha, progress),
     pointAlpha: interpolateValue(from.pointAlpha, to.pointAlpha, progress),
     lineWidth: interpolateValue(from.lineWidth, to.lineWidth, progress),
   };
@@ -173,7 +179,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     let isRunning = false;
     let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
-    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "" };
+    const colors = { palette: null, line: "", glow: "", glowEdge: "", point: "", sparkle: "" };
     const pointer = { x: 0, y: 0, inside: false, strength: 0 };
     const canInteract = () => mouseHoverQuery.matches && !prefersReducedMotion && canDraw();
 
@@ -232,6 +238,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         colors.palette = palette;
         colors.line = `rgba(${palette.line[0]}, ${palette.line[1]}, ${palette.line[2]}, `;
         colors.glow = `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`;
+        colors.glowEdge = `rgba(${palette.glowEdge.join(", ")}, 0)`;
         colors.point = `rgba(${palette.point[0]}, ${palette.point[1]}, ${palette.point[2]}, ${palette.pointAlpha})`;
         colors.sparkle = `rgba(${palette.sparkle[0]}, ${palette.sparkle[1]}, ${palette.sparkle[2]}, ${palette.pointAlpha})`;
       }
@@ -310,9 +317,9 @@ export default function ConstellationBackground({ darkMode = true }) {
           glowRadius,
         );
         gradient.addColorStop(0, influence > 0
-          ? `rgba(${palette.glow.join(", ")}, ${Math.min(1, palette.glowAlpha * (1 + 0.75 * influence))})`
+          ? `rgba(${palette.glow.join(", ")}, ${interpolateValue(palette.glowAlpha, palette.hoverGlowAlpha, influence)})`
           : colors.glow);
-        gradient.addColorStop(1, "transparent");
+        gradient.addColorStop(1, colors.glowEdge);
 
         context.beginPath();
         context.fillStyle = gradient;
