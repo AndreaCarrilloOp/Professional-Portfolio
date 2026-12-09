@@ -8,7 +8,6 @@ const ROLE_KEYS = [
   "hero.roleData",
   "hero.roleCloud",
 ];
-const SEQUENCE = [...ROLE_KEYS, ROLE_KEYS[0]];
 const LANGUAGES = ["es", "en"];
 const TYPE_MS = 40;
 const ERASE_MS = 20;
@@ -24,17 +23,34 @@ function HeroTyping() {
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
-    if (motion.matches || document.hidden || !("IntersectionObserver" in window)) return undefined;
+    if (motion.matches || !("IntersectionObserver" in window)) return undefined;
 
     // Use the longest translation for each phase so language changes never restart it.
-    const lengths = SEQUENCE.map((key) => Math.max(
+    const lengths = ROLE_KEYS.map((key) => Math.max(
       ...LANGUAGES.map((lng) => Array.from(i18n.t(key, { lng })).length),
     ));
     let index = 0;
     let count = 0;
     let timer;
     let stopped = false;
+    let visible = false;
     let observer;
+    let pending;
+    let delay = 0;
+
+    // Keep a single pending step; suspend it outside the viewport or in a hidden tab.
+    const syncTimer = () => {
+      window.clearTimeout(timer);
+      if (!stopped && visible && !document.hidden && pending) {
+        timer = window.setTimeout(pending, delay);
+      }
+    };
+
+    const schedule = (step, milliseconds) => {
+      pending = step;
+      delay = milliseconds;
+      syncTimer();
+    };
 
     const stop = () => {
       stopped = true;
@@ -53,10 +69,10 @@ function HeroTyping() {
       count -= 1;
       setFrame({ index, count });
       if (count > 0) {
-        timer = window.setTimeout(erase, ERASE_MS);
+        schedule(erase, ERASE_MS);
       } else {
-        index += 1;
-        timer = window.setTimeout(type, GAP_MS);
+        index = (index + 1) % ROLE_KEYS.length;
+        schedule(type, GAP_MS);
       }
     };
 
@@ -65,23 +81,21 @@ function HeroTyping() {
       setFrame({ index, count });
       if (count < lengths[index]) {
         count += 1;
-        timer = window.setTimeout(type, TYPE_MS);
-      } else if (index === SEQUENCE.length - 1) {
-        stop();
+        schedule(type, TYPE_MS);
       } else {
-        timer = window.setTimeout(erase, HOLD_MS);
+        schedule(erase, HOLD_MS);
       }
     };
 
+    pending = type;
     observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting) || stopped) return;
-      observer.disconnect();
-      type();
+      visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.18);
+      syncTimer();
     }, { threshold: 0.18 });
     if (titleRef.current) observer.observe(titleRef.current);
 
     const onMotionChange = () => { if (motion.matches) stop(); };
-    const onVisibilityChange = () => { if (document.hidden) stop(); };
+    const onVisibilityChange = syncTimer;
     motion.addEventListener("change", onMotionChange);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
@@ -96,9 +110,9 @@ function HeroTyping() {
 
   const running = frame !== null;
   const current = running
-    ? Array.from(t(SEQUENCE[frame.index])).slice(0, frame.count).join("")
+    ? Array.from(t(ROLE_KEYS[frame.index])).slice(0, frame.count).join("")
     : t(ROLE_KEYS[0]);
-  const controlLabel = t(running ? "hero.stopTyping" : "hero.typingFinished");
+  const controlLabel = t(running ? "hero.stopTyping" : "hero.typingStopped");
 
   return (
     <>

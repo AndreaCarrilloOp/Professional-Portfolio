@@ -439,7 +439,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.equal(json("src/i18n/en/en.json").about.title, "Maintainable software solutions");
 });
 
-test("Hero typing runs a finite bilingual sequence and preserves layout and controls", () => {
+test("Hero typing cycles through bilingual roles and preserves layout and controls", () => {
   const role = load("src/components/ui/HeroTyping.jsx");
   const css = load("src/styles/hero.css");
   const es = json("src/i18n/es/es.json").hero;
@@ -448,13 +448,18 @@ test("Hero typing runs a finite bilingual sequence and preserves layout and cont
   assert.deepEqual(keys.map(key => es[key]), ["Desarrolladora Full Stack", "Backend y sistemas distribuidos", "Datos y automatización", "Cloud y DevOps"]);
   assert.deepEqual(keys.map(key => en[key]), ["Full Stack Developer", "Backend & Distributed Systems", "Data & Automation", "Cloud & DevOps"]);
   assert.match(role, /const ROLE_KEYS = \[\s*"hero.eyebrow",\s*"hero.roleBackend",\s*"hero.roleData",\s*"hero.roleCloud",\s*\]/);
-  assert.match(role, /const SEQUENCE = \[\.\.\.ROLE_KEYS, ROLE_KEYS\[0\]\]/);
+  assert.match(role, /index = \(index \+ 1\) % ROLE_KEYS.length;/);
+  assert.doesNotMatch(role, /SEQUENCE/);
   assert.match(role, /const TYPE_MS = 40;/);
   assert.match(role, /const ERASE_MS = 20;/);
   assert.match(role, /const HOLD_MS = 1500;/);
-  assert.match(role, /index === SEQUENCE.length - 1\) \{\s*stop\(\)/);
+  assert.match(role, /schedule\(erase, HOLD_MS\)/);
+  assert.match(role, /if \(!stopped && visible && !document.hidden && pending\) \{\s*timer = window.setTimeout\(pending, delay\)/);
+  assert.match(role, /const onVisibilityChange = syncTimer;/);
+  assert.match(role, /visible = entries.some\(\(entry\) => entry.isIntersecting && entry.intersectionRatio >= 0.18\)/);
+  assert.match(role, /const schedule = \(step, milliseconds\) => \{\s*pending = step;\s*delay = milliseconds;\s*syncTimer\(\)/);
   assert.match(role, /const stop = \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer\?\.disconnect\(\);[\s\S]*?setFrame\(null\)/);
-  assert.match(role, /motion.matches \|\| document.hidden \|\| !\("IntersectionObserver" in window\)/);
+  assert.match(role, /motion.matches \|\| !\("IntersectionObserver" in window\)/);
   assert.match(role, /motion.removeEventListener\("change", onMotionChange\)/);
   assert.match(role, /document.removeEventListener\("visibilitychange", onVisibilityChange\)/);
   assert.match(role, /className="sr-only"[^>]*>\{ROLE_KEYS.map/);
@@ -498,7 +503,7 @@ test("About supports immediate semantic scanning and readable credential links",
   }
 });
 
-test("Hero hides the finished typing control without removing its space or keyboard focus", () => {
+test("Hero hides the stopped typing control without removing its space or keyboard focus", () => {
   const role = load("src/components/ui/HeroTyping.jsx");
   const css = load("src/styles/hero.css");
   assert.doesNotMatch(role, /FaCheck/);
