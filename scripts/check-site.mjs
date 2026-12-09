@@ -293,17 +293,21 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*inset-block-end:[^;]+;[^}]*z-index:\s*3;[^}]*background:\s*var\(--surface-raised\);[^}]*text-transform:\s*none;/);
   assert.match(css, /background: var\(--status-available\)/);
-  assert.match(css, /animation: availabilityFlag 1\.8s ease-in-out 2;/);
-  assert.doesNotMatch(css, /availabilityEntrance|availabilityPulse|\.availability-indicator::after/);
+  assert.match(css, /animation: availabilityClothWave 2\.4s ease-in-out 2;/);
+  assert.doesNotMatch(css, /availabilityEntrance|availabilityPulse|availabilityFlag\b|\.availability-indicator::after/);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*transform-origin:\s*left center;/);
-  assert.match(css, /@keyframes availabilityFlag\s*\{\s*0%, 100% \{ transform: rotate\(0\); \}\s*25% \{ transform: rotate\(-2\.5deg\); \}\s*75% \{ transform: rotate\(1\.5deg\); \}/);
+  assert.match(css, /@keyframes availabilityClothWave\s*\{\s*0%, 100% \{ transform: perspective\(900px\) rotateY\(0deg\) skewY\(0deg\); \}/);
+  assert.match(css, /62% \{ transform: perspective\(900px\) rotateY\(7deg\) skewY\(1\.6deg\); \}/);
+  assert.match(css, /\.portrait-card \.hero-availability::before\s*\{[^}]*pointer-events:\s*none;[^}]*opacity:\s*0;[^}]*animation:\s*availabilityClothFold 2\.4s linear 2;/);
+  assert.match(css, /@keyframes availabilityClothFold\s*\{[^}]*translateX\(-20%\)[\s\S]*?100% \{ transform: translateX\(20%\) scaleX\(0\.55\); opacity: 0; \}/);
   assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.portrait-card \.hero-availability\s*\{[^}]*animation:\s*none;/);
   assert.equal(json("src/i18n/es/es.json").hero.status, "Disponible para oportunidades");
   assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
   const availability = css.match(/\.portrait-card \.hero-availability\s*\{([^}]+)\}/)?.[1] ?? "";
   assert.doesNotMatch(availability, /opacity:|will-change:|infinite|animation-delay:/);
   assert.match(css, /border-inline-start: 2px solid var\(--status-available\);/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\), print\s*\{\s*\.portrait-card \.hero-availability\s*\{\s*animation: none;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\), print\s*\{\s*\.portrait-card \.hero-availability,\s*\.portrait-card \.hero-availability::before\s*\{\s*animation: none;/);
+  assert.match(css, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.portrait-card \.hero-availability::before\s*\{\s*display: none;\s*animation: none;/);
 });
 
 test("brand palette and constellations exclude legacy plum tones", () => {

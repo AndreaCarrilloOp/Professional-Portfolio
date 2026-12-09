@@ -616,7 +616,8 @@
   border-inline-start: 2px solid var(--status-available);
   box-shadow: var(--shadow-sm);
   transform-origin: left center;
-  animation: availabilityFlag 1.8s ease-in-out 2;
+  isolation: isolate;
+  animation: availabilityClothWave 2.4s ease-in-out 2;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -638,15 +639,41 @@
     0 0 10px color-mix(in srgb, var(--status-available) 24%, transparent);
 }
 
-/* Anchor the left edge and keep the text readable during the short sway. */
-@keyframes availabilityFlag {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-2.5deg); }
-  75% { transform: rotate(1.5deg); }
+/* A shallow perspective sway and a travelling fold suggest fabric.
+   The left edge stays anchored; the text remains one readable element. */
+.portrait-card .hero-availability::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg,
+    transparent 20%,
+    color-mix(in srgb, var(--text) 4%, transparent) 40%,
+    color-mix(in srgb, var(--bg) 12%, transparent) 54%,
+    transparent 76%);
+  opacity: 0;
+  animation: availabilityClothFold 2.4s linear 2;
+}
+
+@keyframes availabilityClothWave {
+  0%, 100% { transform: perspective(900px) rotateY(0deg) skewY(0deg); }
+  18% { transform: perspective(900px) rotateY(-6deg) skewY(-1.6deg); }
+  38% { transform: perspective(900px) rotateY(3deg) skewY(0.8deg); }
+  62% { transform: perspective(900px) rotateY(7deg) skewY(1.6deg); }
+  82% { transform: perspective(900px) rotateY(-3deg) skewY(-0.6deg); }
+}
+
+@keyframes availabilityClothFold {
+  0% { transform: translateX(-20%) scaleX(0.55); opacity: 0; }
+  22% { opacity: 0.8; }
+  78% { opacity: 0.8; }
+  100% { transform: translateX(20%) scaleX(0.55); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
-  .portrait-card .hero-availability { animation: none; }
+  .portrait-card .hero-availability,
+  .portrait-card .hero-availability::before { animation: none; }
 }
 
 @media (forced-colors: active) {
@@ -655,6 +682,11 @@
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;
+    animation: none;
+  }
+
+  .portrait-card .hero-availability::before {
+    display: none;
     animation: none;
   }
 
