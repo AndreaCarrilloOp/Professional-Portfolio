@@ -28,14 +28,14 @@
     "resume": "Reanudar"
   },
   "about": {
-    "eyebrow": "Sobre mí",
-    "title": "Soluciones de software mantenibles",
+    "eyebrow": "Perfil profesional",
+    "title": "Sobre mí",
     "educationLabel": "Formación",
-    "education": "Sistemas de Información.",
-    "focusLabel": "Enfoque profesional",
-    "focus": "Integración de software, datos y automatización.",
-    "practicesLabel": "Prácticas de ingeniería",
-    "practices": "Código mantenible, pruebas, documentación y mejora continua."
+    "education": "Licenciatura en Informática · UNA",
+    "focusLabel": "Enfoque",
+    "focus": "Backend, datos y automatización.",
+    "practicesLabel": "Principios",
+    "practices": "Código limpio, pruebas y mantenibilidad."
   },
   "skills": {
     "eyebrow": "Especialidades",

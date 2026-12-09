@@ -440,8 +440,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
-  assert.equal(json("src/i18n/es/es.json").about.title, "Soluciones de software mantenibles");
-  assert.equal(json("src/i18n/en/en.json").about.title, "Maintainable software solutions");
+  assert.equal(json("src/i18n/es/es.json").about.title, "Sobre mí");
+  assert.equal(json("src/i18n/en/en.json").about.title, "About Me");
 });
 
 test("Hero typing cycles through bilingual roles and preserves layout and controls", () => {
@@ -538,4 +538,15 @@ test("Credential microcards group Microsoft first and retain official destinatio
   assert.match(css, /\.credential-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
   assert.match(enhancements, /\.projects-more-link \.projects-more-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
   assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.credential-badge\s*\{[^}]*border-color:\s*LinkText;/);
+});
+
+test("About copy stays concise and bilingual", () => {
+  const es = json("src/i18n/es/es.json").about;
+  const en = json("src/i18n/en/en.json").about;
+  assert.deepEqual(es, {"eyebrow":"Perfil profesional","title":"Sobre mí","educationLabel":"Formación","education":"Licenciatura en Informática · UNA","focusLabel":"Enfoque","focus":"Backend, datos y automatización.","practicesLabel":"Principios","practices":"Código limpio, pruebas y mantenibilidad."});
+  assert.deepEqual(en, {"eyebrow":"Professional profile","title":"About Me","educationLabel":"Education","education":"Licentiate in Computer Science · UNA","focusLabel":"Focus","focus":"Backend, data and automation.","practicesLabel":"Principles","practices":"Clean code, testing and maintainability."});
+  for (const copy of [es, en]) {
+    assert.ok(["education", "focus", "practices"].every(key => copy[key].length <= 45));
+    assert.ok(["educationLabel", "focusLabel", "practicesLabel"].every(key => copy[key].length <= 12));
+  }
 });

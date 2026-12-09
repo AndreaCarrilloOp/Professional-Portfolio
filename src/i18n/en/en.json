@@ -28,14 +28,14 @@
     "resume": "Resume"
   },
   "about": {
-    "eyebrow": "About Me",
-    "title": "Maintainable software solutions",
+    "eyebrow": "Professional profile",
+    "title": "About Me",
     "educationLabel": "Education",
-    "education": "Information Systems.",
-    "focusLabel": "Professional focus",
-    "focus": "Software, data and automation integration.",
-    "practicesLabel": "Engineering practices",
-    "practices": "Maintainable code, testing, documentation and continuous improvement."
+    "education": "Licentiate in Computer Science · UNA",
+    "focusLabel": "Focus",
+    "focus": "Backend, data and automation.",
+    "practicesLabel": "Principles",
+    "practices": "Clean code, testing and maintainability."
   },
   "skills": {
     "eyebrow": "Expertise",
