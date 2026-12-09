@@ -54,7 +54,7 @@ function Hero({ darkMode }) {
   };
 
   return (
-    <section id="home" className="hero-section section-pad" aria-labelledby="home-heading">
+    <section id="home" className="hero-section section-pad" aria-labelledby="home-heading" data-motion-paused={isMarqueePaused || undefined}>
       <div className="hero-grid">
         <div className="hero-copy reveal-up">
           <div className="hero-intro">
@@ -140,13 +140,19 @@ function Hero({ darkMode }) {
               </picture>
             </div>
             <svg
+              id="availability-orbit"
               className="availability-orbit availability-orbit-front"
               viewBox="0 0 320 128"
               aria-hidden="true"
               focusable="false"
             >
-              <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
-              <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+              <svg className="availability-arc" viewBox="0 0 320 128">
+                <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
+              </svg>
+              <g className="availability-satellite">
+                <circle className="availability-halo" cx="72" cy="117" r="10" />
+                <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+              </g>
             </svg>
           </div>
           <p className="hero-availability">
@@ -211,7 +217,7 @@ function Hero({ darkMode }) {
             className="tech-motion-toggle"
             aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            aria-controls="technology-marquee"
+            aria-controls="technology-marquee availability-orbit"
             onClick={() => setMarqueePaused((paused) => !paused)}
           >
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}

@@ -390,7 +390,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             track = desktop.locator(".tech-track")
             control = desktop.locator(".tech-motion-toggle")
             self.assertEqual(control.count(), 1)
-            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee")
+            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee availability-orbit")
             self.assertGreaterEqual(control.bounding_box()["width"], 44)
             self.assertGreaterEqual(control.bounding_box()["height"], 44)
             initial_label = control.get_attribute("aria-label")
@@ -821,36 +821,51 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertEqual(rear.evaluate("el => getComputedStyle(el).zIndex"), "1")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).zIndex"), "3")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).strokeWidth"), "1.2px")
-                            self.assertIn("62%", front.evaluate("el => getComputedStyle(el).maskImage"))
+                            self.assertIn("62%", front.locator(".availability-arc").evaluate("el => getComputedStyle(el).maskImage"))
                             self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none')"))
                 finally:
                     page.close()
 
-    def test_availability_marker_pulses_only_with_motion_allowed(self) -> None:
-        page = self.page_for(1366)
-        try:
-            marker = page.locator(".availability-indicator")
-            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
-            page.emulate_media(reduced_motion="no-preference")
-            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "availability-marker-pulse")
-            timing = marker.evaluate("""el => {
-                const animation = el.getAnimations()[0];
-                animation.pause();
-                animation.currentTime = 900;
-                return { duration: animation.effect.getTiming().duration,
-                         iterations: animation.effect.getTiming().iterations,
-                         scale: new DOMMatrix(getComputedStyle(el).transform).a };
-            }""")
-            self.assertEqual(timing["duration"], 1800)
-            self.assertEqual(timing["iterations"], 2)
-            self.assertAlmostEqual(timing["scale"], 1.3, delta=0.02)
-            self.assertTrue(page.locator(".availability-text").evaluate("el => getComputedStyle(el).animationName === 'none'"))
-            page.emulate_media(forced_colors="active")
-            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
-            page.emulate_media(forced_colors="none", reduced_motion="reduce")
-            self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationName"), "none")
-        finally:
-            page.close()
+    def test_availability_orbit_moves_and_respects_shared_pause(self) -> None:
+        for width in (390, 1366):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    satellite = page.locator(".availability-satellite")
+                    control = page.locator(".tech-motion-toggle")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
+                    page.emulate_media(reduced_motion="no-preference")
+                    self.assertTrue(control.is_visible())
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "availability-travel")
+                    control.click()
+                    self.assertTrue(page.locator("#home").get_attribute("data-motion-paused"))
+                    for selector in (".availability-satellite", ".availability-indicator", ".availability-halo"):
+                        self.assertEqual(page.locator(selector).evaluate("el => getComputedStyle(el).animationPlayState"), "paused")
+                    points = satellite.evaluate("""el => {
+                        const animation = el.getAnimations()[0];
+                        const position = time => {
+                            animation.currentTime = time;
+                            const p = new DOMPoint(72, 117).matrixTransform(el.getCTM());
+                            return { x: p.x, y: p.y };
+                        };
+                        return { start: position(0), moving: position(4880), end: position(6400),
+                                 duration: animation.effect.getTiming().duration,
+                                 infinite: animation.effect.getTiming().iterations === Infinity };
+                    }""")
+                    self.assertEqual(points["duration"], 8000)
+                    self.assertTrue(points["infinite"])
+                    self.assertGreater(abs(points["moving"]["x"] - points["start"]["x"]), 10)
+                    self.assertAlmostEqual(points["start"]["x"], points["end"]["x"], delta=1)
+                    self.assertAlmostEqual(points["start"]["y"], points["end"]["y"], delta=1)
+                    self.assertTrue(page.locator(".availability-text").evaluate("el => getComputedStyle(el).animationName === 'none'"))
+                    control.click()
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationPlayState"), "running")
+                    page.emulate_media(forced_colors="active")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
+                    page.emulate_media(forced_colors="none", reduced_motion="reduce")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
+                finally:
+                    page.close()
 
     def test_skip_link_remains_keyboard_accessible_at_large_text(self) -> None:
         page = self.page_for(320)

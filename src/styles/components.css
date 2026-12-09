@@ -218,7 +218,7 @@
   outline-offset: 2px;
 }
 
-@media (hover: none), (max-width: 720px), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .tech-motion-toggle { display: none; }
 }
 

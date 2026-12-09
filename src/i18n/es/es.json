@@ -22,8 +22,8 @@
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
     "socialLabel": "Perfiles profesionales y correo",
-    "pauseAnimation": "Pausar animación de tecnologías",
-    "resumeAnimation": "Reanudar animación de tecnologías",
+    "pauseAnimation": "Pausar animaciones de órbita y tecnologías",
+    "resumeAnimation": "Reanudar animaciones de órbita y tecnologías",
     "pause": "Pausar",
     "resume": "Reanudar"
   },

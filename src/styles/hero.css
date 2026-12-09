@@ -610,8 +610,16 @@
   stroke: var(--accent-silver);
   stroke-width: 1.2;
   pointer-events: none;
-  /* Fade both arcs before the centre of the portrait, leaving the marker solid. */
+}
+
+/* Keep the existing arc fade, but let the moving marker remain visible. */
+.availability-orbit-back,
+.availability-arc {
   mask-image: linear-gradient(to right, #000 34%, transparent 62%);
+}
+
+.availability-arc {
+  overflow: visible;
 }
 
 .availability-orbit-back {
@@ -632,14 +640,51 @@
   transform-origin: center;
 }
 
+.availability-halo {
+  fill: var(--status-available);
+  stroke: none;
+  opacity: 0;
+}
+
+/* Follow the existing foreground and rear curves, joining their far ends. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .availability-indicator {
-    animation: availability-marker-pulse 1.8s ease-in-out 2;
+  @supports (offset-path: path("M0 0 L1 1")) {
+    .availability-satellite {
+      transform-box: fill-box;
+      offset-anchor: center;
+      offset-rotate: 0deg;
+      offset-path: path("M72 117 C130 113 201 84 257 58 C284 45 311 36 306 28 C300 12 259 7 201 14 C102 25 5 67 14 100 C18 114 44 119 72 117 Z");
+      animation: availability-travel 8s ease-in-out infinite;
+    }
+
+    .availability-indicator {
+      animation: availability-breathe 8s ease-in-out infinite;
+    }
+
+    .availability-halo {
+      animation: availability-glow 8s ease-in-out infinite;
+    }
+
+    #home[data-motion-paused] :is(.availability-satellite, .availability-indicator, .availability-halo) {
+      animation-play-state: paused;
+    }
   }
 }
 
-@keyframes availability-marker-pulse {
-  50% { transform: scale(1.3); }
+@keyframes availability-travel {
+  0%, 48% { offset-distance: 0%; }
+  74%, 100% { offset-distance: 100%; }
+}
+
+@keyframes availability-breathe {
+  0%, 24%, 48%, 74%, 100% { transform: scale(1); }
+  12%, 36%, 87% { transform: scale(1.25); }
+  61% { transform: scale(1.1); }
+}
+
+@keyframes availability-glow {
+  0%, 48%, 74%, 100% { opacity: 0; }
+  61% { opacity: 0.25; }
 }
 
 /* Use real, wrapping text by default. Only overlay the decorative curve
