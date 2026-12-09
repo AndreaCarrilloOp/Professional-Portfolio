@@ -10,8 +10,8 @@ const HOVER_LIGHT_GAIN = 0.55;
 const LIGHT_PALETTE = {
   point: [36, 51, 79],
   line: [36, 56, 101],
-  glow: [239, 230, 210], // pale champagne, mixed with the existing white token
-  glowEdge: [239, 230, 210],
+  glow: [231, 212, 170], // luminous golden champagne
+  glowEdge: [231, 212, 170],
   sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
   lineAlpha: 0.27,
   glowAlpha: 0.08,
