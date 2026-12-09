@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaMoon, FaSun, FaThLarge } from "react-icons/fa";
+import { FaChevronRight, FaMoon, FaRegPaperPlane, FaSun, FaThLarge, FaTimes } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
 
 function focusSection(section, onComplete) {
@@ -95,9 +95,10 @@ function Navbar({ darkMode, onToggleTheme }) {
 
       if (event.key !== "Tab") return;
 
-      const focusableElements = Array.from(
-        mobileMenuRef.current?.querySelectorAll(focusableSelector) ?? [],
-      ).filter((element) => element.offsetParent !== null);
+      const focusableElements = [
+        menuButtonRef.current,
+        ...Array.from(mobileMenuRef.current?.querySelectorAll(focusableSelector) ?? []),
+      ].filter((element) => element && element.offsetParent !== null);
 
       if (focusableElements.length === 0) {
         event.preventDefault();
@@ -120,7 +121,7 @@ function Navbar({ darkMode, onToggleTheme }) {
 
     // Keep keyboard and programmatic focus inside the open modal menu.
     const onFocusIn = (event) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+      if (mobileMenuRef.current && event.target !== menuButtonRef.current && !mobileMenuRef.current.contains(event.target)) {
         firstMobileLinkRef.current?.focus();
       }
     };
@@ -271,7 +272,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             aria-haspopup="dialog"
             ref={menuButtonRef}
           >
-            <FaThLarge aria-hidden="true" />
+            {open ? <FaTimes aria-hidden="true" /> : <FaThLarge aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -302,6 +303,7 @@ function Navbar({ darkMode, onToggleTheme }) {
                 >
                   <Icon aria-hidden="true" />
                   <span>{t(item.labelKey)}</span>
+                  <FaChevronRight className="bento-link-arrow" aria-hidden="true" />
                 </a>
               </li>
             );
@@ -314,7 +316,8 @@ function Navbar({ darkMode, onToggleTheme }) {
           onClick={(event) => handleNavClick(event, "contact")}
           tabIndex={open ? 0 : -1}
         >
-          {t("nav.contact")}
+          <span>{t("nav.contact")}</span>
+          <FaRegPaperPlane className="bento-contact-icon" aria-hidden="true" />
         </a>
       </div>
     </header>
