@@ -63,10 +63,10 @@ function Projects() {
               )}
             </div>
             <div className="project-content">
+              <h3><StableText translationKey={project.titleKey} /></h3>
               <div className="project-meta">
                 <span>{t(project.roleKey)} · {project.year}</span>
               </div>
-              <h3><StableText translationKey={project.titleKey} /></h3>
               <p><StableText translationKey={project.descriptionKey} /></p>
               <details className="project-evidence" name="project-evidence">
                 <summary>

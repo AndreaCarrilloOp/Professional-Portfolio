@@ -599,3 +599,13 @@ test("Hero exposes GitHub, LinkedIn and email in shared contact order", () => {
   assert.equal(json("src/i18n/es/es.json").hero.socialLabel, "Perfiles profesionales y correo");
   assert.equal(json("src/i18n/en/en.json").hero.socialLabel, "Professional profiles and email");
 });
+
+test("project grids retain responsive columns and compact media", () => {
+  const css = load("src/styles/components.css");
+  const enhanced = load("src/styles/enhancements.css");
+  const projects = load("src/components/sections/Projects.jsx");
+  assert.match(css, /\.projects-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(enhanced, /height: clamp\(220px, 19vw, 260px\)/);
+  assert.match(projects, /<div className="project-content">\s*<h3>/);
+  assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*transition:\s*none;/);
+});

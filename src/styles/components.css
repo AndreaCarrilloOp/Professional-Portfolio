@@ -353,7 +353,7 @@
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(12px, 1.8vw, 20px);
 }
 .skill-card {
   padding: 24px;
@@ -411,8 +411,8 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
   min-width: 0;
 }
 .project-card {
@@ -660,6 +660,7 @@
 }
 
 .credential-badge {
+  transition: none;
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) 16px;
   align-items: center;
@@ -707,6 +708,7 @@
 .credential-badge:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+  transition: none;
 }
 
 .credential-code {

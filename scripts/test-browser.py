@@ -375,9 +375,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertNotEqual(computed["background"], "rgba(0, 0, 0, 0)")
                     self.assertEqual(computed["cursor"], "default")
                     badge = page.locator(".credential-badge").first
-                    self.assertNotEqual(
+                    self.assertEqual(
                         badge.evaluate("node => getComputedStyle(node).borderTopLeftRadius"), "0px"
                     )
+                    self.assertEqual(badge.evaluate("node => node.tagName"), "A")
+                    self.assertGreaterEqual(badge.bounding_box()["height"], 44)
                 finally:
                     page.close()
 
@@ -444,19 +446,21 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertEqual(dialog.get_attribute("aria-modal"), "true")
             self.assertEqual(trigger.get_attribute("aria-expanded"), "true")
             self.assertTrue(
-                page.locator('.bento-link[href="#projects"]').evaluate(
+                page.locator('.bento-link[href="#about"]').evaluate(
                     "el => document.activeElement === el"
                 )
             )
-            # Tab from the last focusable control wraps to the first.
+            # The toggle is part of the focus loop so it remains reachable.
             last = page.locator(".bento-contact-cta")
             last.focus()
             page.keyboard.press("Tab")
-            self.assertTrue(
-                page.locator('.bento-link[href="#projects"]').evaluate(
-                    "el => document.activeElement === el"
-                )
-            )
+            self.assertTrue(trigger.evaluate("el => document.activeElement === el"))
+            page.keyboard.press("Tab")
+            self.assertTrue(page.locator('.bento-link[href="#about"]').evaluate("el => document.activeElement === el"))
+            page.keyboard.press("Shift+Tab")
+            self.assertTrue(trigger.evaluate("el => document.activeElement === el"))
+            page.keyboard.press("Shift+Tab")
+            self.assertTrue(last.evaluate("el => document.activeElement === el"))
             page.keyboard.press("Escape")
             dialog.wait_for(state="hidden")
             self.assertEqual(trigger.get_attribute("aria-expanded"), "false")
@@ -546,6 +550,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                 "(nodes) => nodes.map(node => Math.round(node.getBoundingClientRect().height))"
             )
             self.assertEqual(len(set(media_heights)), 1, f"Uneven project media: {media_heights}")
+            self.assertTrue(all(219 <= height <= 261 for height in media_heights))
+            self.assertTrue(page.locator(".project-content").first.evaluate(
+                "node => node.firstElementChild.tagName === 'H3'"
+            ))
             self.assertEqual(page.locator(".skill-card-cloud .skill-group").count(), 3)
             self.assertEqual(
                 page.locator(".skill-card-cloud").evaluate(
@@ -636,7 +644,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         f"Portrait overlaps technology strip at {width}px",
                     )
 
-                    name = page.locator(".footer-identity strong")
+                    name = page.locator(".footer-identity small")
                     typography = name.evaluate(
                         """el => {
                           const cs = getComputedStyle(el);
@@ -650,8 +658,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                           };
                         }"""
                     )
-                    self.assertEqual(typography["text"], "Andrea Carrillo")
-                    self.assertGreaterEqual(typography["paddingEnd"], 2)
+                    self.assertIn("Andrea Carrillo Oporto", typography["text"])
                     self.assertLessEqual(typography["scrollWidth"], typography["width"] + 1)
                 finally:
                     page.close()
@@ -771,10 +778,16 @@ class PortfolioSmokeTests(unittest.TestCase):
                         '.nav-links a[href="#projects"]',
                         '.hero-cta-row a[href="#projects"]',
                         '.credential-badge',
+                        '.hero-social-links a[href^="mailto:"]',
                         '.footer-email',
                     ):
                         element = page.locator(selector).first
                         element.focus()
+                        page.wait_for_function(
+                            """node => node.matches(':focus-visible') &&
+                                parseFloat(getComputedStyle(node).outlineWidth) >= 2""",
+                            arg=element.element_handle(),
+                        )
                         state = element.evaluate(
                             """node => {
                               const css = getComputedStyle(node);
