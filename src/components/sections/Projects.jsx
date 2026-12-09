@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { FaExternalLinkAlt, FaGithub, FaRegPlayCircle } from "react-icons/fa";
+import { FaGithub, FaRegPlayCircle } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
 import StableText from "../ui/StableText";
@@ -130,7 +131,7 @@ function Projects() {
         >
           <FaGithub aria-hidden="true" />
           <span>{t("projects.moreOnGithub")}</span>
-          <FaExternalLinkAlt aria-hidden="true" className="projects-more-external" />
+          <FiArrowUpRight aria-hidden="true" className="projects-more-external" />
         </a>
       </div>
     </section>

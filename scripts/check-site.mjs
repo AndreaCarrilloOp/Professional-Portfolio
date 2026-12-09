@@ -432,7 +432,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<Certifications \/>/);
+  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<Certifications \/>/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
   assert.match(header, /headingAs: Heading = "h2"/);
@@ -440,10 +440,10 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /main > :is\(#home, #projects, #skills\)/);
   assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
-  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1\.15fr\)/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*center;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 599\.98px\), \(min-width: 900px\) and \(max-width: 1099\.98px\)\s*\{\s*\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.15rem, 1\.4vw, 1\.4rem\)/);
   assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
@@ -503,7 +503,7 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(cert, /src=\{badgeImage\}/);
   assert.match(cert, /<span className="credential-code">\{code\}<\/span>/);
   assert.match(cert, /<span className="sr-only">\{linkLabel\}<\/span>/);
-  assert.match(cert, /<FaExternalLinkAlt aria-hidden="true" className="credential-external"/);
+  assert.match(cert, /<FiArrowUpRight aria-hidden="true" className="credential-external"/);
   assert.match(css, /\.credential-name\s*\{[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
   assert.match(css, /\.credential-badges\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
@@ -529,7 +529,7 @@ test("Hero hides the stopped typing control without removing its space or keyboa
   assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 44px;/);
 });
 
-test("Credential microcards group Microsoft first and retain official destinations", () => {
+test("Credential rows group Microsoft first and retain official destinations", () => {
   const constants = load("src/constants.js");
   const cert = load("src/components/sections/Certifications.jsx");
   const css = load("src/styles/components.css");
@@ -537,16 +537,20 @@ test("Credential microcards group Microsoft first and retain official destinatio
   const entries = constants.slice(constants.indexOf("export const CERTIFICATIONS = ["));
   assert.deepEqual(Array.from(entries.matchAll(/code: "([^"]+)"/g), match => match[1]), ["AZ-900", "SC-900", "GH-900"]);
   assert.deepEqual(Array.from(entries.matchAll(/issuer: "([^"]+)"/g), match => match[1]), ["Microsoft", "Microsoft", "GitHub"]);
-  assert.match(cert, /className="credential-code">\{code\}<\/span>\s*<span className="credential-name" lang="en">\{displayTitle\}<\/span>\s*<span className="credential-issuer">\{issuer\}<\/span>/);
+  assert.match(cert, /className="credential-name" lang="en">\{displayTitle\}<\/span>\s*<span className="credential-meta">\s*<span className="credential-code">\{code\}<\/span>\s*<span className="credential-issuer">\{issuer\}<\/span>/);
   assert.match(cert, /title=\{title\}/);
-  assert.match(cert, /<FaExternalLinkAlt aria-hidden="true" className="credential-external"/);
-  assert.match(css, /\.credential-badges\s*\{[^}]*gap:\s*10px;/);
-  assert.doesNotMatch(css, /\.credential-badges > li \+ li/);
-  assert.match(css, /\.credential-badge\s*\{[^}]*border:\s*1px solid var\(--line\);[^}]*border-radius:\s*10px;[^}]*background:\s*var\(--surface-raised\);/);
+  assert.match(cert, /<FiArrowUpRight aria-hidden="true" className="credential-external"/);
+  assert.match(css, /\.credential-badges > li \+ li\s*\{[^}]*border-block-start:\s*1px solid/);
+  assert.doesNotMatch(css.match(/\.credential-badge\s*\{([^}]+)\}/)?.[1] ?? "", /border-radius:|background:/);
+  assert.match(css, /\.credential-meta\s*\{[^}]*flex-wrap:\s*wrap;/);
   assert.match(css, /\.credential-issuer\s*\{[^}]*color:\s*var\(--muted\)/);
-  assert.match(css, /\.credential-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
-  assert.match(enhancements, /\.projects-more-link \.projects-more-external\s*\{[^}]*width:\s*0\.78rem;[^}]*height:\s*0\.78rem;/);
-  assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.credential-badge\s*\{[^}]*border-color:\s*LinkText;/);
+  assert.match(css, /\.credential-external\s*\{[^}]*width:\s*1rem;[^}]*height:\s*1rem;/);
+  assert.match(enhancements, /\.projects-more-link svg\s*\{[^}]*width:\s*1rem;[^}]*height:\s*1rem;/);
+  assert.match(load("src/components/sections/Projects.jsx"), /<FiArrowUpRight aria-hidden="true" className="projects-more-external"/);
+  assert.equal(json("src/i18n/es/es.json").projects.title, "Proyectos");
+  assert.equal(json("src/i18n/en/en.json").projects.title, "Projects");
+  assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.credential-badge\s*\{[^}]*color:\s*LinkText;/);
+  assert.match(css, /\.credential-badges > li \+ li\s*\{\s*border-color:\s*CanvasText;/);
 });
 
 test("About copy stays concise and bilingual", () => {

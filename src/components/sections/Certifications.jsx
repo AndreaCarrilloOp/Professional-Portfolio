@@ -1,4 +1,5 @@
-import { FaAward, FaExternalLinkAlt } from "react-icons/fa";
+import { FaAward } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { CERTIFICATIONS } from "../../constants";
 import StableText from "../ui/StableText";
@@ -28,12 +29,14 @@ function CredentialBadge({ title, displayTitle, issuer, code, badgeImage, creden
           )}
         </span>
         <span className="credential-info">
-          <span className="credential-code">{code}</span>
           <span className="credential-name" lang="en">{displayTitle}</span>
-          <span className="credential-issuer">{issuer}</span>
+          <span className="credential-meta">
+            <span className="credential-code">{code}</span>
+            <span className="credential-issuer">{issuer}</span>
+          </span>
           <span className="sr-only">{linkLabel}</span>
         </span>
-        <FaExternalLinkAlt aria-hidden="true" className="credential-external" />
+        <FiArrowUpRight aria-hidden="true" className="credential-external" />
       </a>
     </li>
   );

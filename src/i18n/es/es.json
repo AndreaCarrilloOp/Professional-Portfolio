@@ -64,8 +64,8 @@
     }
   },
   "projects": {
-    "eyebrow": "Proyectos",
-    "title": "Proyectos seleccionados",
+    "eyebrow": "Portafolio",
+    "title": "Proyectos",
     "description": "Cuatro proyectos Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
