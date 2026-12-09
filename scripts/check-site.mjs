@@ -317,7 +317,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(css, /\.availability-orbit\s*\{[^}]*inset-block-end:\s*clamp\(36px, 3\.2vw, 40px\);/);
   assert.match(css, /\.availability-arc\s*\{[^}]*mask-image:\s*linear-gradient\(to right, #000 34%, transparent 62%\);/);
   assert.match(css, /\.availability-arc-rear\s*\{[^}]*mask-image:\s*none;[^}]*color:\s*var\(--accent-silver\);/);
-  assert.match(hero, /<linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">[\s\S]*?<stop offset="85%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="93%" stopColor="currentColor" stopOpacity="0\.45" \/>[\s\S]*?<stop offset="97%" stopColor="currentColor" stopOpacity="0" \/>/);
+  assert.match(hero, /<linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">[\s\S]*?<stop offset="27\.2%" stopColor="currentColor" \/>[\s\S]*?<stop offset="49\.6%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="88%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="96%" stopColor="currentColor" stopOpacity="0\.45" \/>[\s\S]*?<stop offset="100%" stopColor="currentColor" stopOpacity="0" \/>/);
   assert.match(hero, /stroke="url\(#availability-rear-fade\)"/);
   assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;[^}]*opacity:\s*0\.55;/);
   assert.match(css, /\.portrait-card picture\s*\{[^}]*z-index:\s*2;/);
@@ -340,11 +340,13 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   const availability = css.slice(css.indexOf("/* Two aligned orbital arcs"), css.indexOf(".hero-meta .hero-social-links", css.indexOf("/* Two aligned orbital arcs")));
   assert.match(availability, /@media screen and \(prefers-reduced-motion: no-preference\) and \(forced-colors: none\)/);
   assert.match(availability, /animation: availability-travel 8s ease-in-out infinite,\s*availability-depth 8s steps\(1, end\) infinite;/);
-  assert.match(availability, /@keyframes availability-depth\s*\{[\s\S]*?59\.393% \{ visibility: var\(--orbit-back\); \}/);
+  assert.match(availability, /@keyframes availability-depth\s*\{[\s\S]*?59\.731% \{ visibility: var\(--orbit-back\); \}/);
   assert.match(availability, /\.availability-satellite-back\s*\{\s*visibility: hidden;/);
   assert.match(availability, /animation: availability-breathe 8s ease-in-out infinite;/);
   assert.match(availability, /animation: availability-glow 8s ease-in-out infinite;/);
-  assert.match(availability, /offset-path: path\("M72 117 [^"]+72 117 Z"\)/);
+  assert.match(availability, /offset-path: path\("M72 117 [^"]+396 28 C386 12 259 7 201 14 C102 25 5 67 14 100 C18 114 44 119 72 117 Z"\)/);
+  assert.match(hero, /d="M14 100 C5 67 102 25 201 14 C259 7 386 12 396 28"/);
+  assert.match(availability, /0%, 68\.915%, 100% \{ visibility: var\(--orbit-front\); \}/);
   assert.match(availability, /#home\[data-motion-paused\][^{]+\{\s*animation-play-state: paused;/);
   assert.equal((availability.match(/\banimation\s*:/g) || []).length, 3);
   assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:will-change|border-radius)\s*:/);

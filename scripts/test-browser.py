@@ -829,6 +829,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertIn("availability-rear-fade", rear_arc.locator("path").evaluate("el => getComputedStyle(el).stroke"))
                             self.assertEqual(rear_arc.locator("stop").evaluate_all("nodes => nodes.map(el => parseFloat(getComputedStyle(el).stopOpacity))"), [1, 0, 0, 0.45, 0])
                             self.assertAlmostEqual(float(rear.evaluate("el => getComputedStyle(el).opacity")), 0.55)
+                            # Extend the right tip near the portrait edge without enlarging the left arc.
+                            tip = rear_arc.locator("path").evaluate("""el => {
+                                const p = el.getPointAtLength(el.getTotalLength()).matrixTransform(el.getScreenCTM());
+                                const card = el.closest('.portrait-card').getBoundingClientRect();
+                                return { ratio: (p.x - card.left) / card.width, x: p.x };
+                            }""")
+                            self.assertGreaterEqual(tip["ratio"], 0.90)
+                            self.assertLessEqual(tip["x"], width)
+                            self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                             self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none')"))
                 finally:
                     page.close()
@@ -850,12 +859,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertTrue(page.locator(selector).evaluate_all("nodes => nodes.every(el => getComputedStyle(el).animationPlayState.split(', ').every(state => state === 'paused'))"))
                     layers = page.evaluate("""() => {
                         const nodes = [...document.querySelectorAll('.availability-satellite')];
-                        return [0, 5000, 5700, 6400].map(time => {
+                        return [0, 4770, 4790, 5500, 5525, 6400].map(time => {
                             nodes.forEach(node => node.getAnimations().forEach(animation => { animation.currentTime = time; }));
                             return nodes.map(node => getComputedStyle(node).visibility);
                         });
                     }""")
-                    self.assertEqual(layers, [["hidden", "visible"], ["visible", "hidden"], ["hidden", "visible"], ["hidden", "visible"]])
+                    self.assertEqual(layers, [["hidden", "visible"], ["hidden", "visible"], ["visible", "hidden"], ["visible", "hidden"], ["hidden", "visible"], ["hidden", "visible"]])
                     points = satellite.evaluate("""el => {
                         const animation = el.getAnimations()[0];
                         const position = time => {
