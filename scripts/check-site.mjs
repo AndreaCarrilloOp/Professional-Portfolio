@@ -242,12 +242,20 @@ test("site URL prefers explicit environment and strips trailing slashes", () => 
   }
 });
 
-test("primary sections reserve the available viewport", () => {
+test("primary sections use natural heights and shared spacing", () => {
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
+  const hero = load("src/styles/hero.css");
+  const tokens = load("src/styles/tokens.css");
+  const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
-  assert.match(base, /min-block-size: 100dvh/);
-  assert.match(css, /min-block-size: calc\(100dvh - var\(--nav-clearance\)\)/);
+  assert.doesNotMatch(base + css + hero, /min-block-size:\s*(?:100d?vh|calc\(100d?vh - var\(--nav-clearance\)\))/);
+  assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
+  assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
+  assert.doesNotMatch(css, /\.section-pad\b/);
+  assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
+  assert.match(components, /\.section-header\s*\{[^}]*gap:\s*var\(--section-header-gap\);[^}]*margin-block-end:\s*var\(--section-gap\)/);
+  assert.match(components, /\.footer-contact-inner\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
 });
 
 test("native image loading preserves priorities and credential fallbacks", () => {
@@ -281,14 +289,12 @@ test("certifications share the About navigation destination", () => {
   const about = load("src/components/sections/About.jsx");
   const certifications = load("src/components/sections/Certifications.jsx");
   const nav = load("src/components/layout/Navbar.jsx");
-  const css = load("src/styles/enhancements.css");
   assert.match(app, /<About \/>/);
   assert.doesNotMatch(app, /<Certifications \/>/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
   assert.match(certifications, /className="certifications-section"/);
   assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
-  assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
 });
 
 test("availability uses a decorative theme-aware indicator and limited motion", () => {
@@ -448,8 +454,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(header, /headingAs: Heading = "h2"/);
   assert.match(header, /<Heading id=\{headingId\}/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
-  assert.match(base, /main > :is\(#home, #projects, #skills\)/);
-  assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
+  assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*center;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
@@ -572,4 +577,11 @@ test("About copy stays concise and bilingual", () => {
     assert.ok(["education", "focus", "practices", "methodology"].every(key => copy[key].length <= 45));
     assert.ok(["educationLabel", "focusLabel", "practicesLabel", "methodologyLabel"].every(key => copy[key].length <= 12));
   }
+});
+
+test("explicit anchor navigation retains the target until scrolling or resizing", () => {
+  const nav = load("src/components/layout/Navbar.jsx");
+  assert.match(nav, /const anchorScrollRef = useRef\(null\)/);
+  assert.match(nav, /if \(navigatingToSectionRef.current\) return;/);
+  assert.match(nav, /anchorScrollRef.current = window.scrollY;\s*setActiveSection\(id\)/);
 });

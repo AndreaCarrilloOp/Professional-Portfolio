@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - improvements
+      - maintenance
   pull_request:
   workflow_dispatch:
 

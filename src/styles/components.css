@@ -296,8 +296,9 @@
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: clamp(22px, 2.2vw, 30px);
+  max-width: 100%;
+  gap: var(--section-header-gap);
+  margin-block-end: var(--section-gap);
 }
 
 .section-header-left {
@@ -748,7 +749,7 @@
 }
 
 .footer-contact-inner {
-  padding-block: clamp(28px, 3vw, 42px);
+  padding-block: var(--section-space);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: clamp(24px, 4vw, 64px);

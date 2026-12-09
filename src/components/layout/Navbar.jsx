@@ -23,6 +23,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   const mobileMenuRef = useRef(null);
   const wasOpenRef = useRef(false);
   const navigatingToSectionRef = useRef(false);
+  const anchorScrollRef = useRef(null);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
@@ -31,6 +32,9 @@ function Navbar({ darkMode, onToggleTheme }) {
     const updateNavigation = () => {
       frame = 0;
       setScrolled(window.scrollY > 12);
+      if (navigatingToSectionRef.current) return;
+      if (anchorScrollRef.current !== null && Math.abs(window.scrollY - anchorScrollRef.current) <= 1) return;
+      anchorScrollRef.current = null;
       // Match anchor clearance so compact destinations remain active.
       const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const line = clearance + 24;
@@ -44,12 +48,16 @@ function Navbar({ darkMode, onToggleTheme }) {
       if (!frame) frame = window.requestAnimationFrame(updateNavigation);
     };
 
+    const onResize = () => {
+      anchorScrollRef.current = null;
+      scheduleUpdate();
+    };
     updateNavigation();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -153,8 +161,13 @@ function Navbar({ darkMode, onToggleTheme }) {
 
       navigatingToSectionRef.current = true;
       setOpen(false);
-      setActiveSection(section.closest("main > section[id]")?.id ?? id);
-      focusSection(section, () => { navigatingToSectionRef.current = false; });
+      const target = section.closest("main > section[id]")?.id ?? id;
+      setActiveSection(target);
+      focusSection(section, () => {
+        anchorScrollRef.current = window.scrollY;
+        setActiveSection(target);
+        navigatingToSectionRef.current = false;
+      });
     };
 
     const scheduleRestore = () => {
@@ -182,7 +195,7 @@ function Navbar({ darkMode, onToggleTheme }) {
     if (!section) return;
 
     event.preventDefault();
-    navigatingToSectionRef.current = open;
+    navigatingToSectionRef.current = true;
     setActiveSection(id);
     closeMenu();
 
@@ -190,7 +203,11 @@ function Navbar({ darkMode, onToggleTheme }) {
       window.history.pushState(null, "", `#${id}`);
     }
 
-    focusSection(section, () => { navigatingToSectionRef.current = false; });
+    focusSection(section, () => {
+      anchorScrollRef.current = window.scrollY;
+      setActiveSection(id);
+      navigatingToSectionRef.current = false;
+    });
   };
 
   return (

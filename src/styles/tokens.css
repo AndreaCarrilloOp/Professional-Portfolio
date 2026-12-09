@@ -115,6 +115,9 @@
   --content-readable: 860px;
   --content-readable-wide: 980px;
   --content-gutter: clamp(24px, 3.5vw, 64px);
+  --section-space: clamp(1rem, 2vw, 1.5rem);
+  --section-gap: clamp(1rem, 1.8vw, 1.5rem);
+  --section-header-gap: 0.5rem;
   --target-size: 48px;
   --button-radius: 14px;
   --motion-duration-fast: 180ms;

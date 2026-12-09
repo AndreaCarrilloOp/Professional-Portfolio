@@ -88,17 +88,14 @@ main,
 }
 .section-pad {
   width: min(var(--content-max), calc(100% - var(--content-gutter)));
-  margin: 0 auto;
-
-  padding: clamp(44px, 4.2vw, 64px) 0;
+  margin-inline: auto;
+  padding-block: var(--section-space);
 }
-.compact-section {
-  padding-block: clamp(30px, 3.2vw, 44px);
+@media (max-width: 720px) {
+  .section-pad { width: calc(100% - 24px); }
 }
-/* Primary destinations occupy at least the visible screen, without clipping. */
-main > :is(#home, #projects, #skills) {
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
+@media (max-width: 375px) {
+  .section-pad { width: calc(100% - 20px); }
 }
 #home {
   scroll-margin-block-start: calc(-1 * var(--nav-clearance));

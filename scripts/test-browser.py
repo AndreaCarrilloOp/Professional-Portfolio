@@ -168,7 +168,7 @@ class PortfolioSmokeTests(unittest.TestCase):
     def test_active_section_follows_manual_scroll(self) -> None:
         page = self.page_for(1366)
         try:
-            for section in ("projects", "skills", "about"):
+            for section in ("about", "projects"):
                 page.locator("#" + section).evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 100)")
                 page.wait_for_function(
                     "(id) => document.querySelector('.nav-links a[href=\"#' + id + '\"]')?.getAttribute('aria-current') === 'location'",
@@ -477,7 +477,8 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertLess(page.locator("#projects-heading").bounding_box()["y"], 220)
             page.go_forward(wait_until="domcontentloaded")
             page.wait_for_url("**/#skills")
-            self.assertLess(page.locator("#skills-heading").bounding_box()["y"], 220)
+            page.wait_for_function("document.activeElement?.id === 'skills-heading'")
+            self.assert_heading_in_view(page, "#skills-heading")
             page.goto(BASE_URL + "/#about", wait_until="domcontentloaded")
             page.locator("#about-heading").wait_for()
             page.wait_for_function(
@@ -499,18 +500,27 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertTrue(page.url.endswith("#projects"))
                     heading = page.locator("#projects-heading")
                     self.assertTrue(heading.is_visible())
-                    self.assertLess(heading.bounding_box()["y"], 220)
-                    self.assertGreater(heading.bounding_box()["y"], -40)
+                    self.assert_heading_in_view(page, "#projects-heading")
                 finally:
                     page.close()
 
-    def test_project_first_sections_use_content_led_heights(self) -> None:
+    def assert_heading_in_view(self, page, selector: str) -> None:
+        page.wait_for_function(
+            """selector => {
+              const heading = document.querySelector(selector).getBoundingClientRect();
+              const nav = document.querySelector('.nav-container').getBoundingClientRect();
+              return heading.top >= nav.bottom - 2 && heading.bottom <= innerHeight + 1;
+            }""",
+            arg=selector,
+        )
+
+    def test_sections_use_content_led_heights(self) -> None:
         """Short sections and footer should not impose an entire empty screen."""
         page = self.page_for(1366, height=900)
         try:
             layout = page.evaluate(
                 """() => {
-                  const ids = ['home', 'projects', 'skills', 'about', 'certifications', 'contact'];
+                  const ids = ['home', 'about', 'projects', 'skills', 'contact'];
                   return ids.map(id => {
                     const node = document.getElementById(id);
                     const rect = node.getBoundingClientRect();
@@ -520,11 +530,11 @@ class PortfolioSmokeTests(unittest.TestCase):
             )
             self.assertEqual(
                 [item["id"] for item in layout],
-                ["home", "projects", "skills", "about", "certifications", "contact"],
+                ["home", "about", "projects", "skills", "contact"],
             )
             self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
             for item in layout:
-                if item["id"] in ("about", "certifications", "contact"):
+                if item["id"] in ("about", "contact"):
                     self.assertLess(
                         item["height"], 750,
                         f"{item['id']} still occupies nearly an entire viewport",
@@ -547,6 +557,47 @@ class PortfolioSmokeTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_compact_spacing_at_zoom_equivalent_viewports(self) -> None:
+        # CSS viewport approximation, not native browser zoom.
+        for zoom in (50, 67, 80, 100, 125, 150, 200, 400):
+            width, height = round(1280 * 100 / zoom), round(800 * 100 / zoom)
+            with self.subTest(zoom=zoom):
+                page = self.page_for(width, height)
+                try:
+                    page.evaluate("document.fonts.ready")
+                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section')].map(section => {
+                        const style = getComputedStyle(section);
+                        const box = section.getBoundingClientRect();
+                        return {id: section.id, min: parseFloat(style.minBlockSize) || 0,
+                            start: parseFloat(style.paddingBlockStart), end: parseFloat(style.paddingBlockEnd),
+                            top: box.top, bottom: box.bottom};
+                    })""")
+                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills"])
+                    for item in layout:
+                        self.assertEqual(item["min"], 0, item["id"])
+                        self.assertLessEqual(item["end"], 24.5, item["id"])
+                    for previous, current in zip(layout, layout[1:]):
+                        gap = current["top"] - previous["bottom"] + previous["end"] + current["start"]
+                        self.assertLessEqual(gap, 49)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                finally:
+                    page.close()
+
+    def test_short_page_anchor_retains_active_destination(self) -> None:
+        page = self.page_for(1920, height=1200)
+        try:
+            for section in ("about", "projects", "skills", "contact"):
+                page.locator(f'.nav-container a[href="#{section}"]').first.click()
+                page.wait_for_function("(id) => document.activeElement?.id === id + '-heading'", arg=section)
+                self.assert_heading_in_view(page, f"#{section}-heading")
+                if section != "contact":
+                    page.wait_for_function(
+                        """id => [...document.querySelectorAll('.nav-links a')].some(a => a.hash === '#' + id && a.getAttribute('aria-current') === 'location')""",
+                        arg=section,
+                    )
+        finally:
+            page.close()
+
     def test_compact_navigation_and_footer_contact_links(self) -> None:
         for width in (390, 1366):
             with self.subTest(width=width):
@@ -556,7 +607,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertEqual(links.count(), 3)
                     self.assertEqual(
                         [link.get_attribute("href") for link in links.all()],
-                        ["#projects", "#skills", "#about"],
+                        ["#about", "#projects", "#skills"],
                     )
                     if width <= 1024:
                         page.locator(".bento-button").click()
