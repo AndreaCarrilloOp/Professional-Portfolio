@@ -13,7 +13,7 @@ const LIGHT_PALETTE = {
   glow: [231, 212, 170], // luminous golden champagne
   glowEdge: [231, 212, 170],
   sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
-  lineAlpha: 0.27,
+  lineAlpha: 0.34,
   glowAlpha: 0.08,
   hoverGlowAlpha: 0.6,
   pointAlpha: 0.84,
