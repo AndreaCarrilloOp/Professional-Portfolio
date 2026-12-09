@@ -68,32 +68,31 @@ class PortfolioSmokeTests(unittest.TestCase):
             cls.server.kill()
             cls.server.wait(timeout=10)
 
-    def page_for(self, width: int, height: int = 800, reduced_motion: str = "reduce"):
+    def page_for(self, width: int, height: int = 800, reduced_motion: str = "reduce", route: str = "home"):
         page = self.browser.new_page(
             viewport={"width": width, "height": height},
             device_scale_factor=1,
             reduced_motion=reduced_motion,
         )
-        page.goto(BASE_URL, wait_until="domcontentloaded")
-        page.locator("#home-heading").wait_for()
+        self.visit(page, route)
         return page
+
+    def visit(self, page, route):
+        path = "/" if route == "home" else f"/{route}/"
+        page.goto(BASE_URL.rstrip("/") + path, wait_until="domcontentloaded")
+        page.locator(f"#{route}-heading").wait_for()
 
     def test_history_events_restore_once(self) -> None:
         page = self.page_for(1366)
         try:
             page.evaluate("""() => {
-                window.restores = 0;
-                const scroll = Element.prototype.scrollIntoView;
-                Element.prototype.scrollIntoView = function (...args) {
-                    if (this.id === 'projects') window.restores++;
-                    return scroll.apply(this, args);
-                };
                 history.replaceState(null, '', '#projects');
                 dispatchEvent(new PopStateEvent('popstate'));
                 dispatchEvent(new HashChangeEvent('hashchange'));
             }""")
             page.wait_for_function("document.activeElement?.id === 'projects-heading'")
-            self.assertEqual(page.evaluate("window.restores"), 1)
+            self.assertTrue(page.url.endswith("/projects/"))
+            self.assertEqual(page.locator("main > section").count(), 1)
         finally:
             page.close()
 
@@ -166,14 +165,11 @@ class PortfolioSmokeTests(unittest.TestCase):
             server.wait(timeout=10)
 
     def test_active_section_follows_manual_scroll(self) -> None:
-        page = self.page_for(1366)
+        page = self.page_for(1366, route="projects")
         try:
-            for section in ("about", "projects"):
-                page.locator("#" + section).evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 100)")
-                page.wait_for_function(
-                    "(id) => document.querySelector('.nav-links a[href=\"#' + id + '\"]')?.getAttribute('aria-current') === 'location'",
-                    arg=section,
-                )
+            page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+            self.assertEqual(page.locator('.nav-links a[href="/projects/"]').get_attribute("aria-current"), "page")
+            self.assertEqual(page.locator("main > section").count(), 1)
         finally:
             page.close()
 
@@ -245,7 +241,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                 else:
                     route.abort()
             page.route("https://images.credly.com/**", badge_response)
-            page.goto(BASE_URL, wait_until="domcontentloaded")
+            self.visit(page, "about")
             badges = page.locator(".credential-art")
             self.assertEqual(badges.count(), 3)
             for badge in badges.all():
@@ -294,7 +290,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     )
                     self.assertTrue(logo.evaluate("img => img.complete && img.naturalWidth > 0"))
                     brand.click()
-                    self.assertTrue(page.url.endswith("#home"))
+                    self.assertTrue(page.url.endswith("/"))
                 finally:
                     page.close()
 
@@ -303,14 +299,18 @@ class PortfolioSmokeTests(unittest.TestCase):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
+                    self.visit(page, "contact")
                     self.assertEqual(page.locator("#contact").count(), 1)
-                    self.assertEqual(page.locator(".project-card").count(), 4)
+                    self.visit(page, "about")
                     self.assertEqual(page.locator(".credential-badge").count(), 3)
                     self.assertEqual(page.locator(".credential-fallback").count(), 3)
+                    self.visit(page, "projects")
+                    self.assertEqual(page.locator(".project-card").count(), 4)
                     self.assertEqual(page.locator(".project-card-petshop").count(), 1)
                     self.assertTrue(
                         page.locator(".projects-more-link").get_attribute("href").endswith("?tab=repositories")
                     )
+                    self.visit(page, "home")
                     carousel = page.locator(".tech-carousel")
                     self.assertEqual(carousel.count(), 1)
                     self.assertEqual(carousel.get_attribute("tabindex"), "0")
@@ -345,7 +345,8 @@ class PortfolioSmokeTests(unittest.TestCase):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
-                    for selector in (".skills-grid .skill-card", ".projects-grid .project-card"):
+                    for route, selector in (("skills", ".skills-grid .skill-card"), ("projects", ".projects-grid .project-card")):
+                        self.visit(page, route)
                         el = page.locator(selector).first
                         self.assertEqual(
                             el.evaluate("node => getComputedStyle(node).borderTopLeftRadius"), "10px"
@@ -374,6 +375,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertEqual(computed["radius"], "3px")
                     self.assertNotEqual(computed["background"], "rgba(0, 0, 0, 0)")
                     self.assertEqual(computed["cursor"], "default")
+                    self.visit(page, "about")
                     badge = page.locator(".credential-badge").first
                     self.assertEqual(
                         badge.evaluate("node => getComputedStyle(node).borderTopLeftRadius"), "0px"
@@ -446,7 +448,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertEqual(dialog.get_attribute("aria-modal"), "true")
             self.assertEqual(trigger.get_attribute("aria-expanded"), "true")
             self.assertTrue(
-                page.locator('.bento-link[href="#about"]').evaluate(
+                page.locator('.bento-link[href="/about/"]').evaluate(
                     "el => document.activeElement === el"
                 )
             )
@@ -456,7 +458,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             page.keyboard.press("Tab")
             self.assertTrue(trigger.evaluate("el => document.activeElement === el"))
             page.keyboard.press("Tab")
-            self.assertTrue(page.locator('.bento-link[href="#about"]').evaluate("el => document.activeElement === el"))
+            self.assertTrue(page.locator('.bento-link[href="/about/"]').evaluate("el => document.activeElement === el"))
             page.keyboard.press("Shift+Tab")
             self.assertTrue(trigger.evaluate("el => document.activeElement === el"))
             page.keyboard.press("Shift+Tab")
@@ -473,14 +475,14 @@ class PortfolioSmokeTests(unittest.TestCase):
     def test_history_back_forward_and_deep_links(self) -> None:
         page = self.page_for(1366)
         try:
-            page.locator('.nav-links a[href="#projects"]').click()
-            page.locator('.nav-links a[href="#skills"]').click()
-            self.assertTrue(page.url.endswith("#skills"))
+            page.locator('.nav-links a[href="/projects/"]').click()
+            page.locator('.nav-links a[href="/skills/"]').click()
+            self.assertTrue(page.url.endswith("/skills/"))
             page.go_back(wait_until="domcontentloaded")
-            page.wait_for_url("**/#projects")
+            page.wait_for_url("**/projects/")
             self.assertLess(page.locator("#projects-heading").bounding_box()["y"], 220)
             page.go_forward(wait_until="domcontentloaded")
-            page.wait_for_url("**/#skills")
+            page.wait_for_url("**/skills/")
             page.wait_for_function("document.activeElement?.id === 'skills-heading'")
             self.assert_heading_in_view(page, "#skills-heading")
             page.goto(BASE_URL + "/#about", wait_until="domcontentloaded")
@@ -498,10 +500,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                 try:
                     if width < 1025:
                         page.locator(".bento-button").click()
-                        page.locator('.mobile-bento-menu a[href="#projects"]').click()
+                        page.locator('.mobile-bento-menu a[href="/projects/"]').click()
                     else:
-                        page.locator('.nav-links a[href="#projects"]').click()
-                    self.assertTrue(page.url.endswith("#projects"))
+                        page.locator('.nav-links a[href="/projects/"]').click()
+                    self.assertTrue(page.url.endswith("/projects/"))
                     heading = page.locator("#projects-heading")
                     self.assertTrue(heading.is_visible())
                     self.assert_heading_in_view(page, "#projects-heading")
@@ -521,7 +523,7 @@ class PortfolioSmokeTests(unittest.TestCase):
     def test_about_headings_share_a_row_without_content_beside_eyebrow(self) -> None:
         for width in (900, 1100, 1366, 1920, 390):
             with self.subTest(width=width):
-                page = self.page_for(width)
+                page = self.page_for(width, route="about")
                 try:
                     page.evaluate("document.fonts.ready")
                     for language in ("es", "en"):
@@ -553,75 +555,44 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_sections_use_content_led_heights(self) -> None:
-        """Short sections and footer should not impose an entire empty screen."""
+        """Exactly one content-led view and one shared footer per route."""
         page = self.page_for(1366, height=900)
         try:
-            layout = page.evaluate(
-                """() => {
-                  const ids = ['home', 'about', 'projects', 'skills', 'contact'];
-                  return ids.map(id => {
-                    const node = document.getElementById(id);
-                    const rect = node.getBoundingClientRect();
-                    return { id, top: rect.top + window.scrollY, height: rect.height };
-                  });
-                }"""
-            )
-            self.assertEqual(
-                [item["id"] for item in layout],
-                ["home", "about", "projects", "skills", "contact"],
-            )
-            self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
-            for item in layout:
-                if item["id"] in ("about", "contact"):
-                    self.assertLess(
-                        item["height"], 750,
-                        f"{item['id']} still occupies nearly an entire viewport",
-                    )
-            self.assertEqual(page.locator(".skill-card").count(), 4)
-            desktop_media = page.locator(".compact-project .project-media")
-            self.assertEqual(desktop_media.count(), 3)
-            media_heights = desktop_media.evaluate_all(
-                "(nodes) => nodes.map(node => Math.round(node.getBoundingClientRect().height))"
-            )
-            self.assertEqual(len(set(media_heights)), 1, f"Uneven project media: {media_heights}")
-            self.assertTrue(all(219 <= height <= 261 for height in media_heights))
-            self.assertTrue(page.locator(".project-content").first.evaluate(
-                "node => node.firstElementChild.tagName === 'H3'"
-            ))
-            self.assertEqual(page.locator(".skill-card-cloud .skill-group").count(), 3)
-            self.assertEqual(
-                page.locator(".skill-card-cloud").evaluate(
-                    "node => getComputedStyle(node).gridColumnStart"
-                ),
-                "1",
-            )
-            self.assertEqual(page.locator(".project-card").count(), 4)
+            for route in ("home", "about", "projects", "skills", "contact"):
+                self.visit(page, route)
+                self.assertEqual(page.locator("main > section").count(), 1)
+                self.assertEqual(page.locator("main > section").get_attribute("id"), route)
+                self.assertEqual(page.locator("main h1").count(), 1)
+                self.assertEqual(page.locator("footer.footer").count(), 1)
+                if route in ("about", "contact"):
+                    self.assertLess(page.locator("#" + route).bounding_box()["height"], 750)
+                if route == "projects":
+                    self.assertEqual(page.locator(".project-card").count(), 4)
+                    media = page.locator(".compact-project .project-media")
+                    self.assertEqual(media.count(), 3)
+                    heights = media.evaluate_all("(nodes) => nodes.map(node => Math.round(node.getBoundingClientRect().height))")
+                    self.assertEqual(len(set(heights)), 1)
+                    self.assertTrue(all(219 <= h <= 261 for h in heights))
+                    self.assertTrue(page.locator(".project-content").first.evaluate("node => node.firstElementChild.tagName === 'H2'"))
+                if route == "skills":
+                    self.assertEqual(page.locator(".skill-card").count(), 4)
+                    self.assertEqual(page.locator(".skill-card-cloud .skill-group").count(), 3)
+                    self.assertEqual(page.locator(".skill-card-cloud").evaluate("node => getComputedStyle(node).gridColumnStart"), "1")
         finally:
             page.close()
 
     def test_compact_spacing_at_zoom_equivalent_viewports(self) -> None:
-        # CSS viewport approximation, not native browser zoom.
         for zoom in (50, 67, 80, 100, 125, 150, 200, 400):
             width, height = round(1280 * 100 / zoom), round(800 * 100 / zoom)
             with self.subTest(zoom=zoom):
                 page = self.page_for(width, height)
                 try:
-                    page.evaluate("document.fonts.ready")
-                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section')].map(section => {
-                        const style = getComputedStyle(section);
-                        const box = section.getBoundingClientRect();
-                        return {id: section.id, min: parseFloat(style.minBlockSize) || 0,
-                            start: parseFloat(style.paddingBlockStart), end: parseFloat(style.paddingBlockEnd),
-                            top: box.top, bottom: box.bottom};
-                    })""")
-                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills"])
-                    for item in layout:
-                        self.assertEqual(item["min"], 0, item["id"])
-                        self.assertLessEqual(item["end"], 24.5, item["id"])
-                    for previous, current in zip(layout, layout[1:]):
-                        gap = current["top"] - previous["bottom"] + previous["end"] + current["start"]
-                        self.assertLessEqual(gap, 49)
-                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                    for route in ("home", "about", "projects", "skills", "contact"):
+                        self.visit(page, route)
+                        page.evaluate("document.fonts.ready")
+                        self.assertEqual(page.locator("main > section").count(), 1)
+                        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                        self.assertEqual(page.locator("main > section").evaluate("el => parseFloat(getComputedStyle(el).minBlockSize) || 0"), 0)
                 finally:
                     page.close()
 
@@ -629,12 +600,12 @@ class PortfolioSmokeTests(unittest.TestCase):
         page = self.page_for(1920, height=1200)
         try:
             for section in ("about", "projects", "skills", "contact"):
-                page.locator(f'.nav-container a[href="#{section}"]').first.click()
+                page.locator(f'.nav-container a[href="/{section}/"]').first.click()
                 page.wait_for_function("(id) => document.activeElement?.id === id + '-heading'", arg=section)
                 self.assert_heading_in_view(page, f"#{section}-heading")
                 if section != "contact":
                     page.wait_for_function(
-                        """id => [...document.querySelectorAll('.nav-links a')].some(a => a.hash === '#' + id && a.getAttribute('aria-current') === 'location')""",
+                        """id => [...document.querySelectorAll('.nav-links a')].some(a => a.pathname === '/' + id + '/' && a.getAttribute('aria-current') === 'page')""",
                         arg=section,
                     )
         finally:
@@ -649,14 +620,14 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertEqual(links.count(), 3)
                     self.assertEqual(
                         [link.get_attribute("href") for link in links.all()],
-                        ["#about", "#projects", "#skills"],
+                        ["/about/", "/projects/", "/skills/"],
                     )
                     if width <= 1024:
                         page.locator(".bento-button").click()
-                        page.locator('.bento-contact-cta[href="#contact"]').click()
+                        page.locator('.bento-contact-cta[href="/contact/"]').click()
                     else:
-                        page.locator('.nav-contact-cta[href="#contact"]').click()
-                    self.assertTrue(page.url.endswith("#contact"))
+                        page.locator('.nav-contact-cta[href="/contact/"]').click()
+                    self.assertTrue(page.url.endswith("/contact/"))
                     self.assertEqual(page.locator("#contact").count(), 1)
                     self.assertTrue(page.locator("#contact-heading").is_visible())
                 finally:
@@ -698,13 +669,13 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_projects_link_to_documentation_without_disclosures(self) -> None:
-        page = self.page_for(1366)
+        page = self.page_for(1366, route="projects")
         try:
             cards = page.locator(".projects-grid .project-card")
             self.assertEqual(cards.count(), 4)
             for card in cards.all():
                 self.assertEqual(card.locator("details, summary").count(), 0)
-                self.assertEqual(card.locator("h3").count(), 1)
+                self.assertEqual(card.locator("h2").count(), 1)
                 self.assertEqual(card.locator(".project-content > p").count(), 1)
                 self.assertGreater(card.locator(".tag-cloud .tag").count(), 0)
                 self.assertEqual(card.locator(".project-media").count(), 1)
@@ -726,7 +697,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                     hrefs = links.evaluate_all("nodes => nodes.map(node => node.getAttribute('href'))")
                     self.assertTrue(hrefs[0].startswith("https://github.com/"))
                     self.assertTrue(hrefs[1].startswith("https://www.linkedin.com/"))
-                    self.assertEqual(hrefs[2], page.locator(".footer-email").get_attribute("href"))
+                    contact_page = self.page_for(width, route="contact")
+                    try:
+                        self.assertEqual(hrefs[2], contact_page.locator(".footer-email").get_attribute("href"))
+                    finally:
+                        contact_page.close()
                     self.assertTrue(hrefs[2].startswith("mailto:"))
                     email = links.nth(2)
                     self.assertIsNone(email.get_attribute("target"))
@@ -740,13 +715,12 @@ class PortfolioSmokeTests(unittest.TestCase):
     def test_footer_and_external_credentials(self) -> None:
         page = self.page_for(390)
         try:
-            page.locator("#contact").scroll_into_view_if_needed()
+            self.visit(page, "contact")
             self.assertEqual(page.locator('.footer-email[href^="mailto:"]').count(), 1)
             self.assertEqual(page.locator('.footer-socials a[target="_blank"]').count(), 2)
-            self.assertEqual(
-                page.locator('.credential-badge[target="_blank"]').count(), 3
-            )
             self.assertTrue(page.locator("#contact-heading").is_visible())
+            self.visit(page, "about")
+            self.assertEqual(page.locator('.credential-badge[target="_blank"]').count(), 3)
         finally:
             page.close()
 
@@ -764,54 +738,55 @@ class PortfolioSmokeTests(unittest.TestCase):
         self.assertTrue(Path(axe_source).is_file(), "axe-core source file is missing")
 
         for theme in ("light", "dark"):
-            with self.subTest(theme=theme):
-                page = self.page_for(1366)
-                try:
-                    if page.locator("html").get_attribute("data-theme") != theme:
-                        page.locator(".nav-actions .icon-button").click()
-                    page.wait_for_function(
-                        "(theme) => document.documentElement.dataset.theme === theme",
-                        arg=theme,
-                    )
-                    page.add_script_tag(path=axe_source)
-                    result = page.evaluate(
-                        """async () => {
-                          const report = await window.axe.run(document, {
-                            runOnly: {
-                              type: 'tag',
-                              values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
-                            },
-                            rules: { 'color-contrast': { enabled: true } },
-                          });
-                          return {
-                            violations: report.violations.map(v => ({
-                              id: v.id,
-                              impact: v.impact,
-                              nodes: v.nodes.map(n => ({
-                                target: n.target,
-                                summary: n.failureSummary,
-                              })),
-                            })),
-                            incomplete: report.incomplete.map(v => ({
-                              id: v.id, count: v.nodes.length,
-                            })),
-                            passes: report.passes.map(v => v.id),
-                          };
-                        }"""
-                    )
-                    if result["violations"]:
-                        AUDITS.mkdir(parents=True, exist_ok=True)
-                        (AUDITS / f"axe-{theme}.json").write_text(
-                            json.dumps(result, ensure_ascii=False, indent=2),
-                            encoding="utf-8",
+            for route in ("home", "about", "projects", "skills", "contact"):
+                with self.subTest(theme=theme, route=route):
+                    page = self.page_for(1366, route=route)
+                    try:
+                        if page.locator("html").get_attribute("data-theme") != theme:
+                            page.locator(".nav-actions .icon-button").click()
+                        page.wait_for_function(
+                            "(theme) => document.documentElement.dataset.theme === theme",
+                            arg=theme,
                         )
-                    failures = json.dumps(result["violations"], ensure_ascii=False, indent=2)
-                    self.assertEqual(
-                        result["violations"], [],
-                        f"axe-core violations in {theme} theme:\\n{failures}",
-                    )
-                finally:
-                    page.close()
+                        page.add_script_tag(path=axe_source)
+                        result = page.evaluate(
+                            """async () => {
+                              const report = await window.axe.run(document, {
+                                runOnly: {
+                                  type: 'tag',
+                                  values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+                                },
+                                rules: { 'color-contrast': { enabled: true } },
+                              });
+                              return {
+                                violations: report.violations.map(v => ({
+                                  id: v.id,
+                                  impact: v.impact,
+                                  nodes: v.nodes.map(n => ({
+                                    target: n.target,
+                                    summary: n.failureSummary,
+                                  })),
+                                })),
+                                incomplete: report.incomplete.map(v => ({
+                                  id: v.id, count: v.nodes.length,
+                                })),
+                                passes: report.passes.map(v => v.id),
+                              };
+                            }"""
+                        )
+                        if result["violations"]:
+                            AUDITS.mkdir(parents=True, exist_ok=True)
+                            (AUDITS / f"axe-{theme}-{route}.json").write_text(
+                                json.dumps(result, ensure_ascii=False, indent=2),
+                                encoding="utf-8",
+                            )
+                        failures = json.dumps(result["violations"], ensure_ascii=False, indent=2)
+                        self.assertEqual(
+                            result["violations"], [],
+                            f"axe-core violations in {theme} theme:\\n{failures}",
+                        )
+                    finally:
+                        page.close()
 
     def test_keyboard_focus_is_visually_apparent(self) -> None:
         """Focusable controls need a visible outline in both themes."""
@@ -827,13 +802,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                     )
                     # Keyboard modality activates :focus-visible.
                     page.keyboard.press("Tab")
-                    for selector in (
-                        '.nav-links a[href="#projects"]',
-                        '.hero-cta-row a[href="#projects"]',
-                        '.credential-badge',
-                        '.hero-social-links a[href^="mailto:"]',
-                        '.footer-email',
+                    for route, selector in (
+                        ("home", '.nav-links a[href="/projects/"]'),
+                        ("home", '.hero-cta-row a[href="/projects/"]'),
+                        ("about", '.credential-badge'),
+                        ("home", '.hero-social-links a[href^="mailto:"]'),
+                        ("contact", '.footer-email'),
                     ):
+                        self.visit(page, route)
+                        page.keyboard.press("Tab")
                         element = page.locator(selector).first
                         element.focus()
                         page.wait_for_function(

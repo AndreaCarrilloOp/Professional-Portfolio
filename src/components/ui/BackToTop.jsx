@@ -28,13 +28,10 @@ function BackToTop() {
 
   const goToTop = (event) => {
     event.preventDefault();
-    const heading = document.getElementById("home-heading");
+    const heading = document.querySelector("#main-content h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
-    }
-    if (window.location.hash && window.location.hash !== "#home") {
-      window.history.pushState(null, "", "#home");
     }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
@@ -43,7 +40,7 @@ function BackToTop() {
   return (
     <a
       className="back-to-top"
-      href="#home"
+      href="#main-content"
       hidden={!visible}
       aria-label={t("accessibility.backToTop")}
       title={t("accessibility.backToTop")}

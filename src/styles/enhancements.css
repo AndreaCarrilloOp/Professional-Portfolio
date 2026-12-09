@@ -126,12 +126,6 @@ main:focus-visible {
 }
 
 @media (max-width: 1100px) {
-  .nav-link span {
-    display: none;
-  }
-  .nav-link {
-    padding: 10px;
-  }
   .tech-track {
     animation-duration: 20s;
   }
@@ -319,7 +313,7 @@ main:focus-visible {
   margin-top: auto;
   padding-top: 18px;
 }
-.featured-project .project-content h3 {
+.featured-project .project-content h2 {
   font-size: clamp(1.35rem, 2vw, 1.75rem);
 }
 .featured-project .project-content p {
@@ -654,9 +648,6 @@ main:focus-visible {
     padding-inline: 11px;
   }
 
-  .nav-link span {
-    display: inline;
-  }
 }
 
 .nav-container {
@@ -839,8 +830,8 @@ main:focus-visible {
     0 0 0 1px color-mix(in srgb, var(--component-accent, var(--primary)) 18%, transparent);
 }
 
-.skill-card h3,
-.project-content h3 {
+.skill-card h2,
+.project-content h2 {
   color: var(--component-accent, var(--primary));
 }
 
@@ -1067,8 +1058,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   background: var(--surface-soft);
 }
 
-.skill-card h3,
-.project-content h3 {
+.skill-card h2,
+.project-content h2 {
   margin-bottom: 12px;
   color: var(--text);
 }
@@ -2113,7 +2104,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 
   .skill-card-cloud > .skill-icon { grid-area: icon; }
-  .skill-card-cloud > h3 { grid-area: title; }
+  .skill-card-cloud > h2 { grid-area: title; }
   .skill-card-cloud > .skill-description {
     grid-area: description;
     margin-bottom: 0;
@@ -2145,7 +2136,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     object-fit: contain;
   }
 
-  .projects-grid .compact-project .project-content h3 {
+  .projects-grid .compact-project .project-content h2 {
     min-block-size: 2.4em;
   }
 }

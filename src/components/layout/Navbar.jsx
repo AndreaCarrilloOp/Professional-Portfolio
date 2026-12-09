@@ -3,63 +3,21 @@ import { useTranslation } from "react-i18next";
 import { FaChevronRight, FaMoon, FaRegPaperPlane, FaSun, FaThLarge, FaTimes } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
 
-function focusSection(section, onComplete) {
-  section.scrollIntoView({ block: "start", behavior: "instant" });
-  window.requestAnimationFrame(() => {
-    const heading = section.querySelector("h1, h2, h3") || section;
-    heading.setAttribute("tabindex", "-1");
-    heading.focus({ preventScroll: true });
-    onComplete();
-  });
-}
-
-function Navbar({ darkMode, onToggleTheme }) {
+function Navbar({ darkMode, onToggleTheme, activeSection }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const menuButtonRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const wasOpenRef = useRef(false);
   const navigatingToSectionRef = useRef(false);
-  const anchorScrollRef = useRef(null);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
-    let frame = 0;
-
-    const updateNavigation = () => {
-      frame = 0;
-      setScrolled(window.scrollY > 12);
-      if (navigatingToSectionRef.current) return;
-      if (anchorScrollRef.current !== null && Math.abs(window.scrollY - anchorScrollRef.current) <= 1) return;
-      anchorScrollRef.current = null;
-      // Match anchor clearance so compact destinations remain active.
-      const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const line = clearance + 24;
-      const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
-      const atBottom = window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      setActiveSection(atBottom ? sections.at(-1)?.id ?? "home" : active?.id ?? "home");
-    };
-
-    const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateNavigation);
-    };
-
-    const onResize = () => {
-      anchorScrollRef.current = null;
-      scheduleUpdate();
-    };
-    updateNavigation();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", onResize);
-      window.cancelAnimationFrame(frame);
-    };
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   useEffect(() => {
@@ -82,6 +40,7 @@ function Navbar({ darkMode, onToggleTheme }) {
     }
 
     wasOpenRef.current = open;
+    if (!open) navigatingToSectionRef.current = false;
 
     return () => {
       document.body.style.overflow = "";
@@ -145,42 +104,12 @@ function Navbar({ darkMode, onToggleTheme }) {
   }, [open]);
 
   useEffect(() => {
-    // Coalesce history events so a destination is restored only once per frame.
-    let frame = 0;
-    const restoreHash = () => {
-      frame = 0;
-      let id = "home";
-      try {
-        id = decodeURIComponent(window.location.hash.slice(1)) || "home";
-      } catch {
-        // Malformed URL fragments should not interrupt navigation.
-        return;
-      }
-      const section = document.getElementById(id);
-      if (!section) return;
-
+    const closeOnHistory = () => {
       navigatingToSectionRef.current = true;
       setOpen(false);
-      const target = section.closest("main > section[id]")?.id ?? id;
-      setActiveSection(target);
-      focusSection(section, () => {
-        anchorScrollRef.current = window.scrollY;
-        setActiveSection(target);
-        navigatingToSectionRef.current = false;
-      });
     };
-
-    const scheduleRestore = () => {
-      if (!frame) frame = window.requestAnimationFrame(restoreHash);
-    };
-    window.addEventListener("popstate", scheduleRestore);
-    window.addEventListener("hashchange", scheduleRestore);
-    if (window.location.hash) scheduleRestore();
-    return () => {
-      window.removeEventListener("popstate", scheduleRestore);
-      window.removeEventListener("hashchange", scheduleRestore);
-      window.cancelAnimationFrame(frame);
-    };
+    window.addEventListener("popstate", closeOnHistory);
+    return () => window.removeEventListener("popstate", closeOnHistory);
   }, []);
 
   const changeLanguage = () => {
@@ -190,24 +119,10 @@ function Navbar({ darkMode, onToggleTheme }) {
   const closeMenu = () => setOpen(false);
   const nextLanguage = i18n.language?.startsWith("es") ? "en" : "es";
 
-  const handleNavClick = (event, id) => {
-    const section = document.getElementById(id);
-    if (!section) return;
-
-    event.preventDefault();
-    navigatingToSectionRef.current = true;
-    setActiveSection(id);
+  const handleNavClick = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    navigatingToSectionRef.current = open;
     closeMenu();
-
-    if (window.location.hash !== `#${id}`) {
-      window.history.pushState(null, "", `#${id}`);
-    }
-
-    focusSection(section, () => {
-      anchorScrollRef.current = window.scrollY;
-      setActiveSection(id);
-      navigatingToSectionRef.current = false;
-    });
   };
 
   return (
@@ -216,10 +131,11 @@ function Navbar({ darkMode, onToggleTheme }) {
     >
       <nav className="nav-container" aria-label={t("accessibility.mainNavigation")}>
         <a
-          href="#home"
+          href="/"
           className="brand"
           aria-label={t("accessibility.brandHome")}
-          onClick={(event) => handleNavClick(event, "home")}
+          aria-current={activeSection === "home" ? "page" : undefined}
+          onClick={handleNavClick}
         >
           <img
             src={`${import.meta.env.BASE_URL}branding/aco-${darkMode ? "dark" : "light"}.svg`}
@@ -238,8 +154,8 @@ function Navbar({ darkMode, onToggleTheme }) {
                 <a
                   href={item.href}
                   className={`nav-link ${isActive ? "nav-link-active" : ""}`}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={(event) => handleNavClick(event, item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={handleNavClick}
                 >
                   <span>{t(item.labelKey)}</span>
                 </a>
@@ -250,10 +166,10 @@ function Navbar({ darkMode, onToggleTheme }) {
 
         <div className="nav-actions">
           <a
-            href="#contact"
+            href="/contact/"
             className="nav-contact-cta"
-            aria-current={activeSection === "contact" ? "location" : undefined}
-            onClick={(event) => handleNavClick(event, "contact")}
+            aria-current={activeSection === "contact" ? "page" : undefined}
+            onClick={handleNavClick}
           >
             {t("nav.contact")}
           </a>
@@ -315,8 +231,8 @@ function Navbar({ darkMode, onToggleTheme }) {
                 <a
                   href={item.href}
                   className={`bento-link ${isActive ? "bento-link-active" : ""}`}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={(event) => handleNavClick(event, item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={handleNavClick}
                   tabIndex={open ? 0 : -1}
                   ref={index === 0 ? firstMobileLinkRef : undefined}
                 >
@@ -329,10 +245,10 @@ function Navbar({ darkMode, onToggleTheme }) {
           })}
         </ul>
         <a
-          href="#contact"
+          href="/contact/"
           className="bento-contact-cta"
-          aria-current={activeSection === "contact" ? "location" : undefined}
-          onClick={(event) => handleNavClick(event, "contact")}
+          aria-current={activeSection === "contact" ? "page" : undefined}
+          onClick={handleNavClick}
           tabIndex={open ? 0 : -1}
         >
           <span>{t("nav.contact")}</span>

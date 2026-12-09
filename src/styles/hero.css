@@ -3,7 +3,7 @@
   display: grid;
   align-content: center;
   gap: 0;
-  padding-top: clamp(102px, 9vw, 126px);
+  padding-top: clamp(12px, 2vw, 28px);
   padding-bottom: var(--section-space);
 }
 
@@ -110,7 +110,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform: scale(1.03);
+  transform: none;
   transform-origin: center bottom;
   border: 0;
   box-shadow: none;
@@ -155,7 +155,7 @@
 
 @media (min-width: 900px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.04fr) minmax(390px, 0.96fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.96fr);
     gap: clamp(28px, 3.4vw, 48px);
     margin-bottom: 0;
     align-items: end;
@@ -171,7 +171,7 @@
   }
 
   .hero-title {
-    font-size: clamp(3.35rem, 5vw, 4.75rem);
+    font-size: clamp(3rem, 4.5vw, 4.25rem);
   }
 
   .hero-role {
@@ -184,25 +184,25 @@
 
   .hero-visual {
     width: 100%;
-    max-width: 510px;
-    min-height: 500px;
+    max-width: 460px;
+    min-height: 420px;
     justify-self: end;
   }
 
   .portrait-card {
-    width: min(100%, 510px);
-    height: 500px;
+    width: min(100%, 460px);
+    height: 420px;
   }
 
   .portrait-card img,
   .theme-profile-image .portrait-image {
-    transform: scale(1.045);
+    transform: none;
   }
 }
 
 @media (min-width: 1280px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.04fr) minmax(470px, 0.96fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
     gap: clamp(42px, 4.5vw, 64px);
   }
 
@@ -213,7 +213,7 @@
   }
 
   .hero-title {
-    font-size: clamp(4rem, 5.5vw, 5.5rem);
+    font-size: clamp(3.6rem, 4.8vw, 4.75rem);
   }
 
   .hero-description {
@@ -221,25 +221,25 @@
   }
 
   .hero-visual {
-    max-width: 570px;
-    min-height: clamp(520px, 42vw, 580px);
+    max-width: 460px;
+    min-height: clamp(420px, 34vw, 460px);
   }
 
   .portrait-card {
-    width: min(100%, 560px);
-    height: clamp(520px, 42vw, 580px);
+    width: min(100%, 460px);
+    height: clamp(420px, 34vw, 460px);
   }
 
   .portrait-card img,
   .theme-profile-image .portrait-image {
-    transform: scale(1.055);
+    transform: none;
   }
 }
 
 @media (min-width: 641px) and (max-width: 899.98px) {
   .hero-section {
     width: min(var(--content-max), calc(100% - var(--content-gutter)));
-    padding-top: 104px;
+    padding-top: 16px;
   }
 
   .hero-grid {
@@ -283,14 +283,14 @@
 
   .portrait-card img,
   .theme-profile-image .portrait-image {
-    transform: scale(1.025);
+    transform: none;
   }
 }
 
 @media (max-width: 640px) {
   .hero-section {
     width: calc(100% - 24px);
-    padding-top: 92px;
+    padding-top: 12px;
   }
 
   .hero-grid {
@@ -360,7 +360,7 @@
 
   .portrait-card img,
   .theme-profile-image .portrait-image {
-    transform: scale(1.01);
+    transform: none;
   }
 
   .tech-strip-header {
@@ -377,7 +377,6 @@
 @media (max-width: 480px) {
   .hero-section {
     width: calc(100% - 24px);
-    padding-top: 88px;
   }
 
   .hero-title {

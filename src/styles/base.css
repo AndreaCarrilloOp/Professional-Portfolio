@@ -46,6 +46,8 @@ button {
 .app-shell {
   position: relative;
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background:
     radial-gradient(circle at 78% 10%, var(--ambient-primary), transparent 30rem),
@@ -97,8 +99,16 @@ main,
 @media (max-width: 375px) {
   .section-pad { width: calc(100% - 20px); }
 }
-#home {
-  scroll-margin-block-start: calc(-1 * var(--nav-clearance));
+#main-content {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding-block-start: var(--nav-clearance);
+}
+#main-content.contact-view {
+  border-top: 0;
+}
+#main-content.contact-view .footer-contact {
+  border-bottom: 0;
 }
 .sr-only {
   position: absolute;

@@ -12,7 +12,7 @@ function Projects() {
   return (
     <section id="projects" className="section-pad" aria-labelledby="projects-heading">
       <SectionHeader
-        headingId="projects-heading"
+        headingAs="h1" headingId="projects-heading"
         eyebrowKey="projects.eyebrow"
         titleKey="projects.title"
         descriptionKey="projects.description"
@@ -63,7 +63,7 @@ function Projects() {
               )}
             </div>
             <div className="project-content">
-              <h3><StableText translationKey={project.titleKey} /></h3>
+              <h2><StableText translationKey={project.titleKey} /></h2>
               <div className="project-meta">
                 <span>{t(project.roleKey)} · {project.year}</span>
               </div>

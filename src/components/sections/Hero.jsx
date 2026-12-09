@@ -72,11 +72,11 @@ function Hero({ darkMode }) {
           </p>
 
           <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>
-            <a href="#projects" className="btn btn-primary hero-cta-primary">
+            <a href="/projects/" className="btn btn-primary hero-cta-primary">
               <span>{t("hero.ctaProjects")}</span>
               <FaArrowRight className="hero-cta-arrow" aria-hidden="true" />
             </a>
-            <a href="#contact" className="btn btn-secondary hero-cta-secondary">
+            <a href="/contact/" className="btn btn-secondary hero-cta-secondary">
               {t("hero.ctaContact")}
             </a>
           </div>
