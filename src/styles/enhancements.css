@@ -1019,6 +1019,24 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   overflow-wrap: anywhere;
 }
 
+/* The band spans the viewport while its contents align with the hero. */
+.hero-section .tech-strip {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  --tech-inset: max(12px, calc((100vw - var(--content-max)) / 2), calc(var(--content-gutter) / 2));
+}
+
+.hero-section .tech-strip-header,
+.hero-section .tech-strip-row {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-section .tech-strip-row {
+  padding-inline: var(--tech-inset);
+}
+
 .footer-inner {
   column-gap: clamp(18px, 3vw, 48px);
   row-gap: 12px;
@@ -1030,6 +1048,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 @media (max-width: 720px) {
+  .hero-section .tech-strip {
+    --tech-inset: 12px;
+  }
+
   .footer {
     --footer-content-inset: 12px;
   }

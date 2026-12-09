@@ -316,7 +316,7 @@ test("constellation proximity lighting reuses the render loop without cursor con
   assert.match(base, /\.constellation-canvas\s*\{[^}]*pointer-events:\s*none/);
 });
 
-test("hero carousel stays within the section with a transparent track", () => {
+test("hero carousel preserves the portrait band boundaries with a transparent track", () => {
   const components = load("src/styles/components.css");
   const hero = load("src/styles/hero.css");
   const enhancements = load("src/styles/enhancements.css");
@@ -326,7 +326,10 @@ test("hero carousel stays within the section with a transparent track", () => {
   assert.match(strip, /width:\s*100%;/);
   assert.match(strip, /background:\s*transparent;/);
   assert.match(row, /background:\s*transparent;/);
-  assert.doesNotMatch(row, /border-block|box-shadow/);
+  assert.match(row, /border-block:\s*1px solid color-mix\(in srgb, var\(--line\) 45%, transparent\);/);
+  assert.doesNotMatch(row, /box-shadow|backdrop-filter/);
   assert.match(chip, /background:\s*var\(--surface-raised\);/);
-  assert.doesNotMatch(hero + enhancements, /--tech-inset|\.hero-section \.tech-strip-header\s*\{[^}]*position:\s*absolute|\.hero-section \.tech-strip\s*\{[^}]*100vw/);
+  assert.match(hero, /\.hero-section\s*\{[^}]*gap:\s*0;/);
+  assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
+  assert.match(enhancements, /\.hero-section \.tech-strip-row\s*\{[^}]*padding-inline:\s*var\(--tech-inset\);/);
 });

@@ -152,7 +152,6 @@
 .tech-strip {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   min-width: 0;
   width: 100%;
   background: transparent;
@@ -181,8 +180,9 @@
 
 .tech-strip-row {
   display: flex;
+  border-block: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   background: transparent;
-  padding-block: 4px;
+  padding-block: 8px;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
   min-width: 0;
