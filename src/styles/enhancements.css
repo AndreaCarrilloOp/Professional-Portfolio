@@ -789,8 +789,8 @@ main:focus-visible {
   --component-accent-soft: var(--accent-cyan-soft);
 }
 .tag:nth-child(6n + 5) {
-  --component-accent: var(--accent-violet);
-  --component-accent-soft: var(--accent-violet-soft);
+  --component-accent: var(--accent-silver);
+  --component-accent-soft: var(--accent-silver-soft);
 }
 .tag:nth-child(6n) {
   --component-accent: var(--accent-steel);
@@ -834,8 +834,8 @@ main:focus-visible {
   --component-accent-soft: var(--accent-cyan-soft);
 }
 .skills-grid .skill-card:nth-child(6n + 5) {
-  --component-accent: var(--accent-violet);
-  --component-accent-soft: var(--accent-violet-soft);
+  --component-accent: var(--accent-silver);
+  --component-accent-soft: var(--accent-silver-soft);
 }
 .skills-grid .skill-card:nth-child(6n) {
   --component-accent: var(--accent-steel);
@@ -1895,8 +1895,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   --footer-text: var(--palette-ink);
   --footer-muted: var(--palette-muted);
   --footer-accent: var(--palette-bronze);
-  --footer-focus: var(--palette-steel);
-  --footer-border: color-mix(in srgb, var(--palette-steel) 35%, transparent);
+  --footer-focus: var(--palette-muted);
+  --footer-border: color-mix(in srgb, var(--palette-muted) 35%, transparent);
   --footer-link-surface: color-mix(in srgb, var(--palette-ice) 90%, var(--satin-silver));
   --footer-link-hover: color-mix(in srgb, var(--palette-ice) 76%, var(--satin-silver));
 }

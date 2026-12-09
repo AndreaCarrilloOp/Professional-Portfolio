@@ -4,7 +4,6 @@
 
   --palette-ink: #121c36;
   --palette-navy: #243865;
-  --palette-steel: #4b2848;
   --palette-sky: #b2c7ec;
   --palette-ice: #96a9bf;
   --satin-silver: #b8c6d6;
@@ -13,7 +12,6 @@
   --palette-light-text: #dce3ee;
   --palette-dark-muted: #b7c7de;
   --palette-dark-card: #24314e;
-  --palette-violet: #c9a7bf;
   --palette-white: #ffffff; 
   --palette-champagne: #d2b77e;
   --palette-bronze: #4b3620;
@@ -29,14 +27,14 @@
   --surface-tint: color-mix(in srgb, var(--palette-ice) 68%, var(--palette-sky));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 96%, transparent);
   --surface-lowlight: color-mix(in srgb, var(--palette-navy) 16%, transparent);
-  --surface-edge: color-mix(in srgb, var(--palette-steel) 70%, var(--satin-silver));
+  --surface-edge: color-mix(in srgb, var(--palette-muted) 70%, var(--satin-silver));
 
   --text: #0c1229;
   --muted: #24334f;
   --line: #314564;
   --primary: #243865;
-  --primary-strong: #4b2848;
-  --primary-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
+  --primary-strong: #121c36;
+  --primary-soft: color-mix(in srgb, var(--palette-muted) 14%, transparent);
   --secondary: #243865;
   --on-primary: #ffffff;
   --focus-ring: #243865;
@@ -44,19 +42,19 @@
   --status-available: #435434;
 
   --accent-blue: #243865;
-  --accent-blue-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
+  --accent-blue-soft: color-mix(in srgb, var(--palette-muted) 14%, transparent);
   --accent-cyan: #243865;
   --accent-cyan-soft: color-mix(in srgb, var(--palette-sky) 16%, transparent);
   --accent-teal: #243865;
   --accent-teal-soft: color-mix(in srgb, var(--palette-navy) 13%, transparent);
   --accent-indigo: #243865;
-  --accent-indigo-soft: color-mix(in srgb, var(--palette-steel) 12%, transparent);
-  --accent-violet: #4b2848;
-  --accent-violet-soft: color-mix(in srgb, var(--palette-navy) 12%, transparent);
-  --accent-steel: #4b2848;
+  --accent-indigo-soft: color-mix(in srgb, var(--palette-muted) 12%, transparent);
+  --accent-silver: #24334f;
+  --accent-silver-soft: color-mix(in srgb, var(--palette-navy) 12%, transparent);
+  --accent-steel: #24334f;
   --accent-steel-soft: color-mix(in srgb, var(--satin-silver) 24%, transparent);
 
-  --ambient-primary: color-mix(in srgb, var(--palette-steel) 12%, transparent);
+  --ambient-primary: color-mix(in srgb, var(--palette-muted) 12%, transparent);
   --ambient-secondary: color-mix(in srgb, var(--palette-sky) 10%, transparent);
 
   --satin-silver-gradient: linear-gradient(
@@ -103,9 +101,9 @@
 
   --gradient-primary: linear-gradient(
     135deg,
-    var(--palette-steel) 0%,
+    var(--palette-muted) 0%,
     var(--palette-navy) 54%,
-    var(--palette-steel) 100%
+    var(--palette-muted) 100%
   );
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--palette-navy) 8%, transparent);
   --shadow-md: 0 16px 42px color-mix(in srgb, var(--palette-navy) 12%, transparent);
@@ -139,7 +137,7 @@
   --surface-raised: #24314e;
   --surface-glass: color-mix(in srgb, var(--palette-dark-card) 90%, transparent);
   --surface-deep: #0c1229;
-  --surface-tint: color-mix(in srgb, var(--palette-violet) 14%, var(--palette-dark-card));
+  --surface-tint: color-mix(in srgb, var(--satin-silver) 14%, var(--palette-dark-card));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 13%, transparent);
   --surface-lowlight: color-mix(in srgb, var(--satin-black) 50%, transparent);
   --surface-edge: color-mix(in srgb, var(--palette-sky) 72%, var(--satin-silver));
@@ -163,14 +161,14 @@
   --accent-teal: #b8c6d6;
   --accent-teal-soft: color-mix(in srgb, var(--satin-silver) 13%, transparent);
   --accent-indigo: #dce3ee;
-  --accent-indigo-soft: color-mix(in srgb, var(--palette-steel) 20%, transparent);
-  --accent-violet: #c9a7bf;
-  --accent-violet-soft: color-mix(in srgb, var(--palette-sky) 13%, transparent);
+  --accent-indigo-soft: color-mix(in srgb, var(--palette-muted) 20%, transparent);
+  --accent-silver: #b8c6d6;
+  --accent-silver-soft: color-mix(in srgb, var(--palette-sky) 13%, transparent);
   --accent-steel: #dce3ee;
   --accent-steel-soft: color-mix(in srgb, var(--satin-silver) 14%, transparent);
 
   --ambient-primary: color-mix(in srgb, var(--palette-sky) 11%, transparent);
-  --ambient-secondary: color-mix(in srgb, var(--palette-violet) 8%, transparent);
+  --ambient-secondary: color-mix(in srgb, var(--satin-silver) 8%, transparent);
 
   --plastic-inset:
     inset 0 1px 0 var(--surface-highlight),

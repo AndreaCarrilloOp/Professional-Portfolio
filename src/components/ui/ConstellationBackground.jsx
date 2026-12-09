@@ -5,9 +5,9 @@ const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
 
 const LIGHT_PALETTE = {
-  point: [75, 40, 72],
+  point: [36, 51, 79],
   line: [36, 56, 101],
-  glow: [201, 167, 191],
+  glow: [184, 198, 214],
   sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
   lineAlpha: 0.27,
   glowAlpha: 0.12,
@@ -17,7 +17,7 @@ const LIGHT_PALETTE = {
 
 const DARK_PALETTE = {
   point: [220, 227, 238],
-  line: [201, 167, 191],
+  line: [184, 198, 214],
   glow: [178, 199, 236],
   sparkle: [210, 183, 126], // muted champagne for occasional highlighted stars
   lineAlpha: 0.14,

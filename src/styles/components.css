@@ -336,7 +336,7 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--surface-highlight) 22%, transparent), transparent 40%),
     linear-gradient(145deg, color-mix(in srgb, var(--card-alt) 94%, var(--palette-sky)), var(--card-alt));
-  border-color: color-mix(in srgb, var(--palette-steel) 34%, var(--satin-silver));
+  border-color: color-mix(in srgb, var(--palette-muted) 34%, var(--satin-silver));
 }
 
 .about-card {

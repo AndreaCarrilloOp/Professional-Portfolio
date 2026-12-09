@@ -210,7 +210,9 @@ test("theme, contrast and reduced-motion fallbacks remain available", () => {
   assert.match(tokens, /--on-primary:\s*#ffffff/);
   assert.match(tokens, /--bg:\s*#96a9bf/);
   assert.doesNotMatch(tokens, /--bg:\s*#ffffff/);
-  assert.match(tokens, /--palette-violet:\s*#c9a7bf/);
+  assert.match(tokens, /--accent-silver:\s*#24334f/);
+  assert.match(tokens, /--accent-silver:\s*#b8c6d6/);
+  assert.doesNotMatch(tokens, /#4b2848|#c9a7bf|--palette-violet|--accent-violet/i);
   assert.match(tokens, /--accent-champagne:\s*#4b3620/);
   assert.match(tokens, /--accent-champagne:\s*#d2b77e/);
   assert.match(styles, /--footer-accent: var\(--palette-champagne\)/);
@@ -288,4 +290,11 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   assert.match(css, /background: var\(--status-available\)/);
   assert.match(css, /animation: availabilityPulse 2\.5s ease-out 2;/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.availability-indicator::after\s*\{\s*animation: none;/);
+});
+
+test("brand palette and constellations exclude legacy plum tones", () => {
+  for (const path of ["src/styles/tokens.css", "src/styles/components.css", "src/styles/enhancements.css", "public/branding/aco-dark.svg", "public/branding/favicon.svg"]) {
+    assert.doesNotMatch(load(path), /#4b2848|#c9a7bf|--palette-violet|--accent-violet|--palette-steel\b/i);
+  }
+  assert.doesNotMatch(load("src/components/ui/ConstellationBackground.jsx"), /\[75,\s*40,\s*72\]|\[201,\s*167,\s*191\]/);
 });
