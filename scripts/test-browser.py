@@ -528,9 +528,14 @@ class PortfolioSmokeTests(unittest.TestCase):
                         if not page.locator("html").get_attribute("lang").startswith(language):
                             page.locator(".language-button").click()
                         page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
-                        self.assertEqual(page.locator("#about .about-body > p").count(), 2)
-                        self.assertEqual(page.locator("#about .about-body .stable-text-variant:not([aria-hidden])").count(), 2)
-                        self.assertEqual(page.locator("#about .about-body dl").count(), 0)
+                        self.assertEqual(page.locator("#about dl.about-body").count(), 1)
+                        self.assertEqual(page.locator("#about .about-body > div").count(), 3)
+                        self.assertEqual(page.locator("#about .about-body dt").count(), 3)
+                        self.assertEqual(page.locator("#about .about-body dd").count(), 3)
+                        self.assertEqual(page.locator("#about .about-body p, #about .about-body hr").count(), 0)
+                        self.assertEqual(page.locator("#about .about-body .stable-text-variant:not([aria-hidden])").count(), 6)
+                        labels = page.locator("#about .about-body dt .stable-text-variant:not([aria-hidden])").all_text_contents()
+                        self.assertEqual(labels, ["Formación", "Especialización", "Filosofía de ingeniería"] if language == "es" else ["Education", "Specialization", "Engineering philosophy"])
                         self.assertEqual(page.locator("main .section-header .eyebrow, main .section-header .section-description").count(), 0)
                         for heading in ("about", "projects", "skills"):
                             self.assertEqual(page.locator(f"#{heading}-heading").evaluate("el => el.tagName"), "H2")
@@ -541,6 +546,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                             credentials: box('#certifications-heading'),
                             body: box('.about-body'),
                             bodyFits: document.querySelector('.about-body').scrollWidth <= document.querySelector('.about-body').clientWidth + 1,
+                            blocks: [...document.querySelectorAll('.about-body > div')].map(el => {
+                              const label = el.querySelector('dt');
+                              const description = el.querySelector('dd');
+                              return {label: label.getBoundingClientRect().toJSON(),
+                                description: description.getBoundingClientRect().toJSON(),
+                                weight: getComputedStyle(label).fontWeight,
+                                border: getComputedStyle(el).borderBlockStartWidth,
+                                fits: el.scrollWidth <= el.clientWidth + 1};
+                            }),
                             badges: box('.credential-badges'),
                             columns: getComputedStyle(document.querySelector('.about-layout')).gridTemplateColumns.split(' ').map(parseFloat),
                             links: [...document.querySelectorAll('.credential-badge')].map(el => ({
@@ -550,6 +564,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                         }""")
                         self.assertTrue(layout["bodyFits"])
                         self.assertGreaterEqual(layout["body"]["top"], layout["profile"]["bottom"] - 1)
+                        self.assertEqual(len(layout["blocks"]), 3)
+                        for block in layout["blocks"]:
+                            self.assertTrue(block["fits"])
+                            self.assertEqual(block["weight"], "600")
+                            self.assertEqual(block["border"], "0px")
+                            self.assertAlmostEqual(block["label"]["left"], block["description"]["left"], delta=1)
+                            self.assertGreaterEqual(block["description"]["top"], block["label"]["bottom"] - 1)
+                        for previous, current in zip(layout["blocks"], layout["blocks"][1:]):
+                            self.assertGreater(current["label"]["top"], previous["description"]["bottom"])
                         self.assertEqual(len(layout["links"]), 3)
                         for link in layout["links"]:
                             self.assertGreaterEqual(link["height"], 64)

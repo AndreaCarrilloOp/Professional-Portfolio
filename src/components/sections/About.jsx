@@ -8,10 +8,20 @@ function About() {
       <div className="about-layout">
         <div className="about-profile">
           <SectionHeader headingId="about-heading" titleKey="about.title" />
-          <div className="about-body">
-            <p><StableText translationKey="about.education" /></p>
-            <p><StableText translationKey="about.approach" /></p>
-          </div>
+          <dl className="about-body">
+            <div>
+              <dt><StableText translationKey="about.educationLabel" /></dt>
+              <dd><StableText translationKey="about.education" /></dd>
+            </div>
+            <div>
+              <dt><StableText translationKey="about.focusLabel" /></dt>
+              <dd><StableText translationKey="about.focus" /></dd>
+            </div>
+            <div>
+              <dt><StableText translationKey="about.philosophyLabel" /></dt>
+              <dd><StableText translationKey="about.philosophy" /></dd>
+            </div>
+          </dl>
         </div>
         <Certifications />
       </div>

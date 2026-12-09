@@ -29,8 +29,12 @@
   },
   "about": {
     "title": "About Me",
-    "education": "Background in Systems Engineering.",
-    "approach": "I develop software with an emphasis on simplicity, code quality and maintainability."
+    "educationLabel": "Education",
+    "education": "Bachelor’s degree in Systems Engineering.",
+    "focusLabel": "Specialization",
+    "focus": "Backend, data and automation.",
+    "philosophyLabel": "Engineering philosophy",
+    "philosophy": "Simple, reliable and maintainable software."
   },
   "skills": {
     "title": "Technical skills",

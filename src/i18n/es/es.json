@@ -29,8 +29,12 @@
   },
   "about": {
     "title": "Sobre mí",
-    "education": "Formación en Ingeniería en Sistemas.",
-    "approach": "Desarrollo software con énfasis en simplicidad, calidad del código y mantenibilidad."
+    "educationLabel": "Formación",
+    "education": "Bachillerato en Ingeniería en Sistemas.",
+    "focusLabel": "Especialización",
+    "focus": "Backend, datos y automatización.",
+    "philosophyLabel": "Filosofía de ingeniería",
+    "philosophy": "Software simple, confiable y mantenible."
   },
   "skills": {
     "title": "Habilidades técnicas",
