@@ -823,6 +823,13 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertEqual(rear.evaluate("el => getComputedStyle(el).zIndex"), "1")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).zIndex"), "3")
                             self.assertEqual(front.evaluate("el => getComputedStyle(el).strokeWidth"), "1.2px")
+                            # Nested arc viewports must share the same screen transform as their parent.
+                            for layer in (rear, front):
+                                self.assertLessEqual(layer.evaluate("""el => {
+                                    const outer = el.getScreenCTM();
+                                    const arc = el.querySelector('.availability-arc path').getScreenCTM();
+                                    return Math.max(...['a','b','c','d','e','f'].map(key => Math.abs(outer[key] - arc[key])));
+                                }"""), 0.5)
                             self.assertIn("45.1%", front.locator(".availability-arc").evaluate("el => getComputedStyle(el).maskImage"))
                             rear_arc = rear.locator(".availability-arc-rear")
                             self.assertEqual(rear_arc.evaluate("el => getComputedStyle(el).maskImage"), "none")
@@ -867,6 +874,28 @@ class PortfolioSmokeTests(unittest.TestCase):
                         });
                     }""")
                     self.assertEqual(layers, [["hidden", "visible"], ["hidden", "visible"], ["visible", "hidden"], ["visible", "hidden"], ["hidden", "visible"], ["hidden", "visible"]])
+                    alignment = page.evaluate("""() => {
+                        const layers = [...document.querySelectorAll('.availability-orbit')];
+                        return [0, 4100, 4400, 4750, 4900, 5200, 5450, 5650, 5900, 6400].map(time => {
+                            for (const layer of layers) {
+                                for (const animation of layer.getAnimations({subtree: true})) animation.currentTime = time;
+                            }
+                            const active = layers.find(layer => getComputedStyle(layer.querySelector('.availability-satellite')).visibility === 'visible');
+                            const marker = active.querySelector('.availability-indicator');
+                            const center = new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(marker.getScreenCTM());
+                            const path = active.querySelector('.availability-arc path');
+                            const length = path.getTotalLength();
+                            const matrix = path.getScreenCTM();
+                            let distance = Infinity;
+                            for (let i = 0; i <= 1200; i++) {
+                                const point = path.getPointAtLength(length * i / 1200).matrixTransform(matrix);
+                                distance = Math.min(distance, Math.hypot(point.x - center.x, point.y - center.y));
+                            }
+                            return {time, distance};
+                        });
+                    }""")
+                    for sample in alignment:
+                        self.assertLessEqual(sample["distance"], 2, sample)
                     points = satellite.evaluate("""el => {
                         const animation = el.getAnimations()[0];
                         const position = time => {

@@ -311,6 +311,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.equal((hero.match(/viewBox="0 -80 440 208"/g) || []).length, 4);
+  assert.equal((hero.match(/<svg className="availability-arc(?: availability-arc-rear)?" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">/g) || []).length, 2);
   assert.match(hero, /id="availability-orbit" className="portrait-card"/);
   assert.match(hero, /availability-orbit-back[\s\S]*?availability-satellite-back[\s\S]*?<picture/);
   assert.match(hero, /availability-orbit-front[\s\S]*?availability-satellite-front/);

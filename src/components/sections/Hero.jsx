@@ -118,7 +118,7 @@ function Hero({ darkMode }) {
                 aria-hidden="true"
                 focusable="false"
               >
-                <svg className="availability-arc availability-arc-rear" viewBox="0 -80 440 208">
+                <svg className="availability-arc availability-arc-rear" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">
                   <defs>
                     <linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">
                       <stop offset="24.7%" stopColor="currentColor" />
@@ -159,7 +159,7 @@ function Hero({ darkMode }) {
               aria-hidden="true"
               focusable="false"
             >
-              <svg className="availability-arc" viewBox="0 -80 440 208">
+              <svg className="availability-arc" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">
                 <path d="M14 100 C25.046 127.614 126.229 115.302 240 72.5 C353.771 29.698 437.046 -27.386 426 -55" vectorEffect="non-scaling-stroke" />
               </svg>
               <g className="availability-satellite availability-satellite-front">
