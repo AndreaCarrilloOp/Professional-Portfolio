@@ -615,9 +615,7 @@
   border: 1px solid color-mix(in srgb, var(--line) 32%, transparent);
   border-inline-start: 2px solid var(--status-available);
   box-shadow: var(--shadow-sm);
-  transform-origin: left center;
   isolation: isolate;
-  animation: availabilityClothWave 2.4s ease-in-out 2;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -639,41 +637,59 @@
     0 0 10px color-mix(in srgb, var(--status-available) 24%, transparent);
 }
 
-/* A shallow perspective sway and a travelling fold suggest fabric.
-   The left edge stays anchored; the text remains one readable element. */
-.portrait-card .hero-availability::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(105deg,
-    transparent 20%,
-    color-mix(in srgb, var(--text) 4%, transparent) 40%,
-    color-mix(in srgb, var(--bg) 12%, transparent) 54%,
-    transparent 76%);
-  opacity: 0;
-  animation: availabilityClothFold 2.4s linear 2;
+/* A travelling wave deforms the fabric silhouette, not the text.
+   Extra vertical space accommodates the wave without clipping the content.
+   The first and last vertices on the left are fixed throughout. */
+@supports (clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .portrait-card .hero-availability {
+      background: transparent;
+      border-color: transparent;
+      border-inline-start-color: var(--status-available);
+      box-shadow: none;
+    }
+
+    .portrait-card .hero-availability::before {
+      content: "";
+      position: absolute;
+      inset: -6px 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--surface-raised);
+      clip-path: inset(6px 0);
+      animation: availabilityClothWave 2.4s linear 2;
+    }
+  }
 }
 
 @keyframes availabilityClothWave {
-  0%, 100% { transform: perspective(900px) rotateY(0deg) skewY(0deg); }
-  18% { transform: perspective(900px) rotateY(-6deg) skewY(-1.6deg); }
-  38% { transform: perspective(900px) rotateY(3deg) skewY(0.8deg); }
-  62% { transform: perspective(900px) rotateY(7deg) skewY(1.6deg); }
-  82% { transform: perspective(900px) rotateY(-3deg) skewY(-0.6deg); }
-}
-
-@keyframes availabilityClothFold {
-  0% { transform: translateX(-20%) scaleX(0.55); opacity: 0; }
-  22% { opacity: 0.8; }
-  78% { opacity: 0.8; }
-  100% { transform: translateX(20%) scaleX(0.55); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce), print {
-  .portrait-card .hero-availability,
-  .portrait-card .hero-availability::before { animation: none; }
+  0% {
+    clip-path: polygon(0% 6px, 12.5% 6px, 25% 6px, 37.5% 6px, 50% 6px, 62.5% 6px, 75% 6px, 87.5% 6px, 100% 6px, 100% calc(100% - 6px), 87.5% calc(100% - 6px), 75% calc(100% - 6px), 62.5% calc(100% - 6px), 50% calc(100% - 6px), 37.5% calc(100% - 6px), 25% calc(100% - 6px), 12.5% calc(100% - 6px), 0% calc(100% - 6px));
+  }
+  12.5% {
+    clip-path: polygon(0% 6px, 12.5% 6px, 25% 5.6px, 37.5% 5.2px, 50% 5.2px, 62.5% 6px, 75% 7.3px, 87.5% 8.2px, 100% 7.8px, 100% calc(100% - 4.2px), 87.5% calc(100% - 3.8px), 75% calc(100% - 4.7px), 62.5% calc(100% - 6px), 50% calc(100% - 6.8px), 37.5% calc(100% - 6.8px), 25% calc(100% - 6.4px), 12.5% calc(100% - 6px), 0% calc(100% - 6px));
+  }
+  25% {
+    clip-path: polygon(0% 6px, 12.5% 6.4px, 25% 6px, 37.5% 4.8px, 50% 3.7px, 62.5% 3.9px, 75% 6px, 87.5% 9.1px, 100% 11px, 100% calc(100% - 1px), 87.5% calc(100% - 2.9px), 75% calc(100% - 6px), 62.5% calc(100% - 8.1px), 50% calc(100% - 8.3px), 37.5% calc(100% - 7.2px), 25% calc(100% - 6px), 12.5% calc(100% - 5.6px), 0% calc(100% - 6px));
+  }
+  37.5% {
+    clip-path: polygon(0% 6px, 12.5% 6.5px, 25% 6.8px, 37.5% 6px, 50% 4.4px, 62.5% 3px, 75% 3.4px, 87.5% 6px, 100% 9.5px, 100% calc(100% - 2.5px), 87.5% calc(100% - 6px), 75% calc(100% - 8.6px), 62.5% calc(100% - 9px), 50% calc(100% - 7.6px), 37.5% calc(100% - 6px), 25% calc(100% - 5.2px), 12.5% calc(100% - 5.5px), 0% calc(100% - 6px));
+  }
+  50% {
+    clip-path: polygon(0% 6px, 12.5% 6.4px, 25% 7.1px, 37.5% 7.2px, 50% 6px, 62.5% 3.9px, 75% 2.4px, 87.5% 2.9px, 100% 6px, 100% calc(100% - 6px), 87.5% calc(100% - 9.1px), 75% calc(100% - 9.6px), 62.5% calc(100% - 8.1px), 50% calc(100% - 6px), 37.5% calc(100% - 4.8px), 25% calc(100% - 4.9px), 12.5% calc(100% - 5.6px), 0% calc(100% - 6px));
+  }
+  62.5% {
+    clip-path: polygon(0% 6px, 12.5% 6px, 25% 6.8px, 37.5% 7.7px, 50% 7.6px, 62.5% 6px, 75% 3.4px, 87.5% 1.7px, 100% 2.5px, 100% calc(100% - 9.5px), 87.5% calc(100% - 10.3px), 75% calc(100% - 8.6px), 62.5% calc(100% - 6px), 50% calc(100% - 4.4px), 37.5% calc(100% - 4.3px), 25% calc(100% - 5.2px), 12.5% calc(100% - 6px), 0% calc(100% - 6px));
+  }
+  75% {
+    clip-path: polygon(0% 6px, 12.5% 5.6px, 25% 6px, 37.5% 7.2px, 50% 8.3px, 62.5% 8.1px, 75% 6px, 87.5% 2.9px, 100% 1px, 100% calc(100% - 11px), 87.5% calc(100% - 9.1px), 75% calc(100% - 6px), 62.5% calc(100% - 3.9px), 50% calc(100% - 3.7px), 37.5% calc(100% - 4.8px), 25% calc(100% - 6px), 12.5% calc(100% - 6.4px), 0% calc(100% - 6px));
+  }
+  87.5% {
+    clip-path: polygon(0% 6px, 12.5% 5.7px, 25% 5.6px, 37.5% 6px, 50% 6.8px, 62.5% 7.5px, 75% 7.3px, 87.5% 6px, 100% 4.2px, 100% calc(100% - 7.8px), 87.5% calc(100% - 6px), 75% calc(100% - 4.7px), 62.5% calc(100% - 4.5px), 50% calc(100% - 5.2px), 37.5% calc(100% - 6px), 25% calc(100% - 6.4px), 12.5% calc(100% - 6.3px), 0% calc(100% - 6px));
+  }
+  100% {
+    clip-path: polygon(0% 6px, 12.5% 6px, 25% 6px, 37.5% 6px, 50% 6px, 62.5% 6px, 75% 6px, 87.5% 6px, 100% 6px, 100% calc(100% - 6px), 87.5% calc(100% - 6px), 75% calc(100% - 6px), 62.5% calc(100% - 6px), 50% calc(100% - 6px), 37.5% calc(100% - 6px), 25% calc(100% - 6px), 12.5% calc(100% - 6px), 0% calc(100% - 6px));
+  }
 }
 
 @media (forced-colors: active) {
@@ -682,7 +698,6 @@
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;
-    animation: none;
   }
 
   .portrait-card .hero-availability::before {
