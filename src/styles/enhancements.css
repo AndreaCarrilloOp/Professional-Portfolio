@@ -2075,16 +2075,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   color: var(--accent-champagne);
 }
 
-.hero-kicker::after {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 2px;
-  margin-inline-start: 12px;
-  vertical-align: middle;
-  background: var(--accent-champagne);
-}
-
 .projects-grid .project-evidence summary::before,
 .projects-grid .project-links a svg,
 .credential-badges .credential-code {

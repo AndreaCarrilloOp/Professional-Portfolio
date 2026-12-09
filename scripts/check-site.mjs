@@ -287,7 +287,7 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   const css = load("src/styles/hero.css");
   assert.match(hero, /className="availability-indicator" aria-hidden="true"/);
   assert.match(hero, /<StableText translationKey="hero.status" \/>/);
-  assert.match(hero, /className="hero-intro"[\s\S]*?className="hero-kicker"[\s\S]*?<\/div>\s*<h1 id="home-heading"/);
+  assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
   assert.match(hero, /className="portrait-card"[\s\S]*?<\/picture>\s*<\/div>\s*<p className="hero-availability">/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*inset-block-end:[^;]+;[^}]*z-index:\s*3;[^}]*background:\s*var\(--surface-raised\);[^}]*text-transform:\s*none;/);
@@ -374,9 +374,9 @@ test("typing is limited to the professional title and contact heading", () => {
   const contact = load("src/components/sections/Contact.jsx");
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
-  assert.match(hero, /<p className="hero-kicker" data-typing><StableText translationKey="hero.eyebrow" typing \/>/);
+  assert.match(hero, /<HeroTyping \/>/);
   assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
-  assert.equal((hero.match(/\bdata-typing\b/g) || []).length, 1);
+  assert.doesNotMatch(hero, /\bdata-typing\b/);
   assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
   for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
     assert.doesNotMatch(load(path), /\bdata-typing\b|<StableText[^>]*\btyping\b/);
@@ -438,4 +438,35 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
   assert.equal(json("src/i18n/es/es.json").about.title, "Soluciones de software mantenibles");
   assert.equal(json("src/i18n/en/en.json").about.title, "Maintainable software solutions");
+});
+
+test("Hero typing runs a finite bilingual sequence and preserves layout and controls", () => {
+  const role = load("src/components/ui/HeroTyping.jsx");
+  const css = load("src/styles/hero.css");
+  const es = json("src/i18n/es/es.json").hero;
+  const en = json("src/i18n/en/en.json").hero;
+  const keys = ["eyebrow", "roleBackend", "roleData", "roleCloud"];
+  assert.deepEqual(keys.map(key => es[key]), ["Desarrolladora Full Stack", "Backend y sistemas distribuidos", "Datos y automatización", "Cloud y DevOps"]);
+  assert.deepEqual(keys.map(key => en[key]), ["Full Stack Developer", "Backend & Distributed Systems", "Data & Automation", "Cloud & DevOps"]);
+  assert.match(role, /const ROLE_KEYS = \[\s*"hero.eyebrow",\s*"hero.roleBackend",\s*"hero.roleData",\s*"hero.roleCloud",\s*\]/);
+  assert.match(role, /const SEQUENCE = \[\.\.\.ROLE_KEYS, ROLE_KEYS\[0\]\]/);
+  assert.match(role, /const TYPE_MS = 40;/);
+  assert.match(role, /const ERASE_MS = 20;/);
+  assert.match(role, /const HOLD_MS = 1500;/);
+  assert.match(role, /index === SEQUENCE.length - 1\) \{\s*stop\(\)/);
+  assert.match(role, /const stop = \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer\?\.disconnect\(\);\s*setFrame\(null\)/);
+  assert.match(role, /motion.matches \|\| document.hidden \|\| !\("IntersectionObserver" in window\)/);
+  assert.match(role, /motion.removeEventListener\("change", onMotionChange\)/);
+  assert.match(role, /document.removeEventListener\("visibilitychange", onVisibilityChange\)/);
+  assert.match(role, /className="sr-only"[^>]*>\{ROLE_KEYS.map/);
+  assert.match(role, /className="hero-role-grid" aria-hidden="true"/);
+  assert.doesNotMatch(role, /aria-live|setInterval/);
+  assert.match(role, /LANGUAGES.flatMap\(\(lng\) => ROLE_KEYS.map/);
+  assert.match(role, /aria-controls="hero-professional-role"/);
+  assert.match(role, /onClick=\{\(\) => \{ if \(running\) stopRef.current\?\.\(\); \}\}/);
+  assert.match(css, /\.hero-role-sizer\s*\{[^}]*grid-area:\s*1 \/ 1;[^}]*visibility:\s*hidden;/);
+  assert.match(css, /\.hero-role-current,\s*\.hero-role-static\s*\{[^}]*position:\s*absolute;/);
+  assert.match(css, /\.hero-typing-stop\s*\{[^}]*inline-size:\s*44px;[^}]*block-size:\s*44px;/);
+  assert.match(css, /\.hero-typing-stop:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\.hero-role-current\s*\{\s*display:\s*none;/);
 });

@@ -455,10 +455,10 @@
 }
 
 .hero-intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px clamp(18px, 2vw, 28px);
+  gap: 8px;
   max-width: 100%;
   margin-block-end: 14px;
 }
@@ -471,6 +471,92 @@
   letter-spacing: 0.085em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+.hero-role-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero-role-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.hero-role-current,
+.hero-role-static {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-role-static {
+  display: none;
+}
+
+/* Reserve the caret width even when the role is static or wraps on mobile. */
+.hero-role-sizer::after,
+.hero-role-current::after,
+.hero-role-static::after {
+  content: "";
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1em;
+  margin-inline-start: 3px;
+  vertical-align: -0.12em;
+}
+
+.hero-role-current[data-running="true"]::after {
+  background: currentColor;
+}
+
+.hero-typing-stop {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--accent-champagne);
+  cursor: pointer;
+}
+
+.hero-typing-stop svg {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.hero-typing-stop:not([aria-disabled="true"]):hover {
+  border-color: var(--line);
+  background: var(--surface-raised);
+}
+
+.hero-typing-stop:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hero-typing-stop[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .hero-role-current {
+    display: none;
+  }
+
+  .hero-role-static {
+    display: block;
+  }
+
+  .hero-typing-stop {
+    visibility: hidden;
+  }
 }
 
 .hero-copy .hero-title {

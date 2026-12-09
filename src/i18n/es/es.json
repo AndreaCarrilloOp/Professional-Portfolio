@@ -7,6 +7,11 @@
   },
   "hero": {
     "eyebrow": "Desarrolladora Full Stack",
+    "roleBackend": "Backend y sistemas distribuidos",
+    "roleData": "Datos y automatización",
+    "roleCloud": "Cloud y DevOps",
+    "stopTyping": "Detener animación del título profesional",
+    "typingFinished": "Animación del título profesional finalizada",
     "ctaProjects": "Ver proyectos",
     "ctaContact": "Contáctame",
     "status": "Abierta a oportunidades",

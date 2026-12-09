@@ -7,6 +7,11 @@
   },
   "hero": {
     "eyebrow": "Full Stack Developer",
+    "roleBackend": "Backend & Distributed Systems",
+    "roleData": "Data & Automation",
+    "roleCloud": "Cloud & DevOps",
+    "stopTyping": "Stop professional title animation",
+    "typingFinished": "Professional title animation finished",
     "ctaProjects": "View Projects",
     "ctaContact": "Contact Me",
     "status": "Open to opportunities",

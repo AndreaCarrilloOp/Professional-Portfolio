@@ -10,6 +10,7 @@ import {
 } from "../../constants";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 import StableText from "../ui/StableText";
+import HeroTyping from "../ui/HeroTyping";
 
 function Hero({ darkMode }) {
   const { t } = useTranslation();
@@ -58,7 +59,7 @@ function Hero({ darkMode }) {
       <div className="hero-grid">
         <div className="hero-copy reveal-up">
           <div className="hero-intro">
-            <p className="hero-kicker" data-typing><StableText translationKey="hero.eyebrow" typing /></p>
+            <HeroTyping />
           </div>
           <h1 id="home-heading" className="hero-title">
             <span className="hero-name-first">Andrea</span>
