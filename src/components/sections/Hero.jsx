@@ -8,7 +8,7 @@ import {
   SOCIAL_LINKS,
   TECH_STACK,
 } from "../../constants";
-import ImageWithSkeleton from "../ui/ImageWithSkeleton";
+import ManagedImage from "../ui/ManagedImage";
 import StableText from "../ui/StableText";
 import HeroTyping from "../ui/HeroTyping";
 
@@ -117,7 +117,7 @@ function Hero({ darkMode }) {
                   srcSet={profileImage.webpSrcSet}
                   sizes={profileImage.sizes}
                 />
-                <ImageWithSkeleton
+                <ManagedImage
                   className="portrait-image"
                   src={profileImage.fallback}
                   alt={COPYRIGHT_NAME}

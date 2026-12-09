@@ -6,13 +6,13 @@ function syncImageState(image) {
     : "loading";
 }
 
-function ImageWithSkeleton({ onError, ...props }) {
+function ManagedImage({ onError, ...props }) {
   return (
     <img
       {...props}
       data-image-state="loading"
       ref={syncImageState}
-      onLoad={(event) => syncImageState(event.currentTarget)}
+      onLoad={(event) => { event.currentTarget.dataset.imageState = "ready"; }}
       onError={(event) => {
         const retrying = onError?.(event) === true;
         event.currentTarget.dataset.imageState = retrying ? "loading" : "error";
@@ -21,4 +21,4 @@ function ImageWithSkeleton({ onError, ...props }) {
   );
 }
 
-export default ImageWithSkeleton;
+export default ManagedImage;

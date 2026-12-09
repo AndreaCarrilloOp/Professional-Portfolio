@@ -3,7 +3,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { CERTIFICATIONS } from "../../constants";
 import StableText from "../ui/StableText";
-import ImageWithSkeleton from "../ui/ImageWithSkeleton";
+import ManagedImage from "../ui/ManagedImage";
 
 function CredentialBadge({ title, displayTitle, issuer, code, badgeImage, credentialUrl, linkLabel }) {
   return (
@@ -18,7 +18,7 @@ function CredentialBadge({ title, displayTitle, issuer, code, badgeImage, creden
         <span className="credential-art" aria-hidden="true">
           <FaAward className="credential-fallback" />
           {badgeImage && (
-            <ImageWithSkeleton
+            <ManagedImage
               src={badgeImage}
               width="60"
               height="60"

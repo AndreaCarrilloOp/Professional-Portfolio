@@ -4,7 +4,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
 import StableText from "../ui/StableText";
-import ImageWithSkeleton from "../ui/ImageWithSkeleton";
+import ManagedImage from "../ui/ManagedImage";
 
 function Projects() {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ function Projects() {
                     {project.image.webpSrcSet && (
                       <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     )}
-                    <ImageWithSkeleton
+                    <ManagedImage
                       src={project.image.fallback}
                       alt={t(project.imageAltKey || project.titleKey)}
                       loading="lazy"

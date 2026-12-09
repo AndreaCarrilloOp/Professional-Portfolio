@@ -233,6 +233,49 @@ class PortfolioSmokeTests(unittest.TestCase):
         finally:
             page.close()
 
+    def test_credential_images_use_static_fallback_without_skeleton(self) -> None:
+        page = self.browser.new_page(viewport={"width": 1366, "height": 800}, reduced_motion="no-preference")
+        try:
+            def badge_response(route):
+                if "be8fcaeb-c769-4858-b567-ffaaa73ce8cf" in route.request.url:
+                    route.fulfill(
+                        content_type="image/svg+xml",
+                        body='<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="currentColor"/></svg>',
+                    )
+                else:
+                    route.abort()
+            page.route("https://images.credly.com/**", badge_response)
+            page.goto(BASE_URL, wait_until="domcontentloaded")
+            badges = page.locator(".credential-art")
+            self.assertEqual(badges.count(), 3)
+            for badge in badges.all():
+                badge.scroll_into_view_if_needed()
+                image = badge.locator("img")
+                image.wait_for(state="attached")
+                page.wait_for_function(
+                    """img => img.dataset.imageState !== 'loading'""",
+                    arg=image.element_handle(),
+                )
+                result = badge.evaluate("""el => {
+                    const img = el.querySelector('img');
+                    return {
+                        state: img.dataset.imageState,
+                        fallback: getComputedStyle(el.querySelector('.credential-fallback')).visibility,
+                        opacity: getComputedStyle(img).opacity,
+                        overlay: getComputedStyle(el, '::after').content,
+                        width: el.getBoundingClientRect().width,
+                    };
+                }""")
+                self.assertIn(result["state"], ("ready", "error"))
+                self.assertEqual(result["fallback"], "hidden" if result["state"] == "ready" else "visible")
+                self.assertEqual(result["opacity"], "1" if result["state"] == "ready" else "0")
+                self.assertEqual(result["overlay"], "none")
+                self.assertEqual(result["width"], 48)
+            self.assertEqual(page.locator('.credential-art img[data-image-state="ready"]').count(), 1)
+            self.assertEqual(page.locator('.credential-art img[data-image-state="error"]').count(), 2)
+        finally:
+            page.close()
+
     def test_brand_logo_uses_theme_assets_and_home_link(self) -> None:
         for width in (390, 1366):
             with self.subTest(width=width):

@@ -250,13 +250,13 @@ test("primary sections reserve the available viewport", () => {
   assert.match(css, /min-block-size: calc\(100dvh - var\(--nav-clearance\)\)/);
 });
 
-test("selective skeletons preserve image loading priorities", () => {
+test("native image loading preserves priorities and credential fallbacks", () => {
   const hero = load("src/components/sections/Hero.jsx");
   const projects = load("src/components/sections/Projects.jsx");
   const certifications = load("src/components/sections/Certifications.jsx");
-  const image = load("src/components/ui/ImageWithSkeleton.jsx");
+  const image = load("src/components/ui/ManagedImage.jsx");
   const css = load("src/styles/components.css");
-  for (const section of [hero, projects, certifications]) assert.match(section, /<ImageWithSkeleton/);
+  for (const section of [hero, projects, certifications]) assert.match(section, /<ManagedImage/);
   assert.match(hero, /fetchPriority="high"/);
   assert.match(projects, /loading="lazy"/);
   assert.match(certifications, /loading="lazy"/);
@@ -264,7 +264,15 @@ test("selective skeletons preserve image loading priorities", () => {
   assert.match(image, /naturalWidth/);
   assert.match(image, /retrying \? "loading" : "error"/);
   assert.doesNotMatch(image, /setTimeout|setInterval/);
-  assert.match(css, /imageSkeletonPulse/);
+  assert.doesNotMatch(css, /imageSkeletonPulse|data-image-state="loading"/);
+  assert.match(image, /onLoad=\{\(event\) => \{ event.currentTarget.dataset.imageState = "ready"; \}\}/);
+  const enhancements = load("src/styles/enhancements.css");
+  assert.match(enhancements, /\.credential-art img\[data-image-state="ready"\]\s*\{[^}]*opacity:\s*1;/);
+  assert.match(enhancements, /\.credential-art:has\(img\[data-image-state="ready"\]\) \.credential-fallback\s*\{\s*visibility:\s*hidden;/);
+  assert.doesNotMatch(enhancements, /\.credential-art:has\([^{}]*data-image-state="loading"[^{}]*\) \.credential-fallback/);
+  assert.match(hero, /loading="eager"[\s\S]*fetchPriority="high"[\s\S]*width=\{profileImage.width\}[\s\S]*height=\{profileImage.height\}/);
+  assert.match(projects, /loading="lazy"[\s\S]*fetchPriority="low"[\s\S]*width=\{project.image.width \|\| undefined\}[\s\S]*height=\{project.image.height \|\| undefined\}/);
+  assert.match(certifications, /width="60"[\s\S]*height="60"[\s\S]*loading="lazy"/);
   assert.doesNotMatch(projects, /\$<StableText/);
 });
 

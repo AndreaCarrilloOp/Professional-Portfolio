@@ -2248,7 +2248,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 .credential-art img[data-image-state="ready"] {
   opacity: 1;
 }
-.credential-art:has(img:is([data-image-state="loading"], [data-image-state="ready"])) .credential-fallback {
+.credential-art:has(img[data-image-state="ready"]) .credential-fallback {
   visibility: hidden;
 }
 
