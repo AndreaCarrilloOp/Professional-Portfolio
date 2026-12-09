@@ -112,6 +112,14 @@ function Hero({ darkMode }) {
         <div className="hero-visual">
           <div className="portrait-card">
             <div className="portrait-card-shell">
+              <svg
+                className="availability-orbit availability-orbit-back"
+                viewBox="0 0 320 128"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M14 100 C5 67 102 25 201 14 C259 7 300 12 306 28" vectorEffect="non-scaling-stroke" />
+              </svg>
               <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
                 <source
                   type="image/webp"
@@ -131,12 +139,17 @@ function Hero({ darkMode }) {
                 />
               </picture>
             </div>
+            <svg
+              className="availability-orbit availability-orbit-front"
+              viewBox="0 0 320 128"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
+              <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+            </svg>
             <p className="hero-availability">
-              <span className="availability-orbit" aria-hidden="true" />
-              <span className="availability-badge">
-                <span className="availability-indicator" aria-hidden="true" />
-                <StableText translationKey="hero.status" />
-              </span>
+              <StableText translationKey="hero.status" />
             </p>
           </div>
         </div>

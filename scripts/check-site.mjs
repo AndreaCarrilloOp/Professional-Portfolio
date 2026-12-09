@@ -291,25 +291,26 @@ test("certifications share the About navigation destination", () => {
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
 });
 
-test("availability uses a static orbital accent and readable bilingual text", () => {
+test("availability uses layered orbital paths and borderless bilingual text", () => {
   const hero = load("src/components/sections/Hero.jsx");
   const css = load("src/styles/hero.css");
-  assert.match(hero, /className="availability-orbit" aria-hidden="true"/);
-  assert.match(hero, /className="availability-indicator" aria-hidden="true"/);
-  assert.match(hero, /<span className="availability-badge">\s*<span className="availability-indicator" aria-hidden="true" \/>\s*<StableText translationKey="hero.status" \/>/);
+  assert.match(hero, /className="availability-orbit availability-orbit-back"[\s\S]*?aria-hidden="true"[\s\S]*?<picture/);
+  assert.match(hero, /<\/picture>\s*<\/div>\s*<svg\s*className="availability-orbit availability-orbit-front"[\s\S]*?aria-hidden="true"[\s\S]*?<circle className="availability-indicator" cx="72" cy="117"[\s\S]*?<\/svg>\s*<p className="hero-availability">\s*<StableText translationKey="hero.status" \/>/);
   assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
-  assert.match(hero, /className="portrait-card"[\s\S]*?<\/picture>\s*<\/div>\s*<p className="hero-availability">/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
-  assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*inset-inline-start:[^;]+;[^}]*inset-block-end:[^;]+;[^}]*z-index:\s*3;/);
-  assert.match(css, /\.availability-orbit::before\s*\{[^}]*border:\s*1\.5px solid var\(--accent-silver\);[^}]*border-inline-end:\s*0;/);
-  assert.match(css, /\.availability-badge\s*\{[^}]*background:\s*var\(--surface-raised\);[^}]*color:\s*var\(--text\);/);
-  assert.match(css, /background: var\(--status-available\)/);
-  assert.doesNotMatch(css, /availabilityEntrance|availabilityPulse|availabilityFlag\b|availabilityClothFold|availabilityClothWave|\.availability-indicator::after/);
+  assert.equal((hero.match(/viewBox="0 0 320 128"/g) || []).length, 2);
+  assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;/);
+  assert.match(css, /\.portrait-card picture\s*\{[^}]*z-index:\s*2;/);
+  assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
+  assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);/);
+  assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*4;[^}]*color:\s*var\(--text\);/);
+  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*linear-gradient\(to bottom,[^}]*var\(--surface-raised\)[^}]*mask-image:/);
+  assert.doesNotMatch(hero + css, /availability-badge|availabilityEntrance|availabilityPulse|availabilityFlag\b|availabilityClothFold|availabilityClothWave/);
   assert.equal(json("src/i18n/es/es.json").hero.status, "Disponible para oportunidades");
   assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
-  const availability = css.slice(css.indexOf(".portrait-card .hero-availability"), css.indexOf(".hero-meta .hero-social-links", css.indexOf(".portrait-card .hero-availability")));
-  assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:animation(?:-[\w-]+)?|will-change)\s*:/);
-  assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.availability-badge\s*\{[^}]*background:\s*Canvas;[^}]*color:\s*CanvasText;/);
+  const availability = css.slice(css.indexOf("/* Two aligned orbital arcs"), css.indexOf(".hero-meta .hero-social-links", css.indexOf("/* Two aligned orbital arcs")));
+  assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:animation(?:-[\w-]+)?|will-change|border-radius)\s*:/);
+  assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.portrait-card \.hero-availability\s*\{[^}]*color:\s*CanvasText;[^}]*background:\s*Canvas;/);
 });
 
 test("brand palette and constellations exclude legacy plum tones", () => {

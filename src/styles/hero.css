@@ -595,107 +595,107 @@
   margin-top: 14px;
 }
 
-/* A static, open orbital accent on the left of the portrait.
-   Keep the status horizontal on an opaque, theme-aware reading surface. */
-.portrait-card .hero-availability {
-  position: absolute;
-  inset-inline-start: 8px;
-  inset-block-end: clamp(16px, 3vw, 32px);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  max-width: calc(100% - 16px);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.5;
-  white-space: normal;
-}
-
+/* Two aligned orbital arcs sit behind and in front of the portrait.
+   The green status marker is on the foreground path, not in a badge. */
 .availability-orbit {
-  position: relative;
-  flex: 0 0 auto;
-  inline-size: clamp(48px, 6vw, 84px);
-  block-size: clamp(34px, 4vw, 46px);
-  margin-inline-end: -8px;
-}
-
-.availability-orbit::before {
-  content: "";
   position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--accent-silver);
-  border-inline-end: 0;
-  border-radius: 100% 0 0 100% / 50% 0 0 50%;
-  transform: rotate(-12deg);
-  transform-origin: right center;
+  inset-inline-start: 0;
+  inset-block-end: clamp(44px, 5vw, 60px);
+  inline-size: min(76%, 420px);
+  block-size: auto;
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent-silver);
+  stroke-width: 1.5;
   pointer-events: none;
 }
 
-.availability-badge {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-inline-size: 0;
-  padding: 9px 13px;
-  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  border-radius: 999px;
-  background: var(--surface-raised);
-  color: var(--text);
+.availability-orbit-back {
+  z-index: 1;
+  opacity: 0.55;
+  stroke-width: 1;
 }
 
-.availability-badge .stable-text {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+.availability-orbit-front {
+  z-index: 3;
 }
 
 .availability-indicator {
-  display: inline-block;
-  flex: 0 0 0.5rem;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: 50%;
-  background: var(--status-available);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-available) 18%, transparent);
+  fill: var(--status-available);
+  stroke: var(--surface-raised);
+  stroke-width: 2.5;
+}
+
+/* A borderless, horizontal status with a softly fading local contrast scrim.
+   The opaque central band sits behind the entire text in either language. */
+.portrait-card .hero-availability {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-end: 14px;
+  z-index: 4;
+  isolation: isolate;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hero-availability::before {
+  content: "";
+  position: absolute;
+  inset: -0.65rem -12px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent, var(--surface-raised) 0.65rem,
+    var(--surface-raised) calc(100% - 0.65rem), transparent);
+  mask-image: linear-gradient(to right, transparent,
+    #000 12px, #000 calc(100% - 12px), transparent);
 }
 
 @media (max-width: 480px) {
-  .portrait-card .hero-availability {
-    inset-inline-start: 4px;
-    inset-block-end: 16px;
-    max-width: calc(100% - 8px);
-  }
-
   .availability-orbit {
-    inline-size: 36px;
-    block-size: 30px;
-    margin-inline-end: -5px;
+    inline-size: 80%;
+    inset-block-end: 44px;
   }
 
-  .availability-badge {
-    gap: 0.5rem;
-    padding: 7px 10px;
+  .portrait-card .hero-availability {
+    inset-inline-start: 8px;
+    inset-block-end: 12px;
+    max-width: calc(100% - 16px);
+  }
+
+  .hero-availability::before {
+    inset-inline: -8px;
+    mask-image: linear-gradient(to right, transparent,
+      #000 8px, #000 calc(100% - 8px), transparent);
   }
 }
 
 @media (forced-colors: active) {
-  .availability-orbit::before {
-    border-color: CanvasText;
-    border-inline-end: 0;
-  }
-
-  .availability-badge {
-    background: Canvas;
-    color: CanvasText;
-    border-color: CanvasText;
+  .availability-orbit {
+    stroke: CanvasText;
+    forced-color-adjust: none;
   }
 
   .availability-indicator {
-    background: CanvasText;
-    box-shadow: none;
-    forced-color-adjust: none;
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .portrait-card .hero-availability {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .hero-availability::before {
+    display: none;
   }
 }
 
