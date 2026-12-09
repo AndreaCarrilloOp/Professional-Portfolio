@@ -394,3 +394,22 @@ test("typing is limited to the professional title and contact heading", () => {
   assert.match(css, /\.footer \.typing-copy\s*\{[^}]*var\(--footer-accent\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\[data-typing\] \.typing-ink\s*\{[^}]*clip-path: none !important;[^}]*animation: none !important;/);
 });
+
+test("primary section order matches desktop and mobile navigation", () => {
+  const app = load("src/App.jsx");
+  const constants = load("src/constants.js");
+  const nav = load("src/components/layout/Navbar.jsx");
+  const about = load("src/components/sections/About.jsx");
+  const hero = load("src/components/sections/Hero.jsx");
+  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
+  const items = constants.match(/export const NAV_ITEMS = \[([\s\S]*?)\];/)?.[1] ?? "";
+  assert.deepEqual(Array.from(items.matchAll(/id: "([^"]+)"/g), (match) => match[1]), ["about", "projects", "skills"]);
+  assert.match(nav, /<ul className="nav-links">\s*\{NAV_ITEMS\.map/);
+  assert.match(nav, /<ul className="bento-grid">\s*\{NAV_ITEMS\.map/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
+  assert.match(nav, /ref=\{index === 0 \? firstMobileLinkRef : undefined\}/);
+  assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
+  assert.match(hero, /href="#projects"/);
+  assert.match(hero, /href="#contact"/);
+});

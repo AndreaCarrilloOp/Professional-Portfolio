@@ -72,9 +72,9 @@ export const EMAIL_URL = `mailto:${EMAIL}`;
 export const COPYRIGHT_NAME = "Andrea Carrillo Oporto";
 
 export const NAV_ITEMS = [
+  { id: "about", labelKey: "nav.about", href: "#about", icon: FaUser },
   { id: "projects", labelKey: "nav.projects", href: "#projects", icon: FaBriefcase },
   { id: "skills", labelKey: "nav.skills", href: "#skills", icon: FaLayerGroup },
-  { id: "about", labelKey: "nav.about", href: "#about", icon: FaUser },
 ];
 
 export const SOCIAL_LINKS = [
