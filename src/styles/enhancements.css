@@ -1384,17 +1384,17 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: start;
-  gap: clamp(24px, 3.5vw, 56px);
+  gap: clamp(24px, 2.5vw, 40px);
 }
 
 .about-copy {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(16px, 2vw, 32px);
   min-inline-size: 0;
   margin: 0;
-  max-width: 60ch;
   color: var(--text);
 }
 
@@ -1420,13 +1420,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 #about .certifications-section {
   min-inline-size: 0;
-  padding-inline-start: clamp(20px, 3vw, 44px);
+  padding-inline-start: clamp(20px, 2vw, 32px);
   border-inline-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 
 #about .certifications-section .section-title {
-  margin: 0 0 8px;
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
 }
 
 @media (max-width: 899.98px) {
@@ -1441,6 +1441,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   }
 
+}
+
+@media (max-width: 599.98px) {
+  .about-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 
 .skills-grid {

@@ -436,8 +436,11 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /main > :is\(#home, #projects, #skills\)/);
   assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
-  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.15fr\) minmax\(0, 1fr\)/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1\.15fr\)/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.15rem, 1\.4vw, 1\.4rem\)/);
   assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
