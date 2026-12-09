@@ -585,3 +585,17 @@ test("explicit anchor navigation retains the target until scrolling or resizing"
   assert.match(nav, /if \(navigatingToSectionRef.current\) return;/);
   assert.match(nav, /anchorScrollRef.current = window.scrollY;\s*setActiveSection\(id\)/);
 });
+
+test("Hero exposes GitHub, LinkedIn and email in shared contact order", () => {
+  const hero = load("src/components/sections/Hero.jsx");
+  const constants = load("src/constants.js");
+  assert.match(constants, /export const SOCIAL_LINKS = \[\s*\{ id: "github"[^}]+\},\s*\{ id: "linkedin"[^}]+\},\s*\{ id: "email", label: "Email", href: EMAIL_URL, icon: FaEnvelope \}/);
+  assert.match(hero, /SOCIAL_LINKS\.map\(/);
+  assert.doesNotMatch(hero, /SOCIAL_LINKS\.filter/);
+  assert.match(hero, /const isExternal = !href\.startsWith\("mailto:"\)/);
+  assert.match(hero, /const linkLabel = isExternal \? label : t\("contact.email"\)/);
+  assert.match(hero, /target=\{isExternal \? "_blank" : undefined\}/);
+  assert.match(hero, /title=\{linkLabel\}/);
+  assert.equal(json("src/i18n/es/es.json").hero.socialLabel, "Perfiles profesionales y correo");
+  assert.equal(json("src/i18n/en/en.json").hero.socialLabel, "Professional profiles and email");
+});

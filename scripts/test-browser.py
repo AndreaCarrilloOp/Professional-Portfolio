@@ -656,6 +656,27 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_hero_social_links_include_email(self) -> None:
+        for width in (320, 390, 1366):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    links = page.locator(".hero-social-links a")
+                    self.assertEqual(links.count(), 3)
+                    hrefs = links.evaluate_all("nodes => nodes.map(node => node.getAttribute('href'))")
+                    self.assertTrue(hrefs[0].startswith("https://github.com/"))
+                    self.assertTrue(hrefs[1].startswith("https://www.linkedin.com/"))
+                    self.assertEqual(hrefs[2], page.locator(".footer-email").get_attribute("href"))
+                    self.assertTrue(hrefs[2].startswith("mailto:"))
+                    email = links.nth(2)
+                    self.assertIsNone(email.get_attribute("target"))
+                    self.assertTrue(email.get_attribute("aria-label"))
+                    self.assertTrue(email.get_attribute("title"))
+                    self.assertGreaterEqual(email.bounding_box()["width"], 44)
+                    self.assertGreaterEqual(email.bounding_box()["height"], 44)
+                finally:
+                    page.close()
+
     def test_footer_and_external_credentials(self) -> None:
         page = self.page_for(390)
         try:

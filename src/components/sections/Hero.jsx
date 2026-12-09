@@ -38,7 +38,6 @@ function Hero({ darkMode }) {
     observer.observe(sequence);
     return () => observer.disconnect();
   }, []);
-  const heroSocialLinks = SOCIAL_LINKS.filter(({ id }) => id !== "email");
   const profileImage = darkMode ? PROFILE_IMAGE_DARK : PROFILE_IMAGE_LIGHT;
 
   const handleProfileImageError = (event) => {
@@ -84,8 +83,9 @@ function Hero({ darkMode }) {
 
           <div className="hero-meta">
             <div className="social-row hero-social-links" role="group" aria-label={t("hero.socialLabel")}>
-              {heroSocialLinks.map(({ id, label, href, icon: Icon }) => {
-                const isExternal = !href.startsWith("mailto");
+              {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => {
+                const isExternal = !href.startsWith("mailto:");
+                const linkLabel = isExternal ? label : t("contact.email");
                 return (
                   <a
                     key={id}
@@ -93,14 +93,15 @@ function Hero({ darkMode }) {
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noreferrer" : undefined}
                     className="social-link"
+                    title={linkLabel}
                     aria-label={
                       isExternal
                         ? `${label}: ${COPYRIGHT_NAME}, ${t("accessibility.externalLink")}`
-                        : `${label}: ${COPYRIGHT_NAME}`
+                        : `${linkLabel}: ${COPYRIGHT_NAME}`
                     }
                   >
                     <Icon aria-hidden="true" />
-                    <span className="sr-only">{label}</span>
+                    <span className="sr-only">{linkLabel}</span>
                   </a>
                 );
               })}
