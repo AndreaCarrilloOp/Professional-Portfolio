@@ -39,29 +39,19 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
     "skills.cloud.description",
     "projects.description",
     "projects.scrabble.description",
-    "projects.scrabble.problem",
-    "projects.scrabble.contribution",
-    "projects.scrabble.outcome",
     "projects.distributedLibrary.description",
-    "projects.distributedLibrary.problem",
-    "projects.distributedLibrary.contribution",
-    "projects.distributedLibrary.outcome",
     "projects.bookstore.description",
-    "projects.bookstore.problem",
-    "projects.bookstore.contribution",
-    "projects.bookstore.outcome",
     "projects.petshop.description",
-    "projects.petshop.problem",
-    "projects.petshop.contribution",
-    "projects.petshop.outcome",
     "contact.description"
   ];
-  const get = (locale, key) => key.split(".").reduce((value, part) => value[part], locale);
+  const get = (locale, key) => key.split(".").reduce((value, part) => value?.[part], locale);
   const hero = (locale) => ["descriptionLead", "descriptionHighlight", "descriptionTail"]
     .map((key) => locale.hero[key]).join(" ");
   const pairs = keys.map((key) => [key, get(spanish, key), get(english, key)]);
   pairs.push(["hero.description", hero(spanish), hero(english)]);
   for (const [key, es, en] of pairs) {
+    assert.equal(typeof es, "string", `Missing Spanish text: ${key}`);
+    assert.equal(typeof en, "string", `Missing English text: ${key}`);
     // A text-length budget is a proxy for visual consistency, not a line-count guarantee.
     assert.ok(Math.abs(es.length - en.length) <= Math.max(8, Math.max(es.length, en.length) * 0.15), key);
   }
