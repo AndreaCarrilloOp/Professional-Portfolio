@@ -114,24 +114,24 @@ function Hero({ darkMode }) {
             <div className="portrait-card-shell">
               <svg
                 className="availability-orbit availability-orbit-back"
-                viewBox="0 0 320 128"
+                viewBox="0 -80 440 208"
                 aria-hidden="true"
                 focusable="false"
               >
-                <svg className="availability-arc availability-arc-rear" viewBox="0 0 320 128">
+                <svg className="availability-arc availability-arc-rear" viewBox="0 -80 440 208">
                   <defs>
-                    <linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">
-                      <stop offset="27.2%" stopColor="currentColor" />
-                      <stop offset="49.6%" stopColor="currentColor" stopOpacity="0" />
-                      <stop offset="88%" stopColor="currentColor" stopOpacity="0" />
-                      <stop offset="96%" stopColor="currentColor" stopOpacity="0.45" />
+                    <linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">
+                      <stop offset="24.7%" stopColor="currentColor" />
+                      <stop offset="45.1%" stopColor="currentColor" stopOpacity="0" />
+                      <stop offset="76%" stopColor="currentColor" stopOpacity="0" />
+                      <stop offset="97%" stopColor="currentColor" stopOpacity="0.6" />
                       <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                     </linearGradient>
                   </defs>
-                  <path d="M14 100 C5 67 102 25 201 14 C259 7 386 12 396 28" stroke="url(#availability-rear-fade)" vectorEffect="non-scaling-stroke" />
+                  <path d="M240 72.5 C353.771 29.698 437.046 -27.386 426 -55 C414.954 -82.614 313.771 -70.302 200 -27.5 C86.229 15.302 2.954 72.386 14 100" stroke="url(#availability-rear-fade)" vectorEffect="non-scaling-stroke" />
                 </svg>
                 <g className="availability-satellite availability-satellite-back">
-                  <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+                  <circle className="availability-indicator" cx="72.083" cy="114.225" r="4" vectorEffect="non-scaling-stroke" />
                 </g>
               </svg>
               <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
@@ -155,16 +155,16 @@ function Hero({ darkMode }) {
             </div>
             <svg
               className="availability-orbit availability-orbit-front"
-              viewBox="0 0 320 128"
+              viewBox="0 -80 440 208"
               aria-hidden="true"
               focusable="false"
             >
-              <svg className="availability-arc" viewBox="0 0 320 128">
-                <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
+              <svg className="availability-arc" viewBox="0 -80 440 208">
+                <path d="M14 100 C25.046 127.614 126.229 115.302 240 72.5 C353.771 29.698 437.046 -27.386 426 -55" vectorEffect="non-scaling-stroke" />
               </svg>
               <g className="availability-satellite availability-satellite-front">
-                <circle className="availability-halo" cx="72" cy="117" r="10" />
-                <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+                <circle className="availability-halo" cx="72.083" cy="114.225" r="10" />
+                <circle className="availability-indicator" cx="72.083" cy="114.225" r="4" vectorEffect="non-scaling-stroke" />
               </g>
             </svg>
           </div>

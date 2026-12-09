@@ -602,7 +602,7 @@
   position: absolute;
   inset-inline-start: 0;
   inset-block-end: clamp(36px, 3.2vw, 40px);
-  inline-size: min(76%, 420px);
+  inline-size: 100%;
   block-size: auto;
   display: block;
   overflow: visible;
@@ -614,7 +614,7 @@
 
 /* Keep the existing arc fade, but let the moving marker remain visible. */
 .availability-arc {
-  mask-image: linear-gradient(to right, #000 34%, transparent 62%);
+  mask-image: linear-gradient(to right, #000 24.7%, transparent 45.1%);
   overflow: visible;
 }
 
@@ -659,7 +659,7 @@
       transform-box: fill-box;
       offset-anchor: center;
       offset-rotate: 0deg;
-      offset-path: path("M72 117 C130 113 201 84 257 58 C313 32 406 44 396 28 C386 12 259 7 201 14 C102 25 5 67 14 100 C18 114 44 119 72 117 Z");
+      offset-path: path("M72.083 114.225 C114.391 111.388 175.151 96.897 240 72.5 C353.771 29.698 437.046 -27.386 426 -55 C414.954 -82.614 313.771 -70.302 200 -27.5 C86.229 15.302 2.954 72.386 14 100 C18.75 111.874 40.166 116.366 72.083 114.225 Z");
       animation: availability-travel 8s ease-in-out infinite,
         availability-depth 8s steps(1, end) infinite;
     }
@@ -693,11 +693,11 @@
   74%, 100% { offset-distance: 100%; }
 }
 
-/* Switch layers at the right and left joins (41.64% and 92.20%
+/* Switch at the ellipse's right and left joins (43.33% and 93.33%
    of path length), accounting for the easing of availability-travel. */
 @keyframes availability-depth {
-  0%, 68.915%, 100% { visibility: var(--orbit-front); }
-  59.731% { visibility: var(--orbit-back); }
+  0%, 69.287%, 100% { visibility: var(--orbit-front); }
+  59.990% { visibility: var(--orbit-back); }
 }
 
 @keyframes availability-breathe {
@@ -776,7 +776,6 @@
 
 @media (max-width: 480px) {
   .availability-orbit {
-    inline-size: 80%;
     inset-block-end: 36px;
   }
 }
