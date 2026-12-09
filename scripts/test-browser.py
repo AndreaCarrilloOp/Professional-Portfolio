@@ -687,6 +687,36 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_availability_orbit_stays_readable_and_inside_portrait(self) -> None:
+        for width in (320, 390, 768, 1366, 1920):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    for theme in ("light", "dark"):
+                        if page.locator("html").get_attribute("data-theme") != theme:
+                            page.locator(".nav-actions .icon-button").click()
+                        page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                        for language in ("es", "en"):
+                            if not page.locator("html").get_attribute("lang").startswith(language):
+                                page.locator(".language-button").click()
+                            page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
+                            page.evaluate("document.fonts.ready")
+                            status = page.locator(".hero-availability")
+                            self.assertEqual(status.locator(".availability-orbit").get_attribute("aria-hidden"), "true")
+                            self.assertEqual(status.locator(".availability-indicator").count(), 1)
+                            active = status.locator(".stable-text-variant:not([aria-hidden])")
+                            self.assertTrue(active.is_visible())
+                            self.assertEqual(active.inner_text(), "Disponible para oportunidades" if language == "es" else "Available for opportunities")
+                            box = status.bounding_box()
+                            portrait = page.locator(".portrait-card").bounding_box()
+                            band = page.locator(".tech-strip").bounding_box()
+                            self.assertGreaterEqual(box["x"], portrait["x"] - 1)
+                            self.assertLessEqual(box["x"] + box["width"], portrait["x"] + portrait["width"] + 1)
+                            self.assertLessEqual(box["y"] + box["height"], band["y"] + 1)
+                            self.assertTrue(status.evaluate("el => [el, ...el.querySelectorAll('*')].every(node => getComputedStyle(node).animationName === 'none' && getComputedStyle(node, '::before').animationName === 'none')"))
+                finally:
+                    page.close()
+
     def test_portrait_and_footer_typography_have_room(self) -> None:
         """Check the reported portrait overlap and clipped footer surname."""
         for width in (390, 768, 1366, 1920):

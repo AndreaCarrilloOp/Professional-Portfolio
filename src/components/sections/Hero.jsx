@@ -132,8 +132,11 @@ function Hero({ darkMode }) {
               </picture>
             </div>
             <p className="hero-availability">
-              <span className="availability-indicator" aria-hidden="true" />
-              <StableText translationKey="hero.status" />
+              <span className="availability-orbit" aria-hidden="true" />
+              <span className="availability-badge">
+                <span className="availability-indicator" aria-hidden="true" />
+                <StableText translationKey="hero.status" />
+              </span>
             </p>
           </div>
         </div>
