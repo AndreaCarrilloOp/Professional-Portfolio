@@ -5,15 +5,13 @@ import Contact from "../sections/Contact";
 function Footer() {
   const { t } = useTranslation();
   return (
-    <footer className="contact-frame">
+    <footer className="footer">
       <Contact />
-      <div className="footer">
-        <div className="footer-inner">
-          <div className="footer-identity">
-            <small>© {new Date().getFullYear()} · {COPYRIGHT_NAME}</small>
-          </div>
-          <span className="footer-credit">{t("footer.built")}</span>
+      <div className="footer-inner">
+        <div className="footer-identity">
+          <small>© {new Date().getFullYear()} · {COPYRIGHT_NAME}</small>
         </div>
+        <span className="footer-credit">{t("footer.built")}</span>
       </div>
     </footer>
   );

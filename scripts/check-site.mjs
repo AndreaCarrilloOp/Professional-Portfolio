@@ -70,9 +70,8 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
   assert.match(contact, /id="contact"/);
-  assert.match(footer, /<footer className="contact-frame">\s*<Contact \/>\s*<div className="footer">/);
+  assert.match(footer, /<Contact \/>/);
   assert.doesNotMatch(app, /<Contact \/>/);
-  assert.match(contact, /className="section-pad contact-section"/);
 });
 
 test("floating return to top retains keyboard focus and reduced motion", () => {
@@ -89,7 +88,7 @@ test("floating return to top retains keyboard focus and reduced motion", () => {
   assert.match(control, /setVisible\(window\.scrollY > window\.innerHeight \* 0\.75\)/);
   assert.doesNotMatch(control, /footerReached/);
   assert.match(css, /--back-to-top-clearance:\s*calc\(var\(--target-size\) \+ var\(--back-to-top-inset\) \+ 12px\)/);
-  assert.match(css, /\.footer-inner\s*\{[^}]*margin-inline-end:\s*max\(var\(--footer-content-inset\), var\(--back-to-top-clearance\)\)/);
+  assert.match(css, /\.footer-contact-inner,\s*\.footer-inner\s*\{[^}]*margin-inline-end:\s*max\(var\(--footer-content-inset\), var\(--back-to-top-clearance\)\)/);
   assert.match(css, /inset-inline-end:\s*var\(--back-to-top-inset\)/);
   assert.match(css, /\.back-to-top\[hidden\]\s*\{\s*display: none;/);
 });
@@ -241,15 +240,15 @@ test("primary sections frame desktop anchors and retain natural content growth",
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
   assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
-  assert.match(base, /main > section\[id\]:not\(#home\),\s*\.contact-frame\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
-  assert.match(base, /\.contact-frame > #contact\s*\{[^}]*flex: 1 0 auto/);
+  assert.match(base, /main > section\[id\]:not\(#home\)\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.doesNotMatch(base, /\.footer\s*\{[^}]*min-block-size:/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.doesNotMatch(css, /\.section-pad\b/);
   assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
   assert.match(components, /\.section-header\s*\{[^}]*gap:\s*var\(--section-header-gap\);[^}]*margin-block-end:\s*var\(--section-gap\)/);
-  assert.match(css, /\.contact-inner,\s*\.about-layout\s*\{[^}]*display:\s*grid;/);
+  assert.match(components, /\.footer-contact-inner\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
 });
 
 test("native image loading preserves priorities and credential fallbacks", () => {
@@ -366,7 +365,7 @@ test("hero carousel preserves the portrait band boundaries with a transparent tr
   assert.match(row, /border-image:\s*linear-gradient\(/);
   assert.doesNotMatch(row, /box-shadow|backdrop-filter/);
   assert.match(components, /var\(--satin-black\) 8%,\s*var\(--satin-black\) 92%/);
-  assert.match(enhancements, /\.contact-intro \.eyebrow\s*\{[^}]*color: var\(--accent-champagne\)/);
+  assert.match(enhancements, /\.footer \.footer-contact\s*\{\s*border-bottom-color:\s*color-mix\(in srgb, var\(--footer-border\) 60%, transparent\);/);
   assert.match(chip, /background:\s*var\(--surface-raised\);/);
   assert.match(hero, /\.hero-section\s*\{[^}]*gap:\s*0;/);
   assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
@@ -396,7 +395,7 @@ test("typing is limited to the professional title and contact heading", () => {
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
   assert.match(hero, /<HeroTyping \/>/);
-  assert.match(contact, /<h2 id="contact-heading" className="contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
+  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
   assert.doesNotMatch(hero, /\bdata-typing\b/);
   assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
   for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
@@ -412,7 +411,7 @@ test("typing is limited to the professional title and contact heading", () => {
   assert.match(css, /\.stable-text\s*\{[^}]*display: grid;/);
   assert.match(css, /animation: typingReveal var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
   assert.match(css, /animation: typingCaret var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
-  assert.match(css, /--typing-caret: var\(--accent-champagne\)/);
+  assert.match(css, /\.footer \.typing-copy\s*\{[^}]*var\(--footer-accent\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\[data-typing\] \.typing-ink\s*\{[^}]*clip-path: none !important;[^}]*animation: none !important;/);
 });
 
@@ -453,7 +452,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
-  assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout,\s*\.contact-inner\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(7\.5rem, 0\.75fr\) minmax\(0, 1\.65fr\)/);
   assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
@@ -627,15 +626,4 @@ test("projects link to technical documentation without duplicate disclosures", (
       assert.ok(!["problem", "contribution", "outcome"].some(key => key in copy[id]));
     }
   }
-});
-
-test("contact shares the profile grid and keeps all channels in accessible rows", () => {
-  const contact = load("src/components/sections/Contact.jsx");
-  const css = load("src/styles/enhancements.css");
-  const components = load("src/styles/components.css");
-  assert.match(contact, /<section className="contact-actions" aria-labelledby="contact-channels-heading">/);
-  assert.match(contact, /<h3 id="contact-channels-heading" className="section-title">/);
-  assert.match(contact, /className="contact-links"/);
-  assert.match(css, /#contact \.contact-actions,\s*#about \.certifications-section\s*\{[^}]*grid-column: 2;[^}]*grid-row: 2 \/ span 2;/);
-  assert.match(components, /\.contact-email,\s*\.contact-socials a\s*\{[^}]*min-height: 64px;/);
 });

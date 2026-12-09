@@ -666,94 +666,129 @@
   }
 }
 
+.footer-contact {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-contact-inner,
 .footer-inner {
   width: auto;
   margin-inline-start: var(--footer-content-inset);
   margin-inline-end: max(var(--footer-content-inset), var(--back-to-top-clearance));
 }
 
-.contact-title {
+.footer-contact-inner {
+  padding-block: var(--section-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+.footer-contact-intro {
+  min-width: 0;
+}
+
+.footer-contact-title {
   color: var(--text);
   font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
-  line-height: 1.12;
-  margin: 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  line-height: 1.15;
+  margin: 10px 0;
 }
 
-.contact-intro p {
+.footer-contact-intro p {
   color: var(--muted);
   line-height: 1.6;
   max-width: 56ch;
   margin: 0;
 }
 
-.contact-links,
-.contact-socials {
-  display: grid;
+.footer-contact-actions {
   min-width: 0;
-}
-
-.contact-email,
-.contact-socials a {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 16px;
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  min-width: 0;
-  padding: 12px 4px;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.contact-socials a {
-  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-}
-
-.contact-link-info {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
-}
-
-.contact-link-label {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.contact-link-detail {
-  color: var(--muted);
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
-}
-
-.contact-email svg,
-.contact-socials a > svg:first-child {
-  justify-self: center;
-  color: var(--primary);
-  font-size: 1.35rem;
-}
-
-.contact-external {
+  width: min(100%, 520px);
   justify-self: end;
-  width: 1rem;
-  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.contact-email:hover .contact-link-detail,
-.contact-socials a:hover .contact-link-label,
-.contact-email:focus-visible .contact-link-detail,
-.contact-socials a:focus-visible .contact-link-label {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.footer-email {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
-.contact-email:focus-visible,
-.contact-socials a:focus-visible {
+.footer-email span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-email svg {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.footer-email:hover,
+.footer-socials a:hover,
+.footer-email:focus-visible,
+.footer-socials a:focus-visible {
+  border-color: var(--primary);
+}
+
+.footer-email:focus-visible,
+.footer-socials a:focus-visible {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-  transition: none;
+  outline-offset: 3px;
+  /* Keyboard focus must not animate from a zero-width outline. */
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: 0s;
+}
+
+@media (max-width: 760px) {
+  .footer-contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .footer-contact-actions {
+    justify-self: stretch;
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
 
 .footer {
@@ -892,6 +927,10 @@
   max-inline-size: 100%;
   --typing-duration: clamp(650ms, calc(var(--typing-steps) * 45ms), 1400ms);
   --typing-caret: var(--accent-champagne);
+}
+
+.footer .typing-copy {
+  --typing-caret: var(--footer-accent);
 }
 
 .typing-ink {
