@@ -1557,8 +1557,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .credential-badges .credential-badge,
 .project-links a,
-.footer-email,
-.footer-socials a {
+.contact-email,
+.contact-socials a {
   cursor: pointer;
 }
 
@@ -1877,19 +1877,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   border-top: 1px solid var(--footer-border);
 }
 
-.footer .footer-contact {
-  border-bottom-color: color-mix(in srgb, var(--footer-border) 60%, transparent);
+.contact-intro .eyebrow {
+  color: var(--accent-champagne);
 }
 
-.footer .footer-contact-title {
-  color: var(--footer-text);
-}
-
-.footer .footer-contact-intro .eyebrow {
-  color: var(--footer-accent);
-}
-
-.footer .footer-contact-intro p,
 .footer .footer-identity small,
 .footer .footer-credit {
   color: var(--footer-muted);
@@ -1901,36 +1892,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   background-clip: border-box;
   -webkit-background-clip: border-box;
   -webkit-text-fill-color: var(--footer-text);
-}
-
-.footer .footer-email,
-.footer .footer-socials a {
-  background: var(--footer-link-surface);
-  border-color: var(--footer-border);
-  color: var(--footer-text);
-  box-shadow: none;
-}
-
-.footer .footer-email svg,
-.footer .footer-socials a svg {
-  color: var(--footer-accent);
-}
-
-.footer .footer-email:hover,
-.footer .footer-socials a:hover,
-.footer .footer-email:focus-visible,
-.footer .footer-socials a:focus-visible {
-  background: var(--footer-link-hover);
-  border-color: var(--footer-accent);
-  color: var(--footer-text);
-  box-shadow: none;
-  transform: none;
-}
-
-.footer .footer-email:focus-visible,
-.footer .footer-socials a:focus-visible {
-  outline: 3px solid var(--footer-focus);
-  outline-offset: 3px;
 }
 
 /* Accessible readability refinements, scoped to labels rather than large headings. */
@@ -2201,10 +2162,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     box-shadow: none;
   }
 
-  .footer .footer-email,
-  .footer .footer-socials a {
+  .contact-email,
+  .contact-socials a {
     border-width: 2px;
-    border-color: var(--footer-accent);
+    border-color: var(--line);
   }
 
   .nav-links > li + li::before {
@@ -2290,8 +2251,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   .nav-links .nav-link,
   .mobile-bento-menu .bento-link,
   .nav-contact-cta,
-  .footer .footer-contact-title,
-  .footer .footer-contact-intro p,
+  .contact-title,
+  .contact-intro p,
   .footer .footer-identity small,
   .footer .footer-credit,
   .footer .footer-identity strong {
@@ -2308,13 +2269,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     border-block-color: CanvasText;
   }
 
-  .footer .footer-contact {
-    border-color: CanvasText;
-    background: transparent;
-  }
-
-  .footer .footer-email,
-  .footer .footer-socials a,
+  .contact-email,
+  .contact-socials a,
   .nav-actions .icon-button,
   .nav-actions .language-button,
   .nav-actions .bento-button {
@@ -2324,14 +2280,14 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     box-shadow: none;
   }
 
-  .footer .footer-email svg,
-  .footer .footer-socials a svg {
+  .contact-email svg,
+  .contact-socials a svg {
     color: LinkText;
   }
 
   :where(a, button):focus-visible,
-  .footer .footer-email:focus-visible,
-  .footer .footer-socials a:focus-visible {
+  .contact-email:focus-visible,
+  .contact-socials a:focus-visible {
     outline: 3px solid Highlight;
     outline-offset: 3px;
   }

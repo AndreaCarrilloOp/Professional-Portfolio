@@ -573,10 +573,14 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
             for item in layout:
-                if item["id"] != "contact":
-                    minimum = 900 if item["id"] == "home" else 900 - clearance
-                    self.assertGreaterEqual(item["height"], minimum - 1)
-            self.assertGreaterEqual(page.locator("footer.footer").bounding_box()["height"], 900 - clearance - 1)
+                minimum = 900 if item["id"] == "home" else 900 - clearance
+                self.assertGreaterEqual(item["height"], minimum - 1)
+            self.assertLess(page.locator("footer.footer").bounding_box()["height"], 150)
+            self.assertEqual(page.locator("main > #contact").count(), 1)
+            self.assertEqual(page.locator("footer #contact").count(), 0)
+            page.locator('.nav-contact-cta[href="#contact"]').click()
+            self.assert_heading_in_view(page, "#contact-heading")
+            self.assertGreaterEqual(page.locator("footer.footer").bounding_box()["y"], 899)
             for section, following in (("about", "projects"), ("projects", "skills"), ("skills", "contact")):
                 page.locator(f'.nav-links a[href="#{section}"]').click()
                 self.assert_heading_in_view(page, f"#{section}-heading")
@@ -621,7 +625,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                             start: parseFloat(style.paddingBlockStart), end: parseFloat(style.paddingBlockEnd),
                             top: box.top, bottom: box.bottom};
                     })""")
-                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills"])
+                    self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills", "contact"])
                     for item in layout:
                         if width >= 1025:
                             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
@@ -738,7 +742,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     hrefs = links.evaluate_all("nodes => nodes.map(node => node.getAttribute('href'))")
                     self.assertTrue(hrefs[0].startswith("https://github.com/"))
                     self.assertTrue(hrefs[1].startswith("https://www.linkedin.com/"))
-                    self.assertEqual(hrefs[2], page.locator(".footer-email").get_attribute("href"))
+                    self.assertEqual(hrefs[2], page.locator(".contact-email").get_attribute("href"))
                     self.assertTrue(hrefs[2].startswith("mailto:"))
                     email = links.nth(2)
                     self.assertIsNone(email.get_attribute("target"))
@@ -753,8 +757,8 @@ class PortfolioSmokeTests(unittest.TestCase):
         page = self.page_for(390)
         try:
             page.locator("#contact").scroll_into_view_if_needed()
-            self.assertEqual(page.locator('.footer-email[href^="mailto:"]').count(), 1)
-            self.assertEqual(page.locator('.footer-socials a[target="_blank"]').count(), 2)
+            self.assertEqual(page.locator('.contact-email[href^="mailto:"]').count(), 1)
+            self.assertEqual(page.locator('.contact-socials a[target="_blank"]').count(), 2)
             self.assertEqual(
                 page.locator('.credential-badge[target="_blank"]').count(), 3
             )
@@ -844,7 +848,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         '.hero-cta-row a[href="#projects"]',
                         '.credential-badge',
                         '.hero-social-links a[href^="mailto:"]',
-                        '.footer-email',
+                        '.contact-email',
                     ):
                         element = page.locator(selector).first
                         element.focus()

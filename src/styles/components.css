@@ -666,58 +666,50 @@
   }
 }
 
-.footer-contact {
-  width: 100%;
-  border-bottom: 1px solid var(--line);
-}
-
-.footer-contact-inner,
 .footer-inner {
   width: auto;
   margin-inline-start: var(--footer-content-inset);
   margin-inline-end: max(var(--footer-content-inset), var(--back-to-top-clearance));
 }
 
-.footer-contact-inner {
-  padding-block: var(--section-space);
+.contact-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
 
-.footer-contact-intro {
+.contact-intro {
   min-width: 0;
 }
 
-.footer-contact-title {
+.contact-title {
   color: var(--text);
   font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
   line-height: 1.15;
   margin: 10px 0;
 }
 
-.footer-contact-intro p {
+.contact-intro p {
   color: var(--muted);
   line-height: 1.6;
   max-width: 56ch;
   margin: 0;
 }
 
-.footer-contact-actions {
+.contact-actions {
   min-width: 0;
   width: min(100%, 520px);
-  justify-self: end;
+  justify-self: start;
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
 }
 
-.footer-email {
+.contact-email {
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
@@ -733,23 +725,23 @@
   min-width: 0;
 }
 
-.footer-email span {
+.contact-email span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.footer-email svg {
+.contact-email svg {
   flex: 0 0 auto;
   color: var(--primary);
 }
 
-.footer-socials {
+.contact-socials {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.footer-socials a {
+.contact-socials a {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -762,15 +754,15 @@
   font-weight: 600;
 }
 
-.footer-email:hover,
-.footer-socials a:hover,
-.footer-email:focus-visible,
-.footer-socials a:focus-visible {
+.contact-email:hover,
+.contact-socials a:hover,
+.contact-email:focus-visible,
+.contact-socials a:focus-visible {
   border-color: var(--primary);
 }
 
-.footer-email:focus-visible,
-.footer-socials a:focus-visible {
+.contact-email:focus-visible,
+.contact-socials a:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
   /* Keyboard focus must not animate from a zero-width outline. */
@@ -779,12 +771,12 @@
 }
 
 @media (max-width: 760px) {
-  .footer-contact-inner {
+  .contact-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
 
-  .footer-contact-actions {
+  .contact-actions {
     justify-self: stretch;
     justify-content: flex-start;
     width: 100%;
@@ -927,10 +919,6 @@
   max-inline-size: 100%;
   --typing-duration: clamp(650ms, calc(var(--typing-steps) * 45ms), 1400ms);
   --typing-caret: var(--accent-champagne);
-}
-
-.footer .typing-copy {
-  --typing-caret: var(--footer-accent);
 }
 
 .typing-ink {

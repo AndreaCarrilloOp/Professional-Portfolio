@@ -70,8 +70,9 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
   assert.match(contact, /id="contact"/);
-  assert.match(footer, /<Contact \/>/);
-  assert.doesNotMatch(app, /<Contact \/>/);
+  assert.doesNotMatch(footer, /<Contact \/>/);
+  assert.match(app, /<Contact \/>/);
+  assert.match(contact, /className="section-pad contact-section"/);
 });
 
 test("floating return to top retains keyboard focus and reduced motion", () => {
@@ -88,7 +89,7 @@ test("floating return to top retains keyboard focus and reduced motion", () => {
   assert.match(control, /setVisible\(window\.scrollY > window\.innerHeight \* 0\.75\)/);
   assert.doesNotMatch(control, /footerReached/);
   assert.match(css, /--back-to-top-clearance:\s*calc\(var\(--target-size\) \+ var\(--back-to-top-inset\) \+ 12px\)/);
-  assert.match(css, /\.footer-contact-inner,\s*\.footer-inner\s*\{[^}]*margin-inline-end:\s*max\(var\(--footer-content-inset\), var\(--back-to-top-clearance\)\)/);
+  assert.match(css, /\.footer-inner\s*\{[^}]*margin-inline-end:\s*max\(var\(--footer-content-inset\), var\(--back-to-top-clearance\)\)/);
   assert.match(css, /inset-inline-end:\s*var\(--back-to-top-inset\)/);
   assert.match(css, /\.back-to-top\[hidden\]\s*\{\s*display: none;/);
 });
@@ -240,14 +241,14 @@ test("primary sections frame desktop anchors and retain natural content growth",
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
   assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
-  assert.match(base, /main > section\[id\]:not\(#home\),\s*\.footer\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.match(base, /main > section\[id\]:not\(#home\)\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.doesNotMatch(css, /\.section-pad\b/);
   assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
   assert.match(components, /\.section-header\s*\{[^}]*gap:\s*var\(--section-header-gap\);[^}]*margin-block-end:\s*var\(--section-gap\)/);
-  assert.match(components, /\.footer-contact-inner\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
+  assert.match(components, /\.contact-inner\s*\{[^}]*display:\s*grid;/);
 });
 
 test("native image loading preserves priorities and credential fallbacks", () => {
@@ -285,7 +286,7 @@ test("certifications share the About navigation destination", () => {
   assert.doesNotMatch(app, /<Certifications \/>/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
   assert.match(certifications, /className="certifications-section"/);
-  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\]"\)/);
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
 });
 
@@ -364,7 +365,7 @@ test("hero carousel preserves the portrait band boundaries with a transparent tr
   assert.match(row, /border-image:\s*linear-gradient\(/);
   assert.doesNotMatch(row, /box-shadow|backdrop-filter/);
   assert.match(components, /var\(--satin-black\) 8%,\s*var\(--satin-black\) 92%/);
-  assert.match(enhancements, /\.footer \.footer-contact\s*\{\s*border-bottom-color:\s*color-mix\(in srgb, var\(--footer-border\) 60%, transparent\);/);
+  assert.match(enhancements, /\.contact-intro \.eyebrow\s*\{[^}]*color: var\(--accent-champagne\)/);
   assert.match(chip, /background:\s*var\(--surface-raised\);/);
   assert.match(hero, /\.hero-section\s*\{[^}]*gap:\s*0;/);
   assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
@@ -394,7 +395,7 @@ test("typing is limited to the professional title and contact heading", () => {
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
   assert.match(hero, /<HeroTyping \/>/);
-  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
+  assert.match(contact, /<h2 id="contact-heading" className="contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
   assert.doesNotMatch(hero, /\bdata-typing\b/);
   assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
   for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
@@ -410,7 +411,7 @@ test("typing is limited to the professional title and contact heading", () => {
   assert.match(css, /\.stable-text\s*\{[^}]*display: grid;/);
   assert.match(css, /animation: typingReveal var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
   assert.match(css, /animation: typingCaret var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
-  assert.match(css, /\.footer \.typing-copy\s*\{[^}]*var\(--footer-accent\)/);
+  assert.match(css, /--typing-caret: var\(--accent-champagne\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\[data-typing\] \.typing-ink\s*\{[^}]*clip-path: none !important;[^}]*animation: none !important;/);
 });
 
@@ -420,12 +421,12 @@ test("primary section order matches desktop and mobile navigation", () => {
   const nav = load("src/components/layout/Navbar.jsx");
   const about = load("src/components/sections/About.jsx");
   const hero = load("src/components/sections/Hero.jsx");
-  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
+  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<Contact \/>\s*<\/main>\s*<Footer \/>/);
   const items = constants.match(/export const NAV_ITEMS = \[([\s\S]*?)\];/)?.[1] ?? "";
   assert.deepEqual(Array.from(items.matchAll(/id: "([^"]+)"/g), (match) => match[1]), ["about", "projects", "skills"]);
   assert.match(nav, /<ul className="nav-links">\s*\{NAV_ITEMS\.map/);
   assert.match(nav, /<ul className="bento-grid">\s*\{NAV_ITEMS\.map/);
-  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\]"\)/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
   assert.match(nav, /ref=\{index === 0 \? firstMobileLinkRef : undefined\}/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
