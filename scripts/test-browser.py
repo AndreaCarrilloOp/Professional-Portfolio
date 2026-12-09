@@ -553,7 +553,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_sections_use_content_led_heights(self) -> None:
-        """Short sections and footer should not impose an entire empty screen."""
+        """Desktop sections frame anchor destinations, with natural overflow."""
         page = self.page_for(1366, height=900)
         try:
             layout = page.evaluate(
@@ -571,12 +571,19 @@ class PortfolioSmokeTests(unittest.TestCase):
                 ["home", "about", "projects", "skills", "contact"],
             )
             self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
+            clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
             for item in layout:
-                if item["id"] in ("about", "contact"):
-                    self.assertLess(
-                        item["height"], 750,
-                        f"{item['id']} still occupies nearly an entire viewport",
-                    )
+                if item["id"] != "contact":
+                    minimum = 900 if item["id"] == "home" else 900 - clearance
+                    self.assertGreaterEqual(item["height"], minimum - 1)
+            self.assertGreaterEqual(page.locator("footer.footer").bounding_box()["height"], 900 - clearance - 1)
+            for section, following in (("about", "projects"), ("projects", "skills"), ("skills", "contact")):
+                page.locator(f'.nav-links a[href="#{section}"]').click()
+                self.assert_heading_in_view(page, f"#{section}-heading")
+                self.assertGreaterEqual(page.locator("#" + following).bounding_box()["y"], 899)
+            # Manual scrolling remains available after explicit navigation.
+            page.locator("#about").evaluate("el => window.scrollTo(0, el.offsetTop + el.offsetHeight + 20)")
+            page.wait_for_function("document.querySelector('.nav-links a[href=\"#projects\"]').getAttribute('aria-current') === 'location'")
             self.assertEqual(page.locator(".skill-card").count(), 4)
             desktop_media = page.locator(".compact-project .project-media")
             self.assertEqual(desktop_media.count(), 3)
@@ -616,11 +623,16 @@ class PortfolioSmokeTests(unittest.TestCase):
                     })""")
                     self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills"])
                     for item in layout:
-                        self.assertEqual(item["min"], 0, item["id"])
+                        if width >= 1025:
+                            clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
+                            minimum = height if item["id"] == "home" else height - clearance
+                            self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
+                        else:
+                            self.assertEqual(item["min"], 0, item["id"])
                         self.assertLessEqual(item["end"], 24.5, item["id"])
                     for previous, current in zip(layout, layout[1:]):
                         gap = current["top"] - previous["bottom"] + previous["end"] + current["start"]
-                        self.assertLessEqual(gap, 49)
+                        self.assertLessEqual(gap, 73 if width >= 1025 else 49)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                 finally:
                     page.close()

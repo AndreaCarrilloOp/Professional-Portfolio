@@ -191,6 +191,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   const nextLanguage = i18n.language?.startsWith("es") ? "en" : "es";
 
   const handleNavClick = (event, id) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const section = document.getElementById(id);
     if (!section) return;
 

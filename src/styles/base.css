@@ -100,6 +100,29 @@ main,
 #home {
   scroll-margin-block-start: calc(-1 * var(--nav-clearance));
 }
+
+/* Desktop anchors frame one section without restricting natural scrolling.
+   Minimums leave longer content free to grow, including at browser zoom. */
+@media (min-width: 1025px) {
+  main > #home {
+    min-block-size: 100svh;
+  }
+
+  main > section[id]:not(#home),
+  .footer {
+    min-block-size: calc(100svh - var(--nav-clearance));
+  }
+
+  main > section[id]:not(#home) {
+    padding-block-start: clamp(24px, 4vh, 48px);
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
 .sr-only {
   position: absolute;
   width: 1px;

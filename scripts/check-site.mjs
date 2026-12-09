@@ -232,14 +232,16 @@ test("site URL prefers explicit environment and strips trailing slashes", () => 
   }
 });
 
-test("primary sections use natural heights and shared spacing", () => {
+test("primary sections frame desktop anchors and retain natural content growth", () => {
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   const hero = load("src/styles/hero.css");
   const tokens = load("src/styles/tokens.css");
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
-  assert.doesNotMatch(base + css + hero, /min-block-size:\s*(?:100d?vh|calc\(100d?vh - var\(--nav-clearance\)\))/);
+  assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
+  assert.match(base, /main > section\[id\]:not\(#home\),\s*\.footer\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
   assert.doesNotMatch(css, /\.section-pad\b/);
@@ -445,14 +447,15 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(header, /<Heading id=\{headingId\}/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
-  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*start;/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.12fr\) minmax\(0, 0\.88fr\);[^}]*align-items:\s*start;/);
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /@media \(max-width: 599\.98px\), \(min-width: 900px\) and \(max-width: 1099\.98px\)\s*\{\s*\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.15rem, 1\.4vw, 1\.4rem\)/);
+  assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(7\.5rem, 0\.75fr\) minmax\(0, 1\.65fr\)/);
+  assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.35rem, 2\.1vw, 1\.9rem\)/);
   assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);

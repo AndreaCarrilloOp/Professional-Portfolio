@@ -1285,12 +1285,12 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-/* Compact profile and credentials, with natural height. */
+/* Editorial profile and credentials: aligned headings and readable rows. */
 .about-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: start;
-  gap: clamp(24px, 4vw, 64px);
+  gap: clamp(28px, 5vw, 80px);
 }
 
 .about-profile {
@@ -1305,8 +1305,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .about-copy {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(16px, 2vw, 32px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   min-inline-size: 0;
   margin: 0;
   color: var(--text);
@@ -1314,8 +1314,19 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .about-copy > div {
   display: grid;
-  gap: 3px;
+  grid-template-columns: minmax(7.5rem, 0.75fr) minmax(0, 1.65fr);
+  align-items: baseline;
+  gap: 6px clamp(16px, 2vw, 32px);
   min-inline-size: 0;
+  padding-block: 16px;
+}
+
+.about-copy > div + div {
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+.about-copy > div:first-child {
+  padding-block-start: 0;
 }
 
 .about-copy dt {
@@ -1338,7 +1349,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 #about .certifications-section .section-title {
   margin: 0 0 12px;
-  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
 }
 
 /* Share the eyebrow, heading and content rows on wide screens.
@@ -1382,8 +1393,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     }
 
     .about-copy {
-      align-self: stretch;
-      align-content: space-between;
+      align-self: start;
     }
   }
 
@@ -1406,10 +1416,11 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 }
 
-@media (max-width: 599.98px), (min-width: 900px) and (max-width: 1099.98px) {
-  .about-copy {
+@media (max-width: 599.98px) {
+  .about-copy > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 4px;
+    padding-block: 12px;
   }
 }
 
