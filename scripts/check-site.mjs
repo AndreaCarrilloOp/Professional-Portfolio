@@ -293,7 +293,12 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*inset-block-end:[^;]+;[^}]*z-index:\s*3;[^}]*background:\s*var\(--surface-raised\);[^}]*text-transform:\s*none;/);
   assert.match(css, /background: var\(--status-available\)/);
   assert.match(css, /animation: availabilityPulse 2\.5s ease-out 2;/);
-  assert.match(css, /animation: availabilityEntrance 850ms cubic-bezier\(0\.22, 1, 0\.36, 1\) both;/);
+  assert.match(css, /animation:\s*availabilityEntrance 850ms cubic-bezier\(0\.22, 1, 0\.36, 1\) both,\s*availabilityFlag 2s ease-in-out 850ms 2;/);
+  assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*transform-origin:\s*left center;/);
+  assert.match(css, /@keyframes availabilityFlag\s*\{\s*0%, 100% \{ transform: translateY\(0\) rotate\(0\); \}\s*30% \{ transform: translateY\(-3px\) rotate\(-1\.5deg\); \}\s*70% \{ transform: translateY\(-1px\) rotate\(0\.75deg\); \}/);
+  assert.match(css, /@media \(forced-colors: active\)\s*\{\s*\.portrait-card \.hero-availability\s*\{[^}]*animation:\s*none;/);
+  assert.equal(json("src/i18n/es/es.json").hero.status, "Disponible para oportunidades");
+  assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
   assert.match(css, /@keyframes availabilityEntrance\s*\{\s*from \{ transform: translateY\(8px\); opacity: 0; \}\s*to \{ transform: translateY\(0\); opacity: 1; \}/);
   assert.match(css, /border-inline-start: 2px solid var\(--status-available\);/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.portrait-card \.hero-availability,\s*\.availability-indicator::after\s*\{\s*animation: none;/);

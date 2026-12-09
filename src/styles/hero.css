@@ -615,7 +615,10 @@
   border: 1px solid color-mix(in srgb, var(--line) 32%, transparent);
   border-inline-start: 2px solid var(--status-available);
   box-shadow: var(--shadow-sm);
-  animation: availabilityEntrance 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+  animation:
+    availabilityEntrance 850ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    availabilityFlag 2s ease-in-out 850ms 2;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -651,6 +654,13 @@
 @keyframes availabilityEntrance {
   from { transform: translateY(8px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* A short, anchored flag sway; the text and its backing move together. */
+@keyframes availabilityFlag {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-3px) rotate(-1.5deg); }
+  70% { transform: translateY(-1px) rotate(0.75deg); }
 }
 
 @keyframes availabilityPulse {
