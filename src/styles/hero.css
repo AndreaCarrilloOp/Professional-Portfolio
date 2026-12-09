@@ -512,17 +512,51 @@
   display: inline-flex;
   align-items: center;
   margin: 16px 0 0;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
   line-height: 1.5;
   letter-spacing: 0.025em;
   white-space: normal;
 }
 
-.hero-copy .hero-availability svg {
-  flex: 0 0 auto;
-  font-size: 0.75rem;
-  color: var(--accent-champagne);
-  filter: none;
+.availability-indicator {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 0.5rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--status-available);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-available) 18%, transparent);
+}
+
+.availability-indicator::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--status-available);
+  border-radius: inherit;
+  opacity: 0;
+  animation: availabilityPulse 2.5s ease-out 2;
+}
+
+@keyframes availabilityPulse {
+  from { transform: scale(0.8); opacity: 0.55; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-indicator::after { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .availability-indicator {
+    background: CanvasText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+  .availability-indicator::after { animation: none; }
 }
 
 .hero-meta .hero-social-links {

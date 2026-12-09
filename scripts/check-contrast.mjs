@@ -58,6 +58,8 @@ const checks = [
   ["warm accent / background", "accent-steel", "bg", 4.5],
   ["tertiary champagne / background", "accent-champagne", "bg", 4.5],
   ["tertiary champagne / raised surface", "accent-champagne", "surface-raised", 4.5],
+  ["availability indicator / background", "status-available", "bg", 3],
+  ["availability indicator / raised surface", "status-available", "surface-raised", 3],
   ["text / raised surface", "text", "surface-raised", 4.5],
   ["muted text / raised surface", "muted", "surface-raised", 4.5],
   ["button text / primary", "on-primary", "primary", 4.5],

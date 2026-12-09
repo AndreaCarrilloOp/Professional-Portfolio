@@ -279,3 +279,13 @@ test("certifications share the About navigation destination", () => {
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
   assert.match(css, /#about\.section-pad\s*\{[^}]*gap:\s*clamp\(32px, 6vh, 72px\)/);
 });
+
+test("availability uses a decorative theme-aware indicator and limited motion", () => {
+  const hero = load("src/components/sections/Hero.jsx");
+  const css = load("src/styles/hero.css");
+  assert.match(hero, /className="availability-indicator" aria-hidden="true"/);
+  assert.match(hero, /<StableText translationKey="hero.status" \/>/);
+  assert.match(css, /background: var\(--status-available\)/);
+  assert.match(css, /animation: availabilityPulse 2\.5s ease-out 2;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.availability-indicator::after\s*\{\s*animation: none;/);
+});

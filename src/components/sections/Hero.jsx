@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaArrowRight, FaPause, FaPlay, FaRegCircle } from "react-icons/fa";
+import { FaArrowRight, FaPause, FaPlay } from "react-icons/fa";
 import {
   COPYRIGHT_NAME,
   PROFILE_IMAGE_DARK,
@@ -70,7 +70,7 @@ function Hero({ darkMode }) {
           </p>
 
           <p className="status-pill hero-availability">
-            <FaRegCircle aria-hidden="true" />
+            <span className="availability-indicator" aria-hidden="true" />
             <StableText translationKey="hero.status" />
           </p>
 

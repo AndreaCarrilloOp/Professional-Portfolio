@@ -41,6 +41,7 @@
   --on-primary: #ffffff;
   --focus-ring: #243865;
   --accent-champagne: #4b3620;
+  --status-available: #435434;
 
   --accent-blue: #243865;
   --accent-blue-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
@@ -153,6 +154,7 @@
   --on-primary: #0c1229;
   --focus-ring: #dce3ee;
   --accent-champagne: #d2b77e;
+  --status-available: #8daa73;
 
   --accent-blue: #b2c7ec;
   --accent-blue-soft: color-mix(in srgb, var(--palette-sky) 18%, transparent);
