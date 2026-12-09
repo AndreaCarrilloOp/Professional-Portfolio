@@ -31,11 +31,13 @@
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
     "educationLabel": "Formación",
-    "education": "Licenciatura en Informática · UNA",
+    "education": "Bachillerato en Ingeniería en Sistemas",
     "focusLabel": "Enfoque",
     "focus": "Backend, datos y automatización.",
     "practicesLabel": "Principios",
-    "practices": "Código limpio, pruebas y mantenibilidad."
+    "practices": "Código limpio, pruebas y mantenibilidad.",
+    "methodologyLabel": "Metodología",
+    "methodology": "Scrum y Kanban."
   },
   "skills": {
     "eyebrow": "Especialidades",

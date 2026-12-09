@@ -25,6 +25,10 @@ function About() {
             <dt><StableText translationKey="about.practicesLabel" /></dt>
             <dd><StableText translationKey="about.practices" /></dd>
           </div>
+          <div>
+            <dt><StableText translationKey="about.methodologyLabel" /></dt>
+            <dd><StableText translationKey="about.methodology" /></dd>
+          </div>
         </dl>
         <Certifications />
       </div>

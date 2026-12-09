@@ -31,6 +31,7 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
     "about.education",
     "about.focus",
     "about.practices",
+    "about.methodology",
     "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
@@ -487,9 +488,9 @@ test("About supports immediate semantic scanning and readable credential links",
   const css = load("src/styles/components.css");
   const enhanced = load("src/styles/enhancements.css");
   assert.doesNotMatch(about, /reveal-up|about-card/);
-  assert.equal((about.match(/<dt>/g) || []).length, 3);
-  assert.equal((about.match(/<dd>/g) || []).length, 3);
-  assert.match(about, /about.educationLabel[\s\S]*about.education[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.practicesLabel[\s\S]*about.practices/);
+  assert.equal((about.match(/<dt>/g) || []).length, 4);
+  assert.equal((about.match(/<dd>/g) || []).length, 4);
+  assert.match(about, /about.educationLabel[\s\S]*about.education[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.practicesLabel[\s\S]*about.practices[\s\S]*about.methodologyLabel[\s\S]*about.methodology/);
   assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
@@ -503,7 +504,7 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(enhanced, /\.about-copy dd\s*\{[^}]*color:\s*var\(--muted\)/);
   for (const locale of ["es", "en"]) {
     const copy = json("src/i18n/" + locale + "/" + locale + ".json");
-    for (const key of ["education", "educationLabel", "focus", "focusLabel", "practices", "practicesLabel"]) assert.ok(copy.about[key]);
+    for (const key of ["education", "educationLabel", "focus", "focusLabel", "practices", "practicesLabel", "methodology", "methodologyLabel"]) assert.ok(copy.about[key]);
     assert.equal(copy.certifications.description, undefined);
     assert.equal(copy.certifications.eyebrow, undefined);
   }
@@ -544,10 +545,10 @@ test("Credential microcards group Microsoft first and retain official destinatio
 test("About copy stays concise and bilingual", () => {
   const es = json("src/i18n/es/es.json").about;
   const en = json("src/i18n/en/en.json").about;
-  assert.deepEqual(es, {"eyebrow":"Perfil profesional","title":"Sobre mí","educationLabel":"Formación","education":"Licenciatura en Informática · UNA","focusLabel":"Enfoque","focus":"Backend, datos y automatización.","practicesLabel":"Principios","practices":"Código limpio, pruebas y mantenibilidad."});
-  assert.deepEqual(en, {"eyebrow":"Professional profile","title":"About Me","educationLabel":"Education","education":"Licentiate in Computer Science · UNA","focusLabel":"Focus","focus":"Backend, data and automation.","practicesLabel":"Principles","practices":"Clean code, testing and maintainability."});
+  assert.deepEqual(es, {"eyebrow":"Perfil profesional","title":"Sobre mí","educationLabel":"Formación","education":"Bachillerato en Ingeniería en Sistemas","focusLabel":"Enfoque","focus":"Backend, datos y automatización.","practicesLabel":"Principios","practices":"Código limpio, pruebas y mantenibilidad.","methodologyLabel":"Metodología","methodology":"Scrum y Kanban."});
+  assert.deepEqual(en, {"eyebrow":"Professional profile","title":"About Me","educationLabel":"Education","education":"Bachelor’s degree in Systems Engineering","focusLabel":"Focus","focus":"Backend, data and automation.","practicesLabel":"Principles","practices":"Clean code, testing and maintainability.","methodologyLabel":"Methodology","methodology":"Scrum and Kanban."});
   for (const copy of [es, en]) {
-    assert.ok(["education", "focus", "practices"].every(key => copy[key].length <= 45));
-    assert.ok(["educationLabel", "focusLabel", "practicesLabel"].every(key => copy[key].length <= 12));
+    assert.ok(["education", "focus", "practices", "methodology"].every(key => copy[key].length <= 45));
+    assert.ok(["educationLabel", "focusLabel", "practicesLabel", "methodologyLabel"].every(key => copy[key].length <= 12));
   }
 });

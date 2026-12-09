@@ -31,11 +31,13 @@
     "eyebrow": "Professional profile",
     "title": "About Me",
     "educationLabel": "Education",
-    "education": "Licentiate in Computer Science · UNA",
+    "education": "Bachelor’s degree in Systems Engineering",
     "focusLabel": "Focus",
     "focus": "Backend, data and automation.",
     "practicesLabel": "Principles",
-    "practices": "Clean code, testing and maintainability."
+    "practices": "Clean code, testing and maintainability.",
+    "methodologyLabel": "Methodology",
+    "methodology": "Scrum and Kanban."
   },
   "skills": {
     "eyebrow": "Expertise",
