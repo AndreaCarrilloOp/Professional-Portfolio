@@ -646,49 +646,52 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(12px, 2vw, 22px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .credential-badges > li {
   min-width: 0;
 }
 
-.credential-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 128px;
-  min-height: 126px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  color: var(--text);
-  background: var(--card);
-  text-decoration: none;
-  transition: border-color var(--motion-duration-fast) ease;
+.credential-badges > li + li {
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 
-.credential-badge:hover,
-.credential-badge:focus-visible {
-  border-color: var(--primary);
+.credential-badge {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+  min-block-size: 64px;
+  padding: 8px 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.credential-info {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.credential-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.credential-badge:hover .credential-name,
+.credential-badge:focus-visible .credential-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .credential-badge:focus-visible {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 4px;
-}
-
-.credential-badge img {
-  display: block;
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
+  outline-offset: 2px;
 }
 
 .credential-code {
@@ -698,11 +701,9 @@
 }
 
 .credential-external {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  width: 14px;
+  height: 14px;
+  justify-self: end;
 }
 
 .footer-contact {
@@ -827,13 +828,6 @@
     justify-self: stretch;
     justify-content: flex-start;
     width: 100%;
-  }
-}
-
-@media (max-width: 375px) {
-  .credential-badge {
-    min-width: 108px;
-    padding-inline: 12px;
   }
 }
 

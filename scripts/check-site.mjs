@@ -28,8 +28,9 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
   const spanish = json("src/i18n/es/es.json");
   const english = json("src/i18n/en/en.json");
   const keys = [
-    "about.description",
-    "about.approach",
+    "about.education",
+    "about.focus",
+    "about.practices",
     "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
@@ -52,7 +53,6 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
     "projects.petshop.problem",
     "projects.petshop.contribution",
     "projects.petshop.outcome",
-    "certifications.description",
     "contact.description"
   ];
   const get = (locale, key) => key.split(".").reduce((value, part) => value[part], locale);
@@ -421,9 +421,9 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<div className="about-copy reveal-up">[\s\S]*?<Certifications \/>/);
+  assert.match(about, /<div className="about-layout">\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<Certifications \/>/);
   assert.doesNotMatch(about, /about-card/);
-  assert.match(certifications, /headingAs="h3"/);
+  assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
   assert.match(header, /headingAs: Heading = "h2"/);
   assert.match(header, /<Heading id=\{headingId\}/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
@@ -431,8 +431,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
   assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.15fr\) minmax\(0, 1fr\)/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /#about \.credential-badge\s*\{[^}]*min-inline-size:\s*0;[^}]*min-block-size:\s*108px;/);
-  assert.match(css, /@media \(max-width: 340px\)\s*\{\s*#about \.credential-badges\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
@@ -454,7 +453,7 @@ test("Hero typing runs a finite bilingual sequence and preserves layout and cont
   assert.match(role, /const ERASE_MS = 20;/);
   assert.match(role, /const HOLD_MS = 1500;/);
   assert.match(role, /index === SEQUENCE.length - 1\) \{\s*stop\(\)/);
-  assert.match(role, /const stop = \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer\?\.disconnect\(\);\s*setFrame\(null\)/);
+  assert.match(role, /const stop = \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer\?\.disconnect\(\);[\s\S]*?setFrame\(null\)/);
   assert.match(role, /motion.matches \|\| document.hidden \|\| !\("IntersectionObserver" in window\)/);
   assert.match(role, /motion.removeEventListener\("change", onMotionChange\)/);
   assert.match(role, /document.removeEventListener\("visibilitychange", onVisibilityChange\)/);
@@ -469,4 +468,44 @@ test("Hero typing runs a finite bilingual sequence and preserves layout and cont
   assert.match(css, /\.hero-typing-stop\s*\{[^}]*inline-size:\s*44px;[^}]*block-size:\s*44px;/);
   assert.match(css, /\.hero-typing-stop:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\.hero-role-current\s*\{\s*display:\s*none;/);
+});
+
+test("About supports immediate semantic scanning and readable credential links", () => {
+  const about = load("src/components/sections/About.jsx");
+  const cert = load("src/components/sections/Certifications.jsx");
+  const css = load("src/styles/components.css");
+  const enhanced = load("src/styles/enhancements.css");
+  assert.doesNotMatch(about, /reveal-up|about-card/);
+  assert.equal((about.match(/<dt>/g) || []).length, 3);
+  assert.equal((about.match(/<dd>/g) || []).length, 3);
+  assert.match(about, /about.educationLabel[\s\S]*about.education[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.practicesLabel[\s\S]*about.practices/);
+  assert.match(cert, /<span className="credential-name" lang="en">\{title\}<\/span>/);
+  assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
+  assert.match(cert, /src=\{badgeImage\}/);
+  assert.match(cert, /<span className="credential-code">\{code\}<\/span>/);
+  assert.match(cert, /<span className="sr-only">\{linkLabel\}<\/span>/);
+  assert.match(cert, /<FaExternalLinkAlt aria-hidden="true" className="credential-external"/);
+  assert.match(css, /\.credential-name\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
+  assert.match(css, /\.credential-badges\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(enhanced, /\.about-copy dt\s*\{[^}]*font-weight:\s*600;/);
+  assert.match(enhanced, /\.about-copy dd\s*\{[^}]*color:\s*var\(--muted\)/);
+  for (const locale of ["es", "en"]) {
+    const copy = json("src/i18n/" + locale + "/" + locale + ".json");
+    for (const key of ["education", "educationLabel", "focus", "focusLabel", "practices", "practicesLabel"]) assert.ok(copy.about[key]);
+    assert.equal(copy.certifications.description, undefined);
+    assert.equal(copy.certifications.eyebrow, undefined);
+  }
+});
+
+test("Hero hides the finished typing control without removing its space or keyboard focus", () => {
+  const role = load("src/components/ui/HeroTyping.jsx");
+  const css = load("src/styles/hero.css");
+  assert.doesNotMatch(role, /FaCheck/);
+  assert.match(role, /\{running && <FaStop aria-hidden="true" \/>\}/);
+  assert.match(role, /if \(document.activeElement === controlRef.current\) \{\s*titleRef.current\?\.focus\(\{ preventScroll: true \}\);\s*\}\s*setFrame\(null\)/);
+  assert.match(role, /ref=\{titleRef\} tabIndex=\{-1\}/);
+  assert.match(role, /ref=\{controlRef\}/);
+  assert.match(css, /\.hero-typing-stop\[aria-disabled="true"\]\s*\{\s*visibility:\s*hidden;/);
+  assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 44px;/);
 });

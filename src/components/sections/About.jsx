@@ -12,10 +12,20 @@ function About() {
         align="left"
       />
       <div className="about-layout">
-        <div className="about-copy reveal-up">
-          <p><StableText translationKey="about.description" /></p>
-          <p><StableText translationKey="about.approach" /></p>
-        </div>
+        <dl className="about-copy">
+          <div>
+            <dt><StableText translationKey="about.educationLabel" /></dt>
+            <dd><StableText translationKey="about.education" /></dd>
+          </div>
+          <div>
+            <dt><StableText translationKey="about.focusLabel" /></dt>
+            <dd><StableText translationKey="about.focus" /></dd>
+          </div>
+          <div>
+            <dt><StableText translationKey="about.practicesLabel" /></dt>
+            <dd><StableText translationKey="about.practices" /></dd>
+          </div>
+        </dl>
         <Certifications />
       </div>
     </section>

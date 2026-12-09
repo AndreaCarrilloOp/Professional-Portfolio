@@ -541,8 +541,7 @@
 }
 
 .hero-typing-stop[aria-disabled="true"] {
-  color: var(--muted);
-  cursor: default;
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
@@ -554,7 +553,7 @@
     display: block;
   }
 
-  .hero-typing-stop {
+  .hero-typing-stop:not(:focus) {
     visibility: hidden;
   }
 }

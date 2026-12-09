@@ -1,7 +1,7 @@
 import { FaAward, FaExternalLinkAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { CERTIFICATIONS } from "../../constants";
-import SectionHeader from "../ui/SectionHeader";
+import StableText from "../ui/StableText";
 import ImageWithSkeleton from "../ui/ImageWithSkeleton";
 
 function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) {
@@ -12,8 +12,6 @@ function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) 
         href={credentialUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${code} — ${title}: ${linkLabel}`}
-        title={title}
       >
         <span className="credential-art" aria-hidden="true">
           <FaAward className="credential-fallback" />
@@ -28,7 +26,11 @@ function CredentialBadge({ title, code, badgeImage, credentialUrl, linkLabel }) 
             />
           )}
         </span>
-        <span className="credential-code">{code}</span>
+        <span className="credential-info">
+          <span className="credential-name" lang="en">{title}</span>
+          <span className="credential-code">{code}</span>
+          <span className="sr-only">{linkLabel}</span>
+        </span>
         <FaExternalLinkAlt aria-hidden="true" className="credential-external" />
       </a>
     </li>
@@ -44,14 +46,7 @@ function Certifications() {
       className="certifications-section"
       aria-labelledby="certifications-heading"
     >
-      <SectionHeader
-        headingId="certifications-heading"
-        eyebrowKey="certifications.eyebrow"
-        titleKey="certifications.title"
-        descriptionKey="certifications.description"
-        align="left"
-        headingAs="h3"
-      />
+      <h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" /></h3>
 
       <ul className="credential-badges">
         {CERTIFICATIONS.map(({ id, title, code, badgeImage, credentialUrl }) => (

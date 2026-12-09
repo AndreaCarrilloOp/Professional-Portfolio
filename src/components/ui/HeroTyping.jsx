@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaCheck, FaStop } from "react-icons/fa";
+import { FaStop } from "react-icons/fa";
 
 const ROLE_KEYS = [
   "hero.eyebrow",
@@ -20,6 +20,7 @@ function HeroTyping() {
   const [frame, setFrame] = useState(null);
   const titleRef = useRef(null);
   const stopRef = useRef(null);
+  const controlRef = useRef(null);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
@@ -39,6 +40,10 @@ function HeroTyping() {
       stopped = true;
       window.clearTimeout(timer);
       observer?.disconnect();
+      // Preserve keyboard focus before hiding the completed control.
+      if (document.activeElement === controlRef.current) {
+        titleRef.current?.focus({ preventScroll: true });
+      }
       setFrame(null);
     };
     stopRef.current = stop;
@@ -97,7 +102,7 @@ function HeroTyping() {
 
   return (
     <>
-      <p id="hero-professional-role" ref={titleRef} className="hero-kicker">
+      <p id="hero-professional-role" ref={titleRef} tabIndex={-1} className="hero-kicker">
         <span className="sr-only">{ROLE_KEYS.map((key) => t(key)).join("; ")}</span>
         <span className="hero-role-grid" aria-hidden="true">
           {LANGUAGES.flatMap((lng) => ROLE_KEYS.map((key) => (
@@ -109,6 +114,7 @@ function HeroTyping() {
       </p>
       <button
         type="button"
+        ref={controlRef}
         className="hero-typing-stop"
         aria-label={controlLabel}
         title={controlLabel}
@@ -117,7 +123,7 @@ function HeroTyping() {
         tabIndex={running ? 0 : -1}
         onClick={() => { if (running) stopRef.current?.(); }}
       >
-        {running ? <FaStop aria-hidden="true" /> : <FaCheck aria-hidden="true" />}
+        {running && <FaStop aria-hidden="true" />}
       </button>
     </>
   );

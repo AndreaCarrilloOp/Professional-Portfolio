@@ -1248,35 +1248,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   line-height: 1.6;
 }
 
-.certifications-section .section-header {
-  margin-bottom: clamp(16px, 2vw, 24px);
-}
-
-.certifications-section .section-description {
-  max-width: 54ch;
-}
-
-.credential-badge {
-  box-shadow: none;
-}
-
-@media (max-width: 599px) {
-  .credential-badges {
-    gap: 10px;
-  }
-
-  .credential-badge {
-    min-width: 102px;
-    min-height: 116px;
-    padding: 12px;
-  }
-
-  .credential-badge img {
-    width: 52px;
-    height: 52px;
-  }
-}
-
 .section-header-left,
 .section-header-center {
   gap: 8px;
@@ -1326,14 +1297,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   font-weight: 700;
 }
 
-.certifications-section .section-header-center {
-  align-items: center;
-  text-align: center;
-}
-
 @media (max-width: 720px) {
   .section-header-left,
-  .section-header-center:not(.certifications-section .section-header) {
+  .section-header-center {
     align-items: flex-start;
     text-align: left;
   }
@@ -1427,19 +1393,29 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   display: grid;
   gap: 14px;
   min-inline-size: 0;
+  margin: 0;
+  max-width: 60ch;
   color: var(--text);
 }
 
-.about-copy > p {
-  margin: 0;
-  max-width: 60ch;
-  font-size: clamp(1rem, 1.2vw, 1.08rem);
-  line-height: 1.7;
-  text-wrap: pretty;
+.about-copy > div {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
 }
 
-.about-copy > p + p {
+.about-copy dt {
+  font-weight: 600;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.about-copy dd {
+  margin: 0;
   color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 #about .certifications-section {
@@ -1448,25 +1424,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   border-inline-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 
-#about .certifications-section .section-header {
-  margin-bottom: 16px;
-}
-
 #about .certifications-section .section-title {
+  margin: 0 0 8px;
   font-size: clamp(1.35rem, 2vw, 1.85rem);
-}
-
-#about .credential-badges {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-#about .credential-badge {
-  min-inline-size: 0;
-  min-block-size: 108px;
-  padding: 10px 8px;
-  height: 100%;
 }
 
 @media (max-width: 899.98px) {
@@ -1481,15 +1441,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   }
 
-  #about .credential-badges {
-    max-inline-size: 420px;
-  }
-}
-
-@media (max-width: 340px) {
-  #about .credential-badges {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .skills-grid {
@@ -2273,15 +2224,14 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   position: relative;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  flex: 0 0 60px;
+  width: 48px;
+  height: 48px;
   color: var(--accent-champagne);
 }
 
 .credential-art .credential-fallback {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
 }
 
 .credential-art img {
@@ -2298,19 +2248,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 .credential-art:has(img:is([data-image-state="loading"], [data-image-state="ready"])) .credential-fallback {
   visibility: hidden;
-}
-
-@media (max-width: 599px) {
-  .credential-art {
-    width: 52px;
-    height: 52px;
-    flex-basis: 52px;
-  }
-
-  .credential-art .credential-fallback {
-    width: 38px;
-    height: 38px;
-  }
 }
 
 @media (prefers-contrast: more) {

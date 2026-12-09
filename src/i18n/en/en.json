@@ -30,8 +30,12 @@
   "about": {
     "eyebrow": "About Me",
     "title": "Maintainable software solutions",
-    "description": "My background in Information Systems shapes my approach to developing solutions that integrate software, data, and automation.",
-    "approach": "I prioritize code quality, testing, documentation, and continuous improvement to build reliable, maintainable applications."
+    "educationLabel": "Education",
+    "education": "Information Systems.",
+    "focusLabel": "Professional focus",
+    "focus": "Software, data and automation integration.",
+    "practicesLabel": "Engineering practices",
+    "practices": "Maintainable code, testing, documentation and continuous improvement."
   },
   "skills": {
     "eyebrow": "Expertise",
@@ -110,9 +114,7 @@
     "moreOnGithub": "View more projects on GitHub"
   },
   "certifications": {
-    "eyebrow": "Professional credentials",
     "title": "Certifications",
-    "description": "Verifiable credentials from Microsoft and GitHub.",
     "viewCredential": "View credential"
   },
   "contact": {

@@ -30,8 +30,12 @@
   "about": {
     "eyebrow": "Sobre mí",
     "title": "Soluciones de software mantenibles",
-    "description": "Mi formación en Sistemas de Información orienta mi enfoque hacia el desarrollo de soluciones que integran software, datos y automatización.",
-    "approach": "Priorizo la calidad del código, las pruebas, la documentación y la mejora continua para construir aplicaciones confiables y mantenibles."
+    "educationLabel": "Formación",
+    "education": "Sistemas de Información.",
+    "focusLabel": "Enfoque profesional",
+    "focus": "Integración de software, datos y automatización.",
+    "practicesLabel": "Prácticas de ingeniería",
+    "practices": "Código mantenible, pruebas, documentación y mejora continua."
   },
   "skills": {
     "eyebrow": "Especialidades",
@@ -110,9 +114,7 @@
     "moreOnGithub": "Ver más proyectos en GitHub"
   },
   "certifications": {
-    "eyebrow": "Credenciales profesionales",
     "title": "Certificaciones",
-    "description": "Credenciales verificables de Microsoft y GitHub.",
     "viewCredential": "Ver credencial"
   },
   "contact": {
