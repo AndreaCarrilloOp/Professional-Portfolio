@@ -10,10 +10,10 @@ const HOVER_LIGHT_GAIN = 0.55;
 const LIGHT_PALETTE = {
   point: [36, 51, 79],
   line: [36, 56, 101],
-  glow: [18, 28, 54],
+  glow: [75, 54, 32],
   sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
   lineAlpha: 0.27,
-  glowAlpha: 0.34,
+  glowAlpha: 0.24,
   pointAlpha: 0.84,
   lineWidth: 1,
 };
