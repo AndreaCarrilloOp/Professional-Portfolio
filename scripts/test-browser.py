@@ -726,6 +726,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertLessEqual(orbit["x"] + orbit["width"], portrait["x"] + portrait["width"] + 1)
                             self.assertLessEqual(orbit["y"] + orbit["height"], box["y"] + 2)
                             self.assertGreaterEqual(orbit["width"], portrait["width"] * 0.6)
+                            self.assertLessEqual(orbit["width"] * 0.62, portrait["width"] * 0.5 + 1)
+                            self.assertIn("62%", front.evaluate("el => getComputedStyle(el).maskImage"))
+                            marker = front.locator(".availability-indicator").bounding_box()
+                            marker_gap = box["y"] - (marker["y"] + marker["height"] / 2)
+                            self.assertGreaterEqual(marker_gap, 0)
+                            self.assertLessEqual(marker_gap, 25)
                             self.assertTrue(page.evaluate("() => [...document.querySelectorAll('.hero-availability, .hero-availability *, .availability-orbit, .availability-orbit *')].every(node => getComputedStyle(node).animationName === 'none' && getComputedStyle(node, '::before').animationName === 'none')"))
                 finally:
                     page.close()

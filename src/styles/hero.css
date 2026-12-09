@@ -600,7 +600,7 @@
 .availability-orbit {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-end: clamp(44px, 5vw, 60px);
+  inset-block-end: clamp(36px, 3.2vw, 40px);
   inline-size: min(76%, 420px);
   block-size: auto;
   display: block;
@@ -609,6 +609,8 @@
   stroke: var(--accent-silver);
   stroke-width: 1.5;
   pointer-events: none;
+  /* Fade both arcs before the centre of the portrait, leaving the marker solid. */
+  mask-image: linear-gradient(to right, #000 34%, transparent 62%);
 }
 
 .availability-orbit-back {
@@ -662,7 +664,7 @@
 @media (max-width: 480px) {
   .availability-orbit {
     inline-size: 80%;
-    inset-block-end: 44px;
+    inset-block-end: 36px;
   }
 
   .portrait-card .hero-availability {

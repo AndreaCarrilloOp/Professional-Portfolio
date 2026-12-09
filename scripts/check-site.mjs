@@ -299,6 +299,7 @@ test("availability uses layered orbital paths and borderless bilingual text", ()
   assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.equal((hero.match(/viewBox="0 0 320 128"/g) || []).length, 2);
+  assert.match(css, /\.availability-orbit\s*\{[^}]*inset-block-end:\s*clamp\(36px, 3\.2vw, 40px\);[^}]*mask-image:\s*linear-gradient\(to right, #000 34%, transparent 62%\);/);
   assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;/);
   assert.match(css, /\.portrait-card picture\s*\{[^}]*z-index:\s*2;/);
   assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
