@@ -7,6 +7,22 @@ function focusSection(section, onComplete) {
   section.scrollIntoView({ block: "start", behavior: "instant" });
   window.requestAnimationFrame(() => {
     const heading = section.querySelector("h1, h2, h3") || section;
+
+    // On short pages, leave a little scroll travel for the final destination
+    // without extending the footer or obscuring the Skills heading.
+    if (section.id === "skills") {
+      const contact = document.getElementById("contact");
+      if (contact) {
+        const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const contactScroll = Math.min(maxScroll, Math.max(0, window.scrollY + contact.getBoundingClientRect().top - clearance));
+        const remaining = contactScroll - window.scrollY;
+        const visibleRoom = Math.max(0, window.innerHeight - heading.getBoundingClientRect().bottom - 16);
+        const retreat = Math.min(Math.max(0, 96 - remaining), visibleRoom, window.scrollY);
+        if (retreat > 1) window.scrollBy({ top: -retreat, behavior: "instant" });
+      }
+    }
+
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
     onComplete();

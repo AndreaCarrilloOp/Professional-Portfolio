@@ -679,7 +679,7 @@
 }
 
 .footer-contact-inner {
-  padding-block: var(--section-space);
+  padding-block: var(--section-space) calc(var(--section-space) * 1.5);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: clamp(24px, 4vw, 64px);

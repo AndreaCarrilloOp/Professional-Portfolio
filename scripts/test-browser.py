@@ -553,7 +553,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_sections_use_content_led_heights(self) -> None:
-        """Desktop sections frame anchor destinations, with natural overflow."""
+        """Only the Hero uses a viewport minimum; the rest follow their content."""
         page = self.page_for(1366, height=900)
         try:
             layout = page.evaluate(
@@ -573,10 +573,12 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
             for item in layout:
-                if item["id"] in ("home", "projects", "skills"):
-                    minimum = 900 if item["id"] == "home" else 900 - clearance
-                    self.assertGreaterEqual(item["height"], minimum - 1)
-                elif item["id"] == "about":
+                if item["id"] == "home":
+                    self.assertGreaterEqual(item["height"], 899)
+                else:
+                    minimum = page.locator("#" + item["id"]).evaluate("el => parseFloat(getComputedStyle(el).minBlockSize) || 0")
+                    self.assertEqual(minimum, 0, item["id"])
+                if item["id"] == "about":
                     self.assertLess(item["height"], 900 - clearance - 1)
             about = page.locator("#about")
             self.assertEqual(about.evaluate("el => parseFloat(getComputedStyle(el).minBlockSize) || 0"), 0)
@@ -593,9 +595,10 @@ class PortfolioSmokeTests(unittest.TestCase):
             for section, following in (("projects", "skills"), ("skills", "contact")):
                 page.locator(f'.nav-links a[href="#{section}"]').click()
                 self.assert_heading_in_view(page, f"#{section}-heading")
-                self.assertGreaterEqual(page.locator("#" + following).bounding_box()["y"], 899)
+                # Compact neighbouring sections may share the viewport.
+                self.assertGreater(page.locator("#" + following).bounding_box()["y"], page.locator(f"#{section}-heading").bounding_box()["y"])
             # Manual scrolling remains available after explicit navigation.
-            page.locator("#about").evaluate("el => window.scrollTo(0, el.offsetTop + el.offsetHeight + 20)")
+            page.locator("#projects").evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100)")
             page.wait_for_function("document.querySelector('.nav-links a[href=\"#projects\"]').getAttribute('aria-current') === 'location'")
             self.assertEqual(page.locator(".skill-card").count(), 4)
             desktop_media = page.locator(".compact-project .project-media")
@@ -627,7 +630,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                 page = self.page_for(width, height)
                 try:
                     page.evaluate("document.fonts.ready")
-                    rhythm = 24 if width >= 1025 else 20 if width >= 641 else 16
+                    rhythm = 32 if width >= 1025 else 24 if width >= 641 else 16
+                    inner_gap = 24 if width >= 1025 else 20 if width >= 641 else 16
                     layout = page.evaluate("""() => [...document.querySelectorAll('main > section, #contact .footer-contact-inner')].map(section => {
                         const style = getComputedStyle(section);
                         const box = section.getBoundingClientRect();
@@ -639,7 +643,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     for item in layout:
                         minimum = height if item["id"] == "home" and width >= 1025 else 0
                         self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
-                        self.assertAlmostEqual(item["end"], rhythm, delta=0.5, msg=item["id"])
+                        self.assertAlmostEqual(item["end"], rhythm * 1.5 if item["id"] == "contact" else rhythm, delta=0.5, msg=item["id"])
                         if item["id"] != "home":
                             self.assertAlmostEqual(item["start"], rhythm, delta=0.5, msg=item["id"])
                     for previous, current in zip(layout, layout[1:]):
@@ -647,9 +651,9 @@ class PortfolioSmokeTests(unittest.TestCase):
                         # Contact includes the footer's one-pixel separator.
                         self.assertAlmostEqual(gap, 2 * rhythm, delta=2, msg=current["id"])
                     for selector in (".projects-grid", ".skills-grid"):
-                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), rhythm, delta=0.5)
+                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), inner_gap, delta=0.5)
                     for selector in ("#projects .section-header", "#skills .section-header"):
-                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).marginBlockEnd)"), rhythm, delta=0.5)
+                        self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).marginBlockEnd)"), inner_gap, delta=0.5)
                     self.assertAlmostEqual(page.locator(".footer-contact-intro").evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), 8, delta=0.5)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                 finally:
@@ -662,13 +666,46 @@ class PortfolioSmokeTests(unittest.TestCase):
                 page.locator(f'.nav-container a[href="#{section}"]').first.click()
                 page.wait_for_function("(id) => document.activeElement?.id === id + '-heading'", arg=section)
                 self.assert_heading_in_view(page, f"#{section}-heading")
-                if section != "contact":
-                    page.wait_for_function(
-                        """id => [...document.querySelectorAll('.nav-links a')].some(a => a.hash === '#' + id && a.getAttribute('aria-current') === 'location')""",
-                        arg=section,
-                    )
+                page.wait_for_function(
+                    """id => [...document.querySelectorAll('.nav-container a')].some(a => a.hash === '#' + id && a.getAttribute('aria-current') === 'location')""",
+                    arg=section,
+                )
         finally:
             page.close()
+
+    def test_skills_to_contact_keeps_distinct_scroll_and_current_link(self) -> None:
+        for width, height in ((390, 844), (768, 1024), (1366, 600), (1366, 900), (1920, 1200), (1920, 1600)):
+            with self.subTest(width=width, height=height):
+                page = self.page_for(width, height)
+                try:
+                    page.evaluate("document.fonts.ready")
+                    mobile = width <= 1024
+                    def navigate(section):
+                        if mobile:
+                            page.locator(".bento-button").click()
+                            link = page.locator(f'#mobile-menu a[href="#{section}"]')
+                        else:
+                            link = page.locator(f'.nav-container a[href="#{section}"]')
+                        link.click()
+                        page.wait_for_function("id => document.activeElement?.id === id + '-heading'", arg=section)
+                        self.assert_heading_in_view(page, f"#{section}-heading")
+                        self.assertEqual(link.get_attribute("aria-current"), "location")
+                        self.assertTrue(page.url.endswith("#" + section))
+                    navigate("skills")
+                    start = page.evaluate("scrollY")
+                    navigate("contact")
+                    end = page.evaluate("scrollY")
+                    self.assertGreater(end, start)
+                    if not mobile:
+                        self.assertIn("underline", page.locator(".nav-contact-cta").evaluate("el => getComputedStyle(el).textDecorationLine"))
+                    self.assertIsNone(page.locator('.nav-links a[href="#skills"]').get_attribute("aria-current"))
+                    navigate("skills")
+                    self.assertAlmostEqual(page.evaluate("scrollY"), start, delta=2)
+                    # A manual scroll to the real page end resumes scrollspy.
+                    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+                    page.wait_for_function("document.querySelector('.nav-contact-cta').getAttribute('aria-current') === 'location'")
+                finally:
+                    page.close()
 
     def test_compact_navigation_and_footer_contact_links(self) -> None:
         for width in (390, 1366):

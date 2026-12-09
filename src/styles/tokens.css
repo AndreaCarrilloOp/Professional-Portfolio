@@ -116,7 +116,7 @@
   --content-readable-wide: 980px;
   --content-gutter: clamp(24px, 3.5vw, 64px);
   --section-space: 1rem;
-  --section-gap: var(--section-space);
+  --section-gap: 1rem;
   --section-header-gap: 0.5rem;
   --target-size: 48px;
   --button-radius: 14px;
@@ -133,13 +133,15 @@
 /* Shared vertical rhythm: two adjacent section paddings form the section gap. */
 @media (min-width: 641px) {
   :root {
-    --section-space: 1.25rem;
+    --section-space: 1.5rem;
+    --section-gap: 1.25rem;
   }
 }
 
 @media (min-width: 1025px) {
   :root {
-    --section-space: 1.5rem;
+    --section-space: 2rem;
+    --section-gap: 1.5rem;
   }
 }
 

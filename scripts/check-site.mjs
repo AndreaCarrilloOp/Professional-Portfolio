@@ -245,10 +245,10 @@ test("primary sections share vertical rhythm and retain natural content growth",
   assert.doesNotMatch(base, /\.footer\s*\{[^}]*min-block-size:/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: 1rem;/);
-  assert.match(tokens, /--section-gap: var\(--section-space\);/);
+  assert.match(tokens, /--section-gap: 1rem;/);
   assert.match(tokens, /--section-header-gap: 0\.5rem;/);
-  assert.match(tokens, /@media \(min-width: 641px\)\s*\{\s*:root\s*\{[^}]*--section-space: 1\.25rem;/);
-  assert.match(tokens, /@media \(min-width: 1025px\)\s*\{\s*:root\s*\{[^}]*--section-space: 1\.5rem;/);
+  assert.match(tokens, /@media \(min-width: 641px\)\s*\{\s*:root\s*\{[^}]*--section-space: 1\.5rem;[^}]*--section-gap: 1\.25rem;/);
+  assert.match(tokens, /@media \(min-width: 1025px\)\s*\{\s*:root\s*\{[^}]*--section-space: 2rem;[^}]*--section-gap: 1\.5rem;/);
   for (const grid of ["skills", "projects"]) {
     assert.match(components, new RegExp("\\." + grid + "-grid\\s*\\{[^}]*gap:\\s*var\\(--section-gap\\)"));
   }
@@ -258,7 +258,7 @@ test("primary sections share vertical rhythm and retain natural content growth",
   assert.doesNotMatch(css, /\.section-pad\b/);
   assert.match(hero, /\.hero-section\s*\{[^}]*padding-bottom:\s*var\(--section-space\)/);
   assert.match(components, /\.section-header\s*\{[^}]*gap:\s*var\(--section-header-gap\);[^}]*margin-block-end:\s*var\(--section-gap\)/);
-  assert.match(components, /\.footer-contact-inner\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
+  assert.match(components, /\.footer-contact-inner\s*\{[^}]*padding-block:\s*var\(--section-space\) calc\(var\(--section-space\) \* 1\.5\);/);
 });
 
 test("native image loading preserves priorities and credential fallbacks", () => {
@@ -594,6 +594,11 @@ test("explicit anchor navigation retains the target until scrolling or resizing"
   assert.match(nav, /const anchorScrollRef = useRef\(null\)/);
   assert.match(nav, /if \(navigatingToSectionRef.current\) return;/);
   assert.match(nav, /anchorScrollRef.current = window.scrollY;\s*setActiveSection\(id\)/);
+  assert.equal((nav.match(/aria-current=\{activeSection === "contact" \? "location" : undefined\}/g) || []).length, 2);
+  assert.match(nav, /if \(section\.id === "skills"\)/);
+  assert.match(nav, /Math\.min\(Math\.max\(0, 96 - remaining\), visibleRoom, window\.scrollY\)/);
+  assert.match(nav, /window\.scrollBy\(\{ top: -retreat, behavior: "instant" \}\)/);
+  assert.match(load("src/styles/enhancements.css"), /:is\(\.nav-contact-cta, \.bento-contact-cta\)\[aria-current="location"\]\s*\{[^}]*text-decoration:\s*underline;/);
 });
 
 test("Hero exposes GitHub, LinkedIn and email in shared contact order", () => {

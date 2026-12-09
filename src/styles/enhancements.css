@@ -2251,6 +2251,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   transform: none;
 }
 
+:is(.nav-contact-cta, .bento-contact-cta)[aria-current="location"] {
+  border-color: var(--accent-champagne);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
 :is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
@@ -2271,6 +2278,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
   :is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
     outline-color: Highlight;
+  }
+
+  :is(.nav-contact-cta, .bento-contact-cta)[aria-current="location"] {
+    border-color: Highlight;
   }
 
   .constellation-canvas {
