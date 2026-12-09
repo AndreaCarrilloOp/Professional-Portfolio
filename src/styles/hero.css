@@ -523,12 +523,14 @@
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  padding: 9px 14px;
+  padding: 11px 16px;
   box-sizing: border-box;
   max-width: calc(100% - 16px);
   background: var(--surface-raised);
-  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 32%, transparent);
+  border-inline-start: 2px solid var(--status-available);
   box-shadow: var(--shadow-sm);
+  animation: availabilityEntrance 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text);
@@ -561,6 +563,11 @@
   animation: availabilityPulse 2.5s ease-out 2;
 }
 
+@keyframes availabilityEntrance {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 @keyframes availabilityPulse {
   0% { transform: scale(0.8); opacity: 0.55; }
   70% { transform: scale(1.8); opacity: 0.12; }
@@ -568,6 +575,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portrait-card .hero-availability,
   .availability-indicator::after { animation: none; }
 }
 
@@ -577,6 +585,7 @@
     color: CanvasText;
     border-color: CanvasText;
     box-shadow: none;
+    animation: none;
   }
 
   .availability-indicator {

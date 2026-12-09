@@ -293,7 +293,10 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*inset-block-end:[^;]+;[^}]*z-index:\s*3;[^}]*background:\s*var\(--surface-raised\);[^}]*text-transform:\s*none;/);
   assert.match(css, /background: var\(--status-available\)/);
   assert.match(css, /animation: availabilityPulse 2\.5s ease-out 2;/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.availability-indicator::after\s*\{\s*animation: none;/);
+  assert.match(css, /animation: availabilityEntrance 850ms cubic-bezier\(0\.22, 1, 0\.36, 1\) both;/);
+  assert.match(css, /@keyframes availabilityEntrance\s*\{\s*from \{ transform: translateY\(8px\); opacity: 0; \}\s*to \{ transform: translateY\(0\); opacity: 1; \}/);
+  assert.match(css, /border-inline-start: 2px solid var\(--status-available\);/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.portrait-card \.hero-availability,\s*\.availability-indicator::after\s*\{\s*animation: none;/);
 });
 
 test("brand palette and constellations exclude legacy plum tones", () => {
