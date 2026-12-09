@@ -816,6 +816,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertEqual(rear.get_attribute("aria-hidden"), "true")
                             self.assertEqual(front.get_attribute("aria-hidden"), "true")
                             self.assertEqual(front.locator(".availability-indicator").count(), 1)
+                            self.assertEqual(rear.locator(".availability-indicator").count(), 1)
+                            self.assertEqual(rear.locator(".availability-satellite").evaluate("el => getComputedStyle(el).visibility"), "hidden")
                             for key in ("x", "y", "width", "height"):
                                 self.assertAlmostEqual(rear.bounding_box()[key], front.bounding_box()[key], delta=1)
                             self.assertEqual(rear.evaluate("el => getComputedStyle(el).zIndex"), "1")
@@ -831,16 +833,24 @@ class PortfolioSmokeTests(unittest.TestCase):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
-                    satellite = page.locator(".availability-satellite")
+                    satellite = page.locator(".availability-satellite-front")
                     control = page.locator(".tech-motion-toggle")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
                     page.emulate_media(reduced_motion="no-preference")
                     self.assertTrue(control.is_visible())
-                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "availability-travel")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "availability-travel, availability-depth")
                     control.click()
                     self.assertTrue(page.locator("#home").get_attribute("data-motion-paused"))
                     for selector in (".availability-satellite", ".availability-indicator", ".availability-halo"):
-                        self.assertEqual(page.locator(selector).evaluate("el => getComputedStyle(el).animationPlayState"), "paused")
+                        self.assertTrue(page.locator(selector).evaluate_all("nodes => nodes.every(el => getComputedStyle(el).animationPlayState.split(', ').every(state => state === 'paused'))"))
+                    layers = page.evaluate("""() => {
+                        const nodes = [...document.querySelectorAll('.availability-satellite')];
+                        return [0, 5000, 5700, 6400].map(time => {
+                            nodes.forEach(node => node.getAnimations().forEach(animation => { animation.currentTime = time; }));
+                            return nodes.map(node => getComputedStyle(node).visibility);
+                        });
+                    }""")
+                    self.assertEqual(layers, [["hidden", "visible"], ["visible", "hidden"], ["hidden", "visible"], ["hidden", "visible"]])
                     points = satellite.evaluate("""el => {
                         const animation = el.getAnimations()[0];
                         const position = time => {
@@ -859,7 +869,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertAlmostEqual(points["start"]["y"], points["end"]["y"], delta=1)
                     self.assertTrue(page.locator(".availability-text").evaluate("el => getComputedStyle(el).animationName === 'none'"))
                     control.click()
-                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationPlayState"), "running")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationPlayState"), "running, running")
                     page.emulate_media(forced_colors="active")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
                     page.emulate_media(forced_colors="none", reduced_motion="reduce")

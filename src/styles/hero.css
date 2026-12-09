@@ -613,7 +613,6 @@
 }
 
 /* Keep the existing arc fade, but let the moving marker remain visible. */
-.availability-orbit-back,
 .availability-arc {
   mask-image: linear-gradient(to right, #000 34%, transparent 62%);
 }
@@ -640,6 +639,10 @@
   transform-origin: center;
 }
 
+.availability-satellite-back {
+  visibility: hidden;
+}
+
 .availability-halo {
   fill: var(--status-available);
   stroke: none;
@@ -654,7 +657,18 @@
       offset-anchor: center;
       offset-rotate: 0deg;
       offset-path: path("M72 117 C130 113 201 84 257 58 C284 45 311 36 306 28 C300 12 259 7 201 14 C102 25 5 67 14 100 C18 114 44 119 72 117 Z");
-      animation: availability-travel 8s ease-in-out infinite;
+      animation: availability-travel 8s ease-in-out infinite,
+        availability-depth 8s steps(1, end) infinite;
+    }
+
+    .availability-satellite-front {
+      --orbit-front: visible;
+      --orbit-back: hidden;
+    }
+
+    .availability-satellite-back {
+      --orbit-front: hidden;
+      --orbit-back: visible;
     }
 
     .availability-indicator {
@@ -674,6 +688,12 @@
 @keyframes availability-travel {
   0%, 48% { offset-distance: 0%; }
   74%, 100% { offset-distance: 100%; }
+}
+
+/* Switch layers at the right and left joins of the same closed path. */
+@keyframes availability-depth {
+  0%, 68.29%, 100% { visibility: var(--orbit-front); }
+  59.393% { visibility: var(--orbit-back); }
 }
 
 @keyframes availability-breathe {

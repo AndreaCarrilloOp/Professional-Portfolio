@@ -110,7 +110,7 @@ function Hero({ darkMode }) {
         </div>
 
         <div className="hero-visual">
-          <div className="portrait-card">
+          <div id="availability-orbit" className="portrait-card">
             <div className="portrait-card-shell">
               <svg
                 className="availability-orbit availability-orbit-back"
@@ -118,7 +118,12 @@ function Hero({ darkMode }) {
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M14 100 C5 67 102 25 201 14 C259 7 300 12 306 28" vectorEffect="non-scaling-stroke" />
+                <svg className="availability-arc" viewBox="0 0 320 128">
+                  <path d="M14 100 C5 67 102 25 201 14 C259 7 300 12 306 28" vectorEffect="non-scaling-stroke" />
+                </svg>
+                <g className="availability-satellite availability-satellite-back">
+                  <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
+                </g>
               </svg>
               <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
                 <source
@@ -140,7 +145,6 @@ function Hero({ darkMode }) {
               </picture>
             </div>
             <svg
-              id="availability-orbit"
               className="availability-orbit availability-orbit-front"
               viewBox="0 0 320 128"
               aria-hidden="true"
@@ -149,7 +153,7 @@ function Hero({ darkMode }) {
               <svg className="availability-arc" viewBox="0 0 320 128">
                 <path d="M14 100 C18 114 44 119 72 117 C130 113 201 84 257 58" vectorEffect="non-scaling-stroke" />
               </svg>
-              <g className="availability-satellite">
+              <g className="availability-satellite availability-satellite-front">
                 <circle className="availability-halo" cx="72" cy="117" r="10" />
                 <circle className="availability-indicator" cx="72" cy="117" r="4" vectorEffect="non-scaling-stroke" />
               </g>
