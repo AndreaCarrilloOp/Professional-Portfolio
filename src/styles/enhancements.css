@@ -1288,9 +1288,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 /* Editorial profile and credentials: aligned headings and readable rows. */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(28px, 5vw, 80px);
+  gap: var(--section-gap) clamp(24px, 4vw, 64px);
 }
 
 .about-profile {
@@ -1314,25 +1314,26 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .about-copy > div {
   display: grid;
-  grid-template-columns: minmax(7.5rem, 0.75fr) minmax(0, 1.65fr);
+  grid-template-columns: minmax(7.5rem, 9rem) minmax(0, 1fr);
   align-items: baseline;
-  gap: 6px clamp(16px, 2vw, 32px);
+  gap: var(--section-header-gap) var(--section-gap);
   min-inline-size: 0;
-  padding-block: 16px;
+  padding-block: 0.75rem;
 }
 
 .about-copy > div + div {
   border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 
-.about-copy > div:first-child {
-  padding-block-start: 0;
+.about-copy > div:last-child {
+  padding-block-end: 0;
 }
 
 .about-copy dt {
   font-weight: 600;
-  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  font-size: 1rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .about-copy dd {
@@ -1392,7 +1393,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
       padding-block-start: calc(var(--section-gap) - var(--section-header-gap));
     }
 
-    .about-copy {
+    .about-copy,
+    #about .credential-badges {
       align-self: start;
     }
   }
@@ -1407,21 +1409,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 @media (max-width: 899.98px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--section-gap);
   }
-
-  #about .certifications-section {
-    padding-block-start: var(--section-gap);
-    border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  }
-
 }
 
 @media (max-width: 599.98px) {
   .about-copy > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding-block: 12px;
+    gap: var(--section-header-gap);
   }
 }
 

@@ -519,7 +519,7 @@ class PortfolioSmokeTests(unittest.TestCase):
         )
 
     def test_about_headings_share_a_row_without_content_beside_eyebrow(self) -> None:
-        for width in (900, 1100, 1366, 1920, 390):
+        for width in (320, 390, 768, 900, 1100, 1366, 1920):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
@@ -539,10 +539,29 @@ class PortfolioSmokeTests(unittest.TestCase):
                             credentials: box('#certifications-heading'),
                             profileContent: box('.about-copy'),
                             badges: box('.credential-badges'),
+                            columns: getComputedStyle(document.querySelector('.about-layout')).gridTemplateColumns.split(' ').map(parseFloat),
+                            rows: [...document.querySelectorAll('.about-copy > div')].map(el => ({
+                              width: el.clientWidth, scroll: el.scrollWidth,
+                              columns: getComputedStyle(el).gridTemplateColumns.split(' ').map(parseFloat)
+                            })),
+                            links: [...document.querySelectorAll('.credential-badge')].map(el => ({
+                              width: el.clientWidth, scroll: el.scrollWidth, height: el.getBoundingClientRect().height
+                            })),
                           };
                         }""")
                         self.assertGreaterEqual(layout["profile"]["top"], layout["eyebrow"]["bottom"] - 1)
+                        self.assertEqual(len(layout["rows"]), 4)
+                        self.assertEqual(len(layout["links"]), 3)
+                        for row in layout["rows"]:
+                            self.assertLessEqual(row["scroll"], row["width"] + 1)
+                            self.assertEqual(len(row["columns"]), 1 if width < 600 else 2)
+                            if width >= 600:
+                                self.assertLessEqual(row["columns"][0], 144.5)
+                        for link in layout["links"]:
+                            self.assertGreaterEqual(link["height"], 64)
+                            self.assertLessEqual(link["scroll"], link["width"] + 1)
                         if width >= 900:
+                            self.assertAlmostEqual(layout["columns"][0], layout["columns"][1], delta=1)
                             self.assertGreaterEqual(layout["credentials"]["top"], layout["eyebrow"]["bottom"] - 1)
                             self.assertAlmostEqual(layout["profile"]["bottom"], layout["credentials"]["bottom"], delta=2)
                             self.assertAlmostEqual(layout["profileContent"]["top"], layout["badges"]["top"], delta=2)
