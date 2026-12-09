@@ -240,7 +240,8 @@ test("primary sections frame desktop anchors and retain natural content growth",
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
   assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
-  assert.match(base, /main > section\[id\]:not\(#home\)\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.match(base, /main > #projects,\s*main > #skills\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.doesNotMatch(base, /main > (?:#about|section\[id\]:not\(#home\))\s*\{[^}]*min-block-size:/);
   assert.doesNotMatch(base, /\.footer\s*\{[^}]*min-block-size:/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);

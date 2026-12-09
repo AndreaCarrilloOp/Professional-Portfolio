@@ -573,9 +573,16 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertTrue(all(a["top"] < b["top"] for a, b in zip(layout, layout[1:])))
             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
             for item in layout:
-                if item["id"] != "contact":
+                if item["id"] in ("home", "projects", "skills"):
                     minimum = 900 if item["id"] == "home" else 900 - clearance
                     self.assertGreaterEqual(item["height"], minimum - 1)
+                elif item["id"] == "about":
+                    self.assertLess(item["height"], 900 - clearance - 1)
+            about = page.locator("#about")
+            self.assertEqual(about.evaluate("el => parseFloat(getComputedStyle(el).minBlockSize) || 0"), 0)
+            page.locator('.nav-links a[href="#about"]').click()
+            self.assert_heading_in_view(page, "#about-heading")
+            self.assertLess(page.locator("#projects").bounding_box()["y"], 900)
             footer = page.locator("footer.footer")
             self.assertLess(footer.bounding_box()["height"], 900 - clearance - 1)
             self.assertEqual(footer.locator("#contact").count(), 1)
@@ -583,7 +590,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             page.locator('.nav-contact-cta[href="#contact"]').click()
             self.assert_heading_in_view(page, "#contact-heading")
             self.assertAlmostEqual(footer.bounding_box()["y"] + footer.bounding_box()["height"], 900, delta=2)
-            for section, following in (("about", "projects"), ("projects", "skills"), ("skills", "contact")):
+            for section, following in (("projects", "skills"), ("skills", "contact")):
                 page.locator(f'.nav-links a[href="#{section}"]').click()
                 self.assert_heading_in_view(page, f"#{section}-heading")
                 self.assertGreaterEqual(page.locator("#" + following).bounding_box()["y"], 899)
@@ -631,7 +638,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     for item in layout:
                         if width >= 1025:
                             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
-                            minimum = height if item["id"] == "home" else height - clearance
+                            minimum = height if item["id"] == "home" else 0 if item["id"] == "about" else height - clearance
                             self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
                         else:
                             self.assertEqual(item["min"], 0, item["id"])
