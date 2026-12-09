@@ -826,6 +826,21 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_skip_link_remains_keyboard_accessible_at_large_text(self) -> None:
+        page = self.page_for(320)
+        try:
+            page.add_style_tag(content="html { font-size: 200% !important; }")
+            skip = page.locator(".skip-link")
+            self.assertEqual(skip.evaluate("el => getComputedStyle(el).pointerEvents"), "none")
+            page.keyboard.press("Tab")
+            self.assertTrue(skip.evaluate("el => el === document.activeElement"))
+            self.assertEqual(skip.evaluate("el => getComputedStyle(el).pointerEvents"), "auto")
+            self.assertEqual(skip.evaluate("el => getComputedStyle(el).clipPath"), "none")
+            page.keyboard.press("Enter")
+            page.wait_for_function("document.activeElement?.id === 'main-content'")
+        finally:
+            page.close()
+
     def test_availability_text_resize_spacing_and_forced_colors(self) -> None:
         # 640px and 320px approximate a 1280px viewport at 200% and 400% zoom.
         # Root font enlargement separately checks text-only resizing.

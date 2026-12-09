@@ -63,6 +63,8 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   const contact = load("src/components/sections/Contact.jsx");
   const footer = load("src/components/layout/Footer.jsx");
   assert.match(app, /className="skip-link" href="#main-content"/);
+  assert.match(load("src/styles/base.css"), /\.skip-link\s*\{[^}]*clip-path:\s*inset\(50%\);[^}]*pointer-events:\s*none;/);
+  assert.match(load("src/styles/base.css"), /\.skip-link:focus-visible\s*\{[^}]*clip-path:\s*none;[^}]*pointer-events:\s*auto;/);
   assert.match(app, /<main id="main-content" tabIndex="-1">/);
   assert.match(nav, /<ul className="nav-links">/);
   assert.match(nav, /aria-current=\{isActive \? "location" : undefined\}/);

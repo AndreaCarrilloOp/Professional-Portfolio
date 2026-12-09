@@ -56,6 +56,8 @@ button {
   position: absolute;
   left: 12px;
   top: -56px;
+  clip-path: inset(50%);
+  pointer-events: none;
   z-index: 999;
   padding: 10px 14px;
   border-radius: 10px;
@@ -68,6 +70,8 @@ button {
 }
 .skip-link:focus-visible {
   top: 12px;
+  clip-path: none;
+  pointer-events: auto;
 }
 .constellation-canvas {
   position: fixed;
