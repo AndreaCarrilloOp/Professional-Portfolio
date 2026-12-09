@@ -5,7 +5,6 @@ const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
 const HOVER_RADIUS = 120;
 const HOVER_RADIUS_SQUARED = HOVER_RADIUS ** 2;
-const MAX_HOVER_CONNECTIONS = 4;
 const HOVER_LIGHT_GAIN = 0.3;
 
 const LIGHT_PALETTE = {
@@ -145,7 +144,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     let isRunning = false;
     let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
-    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "", hoverLine: "" };
+    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "" };
     const pointer = { x: 0, y: 0, inside: false, strength: 0 };
     const canInteract = () => mouseHoverQuery.matches && !prefersReducedMotion && canDraw();
 
@@ -206,7 +205,6 @@ export default function ConstellationBackground({ darkMode = true }) {
         colors.glow = `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`;
         colors.point = `rgba(${palette.point[0]}, ${palette.point[1]}, ${palette.point[2]}, ${palette.pointAlpha})`;
         colors.sparkle = `rgba(${palette.sparkle[0]}, ${palette.sparkle[1]}, ${palette.sparkle[2]}, ${palette.pointAlpha})`;
-        colors.hoverLine = `rgba(${palette.sparkle.join(", ")}, `;
       }
       const isSmallViewport = width <= 720;
       const connectionDistance = isSmallViewport
@@ -238,18 +236,6 @@ export default function ConstellationBackground({ darkMode = true }) {
         resetPointer();
       }
 
-      const nearby = pointer.strength > 0 ? [] : null;
-      if (nearby) {
-        for (const particle of particles) {
-          const dx = particle.x - pointer.x;
-          const dy = particle.y - pointer.y;
-          const distanceSquared = dx * dx + dy * dy;
-          if (distanceSquared < HOVER_RADIUS_SQUARED) {
-            nearby.push({ particle, distanceSquared });
-          }
-        }
-      }
-
       context.lineWidth = palette.lineWidth;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
@@ -271,23 +257,9 @@ export default function ConstellationBackground({ darkMode = true }) {
         }
       }
 
-      if (nearby?.length) {
-        nearby.sort((a, b) => a.distanceSquared - b.distanceSquared);
-        context.lineWidth = 0.8;
-        for (let i = 0; i < Math.min(nearby.length, MAX_HOVER_CONNECTIONS); i += 1) {
-          const { particle, distanceSquared } = nearby[i];
-          const influence = (1 - Math.sqrt(distanceSquared) / HOVER_RADIUS) * pointer.strength;
-          context.beginPath();
-          context.moveTo(particle.x, particle.y);
-          context.lineTo(pointer.x, pointer.y);
-          context.strokeStyle = `${colors.hoverLine}${0.5 * influence})`;
-          context.stroke();
-        }
-      }
-
       for (const [index, particle] of particles.entries()) {
         let influence = 0;
-        if (nearby) {
+        if (pointer.strength > 0) {
           const dx = particle.x - pointer.x;
           const dy = particle.y - pointer.y;
           const distanceSquared = dx * dx + dy * dy;
