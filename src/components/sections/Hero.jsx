@@ -152,12 +152,12 @@ function Hero({ darkMode }) {
               <span className="availability-readable sr-only">
                 <StableText translationKey="hero.status" />
               </span>
-              <svg className="availability-text" viewBox="0 0 272 32" aria-hidden="true" focusable="false">
+              <svg className="availability-text" viewBox="0 0 248 40" aria-hidden="true" focusable="false">
                 <defs>
-                  <path id="availability-text-curve" d="M8 16 Q136 30 264 13" />
+                  <path id="availability-text-curve" d="M6 22 Q96 40 236 12" />
                 </defs>
-                <text textAnchor="middle">
-                  <textPath href="#availability-text-curve" startOffset="50%">{t("hero.status")}</textPath>
+                <text textAnchor="start">
+                  <textPath href="#availability-text-curve" startOffset="8%">{t("hero.status")}</textPath>
                 </text>
               </svg>
             </p>

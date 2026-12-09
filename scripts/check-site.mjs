@@ -305,10 +305,13 @@ test("availability uses layered orbital paths and borderless bilingual text", ()
   assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
   assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);/);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*4;[^}]*color:\s*var\(--text\);/);
-  assert.match(hero, /<svg className="availability-text"[^>]*aria-hidden="true"[^>]*>/);
-  assert.match(hero, /<path id="availability-text-curve" d="M8 16 Q136 30 264 13"/);
-  assert.match(hero, /<textPath href="#availability-text-curve" startOffset="50%">\{t\("hero.status"\)\}<\/textPath>/);
-  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*radial-gradient\(ellipse at center,[^}]*transparent 78%\)/);
+  assert.match(hero, /<svg className="availability-text" viewBox="0 0 248 40" aria-hidden="true" focusable="false">/);
+  assert.match(hero, /<path id="availability-text-curve" d="M6 22 Q96 40 236 12"/);
+  assert.match(hero, /<text textAnchor="start">/);
+  assert.match(hero, /<textPath href="#availability-text-curve" startOffset="8%">\{t\("hero.status"\)\}<\/textPath>/);
+  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*radial-gradient\(ellipse at 32% 52%,[^}]*transparent 72%\)/);
+  assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*inset-inline-start:\s*2px;[^}]*width:\s*15\.75rem;/);
+  assert.match(css, /\.availability-text\s*\{[^}]*stroke-linecap:\s*round;/);
   assert.match(css, /\.availability-text\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*var\(--surface-raised\);[^}]*paint-order:\s*stroke fill;/);
   assert.match(css, /\.hero-availability\s*\{[^}]*font-weight:\s*400;/);
   assert.match(css, /\.availability-orbit\s*\{[^}]*stroke-width:\s*1\.2;/);

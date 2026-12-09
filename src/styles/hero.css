@@ -633,12 +633,12 @@
    A radial mist and a thin local glyph outline replace the rectangular scrim. */
 .portrait-card .hero-availability {
   position: absolute;
-  inset-inline-start: 12px;
+  inset-inline-start: 2px;
   inset-block-end: 6px;
   z-index: 4;
   isolation: isolate;
-  width: 17rem;
-  max-width: calc(100% - 24px);
+  width: 15.75rem;
+  max-width: calc(100% - 12px);
   margin: 0;
   color: var(--text);
   font-size: 0.875rem;
@@ -655,6 +655,7 @@
   stroke: var(--surface-raised);
   stroke-width: 3;
   stroke-linejoin: round;
+  stroke-linecap: round;
   paint-order: stroke fill;
   pointer-events: none;
 }
@@ -662,13 +663,13 @@
 .hero-availability::before {
   content: "";
   position: absolute;
-  inset: -3px -8px;
+  inset: -4px -6px -2px -4px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at center,
-    color-mix(in srgb, var(--surface-raised) 72%, transparent) 0%,
-    color-mix(in srgb, var(--surface-raised) 48%, transparent) 44%,
-    transparent 78%);
+  background: radial-gradient(ellipse at 32% 52%,
+    color-mix(in srgb, var(--surface-raised) 68%, transparent) 0%,
+    color-mix(in srgb, var(--surface-raised) 42%, transparent) 38%,
+    transparent 72%);
 }
 
 @media (max-width: 480px) {
@@ -678,8 +679,9 @@
   }
 
   .portrait-card .hero-availability {
-    inset-inline-start: 8px;
-    max-width: calc(100% - 16px);
+    inset-inline-start: 2px;
+    width: 14.25rem;
+    max-width: calc(100% - 10px);
   }
 }
 
