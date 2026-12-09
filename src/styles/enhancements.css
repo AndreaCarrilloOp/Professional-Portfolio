@@ -1800,6 +1800,13 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   filter: none;
 }
 
+.mobile-bento-menu .bento-link .bento-link-arrow {
+  margin-inline-start: auto;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  color: var(--muted);
+}
+
 .mobile-bento-menu .bento-link-active,
 .mobile-bento-menu .bento-link:hover,
 .mobile-bento-menu .bento-link:focus-visible {
@@ -1816,6 +1823,14 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .mobile-bento-menu .bento-contact-cta {
   border-radius: 12px;
+  gap: 0.5rem;
+}
+
+.bento-contact-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  color: var(--accent-champagne);
 }
 
 @media (max-width: 1100px) and (min-width: 1025px) {
