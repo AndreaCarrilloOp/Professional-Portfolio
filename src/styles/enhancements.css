@@ -722,7 +722,7 @@ main:focus-visible {
 
 .app-shell {
   background:
-    radial-gradient(circle at 78% 10%, color-mix(in srgb, var(--accent-cyan-soft) 82%, transparent), transparent 30rem),
+    radial-gradient(circle at 76% 12%, color-mix(in srgb, var(--palette-ink) 22%, transparent), transparent 30rem),
     radial-gradient(circle at 12% 26%, color-mix(in srgb, var(--accent-indigo-soft) 70%, transparent), transparent 34rem),
     radial-gradient(circle at 92% 72%, color-mix(in srgb, var(--accent-teal-soft) 52%, transparent), transparent 28rem),
     linear-gradient(180deg, var(--bg) 0%, var(--surface) 58%, color-mix(in srgb, var(--palette-ice) 78%, var(--satin-silver)) 100%);
