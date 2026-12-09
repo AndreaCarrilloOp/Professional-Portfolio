@@ -28,20 +28,12 @@
     "resume": "Resume"
   },
   "about": {
-    "eyebrow": "Professional profile",
     "title": "About Me",
-    "intro": "My background in Systems Engineering and interest in solving problems through technology guide my work toward functional, efficient and maintainable solutions.",
-    "focusLabel": "Focus",
-    "focus": "Backend, data and automation.",
-    "engineeringLabel": "Engineering",
-    "engineering": "Simplicity, code quality and testing.",
-    "growthLabel": "Growth",
-    "growth": "Continuous learning and technical growth."
+    "education": "Background in Systems Engineering.",
+    "approach": "I develop software with an emphasis on simplicity, code quality and maintainability."
   },
   "skills": {
-    "eyebrow": "Expertise",
     "title": "Technical skills",
-    "description": "Four areas of focus: frontend, backend, data, and software delivery.",
     "frontend": {
       "title": "Frontend",
       "description": "Responsive and accessible interfaces."
@@ -63,9 +55,7 @@
     }
   },
   "projects": {
-    "eyebrow": "Portfolio",
     "title": "Projects",
-    "description": "Four Full Stack projects: distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
     "repo": "GitHub",
     "demo": "View demo",
     "roles": {

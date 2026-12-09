@@ -5,7 +5,7 @@ import StableText from "../ui/StableText";
 function Skills() {
   return (
     <section id="skills" className="section-pad" aria-labelledby="skills-heading">
-      <SectionHeader headingId="skills-heading" eyebrowKey="skills.eyebrow" titleKey="skills.title" descriptionKey="skills.description" />
+      <SectionHeader headingId="skills-heading" titleKey="skills.title" />
       <div className="skills-grid">
         {SKILLS.map(({ id, icon: Icon, titleKey, descriptionKey, items, groups }) => (
           <article key={id} className={`skill-card skill-card-${id} card reveal-up`}>
