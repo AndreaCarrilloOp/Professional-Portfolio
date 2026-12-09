@@ -630,13 +630,12 @@
 }
 
 /* The shallow curve is visual only; the same status remains available as text.
-   A radial mist and a thin local glyph outline replace the rectangular scrim. */
+   A thin local glyph outline preserves separation from the portrait. */
 .portrait-card .hero-availability {
   position: absolute;
   inset-inline-start: 2px;
   inset-block-end: 6px;
   z-index: 4;
-  isolation: isolate;
   width: 15.75rem;
   max-width: calc(100% - 12px);
   margin: 0;
@@ -658,18 +657,6 @@
   stroke-linecap: round;
   paint-order: stroke fill;
   pointer-events: none;
-}
-
-.hero-availability::before {
-  content: "";
-  position: absolute;
-  inset: -4px -6px -2px -4px;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 32% 52%,
-    color-mix(in srgb, var(--surface-raised) 68%, transparent) 0%,
-    color-mix(in srgb, var(--surface-raised) 42%, transparent) 38%,
-    transparent 72%);
 }
 
 @media (max-width: 480px) {
@@ -701,7 +688,6 @@
     background: Canvas;
   }
 
-  .hero-availability::before,
   .availability-text {
     display: none;
   }

@@ -309,7 +309,7 @@ test("availability uses layered orbital paths and borderless bilingual text", ()
   assert.match(hero, /<path id="availability-text-curve" d="M6 22 Q96 40 236 12"/);
   assert.match(hero, /<text textAnchor="start">/);
   assert.match(hero, /<textPath href="#availability-text-curve" startOffset="8%">\{t\("hero.status"\)\}<\/textPath>/);
-  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*radial-gradient\(ellipse at 32% 52%,[^}]*transparent 72%\)/);
+  assert.doesNotMatch(css, /\.hero-availability::(?:before|after)\b/);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*inset-inline-start:\s*2px;[^}]*width:\s*15\.75rem;/);
   assert.match(css, /\.availability-text\s*\{[^}]*stroke-linecap:\s*round;/);
   assert.match(css, /\.availability-text\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*var\(--surface-raised\);[^}]*paint-order:\s*stroke fill;/);
