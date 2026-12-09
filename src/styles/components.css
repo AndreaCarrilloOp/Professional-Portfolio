@@ -975,6 +975,64 @@
   user-select: none;
 }
 
+/* Opt-in, one-shot typing. Keep the complete text in the bilingual grid. */
+.typing-copy {
+  position: relative;
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  --typing-duration: clamp(650ms, calc(var(--typing-steps) * 45ms), 1400ms);
+  --typing-caret: var(--accent-champagne);
+}
+
+.footer .typing-copy {
+  --typing-caret: var(--footer-accent);
+}
+
+.typing-ink {
+  display: block;
+}
+
+@supports (clip-path: inset(0 100% 0 0)) {
+  [data-typing].typing-active .typing-ink {
+    animation: typingReveal var(--typing-duration) steps(var(--typing-steps), end) both;
+  }
+
+  [data-typing].typing-active .typing-copy::after {
+    content: "";
+    position: absolute;
+    inset-block: 0.15em;
+    inset-inline-start: 0;
+    inline-size: 2px;
+    background: var(--typing-caret);
+    pointer-events: none;
+    animation: typingCaret var(--typing-duration) steps(var(--typing-steps), end) both;
+  }
+}
+
+@keyframes typingReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes typingCaret {
+  0% { inset-inline-start: 0; opacity: 1; }
+  99% { inset-inline-start: 100%; opacity: 1; }
+  100% { inset-inline-start: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  [data-typing] .typing-ink {
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  [data-typing] .typing-copy::after {
+    display: none;
+    animation: none;
+  }
+}
+
 /* Lightweight image placeholders, confined to the existing media dimensions. */
 :is(.theme-profile-image, .project-preview-link, .credential-art):has(img[data-image-state="loading"])::after {
   content: "";

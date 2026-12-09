@@ -367,3 +367,30 @@ test("hero background inverts the ambient radial glow by theme", () => {
   assert.match(enhancements, /\.dark \.app-shell\s*\{\s*background:\s*radial-gradient\(circle at 76% 12%, color-mix\(in srgb, var\(--accent-cyan-soft\) 92%, transparent\), transparent 30rem\)/);
   assert.match(hero, /\.portrait-card img,\s*\.theme-profile-image \.portrait-image\s*\{[^}]*filter: drop-shadow\(0 22px 28px color-mix\(in srgb, var\(--satin-black\) 18%, transparent\)\)/);
 });
+
+test("typing is limited to the professional title and contact heading", () => {
+  const app = load("src/App.jsx");
+  const hero = load("src/components/sections/Hero.jsx");
+  const contact = load("src/components/sections/Contact.jsx");
+  const stable = load("src/components/ui/StableText.jsx");
+  const css = load("src/styles/components.css");
+  assert.match(hero, /<p className="hero-kicker" data-typing><StableText translationKey="hero.eyebrow" typing \/>/);
+  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
+  assert.equal((hero.match(/\bdata-typing\b/g) || []).length, 1);
+  assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
+  for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
+    assert.doesNotMatch(load(path), /\bdata-typing\b|<StableText[^>]*\btyping\b/);
+  }
+  assert.match(stable, /typing = false/);
+  assert.match(stable, /aria-hidden=\{language !== active \? true : undefined\}/);
+  assert.match(stable, /Array\.from\(content\)\.length/);
+  assert.match(stable, /<span className="typing-ink">\{content\}<\/span>/);
+  assert.match(app, /querySelectorAll\("\.reveal-up, \[data-typing\]"\)/);
+  assert.match(app, /if \(prefersReducedMotion \|\| !\("IntersectionObserver" in window\)\)/);
+  assert.match(app, /classList\.add\("typing-active"\)[\s\S]*?observer\.unobserve\(entry\.target\)/);
+  assert.match(css, /\.stable-text\s*\{[^}]*display: grid;/);
+  assert.match(css, /animation: typingReveal var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
+  assert.match(css, /animation: typingCaret var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
+  assert.match(css, /\.footer \.typing-copy\s*\{[^}]*var\(--footer-accent\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\[data-typing\] \.typing-ink\s*\{[^}]*clip-path: none !important;[^}]*animation: none !important;/);
+});

@@ -58,7 +58,7 @@ function Hero({ darkMode }) {
       <div className="hero-grid">
         <div className="hero-copy reveal-up">
           <div className="hero-intro">
-            <p className="hero-kicker"><StableText translationKey="hero.eyebrow" /></p>
+            <p className="hero-kicker" data-typing><StableText translationKey="hero.eyebrow" typing /></p>
           </div>
           <h1 id="home-heading" className="hero-title">
             <span className="hero-name-first">Andrea</span>

@@ -126,7 +126,7 @@ function App() {
   }, [i18n.language, t]);
 
   useEffect(() => {
-    const revealItems = document.querySelectorAll(".reveal-up");
+    const revealItems = document.querySelectorAll(".reveal-up, [data-typing]");
     if (revealItems.length === 0) return undefined;
 
     const prefersReducedMotion = window.matchMedia(
@@ -143,6 +143,9 @@ function App() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
+          if (entry.target.hasAttribute("data-typing")) {
+            entry.target.classList.add("typing-active");
+          }
           observer.unobserve(entry.target);
         });
       },
