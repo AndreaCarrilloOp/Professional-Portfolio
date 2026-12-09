@@ -656,11 +656,12 @@
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* A short, anchored flag sway; the text and its backing move together. */
+/* A stronger flag-like sway around the left edge without moving the layout. */
 @keyframes availabilityFlag {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  30% { transform: translateY(-3px) rotate(-1.5deg); }
-  70% { transform: translateY(-1px) rotate(0.75deg); }
+  0%, 100% { transform: translateY(0) rotate(0) skewY(0); }
+  25% { transform: translateY(-3px) rotate(-2.5deg) skewY(-1deg); }
+  50% { transform: translateY(0) rotate(0) skewY(0); }
+  75% { transform: translateY(2px) rotate(1.5deg) skewY(0.75deg); }
 }
 
 @keyframes availabilityPulse {
