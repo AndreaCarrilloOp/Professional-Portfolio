@@ -518,6 +518,40 @@ class PortfolioSmokeTests(unittest.TestCase):
             arg=selector,
         )
 
+    def test_about_headings_share_a_row_without_content_beside_eyebrow(self) -> None:
+        for width in (900, 1100, 1366, 1920, 390):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    page.evaluate("document.fonts.ready")
+                    for language in ("es", "en"):
+                        if not page.locator("html").get_attribute("lang").startswith(language):
+                            page.locator(".language-button").click()
+                        page.wait_for_function(
+                            "lang => document.documentElement.lang.startsWith(lang)",
+                            arg=language,
+                        )
+                        layout = page.evaluate("""() => {
+                          const box = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+                          return {
+                            eyebrow: box('#about .eyebrow'),
+                            profile: box('#about-heading'),
+                            credentials: box('#certifications-heading'),
+                            profileContent: box('.about-copy'),
+                            badges: box('.credential-badges'),
+                          };
+                        }""")
+                        self.assertGreaterEqual(layout["profile"]["top"], layout["eyebrow"]["bottom"] - 1)
+                        if width >= 900:
+                            self.assertGreaterEqual(layout["credentials"]["top"], layout["eyebrow"]["bottom"] - 1)
+                            self.assertAlmostEqual(layout["profile"]["bottom"], layout["credentials"]["bottom"], delta=2)
+                            self.assertAlmostEqual(layout["profileContent"]["top"], layout["badges"]["top"], delta=2)
+                            self.assertGreater(layout["credentials"]["left"], layout["profile"]["left"])
+                        else:
+                            self.assertGreaterEqual(layout["credentials"]["top"], layout["profileContent"]["bottom"] - 1)
+                finally:
+                    page.close()
+
     def test_sections_use_content_led_heights(self) -> None:
         """Short sections and footer should not impose an entire empty screen."""
         page = self.page_for(1366, height=900)
