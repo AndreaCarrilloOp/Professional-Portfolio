@@ -339,3 +339,11 @@ test("hero carousel preserves the portrait band boundaries with a transparent tr
   assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
   assert.match(enhancements, /\.hero-section \.tech-strip-row\s*\{[^}]*padding-inline:\s*var\(--tech-inset\);/);
 });
+
+test("constellation connections use mutual nearest neighbors instead of dense webs", () => {
+  const canvas = load("src/components/ui/ConstellationBackground.jsx");
+  assert.match(canvas, /return \[first, second\];/);
+  assert.match(canvas, /getNearestNeighbors\(particles, connectionDistanceSquared\)/);
+  assert.match(canvas, /for \(const j of nearest\[i\]\)/);
+  assert.match(canvas, /if \(j <= i \|\| !nearest\[j\]\.includes\(i\)\) continue;/);
+});

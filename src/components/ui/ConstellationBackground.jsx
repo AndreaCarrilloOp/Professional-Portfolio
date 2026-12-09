@@ -53,6 +53,35 @@ function getParticleCount(width, height) {
   return Math.max(min, Math.min(max, Math.round(area / density)));
 }
 
+// Mutual nearest neighbors keep dense groups from becoming webs.
+function getNearestNeighbors(particles, connectionDistanceSquared) {
+  return particles.map((particle, index) => {
+    let first = -1;
+    let second = -1;
+    let firstDistance = connectionDistanceSquared;
+    let secondDistance = connectionDistanceSquared;
+
+    for (let j = 0; j < particles.length; j += 1) {
+      if (j === index) continue;
+      const dx = particle.x - particles[j].x;
+      const dy = particle.y - particles[j].y;
+      const distanceSquared = dx * dx + dy * dy;
+
+      if (distanceSquared < firstDistance) {
+        second = first;
+        secondDistance = firstDistance;
+        first = j;
+        firstDistance = distanceSquared;
+      } else if (distanceSquared < secondDistance) {
+        second = j;
+        secondDistance = distanceSquared;
+      }
+    }
+
+    return [first, second];
+  });
+}
+
 function interpolateValue(from, to, progress) {
   return from + (to - from) * progress;
 }
@@ -236,16 +265,15 @@ export default function ConstellationBackground({ darkMode = true }) {
         resetPointer();
       }
 
+      const nearest = getNearestNeighbors(particles, connectionDistanceSquared);
       context.lineWidth = palette.lineWidth;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
-        for (let j = i + 1; j < particles.length; j += 1) {
+        for (const j of nearest[i]) {
+          // Draw each mutual connection once, with at most two per star.
+          if (j <= i || !nearest[j].includes(i)) continue;
           const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const distanceSquared = dx * dx + dy * dy;
-          if (distanceSquared > connectionDistanceSquared) continue;
-          const distance = Math.sqrt(distanceSquared);
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
 
           const alpha =
             (1 - distance / connectionDistance) * palette.lineAlpha;
