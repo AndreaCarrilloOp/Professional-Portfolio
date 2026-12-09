@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 const PALETTE_TRANSITION_MS = 340;
 const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
-const HOVER_RADIUS = 120;
+const HOVER_RADIUS = 160;
 const HOVER_RADIUS_SQUARED = HOVER_RADIUS ** 2;
-const HOVER_LIGHT_GAIN = 0.3;
+const HOVER_LIGHT_GAIN = 0.55;
 
 const LIGHT_PALETTE = {
   point: [36, 51, 79],
@@ -230,7 +230,7 @@ export default function ConstellationBackground({ darkMode = true }) {
       // Fade in/out without moving the particles or starting another animation.
       if (canInteract()) {
         const target = pointer.inside ? 1 : 0;
-        pointer.strength += (target - pointer.strength) * (1 - Math.exp(-elapsed / 110));
+        pointer.strength += (target - pointer.strength) * (1 - Math.exp(-elapsed / 80));
         if (pointer.strength < 0.01) pointer.strength = 0;
       } else {
         resetPointer();
@@ -271,7 +271,7 @@ export default function ConstellationBackground({ darkMode = true }) {
           ? 0.78
           : 0.68 + Math.sin(particle.twinkle) * 0.18;
         const radius = particle.radius * pulse;
-        const glowRadius = radius * (isSmallViewport ? 4.2 : 5.4) * (1 + HOVER_LIGHT_GAIN * influence);
+        const glowRadius = radius * (isSmallViewport ? 4.8 : 6.4) * (1 + HOVER_LIGHT_GAIN * influence);
 
         const gradient = context.createRadialGradient(
           particle.x,
@@ -282,7 +282,7 @@ export default function ConstellationBackground({ darkMode = true }) {
           glowRadius,
         );
         gradient.addColorStop(0, influence > 0
-          ? `rgba(${palette.glow.join(", ")}, ${Math.min(1, palette.glowAlpha * (1 + HOVER_LIGHT_GAIN * influence))})`
+          ? `rgba(${palette.glow.join(", ")}, ${Math.min(1, palette.glowAlpha * (1 + 0.75 * influence))})`
           : colors.glow);
         gradient.addColorStop(1, "transparent");
 

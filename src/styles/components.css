@@ -181,6 +181,13 @@
 .tech-strip-row {
   display: flex;
   border-block: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--line) 45%, transparent) 12%,
+    color-mix(in srgb, var(--line) 45%, transparent) 88%,
+    transparent
+  ) 1;
   background: transparent;
   padding-block: 8px;
   align-items: center;
@@ -232,8 +239,8 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    var(--satin-black) 4%,
-    var(--satin-black) 96%,
+    var(--satin-black) 8%,
+    var(--satin-black) 92%,
     transparent
   );
 }

@@ -1923,7 +1923,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .footer .footer-contact {
-  border-bottom-color: var(--footer-border);
+  border-bottom-color: color-mix(in srgb, var(--footer-border) 60%, transparent);
 }
 
 .footer .footer-contact-title {
@@ -2388,6 +2388,11 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
   .nav-links > li + li::before {
     background: CanvasText;
+  }
+
+  .tech-strip-row {
+    border-image: none;
+    border-block-color: CanvasText;
   }
 
   .footer .footer-contact {

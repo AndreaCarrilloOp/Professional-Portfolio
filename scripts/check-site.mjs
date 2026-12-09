@@ -303,8 +303,9 @@ test("constellation proximity lighting reuses the render loop without cursor con
   const canvas = load("src/components/ui/ConstellationBackground.jsx");
   const base = load("src/styles/base.css");
   assert.match(canvas, /const FRAME_INTERVAL_MS = 1000 \/ 30;/);
-  assert.match(canvas, /const HOVER_RADIUS = 120;/);
-  assert.match(canvas, /const HOVER_LIGHT_GAIN = 0\.3;/);
+  assert.match(canvas, /const HOVER_RADIUS = 160;/);
+  assert.match(canvas, /const HOVER_LIGHT_GAIN = 0\.55;/);
+  assert.match(canvas, /Math\.exp\(-elapsed \/ 80\)/);
   assert.match(canvas, /event\.pointerType !== "mouse"/);
   assert.match(canvas, /matchMedia\("\(hover: hover\) and \(pointer: fine\)"\)/);
   assert.match(canvas, /mouseHoverQuery\.matches && !prefersReducedMotion && canDraw\(\)/);
@@ -327,7 +328,10 @@ test("hero carousel preserves the portrait band boundaries with a transparent tr
   assert.match(strip, /background:\s*transparent;/);
   assert.match(row, /background:\s*transparent;/);
   assert.match(row, /border-block:\s*1px solid color-mix\(in srgb, var\(--line\) 45%, transparent\);/);
+  assert.match(row, /border-image:\s*linear-gradient\(/);
   assert.doesNotMatch(row, /box-shadow|backdrop-filter/);
+  assert.match(components, /var\(--satin-black\) 8%,\s*var\(--satin-black\) 92%/);
+  assert.match(enhancements, /\.footer \.footer-contact\s*\{\s*border-bottom-color:\s*color-mix\(in srgb, var\(--footer-border\) 60%, transparent\);/);
   assert.match(chip, /background:\s*var\(--surface-raised\);/);
   assert.match(hero, /\.hero-section\s*\{[^}]*gap:\s*0;/);
   assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
