@@ -24,9 +24,9 @@
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "title": "Desarrollo de software práctico",
-    "description": "Soy desarrolladora de software con formación en Sistemas de Información. Trabajo con aplicaciones web, servicios backend y bases de datos.",
-    "approach": "Resuelvo problemas con código mantenible, integración de sistemas, pruebas y documentación."
+    "title": "Soluciones de software mantenibles",
+    "description": "Mi formación en Sistemas de Información orienta mi enfoque hacia el desarrollo de soluciones que integran software, datos y automatización.",
+    "approach": "Priorizo la calidad del código, las pruebas, la documentación y la mejora continua para construir aplicaciones confiables y mantenibles."
   },
   "skills": {
     "eyebrow": "Especialidades",
@@ -105,7 +105,7 @@
     "moreOnGithub": "Ver más proyectos en GitHub"
   },
   "certifications": {
-    "eyebrow": "Credenciales",
+    "eyebrow": "Credenciales profesionales",
     "title": "Certificaciones",
     "description": "Credenciales verificables de Microsoft y GitHub.",
     "viewCredential": "Ver credencial"

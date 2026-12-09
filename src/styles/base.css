@@ -96,7 +96,7 @@ main,
   padding-block: clamp(30px, 3.2vw, 44px);
 }
 /* Primary destinations occupy at least the visible screen, without clipping. */
-main > :is(#home, #projects, #skills, #about) {
+main > :is(#home, #projects, #skills) {
   min-block-size: 100vh;
   min-block-size: 100dvh;
 }

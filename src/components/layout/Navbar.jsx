@@ -6,7 +6,7 @@ import { NAV_ITEMS } from "../../constants";
 function focusSection(section, onComplete) {
   section.scrollIntoView({ block: "start", behavior: "instant" });
   window.requestAnimationFrame(() => {
-    const heading = section.querySelector("h1, h2") || section;
+    const heading = section.querySelector("h1, h2, h3") || section;
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
     onComplete();
@@ -31,7 +31,9 @@ function Navbar({ darkMode, onToggleTheme }) {
     const updateNavigation = () => {
       frame = 0;
       setScrolled(window.scrollY > 12);
-      const line = window.innerHeight * 0.35;
+      // Match anchor clearance so compact destinations remain active.
+      const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const line = clearance + 24;
       const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
       const atBottom = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;

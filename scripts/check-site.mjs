@@ -279,7 +279,7 @@ test("certifications share the About navigation destination", () => {
   assert.match(certifications, /className="certifications-section"/);
   assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
-  assert.match(css, /#about\.section-pad\s*\{[^}]*gap:\s*clamp\(32px, 6vh, 72px\)/);
+  assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
 });
 
 test("availability uses a decorative theme-aware indicator and limited motion", () => {
@@ -412,4 +412,30 @@ test("primary section order matches desktop and mobile navigation", () => {
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
   assert.match(hero, /href="#projects"/);
   assert.match(hero, /href="#contact"/);
+});
+
+test("About is compact, bilingual and responsive without separating credentials", () => {
+  const about = load("src/components/sections/About.jsx");
+  const certifications = load("src/components/sections/Certifications.jsx");
+  const header = load("src/components/ui/SectionHeader.jsx");
+  const nav = load("src/components/layout/Navbar.jsx");
+  const base = load("src/styles/base.css");
+  const css = load("src/styles/enhancements.css");
+  assert.match(about, /<div className="about-layout">\s*<div className="about-copy reveal-up">[\s\S]*?<Certifications \/>/);
+  assert.doesNotMatch(about, /about-card/);
+  assert.match(certifications, /headingAs="h3"/);
+  assert.match(header, /headingAs: Heading = "h2"/);
+  assert.match(header, /<Heading id=\{headingId\}/);
+  assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
+  assert.match(base, /main > :is\(#home, #projects, #skills\)/);
+  assert.match(css, /#about\.section-pad\s*\{[^}]*min-block-size:\s*0;/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.15fr\) minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /#about \.credential-badge\s*\{[^}]*min-inline-size:\s*0;[^}]*min-block-size:\s*108px;/);
+  assert.match(css, /@media \(max-width: 340px\)\s*\{\s*#about \.credential-badges\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
+  assert.match(nav, /const line = clearance \+ 24;/);
+  assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
+  assert.equal(json("src/i18n/es/es.json").about.title, "Soluciones de software mantenibles");
+  assert.equal(json("src/i18n/en/en.json").about.title, "Maintainable software solutions");
 });

@@ -49,7 +49,8 @@ function Certifications() {
         eyebrowKey="certifications.eyebrow"
         titleKey="certifications.title"
         descriptionKey="certifications.description"
-        align="center"
+        align="left"
+        headingAs="h3"
       />
 
       <ul className="credential-badges">

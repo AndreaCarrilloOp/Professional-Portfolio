@@ -349,16 +349,6 @@
   border-color: color-mix(in srgb, var(--palette-muted) 34%, var(--satin-silver));
 }
 
-.about-card {
-  padding: clamp(24px, 4vw, 42px);
-  color: var(--muted);
-  font-size: 1.08rem;
-  line-height: 1.8;
-}
-.about-card > p {
-  max-width: var(--content-readable-wide);
-}
-
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

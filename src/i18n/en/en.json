@@ -24,9 +24,9 @@
   },
   "about": {
     "eyebrow": "About Me",
-    "title": "Practical software development",
-    "description": "I am a software developer with a background in Information Systems. I work with web applications, backend services, and databases.",
-    "approach": "I solve problems with maintainable code, system integration, testing, and documentation."
+    "title": "Maintainable software solutions",
+    "description": "My background in Information Systems shapes my approach to developing solutions that integrate software, data, and automation.",
+    "approach": "I prioritize code quality, testing, documentation, and continuous improvement to build reliable, maintainable applications."
   },
   "skills": {
     "eyebrow": "Expertise",
@@ -105,7 +105,7 @@
     "moreOnGithub": "View more projects on GitHub"
   },
   "certifications": {
-    "eyebrow": "Credentials",
+    "eyebrow": "Professional credentials",
     "title": "Certifications",
     "description": "Verifiable credentials from Microsoft and GitHub.",
     "viewCredential": "View credential"

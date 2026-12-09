@@ -258,7 +258,6 @@ main:focus-visible {
     width: min(100% - 20px, var(--content-max));
   }
 
-  .about-card,
   .project-content {
     padding: 20px;
   }
@@ -756,8 +755,7 @@ main:focus-visible {
 }
 
 .hero-description strong,
-.section-description strong,
-.about-card strong {
+.section-description strong {
   color: var(--secondary);
 }
 
@@ -1073,19 +1071,19 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-:where(.about-card, .skill-card, .project-card) {
+:where(.skill-card, .project-card) {
   border: 1px solid var(--line);
   background: var(--card);
   box-shadow: var(--shadow-sm);
 }
 
-:where(.about-card, .skill-card, .project-card)::before,
-:where(.about-card, .skill-card, .project-card)::after {
+:where(.skill-card, .project-card)::before,
+:where(.skill-card, .project-card)::after {
   content: none;
 }
 
-:where(.about-card, .skill-card, .project-card):hover,
-.dark :where(.about-card, .skill-card, .project-card):hover {
+:where(.skill-card, .project-card):hover,
+.dark :where(.skill-card, .project-card):hover {
   transform: none;
   box-shadow: var(--shadow-sm);
   border-color: var(--line);
@@ -1099,7 +1097,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .section-description,
-.about-card > p,
 .project-content > p {
   max-width: 68ch;
   line-height: 1.65;
@@ -1113,10 +1110,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 .hero-description {
   max-width: 54ch;
   line-height: 1.65;
-}
-
-.about-card {
-  padding: clamp(24px, 3vw, 36px);
 }
 
 .skill-card {
@@ -1300,23 +1293,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   text-wrap: balance;
 }
 
-.about-card {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-}
-
-.about-card > p {
-  margin: 0;
-  max-width: 60ch;
-  font-size: clamp(1rem, 1.2vw, 1.08rem);
-  line-height: 1.7;
-}
-
-.about-card > p + p {
-  color: var(--muted);
-}
-
 .skills-grid {
   gap: clamp(12px, 1.8vw, 20px);
 }
@@ -1366,9 +1342,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     max-width: 100%;
   }
 
-  .about-card {
-    gap: 12px;
-  }
 }
 
 /* Keep keyboard focus rings immediate; never animate outline width. */
@@ -1424,7 +1397,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-#about.section-pad,
 #skills.section-pad,
 #projects.section-pad {
   min-block-size: calc(100vh - var(--nav-clearance));
@@ -1432,15 +1404,92 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   padding-block: clamp(28px, 3.2vw, 48px);
 }
 
-/* Credentials are part of the About destination, not a second viewport. */
+/* Compact profile and credentials, with natural height. */
 #about.section-pad {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(32px, 6vh, 72px);
+  min-block-size: 0;
+  display: grid;
+  gap: clamp(18px, 2.4vw, 32px);
+  padding-block: clamp(28px, 3.2vw, 48px);
+}
+
+#about > .section-header {
+  margin: 0;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+
+.about-copy {
+  display: grid;
+  gap: 14px;
+  min-inline-size: 0;
+  color: var(--text);
+}
+
+.about-copy > p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.about-copy > p + p {
+  color: var(--muted);
 }
 
 #about .certifications-section {
   min-inline-size: 0;
+  padding-inline-start: clamp(20px, 3vw, 44px);
+  border-inline-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+}
+
+#about .certifications-section .section-header {
+  margin-bottom: 16px;
+}
+
+#about .certifications-section .section-title {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+
+#about .credential-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#about .credential-badge {
+  min-inline-size: 0;
+  min-block-size: 108px;
+  padding: 10px 8px;
+  height: 100%;
+}
+
+@media (max-width: 899.98px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #about .certifications-section {
+    padding-inline-start: 0;
+    padding-block-start: 20px;
+    border-inline-start: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  }
+
+  #about .credential-badges {
+    max-inline-size: 420px;
+  }
+}
+
+@media (max-width: 340px) {
+  #about .credential-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .skills-grid {
@@ -1495,7 +1544,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   }
 }
 
-.about-card,
 .skills-grid .skill-card,
 .projects-grid .project-card {
   --card-elevation:
@@ -1514,7 +1562,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   cursor: default;
 }
 
-.dark .about-card,
 .dark .skills-grid .skill-card,
 .dark .projects-grid .project-card {
   --card-elevation:
@@ -1522,10 +1569,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
     0 9px 24px color-mix(in srgb, var(--satin-black) 25%, transparent);
 }
 
-.about-card:hover,
 .skills-grid .skill-card:hover,
 .projects-grid .project-card:hover,
-.dark .about-card:hover,
 .dark .skills-grid .skill-card:hover,
 .dark .projects-grid .project-card:hover {
   transform: none;
@@ -2281,7 +2326,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 @media (prefers-contrast: more) {
   .nav-container,
   .mobile-bento-menu,
-  :where(.about-card, .skill-card, .project-card) {
+  :where(.skill-card, .project-card) {
     backdrop-filter: none;
     border-width: 2px;
     border-color: var(--line);
@@ -2365,7 +2410,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
   .nav-container,
   .mobile-bento-menu,
-  :where(.about-card, .skill-card, .project-card),
+  :where(.skill-card, .project-card),
   :root:not(.dark) .footer,
   .dark .footer {
     border: 1px solid CanvasText;
