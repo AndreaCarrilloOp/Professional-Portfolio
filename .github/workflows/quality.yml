@@ -42,9 +42,9 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/portfolio-axe" --no-save --no-package-lock --ignore-scripts axe-core@4.10.3
       - name: Build visual reference
         id: visual_reference
-        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'improvements' && github.event.before != '0000000000000000000000000000000000000000')
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && (github.ref_name == 'improvements' || github.ref_name == 'maintenance') && github.event.before != '0000000000000000000000000000000000000000')
         env:
-          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_REF: ${{ github.ref_name == 'maintenance' && '402cd7bb967c62ecafef93f087ee0877fdc6391d' || github.event.pull_request.base.sha || github.event.before }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" "$BASE_REF"
           pnpm --dir "$RUNNER_TEMP/portfolio-baseline" install --frozen-lockfile

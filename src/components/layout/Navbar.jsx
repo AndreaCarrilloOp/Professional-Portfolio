@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaChevronRight, FaMoon, FaRegPaperPlane, FaSun, FaThLarge, FaTimes } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
@@ -160,6 +160,17 @@ function Navbar({ darkMode, onToggleTheme }) {
     };
   }, [open]);
 
+  const navigateTo = useCallback((section, id) => {
+    navigatingToSectionRef.current = true;
+    setActiveSection(id);
+    setOpen(false);
+    focusSection(section, () => {
+      anchorScrollRef.current = window.scrollY;
+      setActiveSection(id);
+      navigatingToSectionRef.current = false;
+    });
+  }, []);
+
   useEffect(() => {
     // Coalesce history events so a destination is restored only once per frame.
     let frame = 0;
@@ -175,15 +186,7 @@ function Navbar({ darkMode, onToggleTheme }) {
       const section = document.getElementById(id);
       if (!section) return;
 
-      navigatingToSectionRef.current = true;
-      setOpen(false);
-      const target = section.closest("main > section[id]")?.id ?? id;
-      setActiveSection(target);
-      focusSection(section, () => {
-        anchorScrollRef.current = window.scrollY;
-        setActiveSection(target);
-        navigatingToSectionRef.current = false;
-      });
+      navigateTo(section, section.closest("main > section[id]")?.id ?? id);
     };
 
     const scheduleRestore = () => {
@@ -197,7 +200,7 @@ function Navbar({ darkMode, onToggleTheme }) {
       window.removeEventListener("hashchange", scheduleRestore);
       window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [navigateTo]);
 
   const changeLanguage = () => {
     i18n.changeLanguage(i18n.language?.startsWith("es") ? "en" : "es");
@@ -212,19 +215,11 @@ function Navbar({ darkMode, onToggleTheme }) {
     if (!section) return;
 
     event.preventDefault();
-    navigatingToSectionRef.current = true;
-    setActiveSection(id);
-    closeMenu();
-
     if (window.location.hash !== `#${id}`) {
       window.history.pushState(null, "", `#${id}`);
     }
 
-    focusSection(section, () => {
-      anchorScrollRef.current = window.scrollY;
-      setActiveSection(id);
-      navigatingToSectionRef.current = false;
-    });
+    navigateTo(section, id);
   };
 
   return (

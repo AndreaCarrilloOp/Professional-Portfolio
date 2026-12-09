@@ -1199,7 +1199,6 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   .section-header .section-title {
     max-width: 100%;
   }
-
 }
 
 /* Keep keyboard focus rings immediate; never animate outline width. */
