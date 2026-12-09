@@ -298,3 +298,19 @@ test("brand palette and constellations exclude legacy plum tones", () => {
   }
   assert.doesNotMatch(load("src/components/ui/ConstellationBackground.jsx"), /\[75,\s*40,\s*72\]|\[201,\s*167,\s*191\]/);
 });
+
+test("constellation hover reuses the render loop and respects input preferences", () => {
+  const canvas = load("src/components/ui/ConstellationBackground.jsx");
+  const base = load("src/styles/base.css");
+  assert.match(canvas, /const FRAME_INTERVAL_MS = 1000 \/ 30;/);
+  assert.match(canvas, /const HOVER_RADIUS = 120;/);
+  assert.match(canvas, /const MAX_HOVER_CONNECTIONS = 4;/);
+  assert.match(canvas, /const HOVER_LIGHT_GAIN = 0\.3;/);
+  assert.match(canvas, /event\.pointerType !== "mouse"/);
+  assert.match(canvas, /matchMedia\("\(hover: hover\) and \(pointer: fine\)"\)/);
+  assert.match(canvas, /mouseHoverQuery\.matches && !prefersReducedMotion && canDraw\(\)/);
+  assert.match(canvas, /Math\.min\(nearby\.length, MAX_HOVER_CONNECTIONS\)/);
+  assert.match(canvas, /window\.addEventListener\("pointermove", handlePointerMove, \{ passive: true \}\)/);
+  assert.match(canvas, /window\.removeEventListener\("pointermove", handlePointerMove\)/);
+  assert.match(base, /\.constellation-canvas\s*\{[^}]*pointer-events:\s*none/);
+});

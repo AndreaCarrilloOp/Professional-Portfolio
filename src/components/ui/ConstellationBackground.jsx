@@ -3,6 +3,10 @@ import { useEffect, useRef } from "react";
 const PALETTE_TRANSITION_MS = 340;
 const FRAME_INTERVAL_MS = 1000 / 30;
 const FRAME_REFERENCE_MS = 1000 / 60;
+const HOVER_RADIUS = 120;
+const HOVER_RADIUS_SQUARED = HOVER_RADIUS ** 2;
+const MAX_HOVER_CONNECTIONS = 4;
+const HOVER_LIGHT_GAIN = 0.3;
 
 const LIGHT_PALETTE = {
   point: [36, 51, 79],
@@ -130,6 +134,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     );
 
     const forcedColorsQuery = window.matchMedia("(forced-colors: active)");
+    const mouseHoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const canDraw = () => !document.hidden && !forcedColorsQuery.matches;
 
     let animationFrame = 0;
@@ -140,7 +145,26 @@ export default function ConstellationBackground({ darkMode = true }) {
     let isRunning = false;
     let needsResize = true;
     let prefersReducedMotion = reducedMotionQuery.matches;
-    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "" };
+    const colors = { palette: null, line: "", glow: "", point: "", sparkle: "", hoverLine: "" };
+    const pointer = { x: 0, y: 0, inside: false, strength: 0 };
+    const canInteract = () => mouseHoverQuery.matches && !prefersReducedMotion && canDraw();
+
+    // Events only record coordinates. The existing 30 fps loop renders the effect.
+    const handlePointerMove = (event) => {
+      if (event.pointerType !== "mouse" || !canInteract()) {
+        pointer.inside = false;
+        return;
+      }
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.inside = true;
+    };
+
+    const leavePointer = () => { pointer.inside = false; };
+    const resetPointer = () => {
+      pointer.inside = false;
+      pointer.strength = 0;
+    };
 
     const resolvePalette = () => {
       const transition = paletteTransitionRef.current;
@@ -182,6 +206,7 @@ export default function ConstellationBackground({ darkMode = true }) {
         colors.glow = `rgba(${palette.glow[0]}, ${palette.glow[1]}, ${palette.glow[2]}, ${palette.glowAlpha})`;
         colors.point = `rgba(${palette.point[0]}, ${palette.point[1]}, ${palette.point[2]}, ${palette.pointAlpha})`;
         colors.sparkle = `rgba(${palette.sparkle[0]}, ${palette.sparkle[1]}, ${palette.sparkle[2]}, ${palette.pointAlpha})`;
+        colors.hoverLine = `rgba(${palette.sparkle.join(", ")}, `;
       }
       const isSmallViewport = width <= 720;
       const connectionDistance = isSmallViewport
@@ -201,6 +226,27 @@ export default function ConstellationBackground({ darkMode = true }) {
           if (particle.x > width + 16) particle.x = -16;
           if (particle.y < -16) particle.y = height + 16;
           if (particle.y > height + 16) particle.y = -16;
+        }
+      }
+
+      // Fade in/out without moving the particles or starting another animation.
+      if (canInteract()) {
+        const target = pointer.inside ? 1 : 0;
+        pointer.strength += (target - pointer.strength) * (1 - Math.exp(-elapsed / 110));
+        if (pointer.strength < 0.01) pointer.strength = 0;
+      } else {
+        resetPointer();
+      }
+
+      const nearby = pointer.strength > 0 ? [] : null;
+      if (nearby) {
+        for (const particle of particles) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < HOVER_RADIUS_SQUARED) {
+            nearby.push({ particle, distanceSquared });
+          }
         }
       }
 
@@ -225,12 +271,35 @@ export default function ConstellationBackground({ darkMode = true }) {
         }
       }
 
+      if (nearby?.length) {
+        nearby.sort((a, b) => a.distanceSquared - b.distanceSquared);
+        context.lineWidth = 0.8;
+        for (let i = 0; i < Math.min(nearby.length, MAX_HOVER_CONNECTIONS); i += 1) {
+          const { particle, distanceSquared } = nearby[i];
+          const influence = (1 - Math.sqrt(distanceSquared) / HOVER_RADIUS) * pointer.strength;
+          context.beginPath();
+          context.moveTo(particle.x, particle.y);
+          context.lineTo(pointer.x, pointer.y);
+          context.strokeStyle = `${colors.hoverLine}${0.5 * influence})`;
+          context.stroke();
+        }
+      }
+
       for (const [index, particle] of particles.entries()) {
+        let influence = 0;
+        if (nearby) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < HOVER_RADIUS_SQUARED) {
+            influence = (1 - Math.sqrt(distanceSquared) / HOVER_RADIUS) * pointer.strength;
+          }
+        }
         const pulse = prefersReducedMotion
           ? 0.78
           : 0.68 + Math.sin(particle.twinkle) * 0.18;
         const radius = particle.radius * pulse;
-        const glowRadius = radius * (isSmallViewport ? 4.2 : 5.4);
+        const glowRadius = radius * (isSmallViewport ? 4.2 : 5.4) * (1 + HOVER_LIGHT_GAIN * influence);
 
         const gradient = context.createRadialGradient(
           particle.x,
@@ -240,7 +309,9 @@ export default function ConstellationBackground({ darkMode = true }) {
           particle.y,
           glowRadius,
         );
-        gradient.addColorStop(0, colors.glow);
+        gradient.addColorStop(0, influence > 0
+          ? `rgba(${palette.glow.join(", ")}, ${Math.min(1, palette.glowAlpha * (1 + HOVER_LIGHT_GAIN * influence))})`
+          : colors.glow);
         gradient.addColorStop(1, "transparent");
 
         context.beginPath();
@@ -249,7 +320,10 @@ export default function ConstellationBackground({ darkMode = true }) {
         context.fill();
 
         context.beginPath();
-        context.fillStyle = index % 11 === 0 ? colors.sparkle : colors.point;
+        const isSparkle = index % 11 === 0;
+        context.fillStyle = influence > 0
+          ? `rgba(${(isSparkle ? palette.sparkle : palette.point).join(", ")}, ${Math.min(1, palette.pointAlpha * (1 + HOVER_LIGHT_GAIN * influence))})`
+          : (isSparkle ? colors.sparkle : colors.point);
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
         context.fill();
       }
@@ -261,6 +335,7 @@ export default function ConstellationBackground({ darkMode = true }) {
 
     const resize = () => {
       needsResize = false;
+      resetPointer();
       const rect = canvas.getBoundingClientRect();
       const nextWidth = Math.max(1, Math.round(rect.width));
       const nextHeight = Math.max(1, Math.round(rect.height));
@@ -296,6 +371,7 @@ export default function ConstellationBackground({ darkMode = true }) {
 
     const handleVisibility = () => {
       if (!canDraw()) {
+        resetPointer();
         stop();
         return;
       }
@@ -312,6 +388,7 @@ export default function ConstellationBackground({ darkMode = true }) {
 
     const handleReducedMotionChange = (event) => {
       prefersReducedMotion = event.matches;
+      resetPointer();
       handleVisibility();
     };
 
@@ -327,6 +404,11 @@ export default function ConstellationBackground({ darkMode = true }) {
     handleVisibility();
 
     window.addEventListener("resize", handleResize);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leavePointer);
+    window.addEventListener("pointercancel", leavePointer);
+    window.addEventListener("blur", leavePointer);
+    mouseHoverQuery.addEventListener("change", resetPointer);
     window.addEventListener(
       "portfolio-theme-palette-change",
       handlePaletteChange,
@@ -338,6 +420,11 @@ export default function ConstellationBackground({ darkMode = true }) {
     return () => {
       stop();
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.documentElement.removeEventListener("pointerleave", leavePointer);
+      window.removeEventListener("pointercancel", leavePointer);
+      window.removeEventListener("blur", leavePointer);
+      mouseHoverQuery.removeEventListener("change", resetPointer);
       window.removeEventListener(
         "portfolio-theme-palette-change",
         handlePaletteChange,
