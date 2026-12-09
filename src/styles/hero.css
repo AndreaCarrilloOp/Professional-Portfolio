@@ -607,7 +607,7 @@
   overflow: visible;
   fill: none;
   stroke: var(--accent-silver);
-  stroke-width: 1.5;
+  stroke-width: 1.2;
   pointer-events: none;
   /* Fade both arcs before the centre of the portrait, leaving the marker solid. */
   mask-image: linear-gradient(to right, #000 34%, transparent 62%);
@@ -629,36 +629,46 @@
   stroke-width: 2.5;
 }
 
-/* A borderless, horizontal status with a softly fading local contrast scrim.
-   The opaque central band sits behind the entire text in either language. */
+/* The shallow curve is visual only; the same status remains available as text.
+   A radial mist and a thin local glyph outline replace the rectangular scrim. */
 .portrait-card .hero-availability {
   position: absolute;
   inset-inline-start: 12px;
-  inset-block-end: 14px;
+  inset-block-end: 6px;
   z-index: 4;
   isolation: isolate;
-  width: max-content;
+  width: 17rem;
   max-width: calc(100% - 24px);
   margin: 0;
   color: var(--text);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.5;
-  white-space: normal;
-  overflow-wrap: anywhere;
+}
+
+.availability-text {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  fill: currentColor;
+  stroke: var(--surface-raised);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  pointer-events: none;
 }
 
 .hero-availability::before {
   content: "";
   position: absolute;
-  inset: -0.65rem -12px;
+  inset: -3px -8px;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom,
-    transparent, var(--surface-raised) 0.65rem,
-    var(--surface-raised) calc(100% - 0.65rem), transparent);
-  mask-image: linear-gradient(to right, transparent,
-    #000 12px, #000 calc(100% - 12px), transparent);
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, var(--surface-raised) 72%, transparent) 0%,
+    color-mix(in srgb, var(--surface-raised) 48%, transparent) 44%,
+    transparent 78%);
 }
 
 @media (max-width: 480px) {
@@ -669,14 +679,7 @@
 
   .portrait-card .hero-availability {
     inset-inline-start: 8px;
-    inset-block-end: 12px;
     max-width: calc(100% - 16px);
-  }
-
-  .hero-availability::before {
-    inset-inline: -8px;
-    mask-image: linear-gradient(to right, transparent,
-      #000 8px, #000 calc(100% - 8px), transparent);
   }
 }
 
@@ -696,8 +699,19 @@
     background: Canvas;
   }
 
-  .hero-availability::before {
+  .hero-availability::before,
+  .availability-text {
     display: none;
+  }
+
+  .hero-availability .availability-readable {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 }
 

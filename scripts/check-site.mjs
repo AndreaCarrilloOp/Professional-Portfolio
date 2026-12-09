@@ -295,7 +295,7 @@ test("availability uses layered orbital paths and borderless bilingual text", ()
   const hero = load("src/components/sections/Hero.jsx");
   const css = load("src/styles/hero.css");
   assert.match(hero, /className="availability-orbit availability-orbit-back"[\s\S]*?aria-hidden="true"[\s\S]*?<picture/);
-  assert.match(hero, /<\/picture>\s*<\/div>\s*<svg\s*className="availability-orbit availability-orbit-front"[\s\S]*?aria-hidden="true"[\s\S]*?<circle className="availability-indicator" cx="72" cy="117"[\s\S]*?<\/svg>\s*<p className="hero-availability">\s*<StableText translationKey="hero.status" \/>/);
+  assert.match(hero, /<\/picture>\s*<\/div>\s*<svg\s*className="availability-orbit availability-orbit-front"[\s\S]*?aria-hidden="true"[\s\S]*?<circle className="availability-indicator" cx="72" cy="117"[\s\S]*?<\/svg>\s*<p className="hero-availability">\s*<span className="availability-readable sr-only">\s*<StableText translationKey="hero.status" \/>/);
   assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.equal((hero.match(/viewBox="0 0 320 128"/g) || []).length, 2);
@@ -305,13 +305,20 @@ test("availability uses layered orbital paths and borderless bilingual text", ()
   assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
   assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);/);
   assert.match(css, /\.portrait-card \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*4;[^}]*color:\s*var\(--text\);/);
-  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*linear-gradient\(to bottom,[^}]*var\(--surface-raised\)[^}]*mask-image:/);
+  assert.match(hero, /<svg className="availability-text"[^>]*aria-hidden="true"[^>]*>/);
+  assert.match(hero, /<path id="availability-text-curve" d="M8 16 Q136 30 264 13"/);
+  assert.match(hero, /<textPath href="#availability-text-curve" startOffset="50%">\{t\("hero.status"\)\}<\/textPath>/);
+  assert.match(css, /\.hero-availability::before\s*\{[^}]*background:\s*radial-gradient\(ellipse at center,[^}]*transparent 78%\)/);
+  assert.match(css, /\.availability-text\s*\{[^}]*fill:\s*currentColor;[^}]*stroke:\s*var\(--surface-raised\);[^}]*paint-order:\s*stroke fill;/);
+  assert.match(css, /\.hero-availability\s*\{[^}]*font-weight:\s*400;/);
+  assert.match(css, /\.availability-orbit\s*\{[^}]*stroke-width:\s*1\.2;/);
   assert.doesNotMatch(hero + css, /availability-badge|availabilityEntrance|availabilityPulse|availabilityFlag\b|availabilityClothFold|availabilityClothWave/);
   assert.equal(json("src/i18n/es/es.json").hero.status, "Disponible para oportunidades");
   assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
   const availability = css.slice(css.indexOf("/* Two aligned orbital arcs"), css.indexOf(".hero-meta .hero-social-links", css.indexOf("/* Two aligned orbital arcs")));
   assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:animation(?:-[\w-]+)?|will-change|border-radius)\s*:/);
   assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.portrait-card \.hero-availability\s*\{[^}]*color:\s*CanvasText;[^}]*background:\s*Canvas;/);
+  assert.match(availability, /\.hero-availability \.availability-readable\s*\{[^}]*position:\s*static;[^}]*clip:\s*auto;/);
 });
 
 test("brand palette and constellations exclude legacy plum tones", () => {
