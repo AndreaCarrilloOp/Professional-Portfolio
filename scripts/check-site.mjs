@@ -352,3 +352,9 @@ test("constellation connections use mutual nearest neighbors instead of dense we
   assert.match(canvas, /for \(const j of nearest\[i\]\)/);
   assert.match(canvas, /if \(j <= i \|\| !nearest\[j\]\.includes\(i\)\) continue;/);
 });
+
+test("hero portrait uses a centered dark aura in light mode without changing dark mode", () => {
+  const hero = load("src/styles/hero.css");
+  assert.match(hero, /\.portrait-card img,\s*\.theme-profile-image \.portrait-image\s*\{[^}]*filter: drop-shadow\(0 0 28px color-mix\(in srgb, var\(--palette-ink\) 38%, transparent\)\) contrast\(1\.04\) saturate\(1\.02\);/);
+  assert.match(hero, /\.dark \.portrait-card img,\s*\.dark \.theme-profile-image \.portrait-image\s*\{\s*filter: drop-shadow\(0 24px 30px color-mix\(in srgb, var\(--satin-black\) 28%, transparent\)\) contrast\(1\.05\) saturate\(1\.02\);/);
+});
