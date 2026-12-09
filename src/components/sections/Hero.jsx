@@ -57,7 +57,13 @@ function Hero({ darkMode }) {
     <section id="home" className="hero-section section-pad" aria-labelledby="home-heading">
       <div className="hero-grid">
         <div className="hero-copy reveal-up">
-          <p className="hero-kicker">{t("hero.eyebrow")}</p>
+          <div className="hero-intro">
+            <p className="hero-kicker"><StableText translationKey="hero.eyebrow" /></p>
+            <p className="status-pill hero-availability">
+              <span className="availability-indicator" aria-hidden="true" />
+              <StableText translationKey="hero.status" />
+            </p>
+          </div>
           <h1 id="home-heading" className="hero-title">
             <span className="hero-name-first">Andrea</span>
             <span className="hero-name-last">Carrillo</span>
@@ -67,11 +73,6 @@ function Hero({ darkMode }) {
             <StableText renderText={(translate) => (
               <>{translate("hero.descriptionLead")}{" "}<strong>{translate("hero.descriptionHighlight")}</strong>{" "}{translate("hero.descriptionTail")}</>
             )} />
-          </p>
-
-          <p className="status-pill hero-availability">
-            <span className="availability-indicator" aria-hidden="true" />
-            <StableText translationKey="hero.status" />
           </p>
 
           <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>

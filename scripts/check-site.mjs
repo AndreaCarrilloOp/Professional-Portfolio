@@ -287,6 +287,9 @@ test("availability uses a decorative theme-aware indicator and limited motion", 
   const css = load("src/styles/hero.css");
   assert.match(hero, /className="availability-indicator" aria-hidden="true"/);
   assert.match(hero, /<StableText translationKey="hero.status" \/>/);
+  assert.match(hero, /className="hero-intro"[\s\S]*?className="hero-kicker"[\s\S]*?className="status-pill hero-availability"[\s\S]*?<\/div>\s*<h1 id="home-heading"/);
+  assert.match(css, /\.hero-intro\s*\{[^}]*flex-wrap:\s*wrap;/);
+  assert.match(css, /\.hero-copy \.hero-availability\s*\{[^}]*margin:\s*0;[^}]*text-transform:\s*none;/);
   assert.match(css, /background: var\(--status-available\)/);
   assert.match(css, /animation: availabilityPulse 2\.5s ease-out 2;/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.availability-indicator::after\s*\{\s*animation: none;/);
