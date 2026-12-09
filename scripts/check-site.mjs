@@ -315,3 +315,18 @@ test("constellation proximity lighting reuses the render loop without cursor con
   assert.match(canvas, /window\.removeEventListener\("pointermove", handlePointerMove\)/);
   assert.match(base, /\.constellation-canvas\s*\{[^}]*pointer-events:\s*none/);
 });
+
+test("hero carousel stays within the section with a transparent track", () => {
+  const components = load("src/styles/components.css");
+  const hero = load("src/styles/hero.css");
+  const enhancements = load("src/styles/enhancements.css");
+  const strip = components.match(/\.tech-strip\s*\{([^}]+)\}/)?.[1] ?? "";
+  const row = components.match(/\.tech-strip-row\s*\{([^}]+)\}/)?.[1] ?? "";
+  const chip = components.match(/\.tech-chip\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.match(strip, /width:\s*100%;/);
+  assert.match(strip, /background:\s*transparent;/);
+  assert.match(row, /background:\s*transparent;/);
+  assert.doesNotMatch(row, /border-block|box-shadow/);
+  assert.match(chip, /background:\s*var\(--surface-raised\);/);
+  assert.doesNotMatch(hero + enhancements, /--tech-inset|\.hero-section \.tech-strip-header\s*\{[^}]*position:\s*absolute|\.hero-section \.tech-strip\s*\{[^}]*100vw/);
+});

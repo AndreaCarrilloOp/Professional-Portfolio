@@ -150,15 +150,19 @@
 }
 
 .tech-strip {
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   min-width: 0;
+  width: 100%;
+  background: transparent;
 }
 .tech-strip-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin: 0;
 }
 .tech-strip-header > span {
   display: block;
@@ -177,9 +181,8 @@
 
 .tech-strip-row {
   display: flex;
-  border-block: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  background: var(--surface-raised);
-  padding-block: 8px;
+  background: transparent;
+  padding-block: 4px;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
   min-width: 0;
@@ -207,7 +210,7 @@
 }
 
 .tech-motion-toggle:hover {
-  background: var(--surface-soft);
+  border-color: var(--primary);
 }
 
 .tech-motion-toggle:focus-visible {
@@ -229,8 +232,8 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    var(--satin-black) 8%,
-    var(--satin-black) 92%,
+    var(--satin-black) 4%,
+    var(--satin-black) 96%,
     transparent
   );
 }
