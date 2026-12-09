@@ -13,24 +13,23 @@ function About() {
             titleKey="about.title"
             align="left"
           />
-          <dl className="about-copy">
-            <div>
-              <dt><StableText translationKey="about.educationLabel" /></dt>
-              <dd><StableText translationKey="about.education" /></dd>
-            </div>
-            <div>
-              <dt><StableText translationKey="about.focusLabel" /></dt>
-              <dd><StableText translationKey="about.focus" /></dd>
-            </div>
-            <div>
-              <dt><StableText translationKey="about.practicesLabel" /></dt>
-              <dd><StableText translationKey="about.practices" /></dd>
-            </div>
-            <div>
-              <dt><StableText translationKey="about.methodologyLabel" /></dt>
-              <dd><StableText translationKey="about.methodology" /></dd>
-            </div>
-          </dl>
+          <div className="about-body">
+            <p className="about-intro"><StableText translationKey="about.intro" /></p>
+            <dl className="about-copy">
+              <div>
+                <dt><StableText translationKey="about.focusLabel" /></dt>
+                <dd><StableText translationKey="about.focus" /></dd>
+              </div>
+              <div>
+                <dt><StableText translationKey="about.engineeringLabel" /></dt>
+                <dd><StableText translationKey="about.engineering" /></dd>
+              </div>
+              <div>
+                <dt><StableText translationKey="about.growthLabel" /></dt>
+                <dd><StableText translationKey="about.growth" /></dd>
+              </div>
+            </dl>
+          </div>
         </div>
         <Certifications />
       </div>

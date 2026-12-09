@@ -28,10 +28,10 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
   const spanish = json("src/i18n/es/es.json");
   const english = json("src/i18n/en/en.json");
   const keys = [
-    "about.education",
+    "about.intro",
     "about.focus",
-    "about.practices",
-    "about.methodology",
+    "about.engineering",
+    "about.growth",
     "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
@@ -454,7 +454,9 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<Certifications \/>/);
+  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
+  assert.match(css, /\.about-intro\s*\{[^}]*max-inline-size:\s*65ch;[^}]*color:\s*var\(--text\);[^}]*font-size:\s*1rem;[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
   assert.match(header, /headingAs: Heading = "h2"/);
@@ -522,9 +524,9 @@ test("About supports immediate semantic scanning and readable credential links",
   const css = load("src/styles/components.css");
   const enhanced = load("src/styles/enhancements.css");
   assert.doesNotMatch(about, /reveal-up|about-card/);
-  assert.equal((about.match(/<dt>/g) || []).length, 4);
-  assert.equal((about.match(/<dd>/g) || []).length, 4);
-  assert.match(about, /about.educationLabel[\s\S]*about.education[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.practicesLabel[\s\S]*about.practices[\s\S]*about.methodologyLabel[\s\S]*about.methodology/);
+  assert.equal((about.match(/<dt>/g) || []).length, 3);
+  assert.equal((about.match(/<dd>/g) || []).length, 3);
+  assert.match(about, /about.intro[\s\S]*about.focusLabel[\s\S]*about.focus[\s\S]*about.engineeringLabel[\s\S]*about.engineering[\s\S]*about.growthLabel[\s\S]*about.growth/);
   assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
@@ -538,7 +540,7 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(enhanced, /\.about-copy dd\s*\{[^}]*color:\s*var\(--muted\)/);
   for (const locale of ["es", "en"]) {
     const copy = json("src/i18n/" + locale + "/" + locale + ".json");
-    for (const key of ["education", "educationLabel", "focus", "focusLabel", "practices", "practicesLabel", "methodology", "methodologyLabel"]) assert.ok(copy.about[key]);
+    for (const key of ["intro", "focus", "focusLabel", "engineering", "engineeringLabel", "growth", "growthLabel"]) assert.ok(copy.about[key]);
     assert.equal(copy.certifications.description, undefined);
     assert.equal(copy.certifications.eyebrow, undefined);
   }
@@ -583,11 +585,12 @@ test("Credential rows group Microsoft first and retain official destinations", (
 test("About copy stays concise and bilingual", () => {
   const es = json("src/i18n/es/es.json").about;
   const en = json("src/i18n/en/en.json").about;
-  assert.deepEqual(es, {"eyebrow":"Perfil profesional","title":"Sobre mí","educationLabel":"Formación","education":"Bachillerato en Ingeniería en Sistemas","focusLabel":"Enfoque","focus":"Backend, datos y automatización.","practicesLabel":"Principios","practices":"Código limpio, pruebas y mantenibilidad.","methodologyLabel":"Metodología","methodology":"Scrum y Kanban."});
-  assert.deepEqual(en, {"eyebrow":"Professional profile","title":"About Me","educationLabel":"Education","education":"Bachelor’s degree in Systems Engineering","focusLabel":"Focus","focus":"Backend, data and automation.","practicesLabel":"Principles","practices":"Clean code, testing and maintainability.","methodologyLabel":"Methodology","methodology":"Scrum and Kanban."});
+  assert.deepEqual(Object.keys(es), Object.keys(en));
   for (const copy of [es, en]) {
-    assert.ok(["education", "focus", "practices", "methodology"].every(key => copy[key].length <= 45));
-    assert.ok(["educationLabel", "focusLabel", "practicesLabel", "methodologyLabel"].every(key => copy[key].length <= 12));
+    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro", "focusLabel", "focus", "engineeringLabel", "engineering", "growthLabel", "growth"]);
+    assert.ok(copy.intro.length >= 100 && copy.intro.length <= 200);
+    assert.ok(["focus", "engineering", "growth"].every(key => copy[key].length <= 55));
+    assert.ok(["focusLabel", "engineeringLabel", "growthLabel"].every(key => copy[key].length <= 12));
   }
 });
 

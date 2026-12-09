@@ -30,14 +30,13 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About Me",
-    "educationLabel": "Education",
-    "education": "Bachelor’s degree in Systems Engineering",
+    "intro": "My background in Systems Engineering and interest in solving problems through technology guide my work toward functional, efficient and maintainable solutions.",
     "focusLabel": "Focus",
     "focus": "Backend, data and automation.",
-    "practicesLabel": "Principles",
-    "practices": "Clean code, testing and maintainability.",
-    "methodologyLabel": "Methodology",
-    "methodology": "Scrum and Kanban."
+    "engineeringLabel": "Engineering",
+    "engineering": "Simplicity, code quality and testing.",
+    "growthLabel": "Growth",
+    "growth": "Continuous learning and technical growth."
   },
   "skills": {
     "eyebrow": "Expertise",
