@@ -552,7 +552,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
-    def test_contact_matches_profile_layout_and_keeps_footer_separate(self) -> None:
+    def test_contact_matches_profile_layout_and_integrates_footer(self) -> None:
         for width, height in ((390, 844), (900, 800), (1366, 900), (1920, 1080)):
             with self.subTest(width=width):
                 page = self.page_for(width, height)
@@ -577,7 +577,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 links: box('.contact-links'),
                                 contact: box('#contact'),
                                 about: box('#about'),
-                                footer: box('footer.footer'),
+                                footer: box('footer.contact-frame > .footer'),
                             };
                         }""")
                         self.assertAlmostEqual(layout["contact"]["left"], layout["about"]["left"], delta=1)
@@ -588,9 +588,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                         else:
                             self.assertGreaterEqual(layout["channels"]["top"], layout["description"]["bottom"] - 1)
                         if width >= 1025:
-                            self.assertGreaterEqual(layout["footer"]["top"], height - 1)
+                            self.assertGreaterEqual(layout["footer"]["top"], layout["links"]["bottom"] - 1)
+                            self.assertAlmostEqual(layout["footer"]["bottom"], height, delta=2)
                     self.assertEqual(page.locator(".contact-links a").count(), 3)
-                    self.assertEqual(page.locator("footer #contact").count(), 0)
+                    self.assertEqual(page.locator("footer #contact").count(), 1)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                 finally:
                     page.close()
@@ -617,13 +618,16 @@ class PortfolioSmokeTests(unittest.TestCase):
             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
             for item in layout:
                 minimum = 900 if item["id"] == "home" else 900 - clearance
-                self.assertGreaterEqual(item["height"], minimum - 1)
-            self.assertLess(page.locator("footer.footer").bounding_box()["height"], 150)
-            self.assertEqual(page.locator("main > #contact").count(), 1)
-            self.assertEqual(page.locator("footer #contact").count(), 0)
+                if item["id"] != "contact":
+                    self.assertGreaterEqual(item["height"], minimum - 1)
+            self.assertGreaterEqual(page.locator("footer.contact-frame").bounding_box()["height"], 900 - clearance - 1)
+            self.assertLess(page.locator("footer.contact-frame > .footer").bounding_box()["height"], 150)
+            self.assertEqual(page.locator("main > #contact").count(), 0)
+            self.assertEqual(page.locator("footer #contact").count(), 1)
             page.locator('.nav-contact-cta[href="#contact"]').click()
             self.assert_heading_in_view(page, "#contact-heading")
-            self.assertGreaterEqual(page.locator("footer.footer").bounding_box()["y"], 899)
+            footer = page.locator("footer.contact-frame > .footer").bounding_box()
+            self.assertAlmostEqual(footer["y"] + footer["height"], 900, delta=2)
             for section, following in (("about", "projects"), ("projects", "skills"), ("skills", "contact")):
                 page.locator(f'.nav-links a[href="#{section}"]').click()
                 self.assert_heading_in_view(page, f"#{section}-heading")
@@ -661,7 +665,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                 page = self.page_for(width, height)
                 try:
                     page.evaluate("document.fonts.ready")
-                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section')].map(section => {
+                    layout = page.evaluate("""() => [...document.querySelectorAll('main > section, footer #contact')].map(section => {
                         const style = getComputedStyle(section);
                         const box = section.getBoundingClientRect();
                         return {id: section.id, min: parseFloat(style.minBlockSize) || 0,
@@ -672,7 +676,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     for item in layout:
                         if width >= 1025:
                             clearance = page.evaluate("parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)")
-                            minimum = height if item["id"] == "home" else height - clearance
+                            minimum = height if item["id"] == "home" else 0 if item["id"] == "contact" else height - clearance
                             self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
                         else:
                             self.assertEqual(item["min"], 0, item["id"])

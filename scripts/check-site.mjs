@@ -70,8 +70,8 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role="dialog"/);
   assert.match(contact, /id="contact"/);
-  assert.doesNotMatch(footer, /<Contact \/>/);
-  assert.match(app, /<Contact \/>/);
+  assert.match(footer, /<footer className="contact-frame">\s*<Contact \/>\s*<div className="footer">/);
+  assert.doesNotMatch(app, /<Contact \/>/);
   assert.match(contact, /className="section-pad contact-section"/);
 });
 
@@ -241,7 +241,8 @@ test("primary sections frame desktop anchors and retain natural content growth",
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
   assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
-  assert.match(base, /main > section\[id\]:not\(#home\)\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.match(base, /main > section\[id\]:not\(#home\),\s*\.contact-frame\s*\{[^}]*min-block-size: calc\(100svh - var\(--nav-clearance\)\)/);
+  assert.match(base, /\.contact-frame > #contact\s*\{[^}]*flex: 1 0 auto/);
   assert.doesNotMatch(base + css + hero, /scroll-snap-type:\s*y\s+mandatory/);
   assert.match(tokens, /--section-space: clamp\(1rem, 2vw, 1\.5rem\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
@@ -286,7 +287,7 @@ test("certifications share the About navigation destination", () => {
   assert.doesNotMatch(app, /<Certifications \/>/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);
   assert.match(certifications, /className="certifications-section"/);
-  assert.match(nav, /querySelectorAll\("main > section\[id\]"\)/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
   assert.match(nav, /section\.closest\("main > section\[id\]"\)/);
 });
 
@@ -421,12 +422,12 @@ test("primary section order matches desktop and mobile navigation", () => {
   const nav = load("src/components/layout/Navbar.jsx");
   const about = load("src/components/sections/About.jsx");
   const hero = load("src/components/sections/Hero.jsx");
-  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<Contact \/>\s*<\/main>\s*<Footer \/>/);
+  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
   const items = constants.match(/export const NAV_ITEMS = \[([\s\S]*?)\];/)?.[1] ?? "";
   assert.deepEqual(Array.from(items.matchAll(/id: "([^"]+)"/g), (match) => match[1]), ["about", "projects", "skills"]);
   assert.match(nav, /<ul className="nav-links">\s*\{NAV_ITEMS\.map/);
   assert.match(nav, /<ul className="bento-grid">\s*\{NAV_ITEMS\.map/);
-  assert.match(nav, /querySelectorAll\("main > section\[id\]"\)/);
+  assert.match(nav, /querySelectorAll\("main > section\[id\], footer #contact"\)/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
   assert.match(nav, /ref=\{index === 0 \? firstMobileLinkRef : undefined\}/);
   assert.match(about, /<section id="about"[\s\S]*<Certifications \/>[\s\S]*<\/section>/);

@@ -14,7 +14,6 @@ import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import Contact from "./components/sections/Contact";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
@@ -172,7 +171,6 @@ function App() {
         <About />
         <Projects />
         <Skills />
-        <Contact />
       </main>
       <Footer />
       <BackToTop />

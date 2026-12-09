@@ -81,6 +81,7 @@ button {
 }
 
 main,
+.contact-frame,
 .footer,
 .nav-shell {
   position: relative;
@@ -108,14 +109,28 @@ main,
     min-block-size: 100svh;
   }
 
-  main > section[id]:not(#home) {
+  main > section[id]:not(#home),
+  .contact-frame {
     min-block-size: calc(100svh - var(--nav-clearance));
   }
 
-  main > section[id]:not(#home) {
+  main > section[id]:not(#home),
+  #contact {
     padding-block-start: clamp(24px, 4vh, 48px);
   }
 
+  .contact-frame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-frame > #contact {
+    flex: 1 0 auto;
+  }
+
+  .contact-frame > .footer {
+    flex: 0 0 auto;
+  }
 }
 .sr-only {
   position: absolute;

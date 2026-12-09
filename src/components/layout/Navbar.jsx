@@ -26,7 +26,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   const anchorScrollRef = useRef(null);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
     let frame = 0;
 
     const updateNavigation = () => {
