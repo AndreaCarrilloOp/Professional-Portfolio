@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaChevronRight, FaMoon, FaRegPaperPlane, FaSun, FaThLarge, FaTimes } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
@@ -86,10 +86,16 @@ function Navbar({ darkMode, onToggleTheme }) {
     return () => window.removeEventListener("resize", closeOnResize);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    let outside = [];
     if (open) {
       document.body.style.overflow = "hidden";
+      // Keep the existing close toggle reachable; isolate every other background control.
+      outside = Array.from(document.querySelectorAll(
+        ".app-shell > :not(.nav-shell), .nav-container > :not(.nav-actions), .nav-actions > :not(.bento-button)",
+      )).filter(element => !element.inert);
       firstMobileLinkRef.current?.focus();
+      outside.forEach(element => { element.inert = true; });
     } else {
       document.body.style.overflow = "";
       if (wasOpenRef.current && !navigatingToSectionRef.current) {
@@ -100,6 +106,7 @@ function Navbar({ darkMode, onToggleTheme }) {
     wasOpenRef.current = open;
 
     return () => {
+      outside.forEach(element => { element.inert = false; });
       document.body.style.overflow = "";
     };
   }, [open]);

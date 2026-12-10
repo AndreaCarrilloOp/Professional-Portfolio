@@ -302,10 +302,10 @@ main:focus-visible {
   padding-top: 18px;
 }
 .featured-project .project-content h3 {
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-size: var(--type-feature-title);
 }
 .featured-project .project-content p {
-  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  font-size: var(--type-feature-copy);
 }
 
 .nav-container {
@@ -1107,7 +1107,6 @@ html:not(.dark) :where(.social-link, .project-links a) {
 }
 
 .section-header .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
   line-height: 1.12;
   max-width: 28ch;
   text-wrap: balance;
@@ -1120,7 +1119,6 @@ html:not(.dark) :where(.social-link, .project-links a) {
 }
 
 .section-header .section-description {
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.6;
 }
 
@@ -1238,7 +1236,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
   max-inline-size: 65ch;
   margin: 0;
   color: var(--text);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -1271,7 +1269,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
 
 .about-copy dt {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1279,7 +1277,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
 .about-copy dd {
   margin: 0;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -1290,7 +1288,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
 
 #about .certifications-section .section-title {
   margin: 0 0 var(--section-gap);
-  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  font-size: var(--type-credentials-title);
 }
 
 /* Share the eyebrow, heading and content rows on wide screens.
@@ -1856,19 +1854,19 @@ html:not(.dark) :where(.social-link, .project-links a) {
 /* Accessible readability refinements, scoped to labels rather than large headings. */
 .project-meta span,
 .dark .project-meta span {
-  font-size: 0.875rem;
+  font-size: var(--type-metadata);
   line-height: 1.5;
 }
 
 .section-header .eyebrow,
 .skill-group-label {
-  font-size: 0.825rem;
+  font-size: var(--type-label);
   line-height: 1.5;
 }
 
 .tag-cloud > .tag:nth-child(n),
 .dark .tag-cloud > .tag:nth-child(n) {
-  font-size: 0.825rem;
+  font-size: var(--type-label);
   line-height: 1.5;
 }
 

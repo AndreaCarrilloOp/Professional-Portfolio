@@ -13,7 +13,7 @@ function Contact() {
       <div className="footer-contact-inner">
         <div className="footer-contact-intro">
           <span className="eyebrow"><StableText translationKey="contact.eyebrow" /></span>
-          <h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing /></h2>
+          <h2 id="contact-heading" className="footer-contact-title"><StableText translationKey="contact.title" /></h2>
           <p><StableText translationKey="contact.description" /></p>
         </div>
         <div className="footer-contact-actions">

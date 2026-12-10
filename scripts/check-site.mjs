@@ -444,31 +444,24 @@ test("hero background inverts the ambient radial glow by theme", () => {
   assert.match(hero, /\.portrait-card img,\s*\.theme-profile-image \.portrait-image\s*\{[^}]*filter: drop-shadow\(0 22px 28px color-mix\(in srgb, var\(--satin-black\) 18%, transparent\)\)/);
 });
 
-test("typing is limited to the professional title and contact heading", () => {
+test("typing stays confined to the controllable professional role", () => {
   const app = load("src/App.jsx");
   const hero = load("src/components/sections/Hero.jsx");
   const contact = load("src/components/sections/Contact.jsx");
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
   assert.match(hero, /<HeroTyping \/>/);
-  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title" data-typing><StableText translationKey="contact.title" typing \/>/);
-  assert.doesNotMatch(hero, /\bdata-typing\b/);
-  assert.equal((contact.match(/\bdata-typing\b/g) || []).length, 1);
-  for (const path of ["src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
+  assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title"><StableText translationKey="contact.title" \/>/);
+  for (const path of ["src/components/sections/Hero.jsx", "src/components/sections/Contact.jsx", "src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
     assert.doesNotMatch(load(path), /\bdata-typing\b|<StableText[^>]*\btyping\b/);
   }
-  assert.match(stable, /typing = false/);
   assert.match(stable, /aria-hidden=\{language !== active \? true : undefined\}/);
-  assert.match(stable, /Array\.from\(content\)\.length/);
-  assert.match(stable, /<span className="typing-ink">\{content\}<\/span>/);
-  assert.match(app, /querySelectorAll\("\.reveal-up, \[data-typing\]"\)/);
+  assert.doesNotMatch(stable, /typing-copy|typing-ink|typing =/);
+  assert.match(app, /querySelectorAll\("\.reveal-up"\)/);
   assert.match(app, /if \(prefersReducedMotion \|\| !\("IntersectionObserver" in window\)\)/);
-  assert.match(app, /classList\.add\("typing-active"\)[\s\S]*?observer\.unobserve\(entry\.target\)/);
+  assert.match(app, /classList\.add\("is-visible"\)[\s\S]*?observer\.unobserve\(entry\.target\)/);
   assert.match(css, /\.stable-text\s*\{[^}]*display: grid;/);
-  assert.match(css, /animation: typingReveal var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
-  assert.match(css, /animation: typingCaret var\(--typing-duration\) steps\(var\(--typing-steps\), end\) both;/);
-  assert.match(css, /\.footer \.typing-copy\s*\{[^}]*var\(--footer-accent\)/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\[data-typing\] \.typing-ink\s*\{[^}]*clip-path: none !important;[^}]*animation: none !important;/);
+  assert.doesNotMatch(css, /typingReveal|typingCaret|data-typing/);
 });
 
 test("primary section order matches desktop and mobile navigation", () => {
@@ -518,7 +511,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
-  assert.match(css, /\.about-intro\s*\{[^}]*max-inline-size:\s*65ch;[^}]*color:\s*var\(--text\);[^}]*font-size:\s*1rem;[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.about-intro\s*\{[^}]*max-inline-size:\s*65ch;[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
@@ -533,10 +526,10 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(7\.5rem, 9rem\) minmax\(0, 1fr\);[^}]*gap:\s*var\(--section-header-gap\) var\(--section-gap\);[^}]*padding-block:\s*0\.75rem;/);
-  assert.match(css, /\.about-copy dt\s*\{[^}]*font-size:\s*1rem;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.about-copy dt\s*\{[^}]*font-size:\s*var\(--type-body\);[^}]*overflow-wrap:\s*anywhere;/);
   assert.doesNotMatch(css, /#about \.certifications-section\s*\{[^}]*padding-block-start:\s*var\(--section-gap\)/);
   assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*clamp\(1\.35rem, 2\.1vw, 1\.9rem\)/);
+  assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*var\(--type-credentials-title\)/);
   assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;[^}]*padding:\s*0\.5rem 4px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
@@ -750,4 +743,20 @@ test("professional content and technology lists are coherent in both languages",
     assert.ok(!/Cuatro proyectos Full Stack|Four Full Stack projects/.test(copy.projects.description));
     assert.ok(copy.projects.taskProcessors);
   }
+});
+
+test("typographic tokens retain responsive title and body scales", () => {
+  const tokens = load("src/styles/tokens.css");
+  const components = load("src/styles/components.css");
+  const enhanced = load("src/styles/enhancements.css");
+  const hero = load("src/styles/hero.css");
+  assert.match(tokens, /--type-body: 1rem;/);
+  assert.match(tokens, /--type-section-title: clamp\(1\.85rem, 3\.2vw, 3\.15rem\);/);
+  assert.match(tokens, /--type-credentials-title: clamp\(1\.35rem, 2\.1vw, 1\.9rem\);/);
+  assert.match(tokens, /@media \(max-width: 360px\)\s*\{\s*:root \{ --type-hero-title: clamp\(2\.15rem, 14\.2vw, 2\.85rem\);/);
+  assert.match(components, /\.hero-title\s*\{[^}]*font-size: var\(--type-hero-title\)/);
+  assert.match(components, /\.section-title\s*\{[^}]*font-size: var\(--type-section-title\)/);
+  assert.match(components, /\.project-content h3\s*\{[^}]*font-size: var\(--type-card-title\)/);
+  assert.match(enhanced, /font-size: var\(--type-label\)/);
+  assert.match(hero, /\.hero-copy \.hero-description\s*\{[^}]*font-size: var\(--type-hero-copy\)/);
 });

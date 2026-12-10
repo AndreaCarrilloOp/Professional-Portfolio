@@ -18,7 +18,7 @@
 }
 .hero-title {
   margin: 0 0 14px;
-  font-size: clamp(3.2rem, 6.4vw, 5.8rem);
+  font-size: var(--type-hero-title);
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.18em;
@@ -301,14 +301,14 @@
 }
 .section-title {
   margin: 0;
-  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-size: var(--type-section-title);
 }
 .section-description {
   max-width: var(--content-readable-wide);
   margin: 0 auto;
   color: var(--muted);
   line-height: 1.75;
-  font-size: 1.06rem;
+  font-size: var(--type-section-copy);
 }
 .section-header-left .section-description {
   margin-left: 0;
@@ -370,7 +370,7 @@
 .skill-card h3,
 .project-content h3 {
   margin: 0 0 16px;
-  font-size: 1.15rem;
+  font-size: var(--type-card-title);
   font-family: var(--font-display);
   color: var(--primary);
 }
@@ -679,7 +679,7 @@
   color: var(--text);
   font-family: var(--font-display);
   letter-spacing: -0.02em;
-  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  font-size: var(--type-contact-title);
   line-height: 1.15;
   margin: 0;
 }
@@ -908,62 +908,4 @@
   visibility: hidden;
   pointer-events: none;
   user-select: none;
-}
-
-/* Opt-in, one-shot typing. Keep the complete text in the bilingual grid. */
-.typing-copy {
-  position: relative;
-  display: block;
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  --typing-duration: clamp(650ms, calc(var(--typing-steps) * 45ms), 1400ms);
-  --typing-caret: var(--accent-champagne);
-}
-
-.footer .typing-copy {
-  --typing-caret: var(--footer-accent);
-}
-
-.typing-ink {
-  display: block;
-}
-
-@supports (clip-path: inset(0 100% 0 0)) {
-  [data-typing].typing-active .typing-ink {
-    animation: typingReveal var(--typing-duration) steps(var(--typing-steps), end) both;
-  }
-
-  [data-typing].typing-active .typing-copy::after {
-    content: "";
-    position: absolute;
-    inset-block: 0.15em;
-    inset-inline-start: 0;
-    inline-size: 2px;
-    background: var(--typing-caret);
-    pointer-events: none;
-    animation: typingCaret var(--typing-duration) steps(var(--typing-steps), end) both;
-  }
-}
-
-@keyframes typingReveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-
-@keyframes typingCaret {
-  0% { inset-inline-start: 0; opacity: 1; }
-  99% { inset-inline-start: 100%; opacity: 1; }
-  100% { inset-inline-start: 100%; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
-  [data-typing] .typing-ink {
-    clip-path: none !important;
-    animation: none !important;
-  }
-
-  [data-typing] .typing-copy::after {
-    display: none;
-    animation: none;
-  }
 }

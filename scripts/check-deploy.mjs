@@ -33,7 +33,16 @@ for (const [attribute, name, expected] of [
 ]) {
   assert.equal(meta(attribute, name), expected, name + " differs from default locale");
 }
-console.log("Production SEO URLs and default language aligned");
+const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(schema["@type"], "Person");
+assert.equal(schema.url, url + "/");
+assert.equal(schema.name, "Andrea Carrillo Oporto");
+assert.equal(schema.subjectOf.length, 4);
+assert.equal(new Set(schema.subjectOf.map(project => project.codeRepository)).size, 4);
+assert.ok(schema.subjectOf.every(project => project["@type"] === "SoftwareSourceCode" && project.codeRepository.startsWith("https://github.com/AndreaCarrilloOp/")));
+assert.ok(schema.sameAs.includes("https://github.com/AndreaCarrilloOp"));
+assert.match(html, /<noscript>\s*<main>[\s\S]*?<h1>Andrea Carrillo Oporto<\/h1>[\s\S]*?<\/main>\s*<\/noscript>/);
+console.log("Production SEO URLs, default language, structured data and no-script fallback aligned");
 
 for (const language of ["ES", "EN"]) {
   const name = `cv/Andrea-Carrillo-CV-${language}.pdf`;

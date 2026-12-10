@@ -405,7 +405,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                         cta = page.locator(".hero-cta-row .btn")
                         self.assertEqual(cta.count(), 1)
                         self.assertEqual(cta.get_attribute("href"), "#projects")
-                        self.assertEqual(cta.inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertEqual(cta.locator("span").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertEqual(page.get_by_role("link", name="Ver proyectos" if language == "es" else "View Projects", exact=True).count(), 1)
                         self.assertIsNone(cta.get_attribute("download"))
                         self.assertEqual(page.locator('#home a[download], #home a[href*="/cv/"]').count(), 0)
                         cta.click()
@@ -484,6 +485,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                     "el => document.activeElement === el"
                 )
             )
+            for selector in ("main", "footer", ".skip-link", ".back-to-top", ".brand", ".language-button", ".icon-button"):
+                self.assertTrue(page.locator(selector).evaluate("el => el.inert"), selector)
             # The toggle is part of the focus loop so it remains reachable.
             last = page.locator(".bento-contact-cta")
             last.focus()
@@ -497,6 +500,8 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertTrue(last.evaluate("el => document.activeElement === el"))
             page.keyboard.press("Escape")
             dialog.wait_for(state="hidden")
+            for selector in ("main", "footer", ".skip-link", ".back-to-top", ".brand", ".language-button", ".icon-button"):
+                self.assertFalse(page.locator(selector).evaluate("el => el.inert"), selector)
             self.assertEqual(trigger.get_attribute("aria-expanded"), "false")
             page.wait_for_function(
                 "() => document.activeElement?.classList.contains('bento-button')"
@@ -662,8 +667,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                 self.assert_heading_in_view(page, f"#{section}-heading")
                 # Compact neighbouring sections may share the viewport.
                 self.assertGreater(page.locator("#" + following).bounding_box()["y"], page.locator(f"#{section}-heading").bounding_box()["y"])
-            # Manual scrolling remains available after explicit navigation.
-            page.locator("#projects").evaluate("el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100)")
+            # Wait for the explicit anchor focus transaction before simulating a new scroll.
+            page.wait_for_function("document.activeElement?.id === 'skills-heading'")
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(resolve))")
+            page.locator("#projects").evaluate("el => window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 100, behavior: 'instant'})")
+            page.wait_for_function("Math.abs(document.querySelector('#projects').getBoundingClientRect().top - 100) <= 1")
             page.wait_for_function("document.querySelector('.nav-links a[href=\"#projects\"]').getAttribute('aria-current') === 'location'")
             self.assertEqual(page.locator(".skill-card").count(), 4)
             desktop_media = page.locator(".compact-project .project-media")
@@ -1468,7 +1476,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                         ):
                             self.assertEqual(page.locator(selector).get_attribute("content"), value)
                         self.assertEqual(page.locator(".language-button").inner_text(), other.upper())
-                        self.assertEqual(page.locator(".hero-cta-primary").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertEqual(page.locator(".hero-cta-primary span").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertEqual(page.get_by_role("link", name="Ver proyectos" if language == "es" else "View Projects", exact=True).count(), 1)
                         self.assertEqual(page.locator("#home a[download]").count(), 0)
                         page.locator(".language-button").click()
                 finally:

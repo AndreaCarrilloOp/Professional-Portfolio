@@ -182,7 +182,6 @@
   }
 
   .hero-title {
-    font-size: clamp(3.35rem, 5vw, 4.75rem);
   }
 
   .hero-role {
@@ -224,7 +223,6 @@
   }
 
   .hero-title {
-    font-size: clamp(4rem, 5.5vw, 5.5rem);
   }
 
   .hero-description {
@@ -262,7 +260,6 @@
   }
 
   .hero-title {
-    font-size: clamp(3.7rem, 9.5vw, 4.9rem);
   }
 
   .hero-role {
@@ -317,7 +314,6 @@
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 12px;
-    font-size: clamp(2.55rem, 13vw, 3.8rem);
     column-gap: 0.08em;
   }
 
@@ -377,7 +373,6 @@
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 13.8vw, 3.35rem);
   }
 
   .hero-role {
@@ -411,7 +406,6 @@
 
 @media (max-width: 360px) {
   .hero-title {
-    font-size: clamp(2.15rem, 14.2vw, 2.85rem);
   }
 
   .hero-name-first,
@@ -570,7 +564,7 @@
 .hero-copy .hero-description {
   max-width: 49ch;
   margin: 0;
-  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  font-size: var(--type-hero-copy);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -969,7 +963,6 @@
 
   .hero-copy .hero-description {
     max-width: 48ch;
-    font-size: 0.97rem;
     line-height: 1.6;
   }
 
