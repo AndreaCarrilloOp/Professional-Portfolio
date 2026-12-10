@@ -498,14 +498,6 @@ main:focus-visible {
   gap: 10px;
 }
 
-.hero-social-links .social-link {
-  opacity: 0.94;
-}
-
-.hero-social-links .social-link:hover,
-.hero-social-links .social-link:focus-visible {
-  opacity: 1;
-}
 
 .nav-links {
   position: relative;
@@ -1666,6 +1658,8 @@ main:focus-visible {
 }
 
 :root:not(.dark) .footer {
+  --button-highlight: var(--button-highlight-dark);
+  --button-lowlight: var(--button-lowlight-dark);
   --footer-background: var(--satin-black);
   --footer-background-raised: var(--palette-dark-card);
   --footer-text: var(--palette-white);
@@ -1677,6 +1671,8 @@ main:focus-visible {
 }
 
 .dark .footer {
+  --button-highlight: var(--button-highlight-light);
+  --button-lowlight: var(--button-lowlight-light);
   --footer-background: var(--palette-ice);
   --footer-background-raised: var(--satin-silver);
   --footer-text: var(--palette-ink);
@@ -2042,9 +2038,9 @@ main:focus-visible {
     --button-state: 0%;
     --button-shade: color-mix(in srgb, var(--button-tint) var(--button-state), var(--button-fill));
     background: linear-gradient(180deg,
-      color-mix(in srgb, var(--palette-white) 5%, var(--button-shade)),
-      var(--button-shade) 52%,
-      color-mix(in srgb, var(--satin-black) 4%, var(--button-shade)));
+      color-mix(in srgb, var(--palette-white) var(--button-highlight), var(--button-shade)),
+      var(--button-shade) 42%,
+      color-mix(in srgb, var(--satin-black) var(--button-lowlight), var(--button-shade)));
     color: var(--cta-foreground, var(--text));
     border-color: var(--line);
     box-shadow: var(--button-relief);
@@ -2055,6 +2051,8 @@ main:focus-visible {
   .hero-cta-row .btn-primary.btn {
     --button-fill: var(--primary);
     --button-tint: var(--primary-strong);
+    --button-highlight: var(--button-highlight-light);
+    --button-lowlight: var(--button-lowlight-light);
     --cta-foreground: var(--on-primary);
   }
 

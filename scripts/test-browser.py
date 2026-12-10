@@ -1375,8 +1375,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                         primary = page.locator(".hero-cta-primary")
                         self.assertEqual(primary.evaluate("el => getComputedStyle(el).getPropertyValue('--button-fill').trim()"), primary.evaluate("el => getComputedStyle(el).getPropertyValue('--primary').trim()"))
                         for selector in (".hero-cta-primary", ".hero-social-links .social-link",
-                                         ".nav-actions .icon-button", ".project-links a", ".footer-email",
-                                         ".footer-socials a"):
+                                         ".nav-actions .icon-button", ".nav-actions .language-button",
+                                         ".tech-motion-toggle", ".project-links a", ".footer-email",
+                                         ".footer-socials a",
+                                         ".bento-button" if width < 1025 else ".nav-contact-cta"):
                             element = page.locator(selector).first
                             page.mouse.move(0, 0)
                             element.evaluate("el => el.blur()")
@@ -1385,13 +1387,18 @@ class PortfolioSmokeTests(unittest.TestCase):
                             normal = element.evaluate("el => {const s = getComputedStyle(el); return [s.backgroundImage, s.boxShadow]}")
                             self.assertIn("linear-gradient", normal[0], selector)
                             self.assertNotEqual(normal[1], "none", selector)
+                            # Verify the rendered bevel and 4px molded base, not just any shadow.
+                            self.assertIn("0px 2px 0px", normal[1], selector)
+                            self.assertIn("0px 4px 1px", normal[1], selector)
                             element.hover()
                             hover = element.evaluate("el => getComputedStyle(el).boxShadow")
                             self.assertNotEqual(normal[1], hover, selector)
+                            self.assertIn("0px 4px 2px", hover, selector)
                             page.mouse.down()
                             try:
                                 pressed = element.evaluate("el => {const s = getComputedStyle(el); return [s.boxShadow, s.transform]}")
                                 self.assertNotEqual(pressed[0], hover, selector)
+                                self.assertIn("0px 1px 0px", pressed[0], selector)
                                 self.assertEqual(pressed[1], "none", selector)
                             finally:
                                 page.mouse.move(0, 0)

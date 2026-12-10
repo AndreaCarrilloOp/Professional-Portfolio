@@ -801,7 +801,13 @@ test("retired role, status and animation styles stay removed", () => {
 test("satin finish reuses existing palette and preserves accessible states", () => {
   const css = load("src/styles/enhancements.css");
   const tokens = load("src/styles/tokens.css");
-  assert.match(tokens, /--button-relief: inset 0 1px 0 var\(--surface-highlight\), 0 2px 3px/);
+  assert.match(tokens, /--button-relief: inset 0 2px 0 color-mix\([^;]+?\), 0 4px 1px/);
+  assert.match(tokens, /--button-relief-hover: inset 0 2px 0 color-mix\([^;]+?\), 0 4px 2px/);
+  assert.match(tokens, /--button-relief-pressed: inset 0 2px 3px color-mix\([^;]+?\), 0 1px 0/);
+  assert.match(tokens, /--button-highlight-light: 18%;/);
+  assert.match(tokens, /--button-lowlight-dark: 18%;/);
+  assert.match(css, /color-mix\(in srgb, var\(--palette-white\) var\(--button-highlight\), var\(--button-shade\)\)/);
+  assert.match(css, /color-mix\(in srgb, var\(--satin-black\) var\(--button-lowlight\), var\(--button-shade\)\)/);
   assert.match(css, /--button-fill: var\(--surface-raised\)/);
   assert.match(css, /--cta-foreground: var\(--on-primary\)/);
   assert.match(css, /--button-state: 8%;[\s\S]*?box-shadow: var\(--button-relief-hover\)/);

@@ -150,17 +150,26 @@ for (const [label, foregroundToken, backgroundToken, minimum] of footerPairs) {
 const satinStates = [0, 0.08, 0.04];
 const light = themes.light;
 const read = (theme, name) => readHexToken(theme, name);
-for (const [label, fill, tint, foregrounds] of [
+const percent = (name) => {
+  const match = light.match(new RegExp("--" + name + ":\\s*(\\d+)%"));
+  if (!match) throw new Error("Percentage token not found: " + name);
+  return Number(match[1]) / 100;
+};
+for (const [label, fill, tint, foregrounds, finish] of [
   ...Object.entries(themes).flatMap(([name, block]) => [
-    [name + " secondary", read(block, "surface-raised"), read(block, "primary"), ["text", "primary", "accent-champagne"].map(token => read(block, token))],
-    [name + " primary", read(block, "primary"), read(block, "primary-strong"), [read(block, "on-primary")]],
+    [name + " secondary", read(block, "surface-raised"), read(block, "primary"), ["text", "primary", "accent-champagne"].map(token => read(block, token)), name],
+    [name + " primary", read(block, "primary"), read(block, "primary-strong"), [read(block, "on-primary")], "light"],
   ]),
-  ["inverse dark footer", read(light, "palette-dark-card"), read(light, "palette-champagne"), [read(light, "palette-white"), read(light, "palette-champagne")]],
-  ["inverse light footer", read(light, "satin-silver"), read(light, "palette-bronze"), [read(light, "palette-ink"), read(light, "palette-bronze")]],
+  ["inverse dark footer", read(light, "palette-dark-card"), read(light, "palette-champagne"), [read(light, "palette-white"), read(light, "palette-champagne")], "dark"],
+  ["inverse light footer", read(light, "satin-silver"), read(light, "palette-bronze"), [read(light, "palette-ink"), read(light, "palette-bronze")], "light"],
 ]) {
   for (const weight of satinStates) {
     const shade = mixHex(tint, fill, weight);
-    const stops = [mixHex(read(light, "palette-white"), shade, 0.05), shade, mixHex(read(light, "satin-black"), shade, 0.04)];
+    const stops = [
+      mixHex(read(light, "palette-white"), shade, percent("button-highlight-" + finish)),
+      shade,
+      mixHex(read(light, "satin-black"), shade, percent("button-lowlight-" + finish)),
+    ];
     const ratio = Math.min(...foregrounds.flatMap(foreground => stops.map(stop => contrast(foreground, stop))));
     failed ||= ratio < 4.5;
     console.log(`${ratio >= 4.5 ? "PASS" : "FAIL"}  ${ratio.toFixed(2)}:1  satin ${label}, state ${weight}`);

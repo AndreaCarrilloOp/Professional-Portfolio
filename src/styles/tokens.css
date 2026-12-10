@@ -124,9 +124,15 @@
   --hero-action-size: 48px;
   --button-radius: 10px;
   --button-gap: 8px;
-  --button-relief: inset 0 1px 0 var(--surface-highlight), 0 2px 3px color-mix(in srgb, var(--satin-black) 22%, transparent);
-  --button-relief-hover: inset 0 1px 0 var(--surface-highlight), 0 3px 5px color-mix(in srgb, var(--satin-black) 26%, transparent);
-  --button-relief-pressed: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 22%, transparent);
+  --button-highlight-light: 18%;
+  --button-lowlight-light: 10%;
+  --button-highlight-dark: 5%;
+  --button-lowlight-dark: 18%;
+  --button-highlight: var(--button-highlight-light);
+  --button-lowlight: var(--button-lowlight-light);
+  --button-relief: inset 0 2px 0 color-mix(in srgb, var(--palette-white) 38%, transparent), 0 4px 1px color-mix(in srgb, var(--satin-black) 56%, transparent);
+  --button-relief-hover: inset 0 2px 0 color-mix(in srgb, var(--palette-white) 50%, transparent), 0 4px 2px color-mix(in srgb, var(--satin-black) 64%, transparent);
+  --button-relief-pressed: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 40%, transparent), 0 1px 0 color-mix(in srgb, var(--satin-black) 56%, transparent);
   --button-icon-size: 1rem;
   --social-icon-size: 1.25rem;
   --motion-duration-fast: 180ms;
@@ -191,6 +197,8 @@
 
 .dark {
   color-scheme: dark;
+  --button-highlight: var(--button-highlight-dark);
+  --button-lowlight: var(--button-lowlight-dark);
 
   --bg: #0c1229;
   --surface: #24314e;
