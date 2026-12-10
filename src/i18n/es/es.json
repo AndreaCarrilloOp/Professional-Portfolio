@@ -29,13 +29,13 @@
   "about": {
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
-    "intro": "Me interesa desarrollar soluciones de software mantenibles, desde el diseño de interfaces hasta la integración de servicios y datos.",
+    "intro": "Me interesa resolver problemas mediante software, priorizando soluciones mantenibles, decisiones técnicas fundamentadas y calidad del código.",
     "focusLabel": "Enfoque",
-    "focus": "Backend, sistemas distribuidos, datos y automatización.",
-    "engineeringLabel": "Ingeniería",
-    "engineering": "Arquitectura, pruebas y calidad del código.",
+    "focus": "Backend y arquitectura de software.",
+    "engineeringLabel": "Metodología",
+    "engineering": "Simplicidad, modularidad y pruebas.",
     "growthLabel": "Prácticas",
-    "growth": "Versionado, integración y entrega de software."
+    "growth": "Automatización y mejora continua."
   },
   "skills": {
     "eyebrow": "Especialidades",

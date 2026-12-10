@@ -572,7 +572,7 @@
 .credential-badge {
   transition: none;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 16px;
+  grid-template-columns: var(--credential-art-size) minmax(0, 1fr) 16px;
   align-items: center;
   gap: 12px;
   min-inline-size: 0;
@@ -597,7 +597,7 @@
 }
 
 .credential-name {
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -605,7 +605,7 @@
 
 .credential-issuer {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--type-metadata);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -624,7 +624,7 @@
 
 .credential-code {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: var(--type-metadata);
   letter-spacing: 0.02em;
 }
 

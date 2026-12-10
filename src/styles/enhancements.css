@@ -1211,9 +1211,9 @@ html:not(.dark) :where(.social-link, .project-links a) {
 /* Editorial profile and credentials: aligned headings and readable rows. */
 .about-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   align-items: start;
-  gap: var(--section-gap) clamp(24px, 4vw, 64px);
+  gap: var(--section-gap) clamp(32px, 4vw, 64px);
 }
 
 .about-profile {
@@ -1230,10 +1230,10 @@ html:not(.dark) :where(.social-link, .project-links a) {
   display: grid;
   gap: var(--section-header-gap);
   min-inline-size: 0;
+  max-inline-size: 60ch;
 }
 
 .about-intro {
-  max-inline-size: 65ch;
   margin: 0;
   color: var(--text);
   font-size: var(--type-body);
@@ -1242,9 +1242,6 @@ html:not(.dark) :where(.social-link, .project-links a) {
 }
 
 .about-copy {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
   min-inline-size: 0;
   margin: 0;
   color: var(--text);
@@ -2083,8 +2080,8 @@ html:not(.dark) :where(.social-link, .project-links a) {
   position: relative;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  inline-size: var(--credential-art-size);
+  block-size: var(--credential-art-size);
   color: var(--accent-champagne);
 }
 

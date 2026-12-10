@@ -29,13 +29,13 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About Me",
-    "intro": "I focus on building maintainable software solutions, from user interface design to the integration of services and data.",
+    "intro": "I aim to solve problems through software, prioritizing maintainable solutions, well-founded technical decisions, and code quality.",
     "focusLabel": "Focus",
-    "focus": "Backend, distributed systems, data and automation.",
-    "engineeringLabel": "Engineering",
-    "engineering": "Architecture, testing and code quality.",
+    "focus": "Backend and software architecture.",
+    "engineeringLabel": "Methodology",
+    "engineering": "Simplicity, modularity, and testing.",
     "growthLabel": "Practices",
-    "growth": "Version control, integration and software delivery."
+    "growth": "Automation and continuous improvement."
   },
   "skills": {
     "eyebrow": "Expertise",

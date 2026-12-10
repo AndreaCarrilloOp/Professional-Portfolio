@@ -143,6 +143,7 @@
   --type-feature-copy: clamp(1rem, 1.25vw, 1.08rem);
   --type-label: 0.825rem;
   --type-metadata: 0.875rem;
+  --credential-art-size: 48px;
   --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;

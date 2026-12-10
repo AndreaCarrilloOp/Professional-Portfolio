@@ -511,7 +511,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
-  assert.match(css, /\.about-intro\s*\{[^}]*max-inline-size:\s*65ch;[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*60ch;/);
+  assert.match(css, /\.about-intro\s*\{[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
@@ -519,18 +520,19 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.doesNotMatch(header, /headingAs|section-header-center/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
-  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);[^}]*align-items:\s*start;[^}]*gap:\s*var\(--section-gap\) clamp\(24px, 4vw, 64px\);/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 11fr\) minmax\(0, 9fr\);[^}]*align-items:\s*start;[^}]*gap:\s*var\(--section-gap\) clamp\(32px, 4vw, 64px\);/);
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /\.about-copy\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /\.about-copy\s*\{[^}]*min-inline-size:\s*0;[^}]*margin:\s*0;/);
+  assert.doesNotMatch(css.match(/\.about-copy\s*\{([^}]+)\}/)?.[1] ?? "", /grid-template-columns|display:\s*grid/);
   assert.match(css, /\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(7\.5rem, 9rem\) minmax\(0, 1fr\);[^}]*gap:\s*var\(--section-header-gap\) var\(--section-gap\);[^}]*padding-block:\s*0\.75rem;/);
   assert.match(css, /\.about-copy dt\s*\{[^}]*font-size:\s*var\(--type-body\);[^}]*overflow-wrap:\s*anywhere;/);
   assert.doesNotMatch(css, /#about \.certifications-section\s*\{[^}]*padding-block-start:\s*var\(--section-gap\)/);
   assert.match(css, /@media \(max-width: 599\.98px\)\s*\{\s*\.about-copy > div\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*var\(--type-credentials-title\)/);
-  assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*48px minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;[^}]*padding:\s*0\.5rem 4px;/);
+  assert.match(load("src/styles/components.css"), /\.credential-badge\s*\{[^}]*grid-template-columns:\s*var\(--credential-art-size\) minmax\(0, 1fr\) 16px;[^}]*min-block-size:\s*64px;[^}]*padding:\s*0\.5rem 4px;/);
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
@@ -759,4 +761,19 @@ test("typographic tokens retain responsive title and body scales", () => {
   assert.match(components, /\.project-content h3\s*\{[^}]*font-size: var\(--type-card-title\)/);
   assert.match(enhanced, /font-size: var\(--type-label\)/);
   assert.match(hero, /\.hero-copy \.hero-description\s*\{[^}]*font-size: var\(--type-hero-copy\)/);
+});
+
+test("About and credentials share readable tokens and preserve semantic links", () => {
+  const tokens = load("src/styles/tokens.css");
+  const components = load("src/styles/components.css");
+  const enhanced = load("src/styles/enhancements.css");
+  const cert = load("src/components/sections/Certifications.jsx");
+  assert.match(tokens, /--credential-art-size: 48px;/);
+  assert.match(enhanced, /\.credential-art\s*\{[^}]*inline-size: var\(--credential-art-size\);[^}]*block-size: var\(--credential-art-size\);/);
+  assert.match(components, /\.credential-name\s*\{[^}]*font-size: var\(--type-body\);/);
+  assert.match(components, /\.credential-issuer\s*\{[^}]*font-size: var\(--type-metadata\);/);
+  assert.match(components, /\.credential-code\s*\{[^}]*font-size: var\(--type-metadata\);/);
+  assert.match(cert, /<ul className="credential-badges" role="list">/);
+  assert.equal(json("src/i18n/es/es.json").about.engineeringLabel, "Metodología");
+  assert.equal(json("src/i18n/en/en.json").about.engineeringLabel, "Methodology");
 });

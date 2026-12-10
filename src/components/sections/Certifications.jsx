@@ -53,7 +53,7 @@ function Certifications() {
     >
       <h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" /></h3>
 
-      <ul className="credential-badges">
+      <ul className="credential-badges" role="list">
         {CERTIFICATIONS.map(({ id, title, displayTitle, issuer, code, badgeImage, credentialUrl }) => (
           <CredentialBadge
             key={id}
