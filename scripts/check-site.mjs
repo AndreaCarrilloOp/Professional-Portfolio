@@ -777,3 +777,8 @@ test("About and credentials share readable tokens and preserve semantic links", 
   assert.equal(json("src/i18n/es/es.json").about.engineeringLabel, "Metodología");
   assert.equal(json("src/i18n/en/en.json").about.engineeringLabel, "Methodology");
 });
+
+test("skip-link hash restoration preserves the main landmark focus", () => {
+  const nav = load("src/components/layout/Navbar.jsx");
+  assert.match(nav, /if \(id === "main-content"\) \{\s*section\.focus\(\{ preventScroll: true \}\);\s*return;\s*\}/);
+});

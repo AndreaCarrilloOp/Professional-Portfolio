@@ -193,6 +193,11 @@ function Navbar({ darkMode, onToggleTheme }) {
       const section = document.getElementById(id);
       if (!section) return;
 
+      // The skip link targets the main landmark itself, not its first heading.
+      if (id === "main-content") {
+        section.focus({ preventScroll: true });
+        return;
+      }
       navigateTo(section, section.closest("main > section[id]")?.id ?? id);
     };
 

@@ -1118,6 +1118,12 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertEqual(skip.evaluate("el => getComputedStyle(el).clipPath"), "none")
             page.keyboard.press("Enter")
             page.wait_for_function("document.activeElement?.id === 'main-content'")
+            self.assertTrue(page.url.endswith("#main-content"))
+            # The hash restoration frame must not redirect focus to the Hero.
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            self.assertEqual(page.evaluate("document.activeElement.id"), "main-content")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_function("document.activeElement?.id === 'main-content'")
         finally:
             page.close()
 
