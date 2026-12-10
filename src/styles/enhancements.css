@@ -2032,7 +2032,7 @@ main:focus-visible {
 
 /* Satin Plastic UI: one opaque finish for tactile controls, not navigation text or tags. */
 @media (forced-colors: none) {
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top) {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top) {
     --button-fill: var(--surface-raised);
     --button-tint: var(--primary);
     --button-state: 0%;
@@ -2056,42 +2056,42 @@ main:focus-visible {
     --cta-foreground: var(--on-primary);
   }
 
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible) {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):is(:hover, :focus-visible) {
     --button-state: 8%;
     box-shadow: var(--button-relief-hover);
   }
 
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):active {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):active {
     --button-state: 4%;
     box-shadow: var(--button-relief-pressed);
   }
 
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):focus-visible {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):hover:not(:active) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):hover:not(:active) {
       transform: translateY(-1px);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):active {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):active {
       transform: translateY(1px);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top) {
       transition: none;
     }
   }
 
   @media (prefers-contrast: more) {
-    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top),
-    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top),
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
       background: var(--button-shade);
       box-shadow: none;
     }
@@ -2109,8 +2109,8 @@ main:focus-visible {
 /* Windows forced-colors mode: retain visible system colors for borders,
    keyboard focus and links instead of relying on brand gradients or glows. */
 @media (forced-colors: active) {
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top),
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top),
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
     background: Canvas;
     color: LinkText;
     border-color: LinkText;
@@ -2118,7 +2118,7 @@ main:focus-visible {
     transform: none;
   }
 
-  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):focus-visible {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):focus-visible {
     outline: 3px solid Highlight;
     outline-offset: 3px;
   }

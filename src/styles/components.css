@@ -183,6 +183,21 @@
   .tech-motion-toggle { display: none; }
 }
 
+@media (forced-colors: active) {
+  .tech-motion-toggle {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .tech-motion-toggle svg {
+    color: ButtonText;
+  }
+
+  .tech-motion-toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 .tech-carousel {
   position: relative;
   flex: 1 1 auto;

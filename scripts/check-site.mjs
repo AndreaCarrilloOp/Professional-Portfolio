@@ -104,7 +104,7 @@ test("hero carousel stays accessible without duplicated announcements", () => {
   assert.match(hero, /title=\{isMarqueePaused \?/);
   assert.match(css, /\.tech-motion-toggle \{/);
   assert.match(css, /@media \(max-width: 720px\), \(prefers-reduced-motion: reduce\)\s*\{\s*\.tech-motion-toggle\s*\{\s*display: none;/);
-  assert.match(hero, /aria-controls="technology-marquee availability-orbit"/);
+  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role"/);
   assert.match(hero, /data-motion-paused=\{isMarqueePaused \|\| undefined\}/);
   assert.match(css, /tech-carousel-paused/);
   assert.match(hero, /Math\.ceil\(carousel\.clientWidth \/ sequenceWidth\) \+ 1/);
@@ -315,7 +315,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   const css = load("src/styles/hero.css");
   assert.match(hero, /className="availability-orbit availability-orbit-back"[\s\S]*?aria-hidden="true"[\s\S]*?<picture/);
   assert.match(hero, /<\/picture>\s*<\/div>\s*<svg\s*className="availability-orbit availability-orbit-front"[\s\S]*?aria-hidden="true"[\s\S]*?<circle className="availability-indicator" cx="72\.083" cy="114\.225"[\s\S]*?<\/svg>\s*<\/div>\s*<p className="hero-availability">\s*<span className="availability-readable">\s*<StableText translationKey="hero.status" \/>/);
-  assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping \/>\s*<\/div>\s*<h1 id="home-heading"/);
+  assert.match(hero, /className="hero-intro"\s*>\s*<HeroTyping paused=\{isMarqueePaused\} \/>\s*<\/div>\s*<h1 id="home-heading"/);
   assert.equal((hero.match(/translationKey="hero\.status"/g) || []).length, 1);
   assert.equal((hero.match(/viewBox="0 -80 440 208"/g) || []).length, 4);
   assert.equal((hero.match(/<svg className="availability-arc(?: availability-arc-rear)?" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">/g) || []).length, 2);
@@ -450,7 +450,7 @@ test("typing stays confined to the controllable professional role", () => {
   const contact = load("src/components/sections/Contact.jsx");
   const stable = load("src/components/ui/StableText.jsx");
   const css = load("src/styles/components.css");
-  assert.match(hero, /<HeroTyping \/>/);
+  assert.match(hero, /<HeroTyping paused=\{isMarqueePaused\} \/>/);
   assert.match(contact, /<h2 id="contact-heading" className="footer-contact-title"><StableText translationKey="contact.title" \/>/);
   for (const path of ["src/components/sections/Hero.jsx", "src/components/sections/Contact.jsx", "src/components/sections/Projects.jsx", "src/components/sections/Skills.jsx", "src/components/sections/About.jsx", "src/components/sections/Certifications.jsx", "src/components/layout/Footer.jsx", "src/components/layout/Navbar.jsx", "src/components/ui/SectionHeader.jsx"]) {
     assert.doesNotMatch(load(path), /\bdata-typing\b|<StableText[^>]*\btyping\b/);
@@ -555,25 +555,27 @@ test("Hero typing cycles through bilingual roles and preserves layout and contro
   assert.match(role, /const ERASE_MS = 20;/);
   assert.match(role, /const HOLD_MS = 1500;/);
   assert.match(role, /schedule\(erase, HOLD_MS\)/);
-  assert.match(role, /if \(!stopped && visible && !document.hidden && pending\) \{\s*timer = window.setTimeout\(pending, delay\)/);
+  assert.match(role, /if \(!stopped && !motion.matches && visible && !document.hidden && pending\) \{\s*timer = window.setTimeout\(pending, delay\)/);
   assert.match(role, /const onVisibilityChange = syncTimer;/);
   assert.match(role, /visible = entries.some\(\(entry\) => entry.isIntersecting && entry.intersectionRatio >= 0.18\)/);
   assert.match(role, /const schedule = \(step, milliseconds\) => \{\s*pending = step;\s*delay = milliseconds;\s*syncTimer\(\)/);
-  assert.match(role, /const stop = \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer\?\.disconnect\(\);[\s\S]*?setFrame\(null\)/);
-  assert.match(role, /motion.matches \|\| !\("IntersectionObserver" in window\)/);
+  assert.match(role, /const onMotionChange = \(\) => \{\s*if \(motion.matches\) setFrame\(null\);\s*syncTimer\(\)/);
+  assert.match(role, /return \(\) => \{\s*stopped = true;\s*window.clearTimeout\(timer\);\s*observer.disconnect\(\)/);
+  assert.match(role, /paused \|\| !\("IntersectionObserver" in window\)/);
+  assert.match(role, /window.matchMedia\("\(max-width: 720px\), \(prefers-reduced-motion: reduce\), \(forced-colors: active\)"\)/);
   assert.match(role, /motion.removeEventListener\("change", onMotionChange\)/);
   assert.match(role, /document.removeEventListener\("visibilitychange", onVisibilityChange\)/);
   assert.match(role, /className="sr-only"[^>]*>\{ROLE_KEYS.map/);
   assert.match(role, /className="hero-role-grid" aria-hidden="true"/);
   assert.doesNotMatch(role, /aria-live|setInterval/);
   assert.match(role, /LANGUAGES.flatMap\(\(lng\) => ROLE_KEYS.map/);
-  assert.match(role, /aria-controls="hero-professional-role"/);
-  assert.match(role, /onClick=\{\(\) => \{ if \(running\) stopRef.current\?\.\(\); \}\}/);
+  assert.match(role, /const running = !paused && frame !== null;/);
+  assert.match(role, /\}, \[i18n, paused\]\);/);
+  assert.doesNotMatch(role, /<button|FaStop|stopRef|controlRef/);
   assert.match(css, /\.hero-role-sizer\s*\{[^}]*grid-area:\s*1 \/ 1;[^}]*visibility:\s*hidden;/);
   assert.match(css, /\.hero-role-current,\s*\.hero-role-static\s*\{[^}]*position:\s*absolute;/);
-  assert.match(css, /\.hero-typing-stop\s*\{[^}]*inline-size:\s*var\(--target-size\);[^}]*block-size:\s*var\(--target-size\);/);
-  assert.match(css, /\.hero-typing-stop:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\.hero-role-current\s*\{\s*display:\s*none;/);
+  assert.doesNotMatch(css, /\.hero-typing-stop/);
+  assert.match(css, /@media \(max-width: 720px\), \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\.hero-role-current\s*\{\s*display:\s*none;/);
 });
 
 test("About supports immediate semantic scanning and readable credential links", () => {
@@ -604,16 +606,22 @@ test("About supports immediate semantic scanning and readable credential links",
   }
 });
 
-test("Hero hides the stopped typing control without removing its space or keyboard focus", () => {
+test("Hero uses the shared pause control without a dedicated stop button or empty column", () => {
   const role = load("src/components/ui/HeroTyping.jsx");
+  const hero = load("src/components/sections/Hero.jsx");
   const css = load("src/styles/hero.css");
-  assert.doesNotMatch(role, /FaCheck/);
-  assert.match(role, /\{running && <FaStop aria-hidden="true" \/>\}/);
-  assert.match(role, /if \(document.activeElement === controlRef.current\) \{\s*titleRef.current\?\.focus\(\{ preventScroll: true \}\);\s*\}\s*setFrame\(null\)/);
-  assert.match(role, /ref=\{titleRef\} tabIndex=\{-1\}/);
-  assert.match(role, /ref=\{controlRef\}/);
-  assert.match(css, /\.hero-typing-stop\[aria-disabled="true"\]\s*\{\s*visibility:\s*hidden;/);
-  assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) var\(--target-size\);/);
+  const satin = load("src/styles/enhancements.css");
+  assert.doesNotMatch(role, /<button|FaStop|stopRef|controlRef|hero-typing-stop/);
+  assert.match(role, /ref=\{titleRef\} className="hero-kicker"/);
+  assert.match(hero, /<HeroTyping paused=\{isMarqueePaused\} \/>/);
+  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role"/);
+  assert.doesNotMatch(css.match(/\.hero-intro\s*\{[^}]*\}/)?.[0] ?? "", /grid-template-columns|--target-size/);
+  assert.doesNotMatch(satin, /\.tech-motion-toggle|\.hero-typing-stop/);
+  for (const lang of ["es", "en"]) {
+    const translations = json("src/i18n/" + lang + "/" + lang + ".json").hero;
+    assert.ok(!("stopTyping" in translations) && !("typingStopped" in translations));
+    assert.ok(translations.pauseAnimation && translations.resumeAnimation);
+  }
 });
 
 test("Credential rows group Microsoft first and retain official destinations", () => {

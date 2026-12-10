@@ -10,8 +10,6 @@
     "roleBackend": "Backend y sistemas distribuidos",
     "roleData": "Datos y automatización",
     "roleCloud": "Cloud y DevOps",
-    "stopTyping": "Detener animación del título profesional",
-    "typingStopped": "Animación del título profesional detenida",
     "ctaProjects": "Ver proyectos",
     "status": "Disponible para oportunidades",
     "descriptionLead": "Desarrollo",
@@ -21,8 +19,8 @@
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
     "socialLabel": "Perfiles profesionales y correo",
-    "pauseAnimation": "Pausar animaciones de órbita y tecnologías",
-    "resumeAnimation": "Reanudar animaciones de órbita y tecnologías"
+    "pauseAnimation": "Pausar animaciones del título, órbita y tecnologías",
+    "resumeAnimation": "Reanudar animaciones del título, órbita y tecnologías"
   },
   "about": {
     "eyebrow": "Perfil profesional",

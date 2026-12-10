@@ -423,7 +423,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             track = desktop.locator(".tech-track")
             control = desktop.locator(".tech-motion-toggle")
             self.assertEqual(control.count(), 1)
-            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee availability-orbit")
+            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee availability-orbit hero-professional-role")
             self.assertGreaterEqual(control.bounding_box()["width"], 44)
             self.assertGreaterEqual(control.bounding_box()["height"], 44)
             initial_label = control.get_attribute("aria-label")
@@ -431,7 +431,12 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertEqual(control.get_attribute("title"), initial_label)
             self.assertEqual(control.locator("svg").count(), 1)
             self.assertEqual(control.locator("span").count(), 0)
+            self.assertEqual(desktop.locator(".hero-typing-stop").count(), 0)
+            self.assertEqual(control.evaluate("el => getComputedStyle(el).boxShadow"), "none")
+            self.assertEqual(control.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
+            desktop.wait_for_function("document.querySelector('.hero-role-current').dataset.running === 'true'")
             control.click()
+            desktop.wait_for_function("!document.querySelector('.hero-role-current').hasAttribute('data-running')")
             self.assertNotEqual(control.get_attribute("aria-label"), initial_label)
             self.assertEqual(track.evaluate("el => getComputedStyle(el).animationPlayState"), "paused")
             self.assertIn("tech-carousel-paused", desktop.locator(".tech-carousel").get_attribute("class"))
@@ -460,6 +465,8 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             carousel = mobile.locator(".tech-carousel")
             self.assertFalse(mobile.locator(".tech-motion-toggle").is_visible())
+            self.assertEqual(mobile.locator(".hero-typing-stop").count(), 0)
+            self.assertTrue(mobile.locator(".hero-role-static").is_visible())
             self.assertEqual(mobile.locator(".tech-track").evaluate("el => getComputedStyle(el).animationName"), "none")
             self.assertEqual(
                 carousel.evaluate("el => getComputedStyle(el).overflowX"), "auto"
@@ -1376,7 +1383,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(primary.evaluate("el => getComputedStyle(el).getPropertyValue('--button-fill').trim()"), primary.evaluate("el => getComputedStyle(el).getPropertyValue('--primary').trim()"))
                         for selector in (".hero-cta-primary", ".hero-social-links .social-link",
                                          ".nav-actions .icon-button", ".nav-actions .language-button",
-                                         ".tech-motion-toggle", ".project-links a", ".footer-email",
+                                         ".project-links a", ".footer-email",
                                          ".footer-socials a",
                                          ".bento-button" if width < 1025 else ".nav-contact-cta"):
                             element = page.locator(selector).first

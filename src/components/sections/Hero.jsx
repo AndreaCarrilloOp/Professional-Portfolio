@@ -78,7 +78,7 @@ function Hero({ darkMode }) {
       <div className="hero-grid">
         <div className="hero-copy reveal-up">
           <div className="hero-intro">
-            <HeroTyping />
+            <HeroTyping paused={isMarqueePaused} />
           </div>
           <h1 id="home-heading" className="hero-title" aria-label={COPYRIGHT_NAME}>
             <span className="hero-name-first">Andrea</span>
@@ -247,7 +247,7 @@ function Hero({ darkMode }) {
             className="tech-motion-toggle"
             aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            aria-controls="technology-marquee availability-orbit"
+            aria-controls="technology-marquee availability-orbit hero-professional-role"
             onClick={() => setMarqueePaused((paused) => !paused)}
           >
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}

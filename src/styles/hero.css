@@ -411,10 +411,6 @@
 }
 
 .hero-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--target-size);
-  align-items: center;
-  gap: 8px;
   max-width: 100%;
   margin-block-end: 14px;
 }
@@ -468,44 +464,13 @@
   background: currentColor;
 }
 
-.hero-typing-stop {
-  display: inline-grid;
-  place-items: center;
-  inline-size: var(--target-size);
-  block-size: var(--target-size);
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--button-radius);
-  color: var(--accent-champagne);
-  cursor: pointer;
-}
-
-.hero-typing-stop svg {
-  inline-size: var(--button-icon-size);
-  block-size: var(--button-icon-size);
-}
-
-
-.hero-typing-stop:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.hero-typing-stop[aria-disabled="true"] {
-  visibility: hidden;
-}
-
-@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+@media (max-width: 720px), (prefers-reduced-motion: reduce), (forced-colors: active), print {
   .hero-role-current {
     display: none;
   }
 
   .hero-role-static {
     display: block;
-  }
-
-  .hero-typing-stop:not(:focus) {
-    visibility: hidden;
   }
 }
 
