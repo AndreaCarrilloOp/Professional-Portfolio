@@ -16,8 +16,8 @@ function Skills() {
               <div className="skill-groups">
                 {groups.map((group) => (
                   <div className="skill-group" key={group.labelKey}>
-                    <p className="skill-group-label"><StableText translationKey={group.labelKey} /></p>
-                    <ul className="tag-cloud">
+                    <h4 className="skill-group-label" id={group.labelKey}><StableText translationKey={group.labelKey} /></h4>
+                    <ul className="tag-cloud" aria-labelledby={group.labelKey}>
                       {group.items.map((item) => <li key={item} className="tag">{item}</li>)}
                     </ul>
                   </div>

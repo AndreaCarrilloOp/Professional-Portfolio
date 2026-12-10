@@ -732,3 +732,22 @@ test("Hero actions keep semantic order and wrap by available desktop width", () 
   assert.match(css, /@container hero-controls \(min-width: 352px\)/);
   assert.match(css, /\.hero-controls \.hero-meta::before\s*\{[^}]*block-size: 32px;[^}]*pointer-events: none;/);
 });
+
+test("professional content and technology lists are coherent in both languages", () => {
+  const constants = load("src/constants.js");
+  const hero = load("src/components/sections/Hero.jsx");
+  const projects = load("src/components/sections/Projects.jsx");
+  assert.match(hero, /<h1 id="home-heading"[^>]*aria-label=\{COPYRIGHT_NAME\}/);
+  assert.match(hero, /<ul[\s\S]*?className="tech-sequence" role="list"/);
+  assert.match(hero, /<li className="tech-chip"/);
+  assert.match(hero, /aria-labelledby="technology-label"/);
+  assert.match(constants, /id: "distributed-library"[\s\S]*?id: "bookstore-rabbitmq"[\s\S]*?id: "scrabble"[\s\S]*?id: "petshop"/);
+  assert.match(constants, /id: "backend"[\s\S]*?id: "databases"[\s\S]*?id: "frontend"/);
+  assert.match(projects, /alt=\{t\(project.imageAltKey\)\}/);
+  for (const lang of ["es", "en"]) {
+    const copy = json("src/i18n/" + lang + "/" + lang + ".json");
+    assert.ok(copy.projects.petshop.imageAlt.length > copy.projects.petshop.title.length);
+    assert.ok(!/Cuatro proyectos Full Stack|Four Full Stack projects/.test(copy.projects.description));
+    assert.ok(copy.projects.taskProcessors);
+  }
+});

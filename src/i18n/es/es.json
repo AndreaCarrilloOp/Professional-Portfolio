@@ -15,8 +15,8 @@
     "ctaProjects": "Ver proyectos",
     "status": "Disponible para oportunidades",
     "descriptionLead": "Desarrollo",
-    "descriptionHighlight": "aplicaciones web Full Stack,",
-    "descriptionTail": "desde interfaces y APIs hasta bases de datos, con enfoque en calidad y automatización.",
+    "descriptionHighlight": "aplicaciones web, APIs y sistemas distribuidos,",
+    "descriptionTail": "con especial interés en backend, datos, automatización y calidad de software.",
     "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
@@ -29,18 +29,18 @@
   "about": {
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
-    "intro": "Mi formación en Ingeniería en Sistemas y mi interés por resolver problemas mediante la tecnología orientan mi trabajo hacia soluciones funcionales, eficientes y mantenibles.",
+    "intro": "Me interesa desarrollar soluciones de software mantenibles, desde el diseño de interfaces hasta la integración de servicios y datos.",
     "focusLabel": "Enfoque",
-    "focus": "Backend, datos y automatización.",
+    "focus": "Backend, sistemas distribuidos, datos y automatización.",
     "engineeringLabel": "Ingeniería",
-    "engineering": "Simplicidad, calidad del código y pruebas.",
-    "growthLabel": "Evolución",
-    "growth": "Aprendizaje continuo y mejora técnica."
+    "engineering": "Arquitectura, pruebas y calidad del código.",
+    "growthLabel": "Prácticas",
+    "growth": "Control de versiones, integración y entrega de software."
   },
   "skills": {
     "eyebrow": "Especialidades",
     "title": "Habilidades técnicas",
-    "description": "Cuatro áreas de trabajo: frontend, backend, datos y entrega de software.",
+    "description": "Cuatro áreas de trabajo: backend, datos, frontend y entrega de software.",
     "frontend": {
       "title": "Frontend",
       "description": "Interfaces adaptables y accesibles."
@@ -57,18 +57,18 @@
       "title": "Cloud, DevOps y calidad",
       "description": "Despliegue, automatización y validación de aplicaciones.",
       "delivery": "Despliegue y automatización",
-      "testing": "Pruebas",
+      "testing": "Pruebas y validación",
       "versionControl": "Control de versiones"
     }
   },
   "projects": {
     "eyebrow": "Portafolio",
     "title": "Proyectos",
-    "description": "Cuatro proyectos Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
+    "description": "Proyectos seleccionados de sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
     "roles": {
-      "frontend": "Frontend / UI Developer",
+      "frontend": "Frontend y diseño de interfaces",
       "wasm": "Desarrollo C++ / WebAssembly",
       "distributed": "Sistemas distribuidos"
     },
@@ -91,9 +91,11 @@
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas."
+      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas.",
+      "imageAlt": "Vista de la aplicación web Huellita PetShop, con su catálogo de productos para mascotas."
     },
-    "moreOnGithub": "Ver más proyectos en GitHub"
+    "moreOnGithub": "Ver más proyectos en GitHub",
+    "taskProcessors": "Procesadores de tareas"
   },
   "certifications": {
     "title": "Certificaciones",
@@ -132,7 +134,7 @@
   },
   "seo": {
     "title": "Andrea Carrillo Oporto | Desarrolladora Full Stack",
-    "description": "Portafolio de Andrea Carrillo Oporto, desarrolladora Full Stack. Proyectos de aplicaciones web, APIs, bases de datos, C++, WebAssembly y microservicios.",
+    "description": "Portafolio de Andrea Carrillo Oporto, desarrolladora Full Stack con enfoque en backend, datos, automatización y sistemas distribuidos. Proyectos y competencias técnicas.",
     "imageAlt": "Portafolio profesional de Andrea Carrillo Oporto",
     "locale": "es_CR"
   }

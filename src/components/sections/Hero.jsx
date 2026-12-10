@@ -80,7 +80,7 @@ function Hero({ darkMode }) {
           <div className="hero-intro">
             <HeroTyping />
           </div>
-          <h1 id="home-heading" className="hero-title">
+          <h1 id="home-heading" className="hero-title" aria-label={COPYRIGHT_NAME}>
             <span className="hero-name-first">Andrea</span>
             <span className="hero-name-last">Carrillo</span>
             <span className="hero-name-last">Oporto</span>
@@ -205,11 +205,9 @@ function Hero({ darkMode }) {
 
       <div
         className="tech-strip"
-        role="group"
-        aria-label={t("hero.techLabel")}
       >
         <div className="tech-strip-header">
-          <span>{t("hero.techLabel")}</span>
+          <span id="technology-label">{t("hero.techLabel")}</span>
           <small className="tech-swipe-hint">{t("hero.techHint")}</small>
         </div>
         <div className="tech-strip-row">
@@ -219,7 +217,7 @@ function Hero({ darkMode }) {
             className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
             tabIndex={0}
             role="region"
-            aria-label={t("hero.techLabel")}
+            aria-labelledby="technology-label"
             onBlur={(event) => {
               if (!window.matchMedia("(hover: none), (max-width: 720px), (prefers-reduced-motion: reduce)").matches) {
                 event.currentTarget.scrollLeft = 0;
@@ -228,19 +226,19 @@ function Hero({ darkMode }) {
           >
             <div className="tech-track" style={{ "--tech-copies": marqueeCopies }}>
               {Array.from({ length: marqueeCopies }, (_, index) => (
-                <div
+                <ul
                   key={index}
-                  className="tech-sequence"
+                  className="tech-sequence" role="list"
                   ref={index === 0 ? sequenceRef : null}
                   aria-hidden={index > 0 ? true : undefined}
                 >
                   {TECH_STACK.map(({ id, label, icon: Icon }) => (
-                    <div className="tech-chip" key={id}>
+                    <li className="tech-chip" key={id}>
                       <Icon aria-hidden="true" />
                       <small>{label}</small>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               ))}
             </div>
           </div>

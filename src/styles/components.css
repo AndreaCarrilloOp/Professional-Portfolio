@@ -243,6 +243,9 @@
   animation: techMarquee 24s linear infinite;
 }
 .tech-sequence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   flex: 0 0 auto;
@@ -834,6 +837,7 @@
   /* Preserve reveal compositing. */
   will-change: opacity, transform;
 }
+.reveal-up:focus-within,
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);

@@ -15,8 +15,8 @@
     "ctaProjects": "View Projects",
     "status": "Available for opportunities",
     "descriptionLead": "I develop",
-    "descriptionHighlight": "full-stack web applications,",
-    "descriptionTail": "from user interfaces and APIs to databases, focusing on quality and automation.",
+    "descriptionHighlight": "web applications, APIs and distributed systems,",
+    "descriptionTail": "with a focus on backend, data, automation and software quality.",
     "techLabel": "TECHNOLOGIES I WORK WITH",
     "techHint": "Swipe to see more",
     "primaryActionsLabel": "Primary portfolio actions",
@@ -29,18 +29,18 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About Me",
-    "intro": "My background in Systems Engineering and interest in solving problems through technology guide my work toward functional, efficient and maintainable solutions.",
+    "intro": "I focus on maintainable software solutions, from interface design to service and data integration.",
     "focusLabel": "Focus",
-    "focus": "Backend, data and automation.",
+    "focus": "Backend, distributed systems, data and automation.",
     "engineeringLabel": "Engineering",
-    "engineering": "Simplicity, code quality and testing.",
-    "growthLabel": "Growth",
-    "growth": "Continuous learning and technical growth."
+    "engineering": "Architecture, testing and code quality.",
+    "growthLabel": "Practices",
+    "growth": "Version control, integration and software delivery."
   },
   "skills": {
     "eyebrow": "Expertise",
     "title": "Technical skills",
-    "description": "Four areas of focus: frontend, backend, data, and software delivery.",
+    "description": "Four areas of focus: backend, data, frontend and software delivery.",
     "frontend": {
       "title": "Frontend",
       "description": "Responsive and accessible interfaces."
@@ -57,18 +57,18 @@
       "title": "Cloud, DevOps & quality",
       "description": "Application deployment, automation, and validation.",
       "delivery": "Deployment and automation",
-      "testing": "Testing",
+      "testing": "Testing and validation",
       "versionControl": "Version control"
     }
   },
   "projects": {
     "eyebrow": "Portfolio",
     "title": "Projects",
-    "description": "Four Full Stack projects: distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
+    "description": "Selected projects in distributed systems, C++/WebAssembly, asynchronous messaging and web interfaces.",
     "repo": "GitHub",
     "demo": "View demo",
     "roles": {
-      "frontend": "Frontend / UI Developer",
+      "frontend": "Frontend & UI development",
       "wasm": "C++ / WebAssembly Development",
       "distributed": "Distributed systems"
     },
@@ -91,9 +91,11 @@
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Responsive web application for a catalog of pet products, with clear navigation and a consistent experience across screen sizes."
+      "description": "Responsive web application for a catalog of pet products, with clear navigation and a consistent experience across screen sizes.",
+      "imageAlt": "Preview of the Huellita PetShop web application and its pet product catalog."
     },
-    "moreOnGithub": "View more projects on GitHub"
+    "moreOnGithub": "View more projects on GitHub",
+    "taskProcessors": "Task processors"
   },
   "certifications": {
     "title": "Certifications",
@@ -132,7 +134,7 @@
   },
   "seo": {
     "title": "Andrea Carrillo Oporto | Full Stack Developer",
-    "description": "Portfolio of Andrea Carrillo Oporto, Full Stack Developer. Projects spanning web applications, APIs, databases, C++, WebAssembly, and microservices.",
+    "description": "Andrea Carrillo Oporto, Full Stack Developer focused on backend, data, automation and distributed systems. Selected projects and technical skills.",
     "imageAlt": "Professional portfolio of Andrea Carrillo Oporto",
     "locale": "en_US"
   }

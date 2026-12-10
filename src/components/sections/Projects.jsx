@@ -39,7 +39,7 @@ function Projects() {
                     <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     <ManagedImage
                       src={project.image.fallback}
-                      alt={t(project.imageAltKey || project.titleKey)}
+                      alt={t(project.imageAltKey)}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
@@ -54,7 +54,7 @@ function Projects() {
                   <p className="project-architecture-heading"><StableText translationKey={"projects.architectureLabel"} /></p>
                   <ol className="project-architecture-flow">
                     {project.architecture.map((layer) => (
-                      <li key={layer}>{layer}</li>
+                      <li key={layer}>{layer === "Task processors" ? t("projects.taskProcessors") : layer}</li>
                     ))}
                   </ol>
                 </div>
@@ -63,7 +63,7 @@ function Projects() {
             <div className="project-content">
               <h3><StableText translationKey={project.titleKey} /></h3>
               <div className="project-meta">
-                <span>{t(project.roleKey)} · {project.year}</span>
+                <span>{t(project.categoryKey)} · {project.year}</span>
               </div>
               <p><StableText translationKey={project.descriptionKey} /></p>
               <ul className="tag-cloud" aria-label={t("projects.technologiesLabel")}>
