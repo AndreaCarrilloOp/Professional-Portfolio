@@ -124,6 +124,9 @@
   --hero-action-size: 48px;
   --button-radius: 10px;
   --button-gap: 8px;
+  --button-relief: inset 0 1px 0 var(--surface-highlight), 0 2px 3px color-mix(in srgb, var(--satin-black) 22%, transparent);
+  --button-relief-hover: inset 0 1px 0 var(--surface-highlight), 0 3px 5px color-mix(in srgb, var(--satin-black) 26%, transparent);
+  --button-relief-pressed: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 22%, transparent);
   --button-icon-size: 1rem;
   --social-icon-size: 1.25rem;
   --motion-duration-fast: 180ms;

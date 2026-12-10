@@ -69,6 +69,7 @@ jobs:
               PortfolioSmokeTests.test_skip_link_remains_keyboard_accessible_at_large_text \
               PortfolioSmokeTests.test_theme_and_language_controls \
               PortfolioSmokeTests.test_responsive_button_geometry \
+              PortfolioSmokeTests.test_satin_button_states \
               PortfolioSmokeTests.test_about_headings_share_a_row_without_content_beside_eyebrow \
               PortfolioSmokeTests.test_hero_primary_action_matches_language \
               PortfolioSmokeTests.test_availability_orbit_stays_readable_and_inside_portrait \

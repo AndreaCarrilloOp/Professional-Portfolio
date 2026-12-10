@@ -476,7 +476,6 @@
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--button-radius);
-  background: transparent;
   color: var(--accent-champagne);
   cursor: pointer;
 }
@@ -486,10 +485,6 @@
   block-size: var(--button-icon-size);
 }
 
-.hero-typing-stop:not([aria-disabled="true"]):hover {
-  border-color: var(--line);
-  background: var(--surface-raised);
-}
 
 .hero-typing-stop:focus-visible {
   outline: 3px solid var(--focus-ring);

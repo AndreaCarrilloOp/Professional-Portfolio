@@ -215,25 +215,12 @@ main,
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--button-radius);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 62%, transparent));
-  box-shadow: var(--plastic-shadow);
   color: var(--primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.icon-button:hover,
-.icon-button:focus-visible,
-.language-button:hover,
-.language-button:focus-visible,
-.bento-button:hover,
-.bento-button:focus-visible {
-  transform: translateY(-2px);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
-  border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
-  box-shadow: var(--plastic-inset), var(--shadow-sm);
 }
 .icon-button svg,
 .bento-button svg {

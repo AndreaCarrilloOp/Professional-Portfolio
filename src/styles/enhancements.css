@@ -74,9 +74,6 @@ main:focus-visible {
     0 8px 18px color-mix(in srgb, var(--satin-black) 36%, transparent),
     0 0 0 1px color-mix(in srgb, var(--primary) 14%, transparent);
 }
-.btn,
-.social-link,
-.project-links a,
 .skill-icon,
 .tag {
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
@@ -88,35 +85,6 @@ main:focus-visible {
 .skill-icon,
 .tag {
   border-width: 1.5px;
-}
-.btn-primary {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--palette-ice) 38%, transparent), color-mix(in srgb, var(--palette-ice) 10%, transparent) 28%, transparent 50%),
-    linear-gradient(180deg, color-mix(in srgb, var(--primary) 86%, var(--palette-ice)), var(--primary) 46%, var(--primary-strong));
-  border-color: color-mix(in srgb, var(--primary) 90%, var(--line));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--palette-ice) 52%, transparent),
-    inset 0 -4px 0 color-mix(in srgb, var(--satin-black) 22%, transparent),
-    inset 1px 0 0 color-mix(in srgb, var(--palette-ice) 16%, transparent),
-    inset -1px 0 0 color-mix(in srgb, var(--satin-black) 18%, transparent),
-    0 18px 36px color-mix(in srgb, var(--primary) 34%, transparent),
-    0 5px 10px color-mix(in srgb, var(--palette-navy) 16%, transparent);
-}
-.btn:hover,
-.btn:focus-visible,
-.social-link:hover,
-.social-link:focus-visible,
-.project-links a:hover,
-.project-links a:focus-visible {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
-  box-shadow: var(--plastic-shadow-strong);
-}
-.btn:active,
-.social-link:active,
-.project-links a:active {
-  transform: translateY(-1px);
-  box-shadow: var(--plastic-ridge), 0 7px 14px color-mix(in srgb, var(--palette-navy) 14%, transparent);
 }
 .social-link svg,
 .project-links a svg,
@@ -793,23 +761,7 @@ main:focus-visible {
   color: var(--component-accent, var(--primary));
 }
 
-.social-link,
-.project-links a {
-  border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 36%, var(--line));
-}
 
-.social-link:hover,
-.social-link:focus-visible,
-.project-links a:hover,
-.project-links a:focus-visible {
-  color: var(--component-accent, var(--primary));
-  border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 58%, var(--line));
-  background:
-    var(--plastic-gloss),
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--component-accent-soft, var(--primary-soft)) 92%, var(--surface-highlight)),
-      color-mix(in srgb, var(--surface-raised) 64%, transparent));
-}
 
 .nav-links {
   border-color: color-mix(in srgb, var(--accent-cyan) 16%, var(--line));
@@ -831,16 +783,6 @@ main:focus-visible {
   border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent);
 }
 
-html:not(.dark) :where(.social-link, .project-links a) {
-  background:
-    var(--plastic-gloss),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--palette-ice) 92%, var(--satin-silver)),
-      color-mix(in srgb, var(--satin-silver) 62%, var(--palette-ice)),
-      color-mix(in srgb, var(--palette-ice) 88%, var(--satin-silver))
-    );
-}
 
 .dark :where(.nav-container, .mobile-bento-menu, .footer) {
   background:
@@ -1052,14 +994,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
   margin-top: 18px;
 }
 
-.project-links a {
-  box-shadow: none;
-}
 
-.project-links a:hover,
-.project-links a:focus-visible {
-  box-shadow: none;
-}
 
 @media (max-width: 720px) {
   .section-title {
@@ -1605,24 +1540,7 @@ html:not(.dark) :where(.social-link, .project-links a) {
   transform: scaleX(1);
 }
 
-.nav-actions .icon-button,
-.nav-actions .language-button,
-.nav-actions .bento-button {
-  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
-  background: color-mix(in srgb, var(--card) 52%, transparent);
-  box-shadow: none;
-}
 
-.nav-actions .icon-button:hover,
-.nav-actions .language-button:hover,
-.nav-actions .bento-button:hover,
-.nav-actions .icon-button:focus-visible,
-.nav-actions .language-button:focus-visible,
-.nav-actions .bento-button:focus-visible {
-  background: var(--primary-soft);
-  border-color: color-mix(in srgb, var(--primary) 48%, transparent);
-  box-shadow: none;
-}
 
 .nav-contact-cta {
   border-color: color-mix(in srgb, var(--primary) 42%, transparent);
@@ -1756,7 +1674,6 @@ html:not(.dark) :where(.social-link, .project-links a) {
   --footer-focus: var(--palette-light-text);
   --footer-border: color-mix(in srgb, var(--palette-sky) 34%, transparent);
   --footer-link-surface: var(--palette-dark-card);
-  --footer-link-hover: color-mix(in srgb, var(--palette-dark-card) 78%, var(--palette-navy));
 }
 
 .dark .footer {
@@ -1768,7 +1685,6 @@ html:not(.dark) :where(.social-link, .project-links a) {
   --footer-focus: var(--palette-muted);
   --footer-border: color-mix(in srgb, var(--palette-muted) 35%, transparent);
   --footer-link-surface: color-mix(in srgb, var(--palette-ice) 90%, var(--satin-silver));
-  --footer-link-hover: color-mix(in srgb, var(--palette-ice) 76%, var(--satin-silver));
 }
 
 .footer {
@@ -1818,29 +1734,12 @@ html:not(.dark) :where(.social-link, .project-links a) {
   -webkit-text-fill-color: var(--footer-text);
 }
 
-.footer .footer-email,
-.footer .footer-socials a {
-  background: var(--footer-link-surface);
-  border-color: var(--footer-border);
-  color: var(--footer-text);
-  box-shadow: none;
-}
 
 .footer .footer-email svg,
 .footer .footer-socials a svg {
   color: var(--footer-accent);
 }
 
-.footer .footer-email:hover,
-.footer .footer-socials a:hover,
-.footer .footer-email:focus-visible,
-.footer .footer-socials a:focus-visible {
-  background: var(--footer-link-hover);
-  border-color: var(--footer-accent);
-  color: var(--footer-text);
-  box-shadow: none;
-  transform: none;
-}
 
 .footer .footer-email:focus-visible,
 .footer .footer-socials a:focus-visible {
@@ -2135,34 +2034,70 @@ html:not(.dark) :where(.social-link, .project-links a) {
   }
 }
 
-/* Shared secondary CTA states: opaque surfaces keep contrast predictable. */
-:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
-  background: var(--surface-raised);
-  color: var(--cta-foreground, var(--text));
-  border-color: var(--line);
-  box-shadow: none;
-  transform: none;
-  transition-property: background-color, color, border-color;
-}
+/* Satin Plastic UI: one opaque finish for tactile controls, not navigation text or tags. */
+@media (forced-colors: none) {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top) {
+    --button-fill: var(--surface-raised);
+    --button-tint: var(--primary);
+    --button-state: 0%;
+    --button-shade: color-mix(in srgb, var(--button-tint) var(--button-state), var(--button-fill));
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--palette-white) 5%, var(--button-shade)),
+      var(--button-shade) 52%,
+      color-mix(in srgb, var(--satin-black) 4%, var(--button-shade)));
+    color: var(--cta-foreground, var(--text));
+    border-color: var(--line);
+    box-shadow: var(--button-relief);
+    transform: none;
+    transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+  }
 
-:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta) {
-  background: color-mix(in srgb, var(--primary) 6%, var(--surface-raised));
-}
+  .hero-cta-row .btn-primary.btn {
+    --button-fill: var(--primary);
+    --button-tint: var(--primary-strong);
+    --cta-foreground: var(--on-primary);
+  }
 
-:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--primary) 10%, var(--surface-raised));
-  color: var(--cta-foreground, var(--text));
-  border-color: var(--primary);
-  box-shadow: none;
-  transform: none;
-}
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible) {
+    --button-state: 8%;
+    box-shadow: var(--button-relief-hover);
+  }
 
-:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):active {
-  background: color-mix(in srgb, var(--primary) 15%, var(--surface-raised));
-  color: var(--cta-foreground, var(--text));
-  border-color: var(--primary);
-  box-shadow: none;
-  transform: none;
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):active {
+    --button-state: 4%;
+    box-shadow: var(--button-relief-pressed);
+  }
+
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):hover:not(:active) {
+      transform: translateY(-1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):active {
+      transform: translateY(1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top) {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top),
+    :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
+      background: var(--button-shade);
+      box-shadow: none;
+    }
+  }
 }
 
 :is(.nav-contact-cta, .bento-contact-cta)[aria-current="location"] {
@@ -2172,14 +2107,24 @@ html:not(.dark) :where(.social-link, .project-links a) {
   text-decoration-thickness: 2px;
 }
 
-:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
-}
 
 /* Windows forced-colors mode: retain visible system colors for borders,
    keyboard focus and links instead of relying on brand gradients or glows. */
 @media (forced-colors: active) {
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top),
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):is(:hover, :focus-visible, :active) {
+    background: Canvas;
+    color: LinkText;
+    border-color: LinkText;
+    box-shadow: none;
+    transform: none;
+  }
+
+  :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .tech-strip .tech-motion-toggle, .hero-intro .hero-typing-stop, .app-shell .back-to-top):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
   :is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
     background: Canvas;
     color: LinkText;

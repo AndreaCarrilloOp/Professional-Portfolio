@@ -75,32 +75,7 @@
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
-  box-shadow: var(--plastic-inset);
-  transition:
-    transform var(--motion-duration-fast) var(--motion-ease-standard),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-standard),
-    border-color var(--motion-duration-fast) var(--motion-ease-standard),
-    background var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.btn:hover,
-.btn:focus-visible,
-.social-link:hover,
-.social-link:focus-visible,
-.project-links a:hover,
-.project-links a:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--plastic-inset), var(--shadow-md);
-}
-.btn-primary {
-  color: var(--on-primary);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 94%, var(--palette-ice)), var(--primary) 48%, var(--primary-strong));
-  box-shadow: var(--plastic-inset), var(--shadow-sm), 0 18px 38px color-mix(in srgb, var(--primary) 18%, transparent);
-  border-color: color-mix(in srgb, var(--primary) 70%, var(--line));
-}
-.social-link {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-glass) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 72%, transparent));
-  color: var(--text);
-  box-shadow: var(--plastic-shadow);
+
 }
 .social-link {
   display: inline-flex;
@@ -112,8 +87,7 @@
   padding: 0;
   border-radius: var(--button-radius);
   border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 70%, transparent));
-  box-shadow: var(--plastic-shadow);
+
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 700;
@@ -126,12 +100,6 @@
   inline-size: var(--social-icon-size);
   block-size: var(--social-icon-size);
   flex-shrink: 0;
-}
-.social-link:hover,
-.social-link:focus-visible {
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 62%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
 }
 
 .tech-strip {
@@ -519,8 +487,7 @@
   padding: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--line));
   border-radius: var(--button-radius);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 62%, transparent));
-  box-shadow: var(--plastic-shadow);
+
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 700;
@@ -533,12 +500,6 @@
   flex: 0 0 var(--button-icon-size);
   inline-size: var(--button-icon-size);
   block-size: var(--button-icon-size);
-}
-.project-links a:hover,
-.project-links a:focus-visible {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
 }
 
 .credential-badges {

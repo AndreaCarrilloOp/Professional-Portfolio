@@ -797,3 +797,16 @@ test("retired role, status and animation styles stay removed", () => {
     assert.ok(hero.pauseAnimation && hero.resumeAnimation);
   }
 });
+
+test("satin finish reuses existing palette and preserves accessible states", () => {
+  const css = load("src/styles/enhancements.css");
+  const tokens = load("src/styles/tokens.css");
+  assert.match(tokens, /--button-relief: inset 0 1px 0 var\(--surface-highlight\), 0 2px 3px/);
+  assert.match(css, /--button-fill: var\(--surface-raised\)/);
+  assert.match(css, /--cta-foreground: var\(--on-primary\)/);
+  assert.match(css, /--button-state: 8%;[\s\S]*?box-shadow: var\(--button-relief-hover\)/);
+  assert.match(css, /--button-state: 4%;[\s\S]*?box-shadow: var\(--button-relief-pressed\)/);
+  assert.match(css, /@media \(forced-colors: none\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /outline: 3px solid var\(--focus-ring\)/);
+});

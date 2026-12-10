@@ -1361,6 +1361,53 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_satin_button_states(self) -> None:
+        for width in (390, 1366):
+            for theme in ("light", "dark"):
+                with self.subTest(width=width, theme=theme):
+                    page = self.page_for(width)
+                    try:
+                        if page.locator("html").get_attribute("data-theme") != theme:
+                            page.locator(".nav-actions .icon-button").click()
+                        page.wait_for_function("theme => document.documentElement.dataset.theme === theme", arg=theme)
+                        page.wait_for_function("!document.documentElement.classList.contains('theme-transitioning')")
+                        page.mouse.move(0, 0)
+                        primary = page.locator(".hero-cta-primary")
+                        self.assertEqual(primary.evaluate("el => getComputedStyle(el).getPropertyValue('--button-fill').trim()"), primary.evaluate("el => getComputedStyle(el).getPropertyValue('--primary').trim()"))
+                        for selector in (".hero-cta-primary", ".hero-social-links .social-link",
+                                         ".nav-actions .icon-button", ".project-links a", ".footer-email",
+                                         ".footer-socials a"):
+                            element = page.locator(selector).first
+                            page.mouse.move(0, 0)
+                            element.evaluate("el => el.blur()")
+                            element.scroll_into_view_if_needed()
+                            page.wait_for_function("el => getComputedStyle(el).getPropertyValue('--button-state').trim() === '0%'", arg=element.element_handle())
+                            normal = element.evaluate("el => {const s = getComputedStyle(el); return [s.backgroundImage, s.boxShadow]}")
+                            self.assertIn("linear-gradient", normal[0], selector)
+                            self.assertNotEqual(normal[1], "none", selector)
+                            element.hover()
+                            hover = element.evaluate("el => getComputedStyle(el).boxShadow")
+                            self.assertNotEqual(normal[1], hover, selector)
+                            page.mouse.down()
+                            try:
+                                pressed = element.evaluate("el => {const s = getComputedStyle(el); return [s.boxShadow, s.transform]}")
+                                self.assertNotEqual(pressed[0], hover, selector)
+                                self.assertEqual(pressed[1], "none", selector)
+                            finally:
+                                page.mouse.move(0, 0)
+                                page.mouse.up()
+                            page.keyboard.press("Tab")
+                            element.focus()
+                            self.assertGreaterEqual(element.evaluate("el => parseFloat(getComputedStyle(el).outlineWidth)"), 3)
+                            element.evaluate("el => el.blur()")
+                        page.emulate_media(forced_colors="active")
+                        if page.evaluate("matchMedia('(forced-colors: active)').matches"):
+                            for selector in (".hero-cta-primary", ".project-links a", ".footer-email"):
+                                element = page.locator(selector).first
+                                self.assertEqual(element.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
+                    finally:
+                        page.close()
+
     def test_responsive_button_geometry(self) -> None:
         for width in (320, 360, 390, 480, 481, 640, 641, 720, 768, 900, 1024, 1025, 1279, 1280, 1366, 1920, 2560):
             with self.subTest(width=width):
