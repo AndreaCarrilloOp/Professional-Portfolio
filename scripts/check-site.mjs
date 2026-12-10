@@ -325,7 +325,8 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(css, /\.availability-orbit-back\s*\{[^}]*z-index:\s*1;[^}]*opacity:\s*0\.55;/);
   assert.match(css, /\.portrait-card picture\s*\{[^}]*z-index:\s*2;/);
   assert.match(css, /\.availability-orbit-front\s*\{[^}]*z-index:\s*3;/);
-  assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);/);
+  assert.match(css, /\.availability-indicator\s*\{[^}]*fill:\s*var\(--status-available\);[^}]*stroke:\s*var\(--status-available-outline\);/);
+  assert.match(load("src/styles/tokens.css"), /--status-available: #96c96b;\s*--status-available-outline: #435434;/);
   assert.match(hero, /<svg className="availability-text" viewBox="0 0 360 44" aria-hidden="true" focusable="false">/);
   assert.match(hero, /<path id="availability-text-curve" d="M6 24 Q145 45 350 14"/);
   assert.match(hero, /<text textAnchor="start">/);
@@ -342,13 +343,15 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.equal(json("src/i18n/en/en.json").hero.status, "Available for opportunities");
   const availability = css.slice(css.indexOf("/* Two aligned orbital arcs"), css.indexOf(".hero-meta .hero-social-links", css.indexOf("/* Two aligned orbital arcs")));
   assert.match(availability, /@media screen and \(prefers-reduced-motion: no-preference\) and \(forced-colors: none\)/);
-  assert.match(availability, /animation: availability-travel 8s ease-in-out infinite,\s*availability-depth 8s steps\(1, end\) infinite;/);
+  assert.match(availability, /animation: availability-travel 8s linear infinite,\s*availability-depth 8s steps\(1, end\) infinite;/);
   assert.match(availability, /@keyframes availability-depth\s*\{[\s\S]*?59\.990% \{ visibility: var\(--orbit-back\); \}/);
   assert.match(availability, /\.availability-satellite-back\s*\{\s*visibility: hidden;/);
   assert.match(availability, /animation: availability-breathe 8s ease-in-out infinite;/);
   assert.match(availability, /animation: availability-glow 8s ease-in-out infinite;/);
   assert.match(availability, /@media \(max-width: 720px\)\s*\{\s*:is\(\.availability-satellite, \.availability-indicator, \.availability-halo\)\s*\{\s*animation-duration: 4\.8s;\s*animation-iteration-count: 1;/);
-  assert.match(availability, /offset-path: path\("M72\.083 114\.225 C114\.391 111\.388 175\.151 96\.897 240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55 C414\.954 -82\.614 313\.771 -70\.302 200 -27\.5 C86\.229 15\.302 2\.954 72\.386 14 100 C18\.75 111\.874 40\.166 116\.366 72\.083 114\.225 Z"\)/);
+  assert.match(availability, /@supports \(transform: translate\(1px, 1px\)\)/);
+  assert.match(availability, /@keyframes availability-travel\s*\{\s*0%, 48%, 74%, 100% \{ transform: translate\(0, 0\); \}/);
+  assert.doesNotMatch(availability, /offset-path:|offset-anchor:|offset-distance:/);
   assert.match(hero, /d="M14 100 C25\.046 127\.614 126\.229 115\.302 240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55"/);
   assert.match(hero, /d="M240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55 C414\.954 -82\.614 313\.771 -70\.302 200 -27\.5 C86\.229 15\.302 2\.954 72\.386 14 100"/);
   assert.match(availability, /0%, 69\.287%, 100% \{ visibility: var\(--orbit-front\); \}/);

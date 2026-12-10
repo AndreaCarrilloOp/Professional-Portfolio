@@ -862,7 +862,14 @@ class PortfolioSmokeTests(unittest.TestCase):
                                     const arc = el.querySelector('.availability-arc path').getScreenCTM();
                                     return Math.max(...['a','b','c','d','e','f'].map(key => Math.abs(outer[key] - arc[key])));
                                 }"""), 0.5)
-                            self.assertIn("45.1%", front.locator(".availability-arc").evaluate("el => getComputedStyle(el).maskImage"))
+                            # Browsers serialize gradient percentages with different rounding.
+                            stops = front.locator(".availability-arc").evaluate("el => [...getComputedStyle(el).maskImage.matchAll(/([\\d.]+)%/g)].map(m => Number(m[1]))")
+                            self.assertEqual(len(stops), 2)
+                            self.assertAlmostEqual(stops[0], 24.7, delta=0.01)
+                            self.assertAlmostEqual(stops[1], 45.1, delta=0.01)
+                            marker = front.locator(".availability-indicator")
+                            self.assertEqual(marker.evaluate("el => getComputedStyle(el).fill"), "rgb(150, 201, 107)" if theme == "light" else "rgb(141, 170, 115)")
+                            self.assertEqual(marker.evaluate("el => getComputedStyle(el).stroke"), "rgb(67, 84, 52)" if theme == "light" else "rgb(36, 49, 78)")
                             rear_arc = rear.locator(".availability-arc-rear")
                             self.assertEqual(rear_arc.evaluate("el => getComputedStyle(el).maskImage"), "none")
                             self.assertIn("availability-rear-fade", rear_arc.locator("path").evaluate("el => getComputedStyle(el).stroke"))
@@ -900,11 +907,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertEqual(control.is_visible(), not small)
                     page.locator(".hero-visual").scroll_into_view_if_needed()
                     page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
-                    if not page.evaluate('CSS.supports("offset-path", \'path("M0 0 L1 1")\')'):
+                    if not page.evaluate('CSS.supports("transform", "translate(1px, 1px)")'):
                         self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
                         self.assertEqual(page.locator(".availability-satellite-back").evaluate("el => getComputedStyle(el).visibility"), "hidden")
                         continue
-                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "availability-travel, availability-depth")
+                    self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName.replace(/\\s/g, '')"), "availability-travel,availability-depth")
                     if small:
                         # Freeze the finite animation for deterministic geometry sampling,
                         # without introducing a user-facing control.
@@ -977,7 +984,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         }""")
                         self.assertEqual(satellite.evaluate("el => getComputedStyle(el).visibility"), "visible")
                         self.assertEqual(page.locator(".availability-satellite-back").evaluate("el => getComputedStyle(el).visibility"), "hidden")
-                        self.assertEqual(satellite.evaluate("el => el.getAnimations().length"), 0)
+                        self.assertTrue(satellite.evaluate("el => el.getAnimations().every(a => a.playState === 'finished')"))
                     else:
                         control.click()
                         page.locator(".hero-visual").scroll_into_view_if_needed()

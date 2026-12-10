@@ -636,7 +636,7 @@
 
 .availability-indicator {
   fill: var(--status-available);
-  stroke: var(--surface-raised);
+  stroke: var(--status-available-outline);
   stroke-width: 2.5;
   transform-box: fill-box;
   transform-origin: center;
@@ -668,13 +668,9 @@
 
 /* Follow the existing foreground and rear curves, joining their far ends. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports (offset-path: path("M0 0 L1 1")) {
+  @supports (transform: translate(1px, 1px)) {
     .availability-satellite {
-      transform-box: fill-box;
-      offset-anchor: center;
-      offset-rotate: 0deg;
-      offset-path: path("M72.083 114.225 C114.391 111.388 175.151 96.897 240 72.5 C353.771 29.698 437.046 -27.386 426 -55 C414.954 -82.614 313.771 -70.302 200 -27.5 C86.229 15.302 2.954 72.386 14 100 C18.75 111.874 40.166 116.366 72.083 114.225 Z");
-      animation: availability-travel 8s ease-in-out infinite,
+      animation: availability-travel 8s linear infinite,
         availability-depth 8s steps(1, end) infinite;
     }
 
@@ -710,9 +706,84 @@
   }
 }
 
+/* Sample the approved cubic path with its original ease-in-out timing.
+   Explicit SVG translations avoid inconsistent CSS motion-path coordinates.
+   Intermediate samples bound interpolation error to sub-pixel scale. */
 @keyframes availability-travel {
-  0%, 48% { offset-distance: 0%; }
-  74%, 100% { offset-distance: 100%; }
+  0%, 48%, 74%, 100% { transform: translate(0, 0); }
+  48.3747% { transform: translate(0.371px, -0.025px); }
+  48.7494% { transform: translate(1.494px, -0.104px); }
+  49.1241% { transform: translate(3.382px, -0.248px); }
+  49.4988% { transform: translate(6.048px, -0.474px); }
+  49.8734% { transform: translate(9.503px, -0.802px); }
+  50.2481% { transform: translate(13.756px, -1.258px); }
+  50.6228% { transform: translate(18.817px, -1.872px); }
+  50.9975% { transform: translate(24.69px, -2.674px); }
+  51.3722% { transform: translate(31.382px, -3.695px); }
+  51.7469% { transform: translate(38.893px, -4.966px); }
+  52.1216% { transform: translate(47.225px, -6.52px); }
+  52.4963% { transform: translate(56.374px, -8.385px); }
+  52.8709% { transform: translate(66.337px, -10.593px); }
+  53.2456% { transform: translate(77.104px, -13.173px); }
+  53.6203% { transform: translate(88.666px, -16.151px); }
+  53.995% { transform: translate(101.007px, -19.556px); }
+  54.3697% { transform: translate(114.111px, -23.414px); }
+  54.7444% { transform: translate(127.954px, -27.752px); }
+  55.1191% { transform: translate(142.511px, -32.595px); }
+  55.4938% { transform: translate(157.749px, -37.968px); }
+  55.8684% { transform: translate(173.633px, -43.897px); }
+  56.2431% { transform: translate(190.116px, -50.41px); }
+  56.6178% { transform: translate(207.147px, -57.545px); }
+  56.9925% { transform: translate(224.658px, -65.345px); }
+  57.3672% { transform: translate(242.574px, -73.861px); }
+  57.7419% { transform: translate(260.799px, -83.157px); }
+  58.1166% { transform: translate(279.211px, -93.325px); }
+  58.4913% { transform: translate(297.64px, -104.5px); }
+  58.8659% { transform: translate(315.825px, -116.908px); }
+  59.2406% { transform: translate(333.265px, -130.982px); }
+  59.428% { transform: translate(341.364px, -138.915px); }
+  59.6153% { transform: translate(348.585px, -147.746px); }
+  59.709% { transform: translate(351.592px, -152.624px); }
+  59.8027% { transform: translate(353.868px, -157.895px); }
+  59.8963% { transform: translate(354.895px, -163.548px); }
+  59.99% { transform: translate(353.926px, -169.203px); }
+  60.0626% { transform: translate(351.623px, -173.034px); }
+  60.1353% { transform: translate(348.325px, -176.073px); }
+  60.2805% { transform: translate(340.296px, -180.089px); }
+  60.4258% { transform: translate(331.554px, -182.321px); }
+  60.5711% { transform: translate(322.585px, -183.483px); }
+  60.8616% { transform: translate(304.468px, -183.875px); }
+  61.1521% { transform: translate(286.366px, -182.652px); }
+  61.4427% { transform: translate(268.384px, -180.369px); }
+  61.7332% { transform: translate(250.57px, -177.309px); }
+  62.3143% { transform: translate(215.581px, -169.487px); }
+  62.8953% { transform: translate(181.639px, -160.01px); }
+  63.4764% { transform: translate(148.96px, -149.348px); }
+  64.0574% { transform: translate(117.743px, -137.828px); }
+  64.6385% { transform: translate(88.178px, -125.685px); }
+  65.2196% { transform: translate(60.447px, -113.075px); }
+  65.8006% { transform: translate(34.715px, -100.123px); }
+  66.3817% { transform: translate(11.143px, -86.919px); }
+  66.9627% { transform: translate(-10.097px, -73.5px); }
+  67.5438% { transform: translate(-28.771px, -59.821px); }
+  67.8343% { transform: translate(-37.027px, -52.832px); }
+  68.1249% { transform: translate(-44.445px, -45.682px); }
+  68.4154% { transform: translate(-50.855px, -38.291px); }
+  68.7059% { transform: translate(-55.911px, -30.536px); }
+  68.8512% { transform: translate(-57.716px, -26.484px); }
+  68.9965% { transform: translate(-58.826px, -22.327px); }
+  69.1417% { transform: translate(-59.01px, -18.163px); }
+  69.287% { transform: translate(-58.088px, -14.237px); }
+  69.4343% { transform: translate(-56.108px, -10.811px); }
+  69.5816% { transform: translate(-53.416px, -8.088px); }
+  69.8761% { transform: translate(-47.169px, -4.409px); }
+  70.1707% { transform: translate(-40.793px, -2.247px); }
+  70.4652% { transform: translate(-34.722px, -0.954px); }
+  71.0544% { transform: translate(-23.952px, 0.238px); }
+  71.6435% { transform: translate(-15.193px, 0.514px); }
+  72.2326% { transform: translate(-8.462px, 0.42px); }
+  72.8218% { transform: translate(-3.723px, 0.222px); }
+  73.4109% { transform: translate(-0.921px, 0.06px); }
 }
 
 /* Switch at the ellipse's right and left joins (43.33% and 93.33%

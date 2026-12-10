@@ -58,8 +58,7 @@ const checks = [
   ["steel accent / background", "accent-steel", "bg", 4.5],
   ["tertiary champagne / background", "accent-champagne", "bg", 4.5],
   ["tertiary champagne / raised surface", "accent-champagne", "surface-raised", 4.5],
-  ["availability indicator / background", "status-available", "bg", 3],
-  ["availability indicator / raised surface", "status-available", "surface-raised", 3],
+  ["availability fill / outline", "status-available", "status-available-outline", 3],
   ["text / raised surface", "text", "surface-raised", 4.5],
   ["muted text / raised surface", "muted", "surface-raised", 4.5],
   ["button text / primary", "on-primary", "primary", 4.5],
@@ -74,7 +73,13 @@ let failed = false;
 
 for (const [themeName, block] of Object.entries(themes)) {
   console.log(`\n${themeName.toUpperCase()} THEME`);
-  for (const [label, foregroundToken, backgroundToken, minimum] of checks) {
+  // Light mode uses a contrasting dark outline; dark mode uses the green core.
+  const indicatorEdge = themeName === "light" ? "status-available-outline" : "status-available";
+  for (const [label, foregroundToken, backgroundToken, minimum] of [
+    ...checks,
+    ["availability visible edge / background", indicatorEdge, "bg", 3],
+    ["availability visible edge / raised surface", indicatorEdge, "surface-raised", 3],
+  ]) {
     const foreground = readHexToken(block, foregroundToken);
     const background = readHexToken(block, backgroundToken);
     const ratio = contrast(foreground, background);
