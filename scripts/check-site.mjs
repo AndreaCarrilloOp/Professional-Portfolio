@@ -315,7 +315,8 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /id="availability-orbit" className="portrait-card"/);
   assert.match(hero, /availability-orbit-back[\s\S]*?availability-satellite-back[\s\S]*?<picture/);
   assert.match(hero, /availability-orbit-front[\s\S]*?availability-satellite-front/);
-  assert.match(css, /\.availability-orbit\s*\{[^}]*inset-block-end:\s*clamp\(36px, 3\.2vw, 40px\);/);
+  assert.match(css, /\.availability-orbit\s*\{[^}]*inset-block-end:\s*8px;/);
+  assert.match(css, /\.hero-visual \.hero-availability\s*\{[^}]*padding:\s*0 2px 0\.25rem;/);
   assert.match(css, /\.availability-arc\s*\{[^}]*mask-image:\s*linear-gradient\(to right, #000 24\.7%, transparent 45\.1%\);/);
   assert.match(css, /\.availability-arc-rear\s*\{[^}]*mask-image:\s*none;[^}]*color:\s*var\(--accent-silver\);/);
   assert.match(hero, /<linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">[\s\S]*?<stop offset="24\.7%" stopColor="currentColor" \/>[\s\S]*?<stop offset="45\.1%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="76%" stopColor="currentColor" stopOpacity="0" \/>[\s\S]*?<stop offset="97%" stopColor="currentColor" stopOpacity="0\.6" \/>[\s\S]*?<stop offset="100%" stopColor="currentColor" stopOpacity="0" \/>/);
@@ -332,7 +333,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(css, /\.hero-visual\s*\{[^}]*container-type:\s*inline-size;/);
   assert.match(css, /\.hero-visual \.hero-availability\s*\{[^}]*position:\s*relative;[^}]*width:\s*100%;[^}]*font-size:\s*1rem;[^}]*font-weight:\s*600;[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.availability-text\s*\{[^}]*display:\s*none;[^}]*fill:\s*currentColor;[^}]*stroke:\s*var\(--surface-raised\);[^}]*paint-order:\s*stroke fill;/);
-  assert.match(css, /@media \(min-width: 75em\) and \(forced-colors: none\)\s*\{\s*@container \(min-width: 23rem\)\s*\{\s*\.hero-visual \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*width:\s*22\.5rem;/);
+  assert.match(css, /@media \(min-width: 75em\) and \(forced-colors: none\)\s*\{\s*@container \(min-width: 23rem\)\s*\{\s*\.availability-orbit\s*\{\s*inset-block-end:\s*32px;\s*\}\s*\.hero-visual \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*width:\s*22\.5rem;/);
   assert.match(css, /\.availability-readable\s*\{[^}]*position:\s*absolute;[^}]*clip:\s*rect\(0, 0, 0, 0\);/);
   assert.match(css, /\.availability-orbit\s*\{[^}]*stroke-width:\s*1\.2;/);
   assert.doesNotMatch(hero + css, /availability-badge|availabilityEntrance|availabilityPulse|availabilityFlag\b|availabilityClothFold|availabilityClothWave/);

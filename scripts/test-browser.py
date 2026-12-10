@@ -811,6 +811,36 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assert_availability_readable(page, language, width >= 1200)
                             status = page.locator(".hero-availability")
                             self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundColor"), "rgba(0, 0, 0, 0)")
+                            # The idle marker must stay near the actual visible legend, not just its container.
+                            proximity = status.evaluate("""el => {
+                                const visual = el.closest('.hero-visual');
+                                const marker = visual.querySelector('.availability-satellite-front .availability-indicator');
+                                const p = new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(marker.getScreenCTM());
+                                const curved = el.querySelector('.availability-text');
+                                let rects;
+                                if (getComputedStyle(curved).display !== 'none') {
+                                    const text = curved.querySelector('text');
+                                    const matrix = text.getScreenCTM();
+                                    rects = Array.from({length: text.getNumberOfChars()}, (_, i) => {
+                                        const r = text.getExtentOfChar(i);
+                                        const a = new DOMPoint(r.x, r.y).matrixTransform(matrix);
+                                        const b = new DOMPoint(r.x + r.width, r.y + r.height).matrixTransform(matrix);
+                                        return {left: a.x, top: a.y, right: b.x, bottom: b.y};
+                                    });
+                                } else {
+                                    const range = document.createRange();
+                                    range.selectNodeContents(el.querySelector('.stable-text-variant:not([aria-hidden])'));
+                                    rects = [...range.getClientRects()];
+                                }
+                                const distance = Math.min(...rects.map(r => Math.hypot(Math.max(r.left-p.x, 0, p.x-r.right), Math.max(r.top-p.y, 0, p.y-r.bottom))));
+                                const portrait = visual.querySelector('.portrait-image').getBoundingClientRect();
+                                const band = document.querySelector('.tech-strip').getBoundingClientRect();
+                                return {distance, gap: band.top - portrait.bottom, labelHeight: el.getBoundingClientRect().height,
+                                        curved: getComputedStyle(curved).display !== 'none'};
+                            }""")
+                            self.assertLessEqual(proximity["distance"], 32, proximity)
+                            self.assertGreaterEqual(proximity["gap"], -1, proximity)
+                            self.assertLessEqual(proximity["gap"], 2 if proximity["curved"] else proximity["labelHeight"] + 2, proximity)
                             rear = page.locator(".availability-orbit-back")
                             front = page.locator(".availability-orbit-front")
                             self.assertEqual(rear.get_attribute("aria-hidden"), "true")

@@ -601,7 +601,7 @@
 .availability-orbit {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-end: clamp(36px, 3.2vw, 40px);
+  inset-block-end: 8px;
   inline-size: 100%;
   block-size: auto;
   display: block;
@@ -734,7 +734,7 @@
   width: 100%;
   min-inline-size: 0;
   margin: 0;
-  padding: 0.25rem 2px 0.5rem;
+  padding: 0 2px 0.25rem;
   color: var(--text);
   font-size: 1rem;
   font-weight: 600;
@@ -762,6 +762,10 @@
 
 @media (min-width: 75em) and (forced-colors: none) {
   @container (min-width: 23rem) {
+    .availability-orbit {
+      inset-block-end: 32px;
+    }
+
     .hero-visual .hero-availability {
       position: absolute;
       inset-inline-start: 2px;
@@ -785,12 +789,6 @@
       /* The viewBox scales with rem; keep glyphs at 16 user units. */
       font-size: 16px;
     }
-  }
-}
-
-@media (max-width: 480px) {
-  .availability-orbit {
-    inset-block-end: 36px;
   }
 }
 
