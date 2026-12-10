@@ -15,7 +15,7 @@ import HeroTyping from "../ui/HeroTyping";
 function Hero({ darkMode }) {
   const { t, i18n } = useTranslation();
   const cvLanguage = (i18n.resolvedLanguage || i18n.language || "es").startsWith("en") ? "en" : "es";
-  const cvFile = import.meta.env.VITE_CV_FILES[cvLanguage];
+  const cvFile = `Andrea-Carrillo-CV-${cvLanguage.toUpperCase()}.pdf`;
   const [isMarqueePaused, setMarqueePaused] = useState(false);
   const [marqueeCopies, setMarqueeCopies] = useState(3);
   const carouselRef = useRef(null);
@@ -98,15 +98,9 @@ function Hero({ darkMode }) {
               <span>{t("hero.ctaProjects")}</span>
               <FaArrowRight className="hero-cta-arrow" aria-hidden="true" />
             </a>
-            {cvFile ? (
-              <a href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile} className="btn btn-secondary hero-cta-secondary">
-                {t("hero.ctaResume")}
-              </a>
-            ) : (
-              <button type="button" disabled className="btn btn-secondary hero-cta-secondary">
-                {t("hero.ctaResumePending")}
-              </button>
-            )}
+            <a href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile} className="btn btn-secondary hero-cta-secondary">
+              {t("hero.ctaResume")}
+            </a>
           </div>
 
           <div className="hero-meta">

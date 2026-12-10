@@ -50,9 +50,9 @@ Place the final PDFs in `public/cv/` using these exact filenames:
 - `Andrea-Carrillo-CV-ES.pdf` — Spanish.
 - `Andrea-Carrillo-CV-EN.pdf` — English.
 
-The Hero selects the PDF matching the active page language. If that file is absent at startup/build time, the action is disabled with a localized coming-soon label. No cross-language fallback is used.
+The Hero downloads the PDF matching the active page language using a native download link. Both PDFs are required; `pnpm check` verifies their PDF signatures and that the build preserves their bytes. No cross-language fallback is used.
 
-Restart Vite after adding or removing a PDF. Run `pnpm check`, commit the files, and rebuild/redeploy to publish them. Files in this folder are public; include only information intended for public distribution.
+To update a CV, replace its file without changing the filename, run `pnpm check`, commit and redeploy. Files in this folder are public; include only information intended for public distribution.
 
 ## License
 

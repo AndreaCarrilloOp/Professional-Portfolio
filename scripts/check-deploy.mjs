@@ -12,3 +12,12 @@ assert.equal(ogUrl?.match(/\bcontent="([^"]+)"/)?.[1], url + "/", "Open Graph UR
 assert.ok(read("sitemap.xml").includes("<loc>" + url + "/</loc>"), "Sitemap URL differs");
 assert.ok(read("robots.txt").includes("Sitemap: " + url + "/sitemap.xml"), "Robots URL differs");
 console.log("Production SEO URLs aligned");
+
+for (const language of ["ES", "EN"]) {
+  const name = `cv/Andrea-Carrillo-CV-${language}.pdf`;
+  const source = readFileSync(new URL("../public/" + name, import.meta.url));
+  const built = readFileSync(new URL("../dist/" + name, import.meta.url));
+  assert.equal(source.subarray(0, 5).toString("ascii"), "%PDF-", name + " must be a PDF");
+  assert.ok(source.equals(built), name + " differs from the source PDF");
+}
+console.log("Both localized CV downloads are present and unchanged in dist");

@@ -480,20 +480,20 @@ test("primary section order matches desktop and mobile navigation", () => {
   assert.doesNotMatch(hero, /href="#contact"/);
 });
 
-test("Hero exposes only the CV matching the active language", () => {
+test("Hero downloads the matching CV and both public PDFs exist", () => {
   const hero = load("src/components/sections/Hero.jsx");
-  const config = load("vite.config.js");
   assert.ok(hero.includes('i18n.resolvedLanguage'));
-  assert.ok(hero.includes('VITE_CV_FILES[cvLanguage]'));
-  assert.ok(hero.includes('download={cvFile}'));
-  assert.ok(hero.includes('type="button" disabled'));
-  assert.ok(config.includes('existsSync(file) ? filename : null'));
-  assert.ok(config.includes('Andrea-Carrillo-CV-'));
+  assert.ok(hero.includes('.startsWith("en") ? "en" : "es"'));
+  assert.ok(hero.includes('Andrea-Carrillo-CV-${cvLanguage.toUpperCase()}.pdf'));
+  assert.ok(hero.includes('href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile}'));
+  assert.doesNotMatch(hero, /VITE_CV_FILES|ctaResumePending/);
   assert.equal(json("src/i18n/es/es.json").hero.ctaResume, "Descargar CV");
   assert.equal(json("src/i18n/en/en.json").hero.ctaResume, "Download CV");
-  assert.equal(json("src/i18n/es/es.json").hero.ctaResumePending, "CV próximamente");
-  assert.equal(json("src/i18n/en/en.json").hero.ctaResumePending, "CV coming soon");
-  assert.ok(existsSync(new URL("../public/cv/", import.meta.url)));
+  for (const language of ["ES", "EN"]) {
+    const file = new URL(`../public/cv/Andrea-Carrillo-CV-${language}.pdf`, import.meta.url);
+    const bytes = readFileSync(file);
+    assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-");
+  }
 });
 
 test("About is compact, bilingual and responsive without separating credentials", () => {
