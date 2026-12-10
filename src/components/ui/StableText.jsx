@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 // Both translations occupy the same grid cell. Only the active one is exposed.
 function StableText({ translationKey, renderText, typing = false }) {
   const { t, i18n } = useTranslation();
-  const active = (i18n.resolvedLanguage || i18n.language || "es").startsWith("en") ? "en" : "es";
+  const active = i18n.resolvedLanguage;
   const render = (language) => {
     const translate = (key) => t(key, { lng: language });
     return renderText ? renderText(translate) : translate(translationKey);

@@ -202,11 +202,8 @@ function Navbar({ darkMode, onToggleTheme }) {
     };
   }, [navigateTo]);
 
-  const changeLanguage = () => {
-    i18n.changeLanguage(i18n.language?.startsWith("es") ? "en" : "es");
-  };
-
-  const nextLanguage = i18n.language?.startsWith("es") ? "en" : "es";
+  const nextLanguage = i18n.resolvedLanguage === "es" ? "en" : "es";
+  const changeLanguage = () => i18n.changeLanguage(nextLanguage);
 
   const handleNavClick = (event, id) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -286,7 +283,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             onClick={changeLanguage}
             aria-label={t("language.switchTo", { language: t(`language.${nextLanguage}`) })}
           >
-            {i18n.language?.startsWith("es") ? "EN" : "ES"}
+            {nextLanguage.toUpperCase()}
           </button>
           <button
             type="button"

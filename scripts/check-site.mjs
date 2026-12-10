@@ -292,7 +292,7 @@ test("native image loading preserves priorities and credential fallbacks", () =>
   assert.match(enhancements, /\.credential-art:has\(img\[data-image-state="ready"\]\) \.credential-fallback\s*\{\s*visibility:\s*hidden;/);
   assert.doesNotMatch(enhancements, /\.credential-art:has\([^{}]*data-image-state="loading"[^{}]*\) \.credential-fallback/);
   assert.match(hero, /loading="eager"[\s\S]*fetchPriority="high"[\s\S]*width=\{profileImage.width\}[\s\S]*height=\{profileImage.height\}/);
-  assert.match(projects, /loading="lazy"[\s\S]*fetchPriority="low"[\s\S]*width=\{project.image.width \|\| undefined\}[\s\S]*height=\{project.image.height \|\| undefined\}/);
+  assert.match(projects, /loading="lazy"[\s\S]*fetchPriority="low"[\s\S]*width=\{project\.image\.width\}[\s\S]*height=\{project\.image\.height\}/);
   assert.match(certifications, /width="60"[\s\S]*height="60"[\s\S]*loading="lazy"/);
   assert.doesNotMatch(projects, /\$<StableText/);
 });
@@ -492,8 +492,11 @@ test("primary section order matches desktop and mobile navigation", () => {
 
 test("Hero downloads the matching CV and both public PDFs exist", () => {
   const hero = load("src/components/sections/Hero.jsx");
-  assert.ok(hero.includes('i18n.resolvedLanguage'));
-  assert.ok(hero.includes('.startsWith("en") ? "en" : "es"'));
+  assert.match(hero, /const cvLanguage = i18n\.resolvedLanguage;/);
+  const config = load("src/i18n/i18n.js");
+  assert.match(config, /supportedLngs: \["es", "en"\]/);
+  assert.match(config, /load: "languageOnly"/);
+  assert.match(config, /fallbackLng: "es"/);
   assert.ok(hero.includes('Andrea-Carrillo-CV-${cvLanguage.toUpperCase()}.pdf'));
   assert.ok(hero.includes('href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile}'));
   assert.doesNotMatch(hero, /VITE_CV_FILES|ctaResumePending/);

@@ -14,7 +14,7 @@ import HeroTyping from "../ui/HeroTyping";
 
 function Hero({ darkMode }) {
   const { t, i18n } = useTranslation();
-  const cvLanguage = (i18n.resolvedLanguage || i18n.language || "es").startsWith("en") ? "en" : "es";
+  const cvLanguage = i18n.resolvedLanguage;
   const cvFile = `Andrea-Carrillo-CV-${cvLanguage.toUpperCase()}.pdf`;
   const [isMarqueePaused, setMarqueePaused] = useState(false);
   const [marqueeCopies, setMarqueeCopies] = useState(3);

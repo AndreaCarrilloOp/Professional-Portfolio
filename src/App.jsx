@@ -103,9 +103,9 @@ function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    const isSpanish = i18n.language?.startsWith("es");
-    document.documentElement.lang = isSpanish ? "es" : "en";
-    document.title = t("seo.title");
+    const language = i18n.resolvedLanguage;
+    document.documentElement.lang = language;
+    const alternateLanguage = language === "es" ? "en" : "es";
 
     const setMeta = (selector, content) => {
       document.querySelector(selector)?.setAttribute("content", content);
@@ -114,16 +114,18 @@ function App() {
     const description = t("seo.description");
     const title = t("seo.title");
     const imageAlt = t("seo.imageAlt");
+    document.title = title;
 
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:locale"]', t("seo.locale"));
+    setMeta('meta[property="og:locale:alternate"]', t("seo.locale", { lng: alternateLanguage }));
     setMeta('meta[property="og:image:alt"]', imageAlt);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image:alt"]', imageAlt);
-  }, [i18n.language, t]);
+  }, [i18n.resolvedLanguage, t]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(".reveal-up, [data-typing]");

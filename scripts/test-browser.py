@@ -1345,6 +1345,37 @@ class PortfolioSmokeTests(unittest.TestCase):
         finally:
             page.close()
 
+        for detected, expected in (("es-CR", "es"), ("en-US", "en"), ("fr-FR", "es")):
+            with self.subTest(detected=detected):
+                page = self.browser.new_page(viewport={"width": 1366, "height": 800}, locale=detected, reduced_motion="reduce")
+                try:
+                    page.add_init_script(f"localStorage.setItem('i18nextLng', '{detected}');")
+                    page.goto(BASE_URL, wait_until="domcontentloaded")
+                    page.locator("#home-heading").wait_for()
+                    for language in (expected, "en" if expected == "es" else "es"):
+                        page.wait_for_function("lang => document.documentElement.lang === lang", arg=language)
+                        other = "en" if language == "es" else "es"
+                        seo = json.loads((ROOT / "src" / "i18n" / language / f"{language}.json").read_text(encoding="utf-8"))["seo"]
+                        other_seo = json.loads((ROOT / "src" / "i18n" / other / f"{other}.json").read_text(encoding="utf-8"))["seo"]
+                        self.assertEqual(page.title(), seo["title"])
+                        for selector, value in (
+                            ('meta[name="description"]', seo["description"]),
+                            ('meta[property="og:title"]', seo["title"]),
+                            ('meta[property="og:description"]', seo["description"]),
+                            ('meta[property="og:locale"]', seo["locale"]),
+                            ('meta[property="og:locale:alternate"]', other_seo["locale"]),
+                            ('meta[property="og:image:alt"]', seo["imageAlt"]),
+                            ('meta[name="twitter:title"]', seo["title"]),
+                            ('meta[name="twitter:description"]', seo["description"]),
+                            ('meta[name="twitter:image:alt"]', seo["imageAlt"]),
+                        ):
+                            self.assertEqual(page.locator(selector).get_attribute("content"), value)
+                        self.assertEqual(page.locator(".language-button").inner_text(), other.upper())
+                        self.assertEqual(page.locator(".hero-cta-secondary").get_attribute("download"), f"Andrea-Carrillo-CV-{language.upper()}.pdf")
+                        page.locator(".language-button").click()
+                finally:
+                    page.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
