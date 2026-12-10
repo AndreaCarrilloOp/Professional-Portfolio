@@ -43,16 +43,9 @@ pnpm preview
 
 Netlify builds with `pnpm build` and publishes the `dist/` directory. Deployment settings are in [`netlify.toml`](netlify.toml).
 
-## Curriculum vitae (CV)
+## Archived CV assets
 
-Place the final PDFs in `public/cv/` using these exact filenames:
-
-- `Andrea-Carrillo-CV-ES.pdf` — Spanish.
-- `Andrea-Carrillo-CV-EN.pdf` — English.
-
-The Hero downloads the PDF matching the active page language using a native download link. Both PDFs are required; `pnpm check` verifies their PDF signatures and that the build preserves their bytes. No cross-language fallback is used.
-
-To update a CV, replace its file without changing the filename, run `pnpm check`, commit and redeploy. Files in this folder are public; include only information intended for public distribution.
+The Hero no longer offers a CV download. The existing PDFs in `public/cv/` are retained unchanged and remain publicly accessible by direct URL; they are not linked from the interface.
 
 ## License
 

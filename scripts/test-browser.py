@@ -393,29 +393,25 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
-    def test_hero_cv_download_matches_language(self) -> None:
+    def test_hero_primary_action_matches_language(self) -> None:
         for width in (390, 1366):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
                     for language in ("es", "en", "es"):
-                        if not page.locator("html").get_attribute("lang").startswith(language):
+                        if page.locator("html").get_attribute("lang") != language:
                             page.locator(".language-button").click()
-                        page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
-                        cta = page.locator(".hero-cta-secondary")
-                        filename = f"Andrea-Carrillo-CV-{language.upper()}.pdf"
-                        file = ROOT / "dist" / "cv" / filename
-                        self.assertTrue(file.is_file(), str(file))
-                        self.assertTrue(cta.is_enabled())
-                        self.assertEqual(cta.get_attribute("href"), f"/cv/{filename}")
-                        self.assertEqual(cta.get_attribute("download"), filename)
-                        self.assertEqual(cta.inner_text(), "Descargar CV" if language == "es" else "Download CV")
-                        with page.expect_download() as download_info:
-                            cta.click()
-                        download = download_info.value
-                        self.assertEqual(download.suggested_filename, filename)
-                        self.assertEqual(download.path().read_bytes(), file.read_bytes())
-                        self.assertTrue(file.read_bytes().startswith(b"%PDF-"))
+                        page.wait_for_function("lang => document.documentElement.lang === lang", arg=language)
+                        cta = page.locator(".hero-cta-row .btn")
+                        self.assertEqual(cta.count(), 1)
+                        self.assertEqual(cta.get_attribute("href"), "#projects")
+                        self.assertEqual(cta.inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertIsNone(cta.get_attribute("download"))
+                        self.assertEqual(page.locator('#home a[download], #home a[href*="/cv/"]').count(), 0)
+                        cta.click()
+                        self.assertTrue(page.url.endswith("#projects"))
+                        self.assert_heading_in_view(page, "#projects-heading")
+                        page.locator(".brand").click()
                 finally:
                     page.close()
 
@@ -1381,49 +1377,45 @@ class PortfolioSmokeTests(unittest.TestCase):
                                         self.assertAlmostEqual(button["height"], 44, delta=0.5, msg=str(button))
                                     if selector in (".project-links a", ".footer-email", ".footer-socials a"):
                                         self.assertGreaterEqual(button["height"], (48 if width <= 640 else 44) - 0.5, button)
-                                primary, secondary = [b for b in buttons if b["selector"] == ".hero-cta-row .btn"]
-                                self.assertAlmostEqual(primary["height"], secondary["height"], delta=0.5)
-                                self.assertAlmostEqual(primary["width"], secondary["width"], delta=0.5)
+                                primary, = [b for b in buttons if b["selector"] == ".hero-cta-row .btn"]
                                 self.assertGreaterEqual(primary["height"], (52 if width >= 1025 else 48) - 0.5)
-                                if width <= 480:
-                                    self.assertGreater(secondary["y"], primary["y"])
-                                else:
-                                    self.assertAlmostEqual(primary["y"], secondary["y"], delta=0.5)
+                                self.assertGreaterEqual(primary["width"], 176 - 0.5)
+                                if width > 480:
+                                    self.assertAlmostEqual(primary["width"], 176, delta=0.5)
                                 controls = page.locator(".hero-controls")
                                 available = controls.bounding_box()["width"]
                                 socials = [b for b in buttons if b["selector"] == ".hero-social-links .social-link"]
                                 self.assertEqual(len(socials), 3)
                                 meta = controls.locator(".hero-meta")
-                                one_row = width >= 1280 and available >= 540
+                                one_row = width >= 1280 and available >= 352
                                 if one_row:
                                     self.assertAlmostEqual(primary["y"] + primary["height"] / 2,
                                                            socials[0]["y"] + socials[0]["height"] / 2,
                                                            delta=0.5)
-                                    self.assertAlmostEqual(socials[0]["x"] - secondary["right"], 25, delta=0.5)
+                                    self.assertAlmostEqual(socials[0]["x"] - primary["right"], 25, delta=0.5)
                                     self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').height"), "32px")
                                     for previous, current in zip(socials, socials[1:]):
                                         self.assertAlmostEqual(current["x"] - previous["right"], 8, delta=0.5)
                                 else:
-                                    self.assertGreaterEqual(socials[0]["y"], max(primary["y"] + primary["height"],
-                                                                                 secondary["y"] + secondary["height"]) + 7)
+                                    self.assertGreaterEqual(socials[0]["y"], primary["y"] + primary["height"] + 7)
                                     self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').content"), "none")
                                 # DOM order must also be the actual keyboard order.
                                 actions = controls.locator("a")
-                                self.assertEqual(actions.count(), 5)
+                                self.assertEqual(actions.count(), 4)
                                 actions.first.focus()
-                                for index in range(1, 5):
+                                for index in range(1, 4):
                                     page.keyboard.press("Tab")
                                     self.assertTrue(actions.nth(index).evaluate("el => document.activeElement === el"))
                                 actions.last.evaluate("el => el.blur()")
                                 if width == 1366:
                                     # A narrow column on a wide viewport must still wrap cleanly.
-                                    controls.evaluate("el => el.style.maxInlineSize = '510px'")
+                                    controls.evaluate("el => el.style.maxInlineSize = '320px'")
                                     try:
                                         row = controls.locator(".hero-cta-row").bounding_box()
                                         social = controls.locator(".hero-social-links").bounding_box()
                                         self.assertGreaterEqual(social["y"], row["y"] + row["height"] + 7)
                                         self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').content"), "none")
-                                        self.assertLessEqual(social["x"] + social["width"], controls.bounding_box()["x"] + 511)
+                                        self.assertLessEqual(social["x"] + social["width"], controls.bounding_box()["x"] + 321)
                                     finally:
                                         controls.evaluate("el => el.style.removeProperty('max-inline-size')")
                                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
@@ -1476,7 +1468,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                         ):
                             self.assertEqual(page.locator(selector).get_attribute("content"), value)
                         self.assertEqual(page.locator(".language-button").inner_text(), other.upper())
-                        self.assertEqual(page.locator(".hero-cta-secondary").get_attribute("download"), f"Andrea-Carrillo-CV-{language.upper()}.pdf")
+                        self.assertEqual(page.locator(".hero-cta-primary").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
+                        self.assertEqual(page.locator("#home a[download]").count(), 0)
                         page.locator(".language-button").click()
                 finally:
                     page.close()

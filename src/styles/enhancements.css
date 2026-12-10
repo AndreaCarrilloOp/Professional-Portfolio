@@ -793,16 +793,11 @@ main:focus-visible {
   color: var(--component-accent, var(--primary));
 }
 
-.btn-secondary,
-.hero-cta-secondary,
 .social-link,
 .project-links a {
   border-color: color-mix(in srgb, var(--component-accent, var(--primary)) 36%, var(--line));
 }
 
-.btn-secondary:hover,
-.hero-cta-secondary:hover,
-.hero-cta-secondary:focus-visible,
 .social-link:hover,
 .social-link:focus-visible,
 .project-links a:hover,
@@ -836,7 +831,7 @@ main:focus-visible {
   border-color: color-mix(in srgb, var(--accent-cyan) 32%, transparent);
 }
 
-html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .project-links a) {
+html:not(.dark) :where(.social-link, .project-links a) {
   background:
     var(--plastic-gloss),
     linear-gradient(
@@ -2146,7 +2141,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 /* Shared secondary CTA states: opaque surfaces keep contrast predictable. */
-:is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
+:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
   background: var(--surface-raised);
   color: var(--cta-foreground, var(--text));
   border-color: var(--line);
@@ -2159,7 +2154,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   background: color-mix(in srgb, var(--primary) 6%, var(--surface-raised));
 }
 
-:is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):is(:hover, :focus-visible) {
+:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--primary) 10%, var(--surface-raised));
   color: var(--cta-foreground, var(--text));
   border-color: var(--primary);
@@ -2167,7 +2162,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   transform: none;
 }
 
-:is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):active {
+:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):active {
   background: color-mix(in srgb, var(--primary) 15%, var(--surface-raised));
   color: var(--cta-foreground, var(--text));
   border-color: var(--primary);
@@ -2182,7 +2177,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   text-decoration-thickness: 2px;
 }
 
-:is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
+:is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
@@ -2190,17 +2185,17 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 /* Windows forced-colors mode: retain visible system colors for borders,
    keyboard focus and links instead of relying on brand gradients or glows. */
 @media (forced-colors: active) {
-  :is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
+  :is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a) {
     background: Canvas;
     color: LinkText;
     border-color: LinkText;
   }
-  :is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):is(:hover, :active, :focus-visible) {
+  :is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):is(:hover, :active, :focus-visible) {
     background: Canvas;
     color: LinkText;
     border-color: LinkText;
   }
-  :is(.hero-cta-row .hero-cta-secondary, .nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
+  :is(.nav-actions .nav-contact-cta, .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a):focus-visible {
     outline-color: Highlight;
   }
 

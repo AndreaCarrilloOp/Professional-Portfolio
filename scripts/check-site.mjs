@@ -490,18 +490,19 @@ test("primary section order matches desktop and mobile navigation", () => {
   assert.doesNotMatch(hero, /href="#contact"/);
 });
 
-test("Hero downloads the matching CV and both public PDFs exist", () => {
+test("Hero has one localized action and archived PDFs retain integrity", () => {
   const hero = load("src/components/sections/Hero.jsx");
-  assert.match(hero, /const cvLanguage = i18n\.resolvedLanguage;/);
+  assert.doesNotMatch(hero, /cvLanguage|cvFile|ctaResume|hero-cta-secondary|\bdownload=/);
+  assert.match(hero, /href="#projects" className="btn btn-primary hero-cta-primary"/);
   const config = load("src/i18n/i18n.js");
   assert.match(config, /supportedLngs: \["es", "en"\]/);
   assert.match(config, /load: "languageOnly"/);
   assert.match(config, /fallbackLng: "es"/);
-  assert.ok(hero.includes('Andrea-Carrillo-CV-${cvLanguage.toUpperCase()}.pdf'));
-  assert.ok(hero.includes('href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile}'));
-  assert.doesNotMatch(hero, /VITE_CV_FILES|ctaResumePending/);
-  assert.equal(json("src/i18n/es/es.json").hero.ctaResume, "Descargar CV");
-  assert.equal(json("src/i18n/en/en.json").hero.ctaResume, "Download CV");
+  for (const language of ["es", "en"]) {
+    const copy = json("src/i18n/" + language + "/" + language + ".json").hero;
+    assert.ok(!("ctaResume" in copy));
+    assert.equal(copy.ctaProjects, language === "es" ? "Ver proyectos" : "View Projects");
+  }
   for (const language of ["ES", "EN"]) {
     const file = new URL(`../public/cv/Andrea-Carrillo-CV-${language}.pdf`, import.meta.url);
     const bytes = readFileSync(file);
@@ -726,8 +727,8 @@ test("button sizes use a shared responsive scale", () => {
 test("Hero actions keep semantic order and wrap by available desktop width", () => {
   const hero = load("src/components/sections/Hero.jsx");
   const css = load("src/styles/hero.css");
-  assert.match(hero, /className="hero-controls"[\s\S]*?className="hero-actions hero-cta-row"[\s\S]*?href="#projects"[\s\S]*?download=\{cvFile\}[\s\S]*?className="hero-meta"[\s\S]*?className="social-row hero-social-links"/);
+  assert.match(hero, /className="hero-controls"[\s\S]*?className="hero-actions hero-cta-row"[\s\S]*?href="#projects"[\s\S]*?className="hero-meta"[\s\S]*?className="social-row hero-social-links"/);
   assert.match(css, /@media \(min-width: 1280px\)\s*\{\s*\.hero-controls\s*\{[^}]*container: hero-controls \/ inline-size;[^}]*flex-wrap: wrap;/);
-  assert.match(css, /@container hero-controls \(min-width: 540px\)/);
+  assert.match(css, /@container hero-controls \(min-width: 352px\)/);
   assert.match(css, /\.hero-controls \.hero-meta::before\s*\{[^}]*block-size: 32px;[^}]*pointer-events: none;/);
 });

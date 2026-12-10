@@ -50,7 +50,7 @@
 
 .hero-cta-row {
   gap: 12px;
-  inline-size: min(100%, 364px);
+  inline-size: min(100%, 176px);
   max-inline-size: 100%;
 }
 
@@ -338,18 +338,6 @@
     line-height: 1.65;
   }
 
-  .hero-cta-row {
-    inline-size: 100%;
-    flex-direction: row;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-  }
-
-  .hero-cta-row .btn {
-    flex: 1 1 176px;
-  }
 
   .hero-social-links {
     justify-content: flex-start;
@@ -402,12 +390,12 @@
   }
 
   .hero-cta-row {
-    flex-direction: column;
+    inline-size: 100%;
   }
 
   .hero-cta-row .btn {
     width: 100%;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
   }
 
   .hero-visual {
@@ -929,8 +917,8 @@
   }
 
   .hero-copy .hero-controls .hero-cta-row {
-    flex: 0 1 364px;
-    min-inline-size: min(100%, 364px);
+    flex: 0 1 176px;
+    min-inline-size: min(100%, 176px);
     margin: 0;
   }
 
@@ -939,7 +927,7 @@
     margin: 0;
   }
 
-  @container hero-controls (min-width: 540px) {
+  @container hero-controls (min-width: 352px) {
     .hero-controls .hero-meta {
       position: relative;
       flex: 0 0 auto;

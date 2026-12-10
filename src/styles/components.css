@@ -103,14 +103,10 @@
   box-shadow: var(--plastic-inset), var(--shadow-sm), 0 18px 38px color-mix(in srgb, var(--primary) 18%, transparent);
   border-color: color-mix(in srgb, var(--primary) 70%, var(--line));
 }
-.btn-secondary,
 .social-link {
   background: linear-gradient(180deg, color-mix(in srgb, var(--surface-glass) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 72%, transparent));
   color: var(--text);
   box-shadow: var(--plastic-shadow);
-}
-.btn-secondary {
-  border-color: color-mix(in srgb, var(--primary) 56%, var(--line));
 }
 .social-link {
   display: inline-flex;
