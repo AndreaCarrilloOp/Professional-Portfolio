@@ -22,9 +22,7 @@
     "primaryActionsLabel": "Acciones principales del portafolio",
     "socialLabel": "Perfiles profesionales y correo",
     "pauseAnimation": "Pausar animaciones de órbita y tecnologías",
-    "resumeAnimation": "Reanudar animaciones de órbita y tecnologías",
-    "pause": "Pausar",
-    "resume": "Reanudar"
+    "resumeAnimation": "Reanudar animaciones de órbita y tecnologías"
   },
   "about": {
     "eyebrow": "Perfil profesional",

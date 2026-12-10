@@ -782,3 +782,18 @@ test("skip-link hash restoration preserves the main landmark focus", () => {
   const nav = load("src/components/layout/Navbar.jsx");
   assert.match(nav, /if \(id === "main-content"\) \{\s*section\.focus\(\{ preventScroll: true \}\);\s*return;\s*\}/);
 });
+
+test("retired role, status and animation styles stay removed", () => {
+  const styles = ["base", "components", "enhancements", "hero", "theme", "tokens"]
+    .map(name => load("src/styles/" + name + ".css")).join("\n");
+  assert.doesNotMatch(styles, /\.(?:hero-role|project-status|delay-1|delay-2|nav-shell-open)(?![\w-])/);
+  const nav = load("src/components/layout/Navbar.jsx");
+  assert.doesNotMatch(nav, /nav-shell-open/);
+  const constants = load("src/constants.js");
+  assert.doesNotMatch(constants, /export const (?:LINKEDIN_URL|EMAIL_URL)\b/);
+  for (const language of ["es", "en"]) {
+    const hero = json("src/i18n/" + language + "/" + language + ".json").hero;
+    assert.ok(!("pause" in hero) && !("resume" in hero));
+    assert.ok(hero.pauseAnimation && hero.resumeAnimation);
+  }
+});

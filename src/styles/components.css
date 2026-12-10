@@ -28,12 +28,6 @@
   color: var(--primary);
   text-shadow: 0 0 34px color-mix(in srgb, var(--primary) 34%, transparent);
 }
-.hero-role {
-  margin: 0 0 16px;
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  color: var(--text);
-  font-weight: 600;
-}
 .hero-description {
   max-width: var(--content-readable);
   margin: 0;
@@ -500,12 +494,6 @@
   background: color-mix(in srgb, var(--surface) 84%, color-mix(in srgb, var(--palette-ice) 3.5%, transparent));
   border-color: color-mix(in srgb, var(--primary) 20%, var(--line));
 }
-.project-meta .project-status {
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 62%, transparent));
-  box-shadow: var(--plastic-inset);
-}
 .project-content p {
   max-width: var(--content-readable);
   margin: 0 0 20px;
@@ -841,12 +829,6 @@
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-.delay-1 {
-  transition-delay: 90ms;
-}
-.delay-2 {
-  transition-delay: 150ms;
 }
 
 /* Share the fixed control's clearance with the footer content. */

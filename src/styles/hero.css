@@ -26,17 +26,12 @@
 }
 
 .hero-title,
-.hero-role,
 .hero-description {
   text-wrap: balance;
 }
 
 .hero-title {
   overflow-wrap: normal;
-}
-
-.hero-role {
-  max-width: 34ch;
 }
 
 .hero-description {
@@ -184,10 +179,6 @@
   .hero-title {
   }
 
-  .hero-role {
-    max-width: 31ch;
-  }
-
   .hero-description {
     max-width: 560px;
   }
@@ -262,12 +253,6 @@
   .hero-title {
   }
 
-  .hero-role {
-    max-width: 34ch;
-    font-size: clamp(1.35rem, 3.4vw, 1.75rem);
-    line-height: 1.24;
-  }
-
   .hero-description {
     max-width: 60ch;
     font-size: 1.05rem;
@@ -322,12 +307,6 @@
     display: inline;
   }
 
-  .hero-role {
-    max-width: 28ch;
-    font-size: clamp(1.1rem, 5vw, 1.42rem);
-    line-height: 1.25;
-  }
-
   .hero-description {
     max-width: 100%;
     font-size: 0.97rem;
@@ -375,11 +354,6 @@
   .hero-title {
   }
 
-  .hero-role {
-    max-width: 24ch;
-    font-size: clamp(1.04rem, 5.2vw, 1.26rem);
-  }
-
   .hero-description {
     font-size: 0.94rem;
   }
@@ -412,10 +386,6 @@
   .hero-name-last {
     display: block;
     width: 100%;
-  }
-
-  .hero-role {
-    max-width: 22ch;
   }
 
   .hero-visual {

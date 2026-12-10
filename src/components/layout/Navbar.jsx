@@ -232,7 +232,7 @@ function Navbar({ darkMode, onToggleTheme }) {
 
   return (
     <header
-      className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""} ${open ? "nav-shell-open" : ""}`}
+      className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""}`}
     >
       <nav className="nav-container" aria-label={t("accessibility.mainNavigation")}>
         <a
