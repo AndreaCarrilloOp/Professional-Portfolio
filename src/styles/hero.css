@@ -638,22 +638,22 @@
   fill: var(--status-available);
   stroke: var(--status-available-outline);
   stroke-width: 2.5;
-  transform-box: fill-box;
-  transform-origin: center;
+  --availability-radius: 4px;
+  r: var(--availability-radius);
 }
 
 /* SVG radii in user units compensate for the responsive viewBox scale.
    Keep both markers concentric; the halo stays larger than the core. */
 @container (max-width: 380px) {
-  .availability-indicator { r: 5.5px; }
+  .availability-indicator { --availability-radius: 5.5px; }
 }
 
 @container (min-width: 381px) and (max-width: 479px) {
-  .availability-indicator { r: 4.5px; }
+  .availability-indicator { --availability-radius: 4.5px; }
 }
 
 @container (min-width: 520px) {
-  .availability-indicator { r: 3.5px; }
+  .availability-indicator { --availability-radius: 3.5px; }
 }
 
 .availability-satellite-back {
@@ -793,10 +793,12 @@
   59.990% { visibility: var(--orbit-back); }
 }
 
+/* Animate circle geometry instead of an SVG transform origin. The center
+   stays on the satellite path in every browser, including Firefox. */
 @keyframes availability-breathe {
-  0%, 24%, 48%, 74%, 100% { transform: scale(1); }
-  12%, 36%, 87% { transform: scale(1.25); }
-  61% { transform: scale(1.1); }
+  0%, 24%, 48%, 74%, 100% { r: var(--availability-radius); }
+  12%, 36%, 87% { r: calc(var(--availability-radius) * 1.25); }
+  61% { r: calc(var(--availability-radius) * 1.1); }
 }
 
 @keyframes availability-glow {

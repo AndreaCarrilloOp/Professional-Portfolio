@@ -46,7 +46,9 @@ jobs:
         id: visual_reference
         if: github.event_name == 'pull_request' || (github.event_name == 'push' && (github.ref_name == 'improvements' || github.ref_name == 'maintenance') && github.event.before != '0000000000000000000000000000000000000000')
         env:
-          BASE_REF: ${{ github.ref_name == 'maintenance' && '402cd7bb967c62ecafef93f087ee0877fdc6391d' || github.event.pull_request.base.sha || github.event.before }}
+          # Reviewed 320/390/1366/1920px light/dark captures from run 48447257232:
+          # approved CV action and orbit/status updates; keep exact image comparison.
+          BASE_REF: ${{ github.ref_name == 'maintenance' && '91e3d477a38524e2e8308733dd7df803d972b7e5' || github.event.pull_request.base.sha || github.event.before }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" "$BASE_REF"
           pnpm --dir "$RUNNER_TEMP/portfolio-baseline" install --frozen-lockfile

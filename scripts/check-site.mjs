@@ -359,7 +359,11 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /observer\.observe\(orbit\)/);
   assert.match(hero, /orbit\.toggleAttribute\("data-orbit-offscreen", !visible \|\| document\.hidden\)/);
   assert.match(hero, /document\.removeEventListener\("visibilitychange", update\)/);
-  assert.match(availability, /@container \(max-width: 380px\)\s*\{\s*\.availability-indicator \{ r: 5\.5px; \}/);
+  assert.match(availability, /\.availability-indicator\s*\{[^}]*--availability-radius:\s*4px;[^}]*r:\s*var\(--availability-radius\);/);
+  assert.match(availability, /@container \(max-width: 380px\)\s*\{\s*\.availability-indicator \{ --availability-radius: 5\.5px; \}/);
+  assert.match(availability, /@container \(min-width: 381px\) and \(max-width: 479px\)\s*\{\s*\.availability-indicator \{ --availability-radius: 4\.5px; \}/);
+  assert.match(availability, /@container \(min-width: 520px\)\s*\{\s*\.availability-indicator \{ --availability-radius: 3\.5px; \}/);
+  assert.match(availability, /@keyframes availability-breathe\s*\{\s*0%, 24%, 48%, 74%, 100% \{ r: var\(--availability-radius\); \}\s*12%, 36%, 87% \{ r: calc\(var\(--availability-radius\) \* 1\.25\); \}\s*61% \{ r: calc\(var\(--availability-radius\) \* 1\.1\); \}/);
   assert.equal((availability.match(/\banimation\s*:/g) || []).length, 3);
   assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:will-change|border-radius)\s*:/);
   assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.hero-visual \.hero-availability\s*\{[^}]*color:\s*CanvasText;[^}]*background:\s*Canvas;/);
