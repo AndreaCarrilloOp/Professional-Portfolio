@@ -70,16 +70,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  min-width: 164px;
-  padding: 0 24px;
+  gap: var(--button-gap);
+  min-height: var(--hero-action-size);
+  min-width: 0;
+  padding: 8px 16px;
   border-radius: var(--button-radius);
   border: 1px solid var(--line);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   box-shadow: var(--plastic-inset);
   transition:
     transform var(--motion-duration-fast) var(--motion-ease-standard),
@@ -115,11 +116,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-width: 156px;
-  min-height: var(--target-size);
-  padding: 0 22px;
-  border-radius: 999px;
+  inline-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  block-size: var(--target-size);
+  padding: 0;
+  border-radius: var(--button-radius);
   border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--line));
   background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 70%, transparent));
   box-shadow: var(--plastic-shadow);
@@ -132,7 +133,9 @@
 }
 .social-link svg {
   color: var(--primary);
-  font-size: 1.15rem;
+  inline-size: var(--social-icon-size);
+  block-size: var(--social-icon-size);
+  flex-shrink: 0;
 }
 .social-link:hover,
 .social-link:focus-visible {
@@ -189,13 +192,13 @@
 .tech-motion-toggle {
   display: inline-grid;
   place-items: center;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 var(--target-size);
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
   margin-inline-start: 0;
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  border-radius: 8px;
+  border-radius: var(--button-radius);
   color: var(--muted);
   background: transparent;
   box-shadow: none;
@@ -203,8 +206,8 @@
 }
 
 .tech-motion-toggle svg {
-  width: 0.94rem;
-  height: 0.94rem;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
   color: var(--accent-champagne);
 }
 
@@ -522,13 +525,13 @@
   align-items: center;
   justify-content: center;
   flex: 1 1 7rem;
-  gap: 0.5rem;
-  min-height: var(--target-size);
+  gap: var(--button-gap);
+  min-height: var(--action-size);
   min-inline-size: min(100%, 7rem);
   max-inline-size: 9rem;
   padding: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   background: linear-gradient(180deg, color-mix(in srgb, var(--card) 88%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 62%, transparent));
   box-shadow: var(--plastic-shadow);
   color: var(--text);
@@ -540,9 +543,9 @@
   transition: var(--motion-duration-fast) var(--motion-ease-standard);
 }
 .project-links a svg {
-  flex: 0 0 1rem;
-  inline-size: 1rem;
-  block-size: 1rem;
+  flex: 0 0 var(--button-icon-size);
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
 }
 .project-links a:hover,
 .project-links a:focus-visible {
@@ -704,11 +707,11 @@
   display: inline-flex;
   flex: 0 1 auto;
   align-items: center;
-  gap: 9px;
-  padding: 10px 14px;
-  min-height: 44px;
+  gap: var(--button-gap);
+  padding: 8px 14px;
+  min-height: var(--action-size);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--button-radius);
   background: var(--card);
   color: var(--text);
   font-weight: 700;
@@ -721,8 +724,13 @@
   overflow-wrap: anywhere;
 }
 
+.footer-email svg,
+.footer-socials a svg {
+  flex: 0 0 var(--button-icon-size);
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+}
 .footer-email svg {
-  flex: 0 0 auto;
   color: var(--primary);
 }
 
@@ -735,13 +743,13 @@
 .footer-socials a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 10px 14px;
+  gap: var(--button-gap);
+  min-height: var(--action-size);
+  padding: 8px 14px;
   color: var(--text);
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--button-radius);
   font-weight: 600;
 }
 
@@ -858,7 +866,7 @@
   inline-size: var(--target-size);
   block-size: var(--target-size);
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--button-radius);
   background: var(--surface-raised);
   color: var(--accent-champagne);
   box-shadow: none;
@@ -868,8 +876,8 @@
   display: none;
 }
 .back-to-top svg {
-  inline-size: 1rem;
-  block-size: 1rem;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
 }
 .back-to-top:hover {
   background: var(--surface);

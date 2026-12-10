@@ -137,7 +137,7 @@ test("project actions share compact flexible dimensions without mobile forced st
   assert.match(group, /gap:\s*0\.5rem;/);
   assert.match(action, /flex:\s*1 1 7rem;/);
   assert.match(action, /min-inline-size:\s*min\(100%, 7rem\);/);
-  assert.match(action, /min-height:\s*var\(--target-size\);/);
+  assert.match(action, /min-height:\s*var\(--action-size\);/);
   assert.doesNotMatch(enhancements, /\.project-links a\s*\{[^}]*\bwidth:\s*100%/);
 });
 
@@ -575,7 +575,7 @@ test("Hero typing cycles through bilingual roles and preserves layout and contro
   assert.match(role, /onClick=\{\(\) => \{ if \(running\) stopRef.current\?\.\(\); \}\}/);
   assert.match(css, /\.hero-role-sizer\s*\{[^}]*grid-area:\s*1 \/ 1;[^}]*visibility:\s*hidden;/);
   assert.match(css, /\.hero-role-current,\s*\.hero-role-static\s*\{[^}]*position:\s*absolute;/);
-  assert.match(css, /\.hero-typing-stop\s*\{[^}]*inline-size:\s*44px;[^}]*block-size:\s*44px;/);
+  assert.match(css, /\.hero-typing-stop\s*\{[^}]*inline-size:\s*var\(--target-size\);[^}]*block-size:\s*var\(--target-size\);/);
   assert.match(css, /\.hero-typing-stop:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\), \(forced-colors: active\), print\s*\{\s*\.hero-role-current\s*\{\s*display:\s*none;/);
 });
@@ -617,7 +617,7 @@ test("Hero hides the stopped typing control without removing its space or keyboa
   assert.match(role, /ref=\{titleRef\} tabIndex=\{-1\}/);
   assert.match(role, /ref=\{controlRef\}/);
   assert.match(css, /\.hero-typing-stop\[aria-disabled="true"\]\s*\{\s*visibility:\s*hidden;/);
-  assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 44px;/);
+  assert.match(css, /\.hero-intro\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) var\(--target-size\);/);
 });
 
 test("Credential rows group Microsoft first and retain official destinations", () => {
@@ -711,4 +711,14 @@ test("projects link to technical documentation without duplicate disclosures", (
       assert.ok(!["problem", "contribution", "outcome"].some(key => key in copy[id]));
     }
   }
+});
+
+test("button sizes use a shared responsive scale", () => {
+  const tokens = load("src/styles/tokens.css");
+  assert.match(tokens, /--target-size: 44px;/);
+  assert.match(tokens, /--action-size: 48px;/);
+  assert.match(tokens, /--hero-action-size: 48px;/);
+  assert.match(tokens, /--button-radius: 10px;/);
+  assert.match(tokens, /--action-size: var\(--target-size\);/);
+  assert.match(tokens, /--hero-action-size: 52px;/);
 });

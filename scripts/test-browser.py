@@ -1333,6 +1333,74 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_responsive_button_geometry(self) -> None:
+        for width in (320, 360, 390, 480, 481, 640, 641, 720, 768, 900, 1024, 1025, 1366, 1920, 2560):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    page.evaluate("() => document.fonts.ready")
+                    for theme in ("light", "dark"):
+                        if page.locator("html").get_attribute("data-theme") != theme:
+                            page.locator(".nav-actions .icon-button").click()
+                        page.wait_for_function("theme => document.documentElement.dataset.theme === theme", arg=theme)
+                        for language in ("es", "en"):
+                            with self.subTest(theme=theme, language=language):
+                                if page.locator("html").get_attribute("lang") != language:
+                                    page.locator(".language-button").click()
+                                page.wait_for_function("lang => document.documentElement.lang === lang", arg=language)
+                                page.mouse.move(0, 0)
+                                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                                buttons = page.evaluate("""() => {
+                                    const selectors = [
+                                        '.hero-cta-row .btn', '.nav-actions .icon-button', '.language-button',
+                                        '.bento-button', '.nav-contact-cta', '.hero-social-links .social-link',
+                                        '.project-links a', '.footer-email', '.footer-socials a', '.projects-more-link'
+                                    ];
+                                    return selectors.flatMap(selector => [...document.querySelectorAll(selector)]
+                                        .filter(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible')
+                                        .map(el => {
+                                            const r = el.getBoundingClientRect();
+                                            const s = getComputedStyle(el);
+                                            return {selector, width: r.width, height: r.height, x: r.x, y: r.y,
+                                                right: r.right, radius: parseFloat(s.borderTopLeftRadius),
+                                                minHeight: parseFloat(s.minHeight) || 0,
+                                                overflow: el.scrollWidth - el.clientWidth};
+                                        }));
+                                }""")
+                                for button in buttons:
+                                    self.assertGreaterEqual(button["width"], 43.5, button)
+                                    self.assertGreaterEqual(button["height"], 43.5, button)
+                                    self.assertGreaterEqual(button["x"], -1, button)
+                                    self.assertLessEqual(button["right"], width + 1, button)
+                                    self.assertLessEqual(button["overflow"], 1, button)
+                                    selector = button["selector"]
+                                    if selector != ".projects-more-link":
+                                        self.assertAlmostEqual(button["radius"], 10, delta=0.1, msg=str(button))
+                                    if selector in (".hero-social-links .social-link", ".nav-actions .icon-button", ".language-button", ".bento-button"):
+                                        self.assertAlmostEqual(button["width"], 44, delta=0.5, msg=str(button))
+                                        self.assertAlmostEqual(button["height"], 44, delta=0.5, msg=str(button))
+                                    if selector in (".project-links a", ".footer-email", ".footer-socials a"):
+                                        self.assertGreaterEqual(button["height"], (48 if width <= 640 else 44) - 0.5, button)
+                                primary, secondary = [b for b in buttons if b["selector"] == ".hero-cta-row .btn"]
+                                self.assertAlmostEqual(primary["height"], secondary["height"], delta=0.5)
+                                self.assertAlmostEqual(primary["width"], secondary["width"], delta=0.5)
+                                self.assertGreaterEqual(primary["height"], (52 if width >= 1025 else 48) - 0.5)
+                                if width <= 480:
+                                    self.assertGreater(secondary["y"], primary["y"])
+                                else:
+                                    self.assertAlmostEqual(primary["y"], secondary["y"], delta=0.5)
+                                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                                if width <= 1024:
+                                    page.locator(".bento-button").click()
+                                    contact = page.locator(".bento-contact-cta")
+                                    self.assertTrue(contact.is_visible())
+                                    self.assertGreaterEqual(contact.bounding_box()["height"], 43.5)
+                                    self.assertEqual(contact.evaluate("el => getComputedStyle(el).borderTopLeftRadius"), "10px")
+                                    page.keyboard.press("Escape")
+                                    self.assertFalse(page.locator("#mobile-menu").is_visible())
+                finally:
+                    page.close()
+
     def test_theme_and_language_controls(self) -> None:
         page = self.page_for(1366)
         try:

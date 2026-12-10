@@ -67,6 +67,7 @@ jobs:
               PortfolioSmokeTests.test_section_navigation_directly_reaches_target \
               PortfolioSmokeTests.test_history_back_forward_and_deep_links \
               PortfolioSmokeTests.test_theme_and_language_controls \
+              PortfolioSmokeTests.test_responsive_button_geometry \
               PortfolioSmokeTests.test_hero_cv_download_matches_language \
               PortfolioSmokeTests.test_availability_orbit_stays_readable_and_inside_portrait \
               PortfolioSmokeTests.test_availability_orbit_moves_and_respects_shared_pause \

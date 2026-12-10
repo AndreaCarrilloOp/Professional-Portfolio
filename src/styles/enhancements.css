@@ -79,12 +79,15 @@ main:focus-visible {
 .project-links a,
 .skill-icon,
 .tag {
-  border-width: 1.5px;
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
   box-shadow: var(--plastic-shadow);
   background:
     var(--plastic-gloss),
     linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 98%, var(--surface-soft)), color-mix(in srgb, var(--surface) 70%, var(--surface-deep)));
+}
+.skill-icon,
+.tag {
+  border-width: 1.5px;
 }
 .btn-primary {
   background:
@@ -181,12 +184,6 @@ main:focus-visible {
   }
   .brand {
     font-size: 1.35rem;
-  }
-  .language-button,
-  .icon-button,
-  .bento-button {
-    min-width: 44px;
-    height: 44px;
   }
   .mobile-bento-menu {
     width: min(100% - 24px, 430px);
@@ -289,17 +286,6 @@ main:focus-visible {
 .social-row {
   margin-top: 18px;
   gap: 12px;
-}
-.social-link {
-  width: 52px;
-  min-width: 52px;
-  height: 52px;
-  min-height: 52px;
-  padding: 0;
-  border-radius: 18px;
-}
-.social-link svg {
-  font-size: 1.24rem;
 }
 
 .compact-project .project-content {
@@ -414,8 +400,6 @@ main:focus-visible {
 .icon-button,
 .language-button,
 .bento-button {
-  min-width: 40px;
-  height: 40px;
   border-color: color-mix(in srgb, var(--primary) 26%, var(--line));
   background: color-mix(in srgb, var(--card) 90%, transparent);
   box-shadow: none;
@@ -515,17 +499,7 @@ main:focus-visible {
   margin-top: 30px;
 }
 
-.hero-cta-row .btn {
-  min-height: 52px;
-  border-radius: 10px;
-  font-weight: 700;
-}
-
 .hero-cta-primary {
-  min-width: 176px;
-  justify-content: center;
-  gap: 10px;
-  padding-inline: 22px;
   color: var(--on-primary);
   background: var(--primary);
   border: 1px solid var(--primary);
@@ -533,8 +507,8 @@ main:focus-visible {
 }
 
 .hero-cta-arrow {
-  width: 0.88rem;
-  height: 0.88rem;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
   flex-shrink: 0;
 }
 
@@ -551,21 +525,12 @@ main:focus-visible {
   transform: none;
 }
 
-.hero-cta-secondary {
-  min-width: 146px;
-}
-
 .hero-social-links {
   margin-top: 16px;
   gap: 10px;
 }
 
 .hero-social-links .social-link {
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-  min-height: 48px;
-  border-radius: 16px;
   opacity: 0.94;
 }
 
@@ -1211,10 +1176,10 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
+  min-height: var(--target-size);
   padding: 8px 16px;
   border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   background: var(--primary-soft);
   color: var(--text);
   font-size: 0.86rem;
@@ -1227,11 +1192,11 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--action-size);
   margin-top: 12px;
-  padding: 12px 18px;
+  padding: 8px 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--button-radius);
   background: var(--primary-soft);
   color: var(--text);
   font-weight: 700;
@@ -1593,8 +1558,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 
 .nav-links .nav-link {
   position: relative;
-  min-height: 48px;
-  padding: 12px 14px 15px;
+  min-height: var(--target-size);
+  padding: 10px 14px 12px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -1650,16 +1615,9 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   transform: scaleX(1);
 }
 
-.nav-actions {
-  gap: 6px;
-}
-
 .nav-actions .icon-button,
 .nav-actions .language-button,
 .nav-actions .bento-button {
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 12px;
   border-color: color-mix(in srgb, var(--primary) 24%, transparent);
   background: color-mix(in srgb, var(--card) 52%, transparent);
   box-shadow: none;
@@ -1677,10 +1635,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .nav-contact-cta {
-  min-height: 44px;
-  padding-inline: 18px;
   border-color: color-mix(in srgb, var(--primary) 42%, transparent);
-  border-radius: 12px;
 }
 
 .mobile-bento-menu .bento-grid {
@@ -1700,8 +1655,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 54px;
-  padding: 12px 14px;
+  min-height: var(--action-size);
+  padding: 8px 14px;
   border: 0;
   border-inline-start: 2px solid transparent;
   border-block-end: 1px solid color-mix(in srgb, var(--line) 24%, transparent);
@@ -1748,8 +1703,7 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
 }
 
 .mobile-bento-menu .bento-contact-cta {
-  border-radius: 12px;
-  gap: 0.5rem;
+  gap: var(--button-gap);
 }
 
 .bento-contact-icon {
@@ -2002,8 +1956,8 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: var(--button-gap);
+  min-height: var(--target-size);
   padding: 8px 10px;
   border-bottom: 2px solid var(--accent-champagne);
   color: var(--text);

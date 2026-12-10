@@ -119,8 +119,13 @@
   --section-space: 1rem;
   --section-gap: 1rem;
   --section-header-gap: 0.5rem;
-  --target-size: 48px;
-  --button-radius: 14px;
+  --target-size: 44px;
+  --action-size: 48px;
+  --hero-action-size: 48px;
+  --button-radius: 10px;
+  --button-gap: 8px;
+  --button-icon-size: 1rem;
+  --social-icon-size: 1.25rem;
   --motion-duration-fast: 180ms;
   --motion-duration-base: 360ms;
   --motion-duration-reveal: 520ms;
@@ -136,6 +141,7 @@
   :root {
     --section-space: 1.5rem;
     --section-gap: 1.25rem;
+    --action-size: var(--target-size);
   }
 }
 
@@ -143,6 +149,7 @@
   :root {
     --section-space: 2rem;
     --section-gap: 1.5rem;
+    --hero-action-size: 52px;
   }
 }
 

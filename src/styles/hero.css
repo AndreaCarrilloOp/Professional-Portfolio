@@ -48,6 +48,16 @@
   justify-content: flex-start;
 }
 
+.hero-cta-row {
+  gap: 12px;
+  max-inline-size: 100%;
+}
+
+.hero-cta-row .btn {
+  flex: 0 1 176px;
+  min-inline-size: 0;
+}
+
 .hero-visual {
   position: relative;
   z-index: 1;
@@ -336,9 +346,7 @@
   }
 
   .hero-cta-row .btn {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 160px;
+    flex: 1 1 176px;
   }
 
   .hero-social-links {
@@ -450,7 +458,7 @@
 
 .hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1fr) var(--target-size);
   align-items: center;
   gap: 8px;
   max-width: 100%;
@@ -509,8 +517,8 @@
 .hero-typing-stop {
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--button-radius);
@@ -520,8 +528,8 @@
 }
 
 .hero-typing-stop svg {
-  inline-size: 12px;
-  block-size: 12px;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
 }
 
 .hero-typing-stop:not([aria-disabled="true"]):hover {
@@ -897,14 +905,6 @@
   gap: 10px;
   width: auto;
   margin: 0;
-}
-
-.hero-meta .hero-social-links .social-link {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  min-height: 44px;
-  border-radius: 14px;
 }
 
 @media (max-width: 640px) {

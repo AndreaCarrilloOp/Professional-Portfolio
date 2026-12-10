@@ -203,14 +203,18 @@ main,
 }
 .nav-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--button-gap);
   align-items: center;
 }
 .icon-button,
 .language-button,
 .bento-button {
+  inline-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  block-size: var(--target-size);
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--button-radius);
   background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface-soft) 62%, transparent));
   box-shadow: var(--plastic-shadow);
   color: var(--primary);
@@ -231,8 +235,13 @@ main,
   border-color: color-mix(in srgb, var(--primary) 58%, var(--line));
   box-shadow: var(--plastic-inset), var(--shadow-sm);
 }
+.icon-button svg,
+.bento-button svg {
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+  flex-shrink: 0;
+}
 .language-button {
-  padding: 0 13px;
   font-weight: 700;
   font-size: 0.82rem;
 }
