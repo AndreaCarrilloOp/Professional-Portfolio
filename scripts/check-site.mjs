@@ -349,7 +349,11 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /d="M14 100 C25\.046 127\.614 126\.229 115\.302 240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55"/);
   assert.match(hero, /d="M240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55 C414\.954 -82\.614 313\.771 -70\.302 200 -27\.5 C86\.229 15\.302 2\.954 72\.386 14 100"/);
   assert.match(availability, /0%, 69\.287%, 100% \{ visibility: var\(--orbit-front\); \}/);
-  assert.match(availability, /#home\[data-motion-paused\][^{]+\{\s*animation-play-state: paused;/);
+  assert.match(availability, /:is\(#home\[data-motion-paused\], \.hero-visual\[data-orbit-offscreen\]\)[^{]+\{\s*animation-play-state: paused;/);
+  assert.match(hero, /observer\.observe\(orbit\)/);
+  assert.match(hero, /orbit\.toggleAttribute\("data-orbit-offscreen", !visible \|\| document\.hidden\)/);
+  assert.match(hero, /document\.removeEventListener\("visibilitychange", update\)/);
+  assert.match(availability, /@container \(max-width: 380px\)\s*\{\s*\.availability-indicator \{ r: 5\.5px; \}/);
   assert.equal((availability.match(/\banimation\s*:/g) || []).length, 3);
   assert.doesNotMatch(availability, /(?:^|[;\n])\s*(?:will-change|border-radius)\s*:/);
   assert.match(availability, /@media \(forced-colors: active\)\s*\{[\s\S]*?\.hero-visual \.hero-availability\s*\{[^}]*color:\s*CanvasText;[^}]*background:\s*Canvas;/);

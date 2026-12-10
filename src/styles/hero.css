@@ -642,6 +642,20 @@
   transform-origin: center;
 }
 
+/* SVG radii in user units compensate for the responsive viewBox scale.
+   Keep both markers concentric; the halo stays larger than the core. */
+@container (max-width: 380px) {
+  .availability-indicator { r: 5.5px; }
+}
+
+@container (min-width: 381px) and (max-width: 479px) {
+  .availability-indicator { r: 4.5px; }
+}
+
+@container (min-width: 520px) {
+  .availability-indicator { r: 3.5px; }
+}
+
 .availability-satellite-back {
   visibility: hidden;
 }
@@ -682,7 +696,7 @@
       animation: availability-glow 8s ease-in-out infinite;
     }
 
-    #home[data-motion-paused] :is(.availability-satellite, .availability-indicator, .availability-halo) {
+    :is(#home[data-motion-paused], .hero-visual[data-orbit-offscreen]) :is(.availability-satellite, .availability-indicator, .availability-halo) {
       animation-play-state: paused;
     }
   }

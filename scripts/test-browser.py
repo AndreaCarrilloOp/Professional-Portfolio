@@ -852,15 +852,25 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_availability_orbit_moves_and_respects_shared_pause(self) -> None:
-        for width in (390, 1366):
-            with self.subTest(width=width):
-                page = self.page_for(width)
+        # Include the sides of layout, menu, text and portrait breakpoints.
+        viewports = [(w, 800) for w in (320, 360, 375, 390, 480, 481, 640, 641, 720, 721,
+                                        768, 899, 900, 1024, 1025, 1199, 1200, 1279, 1280, 1366, 1920, 2560)]
+        viewports += [(667, 375), (844, 390), (1024, 600)]
+        for width, height in viewports:
+            with self.subTest(width=width, height=height):
+                page = self.page_for(width, height)
                 try:
                     satellite = page.locator(".availability-satellite-front")
                     control = page.locator(".tech-motion-toggle")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
                     page.emulate_media(reduced_motion="no-preference")
                     self.assertTrue(control.is_visible())
+                    page.locator(".hero-visual").scroll_into_view_if_needed()
+                    page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    if not page.evaluate('CSS.supports("offset-path", \'path("M0 0 L1 1")\')'):
+                        self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
+                        self.assertEqual(page.locator(".availability-satellite-back").evaluate("el => getComputedStyle(el).visibility"), "hidden")
+                        continue
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "availability-travel, availability-depth")
                     control.click()
                     self.assertTrue(page.locator("#home").get_attribute("data-motion-paused"))
@@ -880,7 +890,9 @@ class PortfolioSmokeTests(unittest.TestCase):
                             for (const layer of layers) {
                                 for (const animation of layer.getAnimations({subtree: true})) animation.currentTime = time;
                             }
-                            const active = layers.find(layer => getComputedStyle(layer.querySelector('.availability-satellite')).visibility === 'visible');
+                            const visible = layers.filter(layer => getComputedStyle(layer.querySelector('.availability-satellite')).visibility === 'visible');
+                            if (visible.length !== 1) return {time, distance: 1000, diameter: 0, visible: visible.length};
+                            const active = visible[0];
                             const marker = active.querySelector('.availability-indicator');
                             const center = new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(marker.getScreenCTM());
                             const path = active.querySelector('.availability-arc path');
@@ -891,11 +903,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 const point = path.getPointAtLength(length * i / 1200).matrixTransform(matrix);
                                 distance = Math.min(distance, Math.hypot(point.x - center.x, point.y - center.y));
                             }
-                            return {time, distance};
+                            const rect = marker.getBoundingClientRect();
+                            return {time, distance, diameter: rect.width, visible: visible.length};
                         });
                     }""")
                     for sample in alignment:
+                        self.assertEqual(sample["visible"], 1, sample)
                         self.assertLessEqual(sample["distance"], 2, sample)
+                        self.assertGreaterEqual(sample["diameter"], 6.5, sample)
+                        self.assertLessEqual(sample["diameter"], 14, sample)
                     points = satellite.evaluate("""el => {
                         const animation = el.getAnimations()[0];
                         const position = time => {
@@ -914,11 +930,49 @@ class PortfolioSmokeTests(unittest.TestCase):
                     self.assertAlmostEqual(points["start"]["y"], points["end"]["y"], delta=1)
                     self.assertTrue(page.locator(".availability-text").evaluate("el => getComputedStyle(el).animationName === 'none'"))
                     control.click()
+                    page.locator(".hero-visual").scroll_into_view_if_needed()
+                    page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationPlayState"), "running, running")
                     page.emulate_media(forced_colors="active")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
                     page.emulate_media(forced_colors="none", reduced_motion="reduce")
                     self.assertEqual(satellite.evaluate("el => getComputedStyle(el).animationName"), "none")
+                finally:
+                    page.close()
+
+    def test_availability_orbit_suspends_offscreen(self) -> None:
+        for width, height in ((390, 844), (1366, 768)):
+            with self.subTest(width=width, height=height):
+                page = self.page_for(width, height)
+                try:
+                    page.emulate_media(reduced_motion="no-preference")
+                    visual = page.locator(".hero-visual")
+                    marker = page.locator(".availability-satellite-front")
+                    visual.scroll_into_view_if_needed()
+                    page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    if marker.evaluate("el => getComputedStyle(el).animationName") == "none":
+                        continue
+                    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+                    page.wait_for_function("document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationPlayState"), "paused, paused")
+                    elapsed = marker.evaluate("""async el => {
+                        const a = el.getAnimations().find(animation => animation.animationName === 'availability-travel');
+                        await a.ready;
+                        const before = a.currentTime;
+                        for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+                        return Math.abs(a.currentTime - before);
+                    }""")
+                    self.assertLessEqual(elapsed, 1)
+                    visual.scroll_into_view_if_needed()
+                    page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationPlayState"), "running, running")
+                    control = page.locator(".tech-motion-toggle")
+                    control.click()
+                    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+                    page.wait_for_function("document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    visual.scroll_into_view_if_needed()
+                    page.wait_for_function("!document.querySelector('.hero-visual').hasAttribute('data-orbit-offscreen')")
+                    self.assertEqual(marker.evaluate("el => getComputedStyle(el).animationPlayState"), "paused, paused")
                 finally:
                     page.close()
 

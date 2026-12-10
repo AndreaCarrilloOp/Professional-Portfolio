@@ -18,6 +18,7 @@ function Hero({ darkMode }) {
   const [marqueeCopies, setMarqueeCopies] = useState(3);
   const carouselRef = useRef(null);
   const sequenceRef = useRef(null);
+  const orbitRef = useRef(null);
 
   useEffect(() => {
     const carousel = carouselRef.current;
@@ -38,6 +39,25 @@ function Hero({ darkMode }) {
     observer.observe(sequence);
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    const orbit = orbitRef.current;
+    if (!orbit || !("IntersectionObserver" in window)) return;
+    let visible = true;
+    const update = () => orbit.toggleAttribute("data-orbit-offscreen", !visible || document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(orbit);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      orbit.removeAttribute("data-orbit-offscreen");
+    };
+  }, []);
+
   const profileImage = darkMode ? PROFILE_IMAGE_DARK : PROFILE_IMAGE_LIGHT;
 
   const handleProfileImageError = (event) => {
@@ -109,7 +129,7 @@ function Hero({ darkMode }) {
           </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual" ref={orbitRef}>
           <div id="availability-orbit" className="portrait-card">
             <div className="portrait-card-shell">
               <svg
