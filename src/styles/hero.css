@@ -907,6 +907,62 @@
   margin: 0;
 }
 
+/* Keep the existing stacked groups until the desktop column can fit both. */
+.hero-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+@media (min-width: 1280px) {
+  .hero-controls {
+    container: hero-controls / inline-size;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 12px;
+    margin-block-start: clamp(12px, 1.5vw, 18px);
+  }
+
+  .hero-copy .hero-controls .hero-cta-row {
+    flex: 0 1 364px;
+    min-inline-size: min(100%, 364px);
+    margin: 0;
+  }
+
+  .hero-controls .hero-meta {
+    flex: 0 0 100%;
+    margin: 0;
+  }
+
+  @container hero-controls (min-width: 540px) {
+    .hero-controls .hero-meta {
+      position: relative;
+      flex: 0 0 auto;
+      width: auto;
+      padding-inline-start: 13px;
+    }
+
+    .hero-controls .hero-meta::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 50%;
+      inline-size: 1px;
+      block-size: 32px;
+      transform: translateY(-50%);
+      background: var(--line);
+      pointer-events: none;
+    }
+
+    .hero-meta .hero-social-links {
+      gap: var(--button-gap);
+    }
+  }
+}
+
 @media (max-width: 640px) {
   .hero-intro {
     margin-block-end: 12px;

@@ -93,40 +93,42 @@ function Hero({ darkMode }) {
             )} />
           </p>
 
-          <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>
-            <a href="#projects" className="btn btn-primary hero-cta-primary">
-              <span>{t("hero.ctaProjects")}</span>
-              <FaArrowRight className="hero-cta-arrow" aria-hidden="true" />
-            </a>
-            <a href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile} className="btn btn-secondary hero-cta-secondary">
-              {t("hero.ctaResume")}
-            </a>
-          </div>
+          <div className="hero-controls">
+            <div className="hero-actions hero-cta-row" role="group" aria-label={t("hero.primaryActionsLabel")}>
+              <a href="#projects" className="btn btn-primary hero-cta-primary">
+                <span>{t("hero.ctaProjects")}</span>
+                <FaArrowRight className="hero-cta-arrow" aria-hidden="true" />
+              </a>
+              <a href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile} className="btn btn-secondary hero-cta-secondary">
+                {t("hero.ctaResume")}
+              </a>
+            </div>
 
-          <div className="hero-meta">
-            <div className="social-row hero-social-links" role="group" aria-label={t("hero.socialLabel")}>
-              {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => {
-                const isExternal = !href.startsWith("mailto:");
-                const linkLabel = isExternal ? label : t("contact.email");
-                return (
-                  <a
-                    key={id}
-                    href={href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noreferrer" : undefined}
-                    className="social-link"
-                    title={linkLabel}
-                    aria-label={
-                      isExternal
-                        ? `${label}: ${COPYRIGHT_NAME}, ${t("accessibility.externalLink")}`
-                        : `${linkLabel}: ${COPYRIGHT_NAME}`
-                    }
-                  >
-                    <Icon aria-hidden="true" />
-                    <span className="sr-only">{linkLabel}</span>
-                  </a>
-                );
-              })}
+            <div className="hero-meta">
+              <div className="social-row hero-social-links" role="group" aria-label={t("hero.socialLabel")}>
+                {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => {
+                  const isExternal = !href.startsWith("mailto:");
+                  const linkLabel = isExternal ? label : t("contact.email");
+                  return (
+                    <a
+                      key={id}
+                      href={href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noreferrer" : undefined}
+                      className="social-link"
+                      title={linkLabel}
+                      aria-label={
+                        isExternal
+                          ? `${label}: ${COPYRIGHT_NAME}, ${t("accessibility.externalLink")}`
+                          : `${linkLabel}: ${COPYRIGHT_NAME}`
+                      }
+                    >
+                      <Icon aria-hidden="true" />
+                      <span className="sr-only">{linkLabel}</span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

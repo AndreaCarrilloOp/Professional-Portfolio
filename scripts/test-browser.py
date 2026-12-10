@@ -1334,7 +1334,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.close()
 
     def test_responsive_button_geometry(self) -> None:
-        for width in (320, 360, 390, 480, 481, 640, 641, 720, 768, 900, 1024, 1025, 1366, 1920, 2560):
+        for width in (320, 360, 390, 480, 481, 640, 641, 720, 768, 900, 1024, 1025, 1279, 1280, 1366, 1920, 2560):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
@@ -1389,6 +1389,43 @@ class PortfolioSmokeTests(unittest.TestCase):
                                     self.assertGreater(secondary["y"], primary["y"])
                                 else:
                                     self.assertAlmostEqual(primary["y"], secondary["y"], delta=0.5)
+                                controls = page.locator(".hero-controls")
+                                available = controls.bounding_box()["width"]
+                                socials = [b for b in buttons if b["selector"] == ".hero-social-links .social-link"]
+                                self.assertEqual(len(socials), 3)
+                                meta = controls.locator(".hero-meta")
+                                one_row = width >= 1280 and available >= 540
+                                if one_row:
+                                    self.assertAlmostEqual(primary["y"] + primary["height"] / 2,
+                                                           socials[0]["y"] + socials[0]["height"] / 2,
+                                                           delta=0.5)
+                                    self.assertAlmostEqual(socials[0]["x"] - secondary["right"], 25, delta=0.5)
+                                    self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').height"), "32px")
+                                    for previous, current in zip(socials, socials[1:]):
+                                        self.assertAlmostEqual(current["x"] - previous["right"], 8, delta=0.5)
+                                else:
+                                    self.assertGreaterEqual(socials[0]["y"], max(primary["y"] + primary["height"],
+                                                                                 secondary["y"] + secondary["height"]) + 7)
+                                    self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').content"), "none")
+                                # DOM order must also be the actual keyboard order.
+                                actions = controls.locator("a")
+                                self.assertEqual(actions.count(), 5)
+                                actions.first.focus()
+                                for index in range(1, 5):
+                                    page.keyboard.press("Tab")
+                                    self.assertTrue(actions.nth(index).evaluate("el => document.activeElement === el"))
+                                actions.last.evaluate("el => el.blur()")
+                                if width == 1366:
+                                    # A narrow column on a wide viewport must still wrap cleanly.
+                                    controls.evaluate("el => el.style.maxInlineSize = '510px'")
+                                    try:
+                                        row = controls.locator(".hero-cta-row").bounding_box()
+                                        social = controls.locator(".hero-social-links").bounding_box()
+                                        self.assertGreaterEqual(social["y"], row["y"] + row["height"] + 7)
+                                        self.assertEqual(meta.evaluate("el => getComputedStyle(el, '::before').content"), "none")
+                                        self.assertLessEqual(social["x"] + social["width"], controls.bounding_box()["x"] + 511)
+                                    finally:
+                                        controls.evaluate("el => el.style.removeProperty('max-inline-size')")
                                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                                 if width <= 1024:
                                     page.locator(".bento-button").click()

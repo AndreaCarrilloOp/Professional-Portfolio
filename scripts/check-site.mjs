@@ -722,3 +722,12 @@ test("button sizes use a shared responsive scale", () => {
   assert.match(tokens, /--action-size: var\(--target-size\);/);
   assert.match(tokens, /--hero-action-size: 52px;/);
 });
+
+test("Hero actions keep semantic order and wrap by available desktop width", () => {
+  const hero = load("src/components/sections/Hero.jsx");
+  const css = load("src/styles/hero.css");
+  assert.match(hero, /className="hero-controls"[\s\S]*?className="hero-actions hero-cta-row"[\s\S]*?href="#projects"[\s\S]*?download=\{cvFile\}[\s\S]*?className="hero-meta"[\s\S]*?className="social-row hero-social-links"/);
+  assert.match(css, /@media \(min-width: 1280px\)\s*\{\s*\.hero-controls\s*\{[^}]*container: hero-controls \/ inline-size;[^}]*flex-wrap: wrap;/);
+  assert.match(css, /@container hero-controls \(min-width: 540px\)/);
+  assert.match(css, /\.hero-controls \.hero-meta::before\s*\{[^}]*block-size: 32px;[^}]*pointer-events: none;/);
+});
