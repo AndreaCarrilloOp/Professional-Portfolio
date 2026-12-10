@@ -725,6 +725,18 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(link.get_attribute("aria-current"), "location")
                         self.assertTrue(page.url.endswith("#" + section))
                     navigate("skills")
+                    alignment = page.evaluate("""() => {
+                        const section = document.getElementById('skills');
+                        const clearance = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+                        const ideal = Math.max(0, scrollY + section.getBoundingClientRect().top - clearance);
+                        const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+                        return { actual: scrollY, target: Math.min(ideal, max),
+                                 sectionTop: section.getBoundingClientRect().top, clearance };
+                    }""")
+                    # Any remaining gap must be explained by the physical page end,
+                    # not by the former artificial 96px retreat.
+                    self.assertGreaterEqual(alignment["actual"], alignment["target"] - 5, alignment)
+                    self.assertLessEqual(alignment["actual"], alignment["target"] + 1, alignment)
                     start = page.evaluate("scrollY")
                     navigate("contact")
                     end = page.evaluate("scrollY")

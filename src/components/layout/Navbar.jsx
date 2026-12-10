@@ -8,8 +8,8 @@ function focusSection(section, onComplete) {
   window.requestAnimationFrame(() => {
     const heading = section.querySelector("h1, h2, h3") || section;
 
-    // On short pages, leave a little scroll travel for the final destination
-    // without extending the footer or obscuring the Skills heading.
+    // Keep Skills aligned like the other anchors. Reserve only a few pixels
+    // when the browser clamps both Skills and Contact to the same page end.
     if (section.id === "skills") {
       const contact = document.getElementById("contact");
       if (contact) {
@@ -18,7 +18,7 @@ function focusSection(section, onComplete) {
         const contactScroll = Math.min(maxScroll, Math.max(0, window.scrollY + contact.getBoundingClientRect().top - clearance));
         const remaining = contactScroll - window.scrollY;
         const visibleRoom = Math.max(0, window.innerHeight - heading.getBoundingClientRect().bottom - 16);
-        const retreat = Math.min(Math.max(0, 96 - remaining), visibleRoom, window.scrollY);
+        const retreat = Math.min(Math.max(0, 4 - remaining), visibleRoom, window.scrollY);
         if (retreat > 1) window.scrollBy({ top: -retreat, behavior: "instant" });
       }
     }

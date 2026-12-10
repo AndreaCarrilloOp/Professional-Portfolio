@@ -634,7 +634,7 @@ test("explicit anchor navigation retains the target until scrolling or resizing"
   assert.match(nav, /anchorScrollRef.current = window.scrollY;\s*setActiveSection\(id\)/);
   assert.equal((nav.match(/aria-current=\{activeSection === "contact" \? "location" : undefined\}/g) || []).length, 2);
   assert.match(nav, /if \(section\.id === "skills"\)/);
-  assert.match(nav, /Math\.min\(Math\.max\(0, 96 - remaining\), visibleRoom, window\.scrollY\)/);
+  assert.match(nav, /Math\.min\(Math\.max\(0, 4 - remaining\), visibleRoom, window\.scrollY\)/);
   assert.match(nav, /window\.scrollBy\(\{ top: -retreat, behavior: "instant" \}\)/);
   assert.match(load("src/styles/enhancements.css"), /:is\(\.nav-contact-cta, \.bento-contact-cta\)\[aria-current="location"\]\s*\{[^}]*text-decoration:\s*underline;/);
 });
