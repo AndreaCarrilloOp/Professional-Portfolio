@@ -2225,6 +2225,15 @@ html:not(.dark) :where(.btn-secondary, .hero-cta-secondary, .social-link, .proje
   transform: none;
 }
 
+.hero-cta-row .hero-cta-secondary:disabled {
+  background: var(--surface-raised);
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
 :is(.nav-contact-cta, .bento-contact-cta)[aria-current="location"] {
   border-color: var(--accent-champagne);
   text-decoration: underline;

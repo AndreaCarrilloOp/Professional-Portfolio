@@ -43,6 +43,17 @@ pnpm preview
 
 Netlify builds with `pnpm build` and publishes the `dist/` directory. Deployment settings are in [`netlify.toml`](netlify.toml).
 
+## Curriculum vitae (CV)
+
+Place the final PDFs in `public/cv/` using these exact filenames:
+
+- `Andrea-Carrillo-CV-ES.pdf` — Spanish.
+- `Andrea-Carrillo-CV-EN.pdf` — English.
+
+The Hero selects the PDF matching the active page language. If that file is absent at startup/build time, the action is disabled with a localized coming-soon label. No cross-language fallback is used.
+
+Restart Vite after adding or removing a PDF. Run `pnpm check`, commit the files, and rebuild/redeploy to publish them. Files in this folder are public; include only information intended for public distribution.
+
 ## License
 
 Source code is available under the [MIT License](LICENSE). Personal photographs, ACO logos/branding, and original portfolio content are excluded from that license.

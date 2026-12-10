@@ -383,6 +383,35 @@ class PortfolioSmokeTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_hero_cv_download_matches_language_and_file_availability(self) -> None:
+        for width in (390, 1366):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    for language in ("es", "en", "es"):
+                        if not page.locator("html").get_attribute("lang").startswith(language):
+                            page.locator(".language-button").click()
+                        page.wait_for_function("lang => document.documentElement.lang.startsWith(lang)", arg=language)
+                        cta = page.locator(".hero-cta-secondary")
+                        filename = f"Andrea-Carrillo-CV-{language.upper()}.pdf"
+                        file = ROOT / "dist" / "cv" / filename
+                        if file.is_file():
+                            self.assertEqual(cta.get_attribute("href"), f"/cv/{filename}")
+                            self.assertEqual(cta.get_attribute("download"), filename)
+                            self.assertEqual(cta.inner_text(), "Descargar CV" if language == "es" else "Download CV")
+                            with page.expect_download() as download_info:
+                                cta.click()
+                            download = download_info.value
+                            self.assertEqual(download.suggested_filename, filename)
+                            self.assertEqual(download.path().read_bytes(), file.read_bytes())
+                            self.assertTrue(file.read_bytes().startswith(b"%PDF-"))
+                        else:
+                            self.assertTrue(cta.is_disabled())
+                            self.assertIsNone(cta.get_attribute("href"))
+                            self.assertEqual(cta.inner_text(), "CV próximamente" if language == "es" else "CV coming soon")
+                finally:
+                    page.close()
+
     def test_technology_marquee_hover_pause_and_mobile_swipe(self) -> None:
         """Desktop marquee pauses on hover; mobile keeps horizontal scrolling."""
         desktop = self.page_for(1366, reduced_motion="no-preference")
