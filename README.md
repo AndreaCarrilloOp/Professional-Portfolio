@@ -4,12 +4,6 @@ Bilingual professional portfolio showcasing web applications, backend developmen
 
 **[Live portfolio](https://andreacarrillo-portafolio.netlify.app/)** · [GitHub](https://github.com/AndreaCarrilloOp) · [LinkedIn](https://www.linkedin.com/in/andrea-carrillo-vlk/)
 
-## Preview
-
-| Light mode | Dark mode |
-| :---: | :---: |
-| ![Portfolio in light mode](docs/screenshots/portfolio-light.webp) | ![Portfolio in dark mode](docs/screenshots/portfolio-dark.webp) |
-
 ## Highlights
 
 - **Selected projects:** Distributed Library Platform, SCRABBLE (C++ / WebAssembly), Bookstore RabbitMQ, and Huellita PetShop.
