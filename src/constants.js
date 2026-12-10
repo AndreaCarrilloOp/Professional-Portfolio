@@ -37,8 +37,7 @@ const toSrcSet = (variants) =>
 
 const buildResponsiveImage = (key, sizes) => {
   const image = responsiveImages[key];
-  const fallbackVariants = image.webp?.length ? image.webp : image.png;
-  const fallback = fallbackVariants[fallbackVariants.length - 1];
+  const fallback = image.webp[image.webp.length - 1];
 
   return {
     fallback: withBaseUrl(fallback.url),
@@ -46,7 +45,7 @@ const buildResponsiveImage = (key, sizes) => {
     height: fallback.height,
     sizes,
     avifSrcSet: image.avif?.length ? toSrcSet(image.avif) : null,
-    webpSrcSet: image.webp?.length ? toSrcSet(image.webp) : null,
+    webpSrcSet: toSrcSet(image.webp),
   };
 };
 

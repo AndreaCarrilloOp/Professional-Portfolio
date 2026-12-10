@@ -143,14 +143,24 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 page.locator("#home-heading").wait_for()
                                 page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
                                 page.add_style_tag(content=".constellation-canvas { visibility: hidden !important; }")
+                                # Start lazy images before capturing. Local assets must load
+                                # successfully; blocked external badges must settle to their
+                                # existing fallback, not leave an arbitrary loading frame.
+                                page.evaluate("() => [...document.images].forEach(img => { img.loading = 'eager'; })")
+                                page.wait_for_function("""() => [...document.images].every(img => {
+                                    const local = new URL(img.src, location.href).origin === location.origin;
+                                    const state = img.dataset.imageState;
+                                    return img.complete && (local
+                                        ? img.naturalWidth > 0 && (!state || state === 'ready')
+                                        : !state || state === 'ready' || state === 'error');
+                                })""")
                                 page.evaluate("""async () => {
                                     await document.fonts.ready;
-                                    await Promise.all([...document.images].map(img => {
-                                        img.loading = 'eager';
-                                        return img.decode().catch(() => {});
-                                    }));
+                                    await Promise.all([...document.images]
+                                        .filter(img => new URL(img.src, location.href).origin === location.origin)
+                                        .map(img => img.decode()));
+                                    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                                 }""")
-                                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                                 images.append(page.screenshot(
                                     full_page=True, animations="disabled", caret="hide",
                                 ))

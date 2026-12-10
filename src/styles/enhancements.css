@@ -10,10 +10,6 @@
   outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
-:where(.btn, .social-link, .project-links a, .nav-link, .bento-link, .icon-button, .language-button, .bento-button):focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 4px;
-}
 main:focus-visible {
   outline: none;
 }
