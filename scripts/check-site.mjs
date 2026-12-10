@@ -146,13 +146,19 @@ test("project and profile image fallbacks exist", () => {
   for (const key of ["profileLight", "profileDark", "scrabble", "petshop", "distributedLibrary"]) {
     const entry = manifest[key];
     assert.ok(entry, "Missing image metadata: " + key);
-    const images = entry.webp ?? entry.png;
-    assert.ok(Array.isArray(images) && images.length, "No image variants: " + key);
-    const fallback = images[images.length - 1];
-    assert.ok(fallback.width > 0 && fallback.height > 0);
-    assert.match(fallback.url, /^\/images\/responsive\/[\w.-]+$/);
-    assert.ok(existsSync(new URL("../public" + fallback.url, import.meta.url)),
-      "Missing image: " + fallback.url);
+    const images = entry.webp;
+    assert.ok(Array.isArray(images) && images.length, "No WebP variants: " + key);
+    for (const [format, variants] of Object.entries(entry)) {
+      assert.ok(["webp", "avif"].includes(format), "Unexpected image format: " + format);
+      assert.ok(Array.isArray(variants) && variants.length, "No image variants: " + key);
+      for (const variant of variants) {
+        assert.ok(variant.width > 0 && variant.height > 0);
+        assert.match(variant.url, /^\/images\/responsive\/[\w.-]+$/);
+        assert.ok(variant.url.endsWith("." + format), "Wrong image format: " + variant.url);
+        assert.ok(existsSync(new URL("../public" + variant.url, import.meta.url)),
+          "Missing image: " + variant.url);
+      }
+    }
   }
 });
 

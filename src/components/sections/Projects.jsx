@@ -36,18 +36,16 @@ function Projects() {
                     {project.image.avifSrcSet && (
                       <source type="image/avif" srcSet={project.image.avifSrcSet} sizes={project.image.sizes} />
                     )}
-                    {project.image.webpSrcSet && (
-                      <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
-                    )}
+                    <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
                     <ManagedImage
                       src={project.image.fallback}
                       alt={t(project.imageAltKey || project.titleKey)}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
-                      width={project.image.width || undefined}
-                      height={project.image.height || undefined}
-                      sizes={project.image.sizes || undefined}
+                      width={project.image.width}
+                      height={project.image.height}
+                      sizes={project.image.sizes}
                     />
                   </picture>
                 </a>
