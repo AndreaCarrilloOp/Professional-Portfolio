@@ -103,6 +103,7 @@ test("hero carousel stays accessible without duplicated announcements", () => {
   assert.match(hero, /className="tech-motion-toggle"/);
   assert.match(hero, /title=\{isMarqueePaused \?/);
   assert.match(css, /\.tech-motion-toggle \{/);
+  assert.match(css, /@media \(max-width: 720px\), \(prefers-reduced-motion: reduce\)\s*\{\s*\.tech-motion-toggle\s*\{\s*display: none;/);
   assert.match(hero, /aria-controls="technology-marquee availability-orbit"/);
   assert.match(hero, /data-motion-paused=\{isMarqueePaused \|\| undefined\}/);
   assert.match(css, /tech-carousel-paused/);
@@ -346,6 +347,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(availability, /\.availability-satellite-back\s*\{\s*visibility: hidden;/);
   assert.match(availability, /animation: availability-breathe 8s ease-in-out infinite;/);
   assert.match(availability, /animation: availability-glow 8s ease-in-out infinite;/);
+  assert.match(availability, /@media \(max-width: 720px\)\s*\{\s*:is\(\.availability-satellite, \.availability-indicator, \.availability-halo\)\s*\{\s*animation-duration: 4\.8s;\s*animation-iteration-count: 1;/);
   assert.match(availability, /offset-path: path\("M72\.083 114\.225 C114\.391 111\.388 175\.151 96\.897 240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55 C414\.954 -82\.614 313\.771 -70\.302 200 -27\.5 C86\.229 15\.302 2\.954 72\.386 14 100 C18\.75 111\.874 40\.166 116\.366 72\.083 114\.225 Z"\)/);
   assert.match(hero, /d="M14 100 C25\.046 127\.614 126\.229 115\.302 240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55"/);
   assert.match(hero, /d="M240 72\.5 C353\.771 29\.698 437\.046 -27\.386 426 -55 C414\.954 -82\.614 313\.771 -70\.302 200 -27\.5 C86\.229 15\.302 2\.954 72\.386 14 100"/);

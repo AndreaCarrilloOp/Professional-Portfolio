@@ -696,6 +696,14 @@
       animation: availability-glow 8s ease-in-out infinite;
     }
 
+    /* Without a pause control, mobile motion is brief and does not repeat. */
+    @media (max-width: 720px) {
+      :is(.availability-satellite, .availability-indicator, .availability-halo) {
+        animation-duration: 4.8s;
+        animation-iteration-count: 1;
+      }
+    }
+
     :is(#home[data-motion-paused], .hero-visual[data-orbit-offscreen]) :is(.availability-satellite, .availability-indicator, .availability-halo) {
       animation-play-state: paused;
     }
