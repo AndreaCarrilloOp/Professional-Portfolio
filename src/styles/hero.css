@@ -50,6 +50,7 @@
 
 .hero-cta-row {
   gap: 12px;
+  inline-size: min(100%, 364px);
   max-inline-size: 100%;
 }
 
@@ -338,6 +339,7 @@
   }
 
   .hero-cta-row {
+    inline-size: 100%;
     flex-direction: row;
     align-items: stretch;
     flex-wrap: wrap;
