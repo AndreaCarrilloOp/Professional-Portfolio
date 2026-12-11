@@ -94,7 +94,8 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Conversemos",
-    "description": "Abierta a oportunidades de desarrollo de software en Costa Rica o en modalidad remota.",
+    "descriptionLead": "Abierta a oportunidades de desarrollo de software en",
+    "descriptionTail": "o en modalidad remota.",
     "email": "Correo principal",
     "github": "GitHub",
     "linkedin": "LinkedIn",

@@ -1580,6 +1580,13 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(page.locator(".hero-cta-primary span").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
                         self.assertEqual(page.get_by_role("link", name="Ver proyectos" if language == "es" else "View Projects", exact=True).count(), 1)
                         self.assertEqual(page.locator("#home a[download]").count(), 0)
+                        location = page.locator("#contact .stable-text-variant:not([aria-hidden]) .contact-location")
+                        self.assertEqual(location.count(), 1)
+                        self.assertEqual(location.inner_text().strip(), "Costa Rica")
+                        flag = location.locator("svg.contact-flag")
+                        self.assertEqual(flag.get_attribute("aria-hidden"), "true")
+                        self.assertEqual(flag.get_attribute("focusable"), "false")
+                        self.assertTrue(flag.is_visible())
                         cv = page.locator(".footer-cv")
                         filename = f"Andrea-Carrillo-CV-{language.upper()}.pdf"
                         self.assertEqual(cv.get_attribute("download"), filename)

@@ -640,6 +640,18 @@
   margin: 0;
 }
 
+.contact-location {
+  white-space: nowrap;
+}
+
+.contact-flag {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: auto;
+  margin-inline-end: 0.25em;
+  vertical-align: 0.05em;
+}
+
 .footer-contact-actions {
   min-width: 0;
   width: min(100%, 520px);

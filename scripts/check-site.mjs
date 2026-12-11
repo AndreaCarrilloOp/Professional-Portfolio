@@ -36,14 +36,15 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
     "projects.scrabble.description",
     "projects.distributedLibrary.description",
     "projects.bookstore.description",
-    "projects.petshop.description",
-    "contact.description"
+    "projects.petshop.description"
   ];
   const get = (locale, key) => key.split(".").reduce((value, part) => value?.[part], locale);
   const hero = (locale) => ["descriptionLead", "descriptionHighlight", "descriptionTail"]
     .map((key) => locale.hero[key]).join(" ");
   const pairs = keys.map((key) => [key, get(spanish, key), get(english, key)]);
   pairs.push(["hero.description", hero(spanish), hero(english)]);
+  const contact = (locale) => [locale.contact.descriptionLead, "Costa Rica", locale.contact.descriptionTail].join(" ");
+  pairs.push(["contact.description", contact(spanish), contact(english)]);
   for (const [key, es, en] of pairs) {
     assert.equal(typeof es, "string", `Missing Spanish text: ${key}`);
     assert.equal(typeof en, "string", `Missing English text: ${key}`);
@@ -872,5 +873,16 @@ test("Content stays concise and the carousel is covered by technical skills", ()
     assert.ok(copy.footer.downloadCV);
     assert.equal(copy.footer.built, undefined);
     assert.match(copy.about.research, lang === "es" ? /procesamiento de lenguaje natural/ : /natural language processing/);
+  }
+});
+
+test("Contact flag is decorative and keeps the country in readable text", () => {
+  const contact = load("src/components/sections/Contact.jsx");
+  assert.match(contact, /<svg className="contact-flag"[^>]*aria-hidden="true" focusable="false">/);
+  assert.match(contact, /<span className="contact-location">[\s\S]*?<\/svg>\s*Costa Rica\s*<\/span>/);
+  for (const lang of ["es", "en"]) {
+    const copy = json("src/i18n/" + lang + "/" + lang + ".json").contact;
+    assert.ok(copy.descriptionLead && copy.descriptionTail);
+    assert.equal(copy.description, undefined);
   }
 });

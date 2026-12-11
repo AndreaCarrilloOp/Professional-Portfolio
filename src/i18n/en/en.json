@@ -94,7 +94,8 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's connect",
-    "description": "Open to software development opportunities in Costa Rica or in remote roles.",
+    "descriptionLead": "Open to software development opportunities in",
+    "descriptionTail": "or in remote roles.",
     "email": "Primary email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
