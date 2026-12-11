@@ -25,9 +25,11 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About Me",
-    "intro": "I'm a software developer focused on building reliable and maintainable software, with an emphasis on backend engineering and software architecture.",
-    "approach": "I value simplicity, well-founded technical decisions, and continuous improvement through testing and automation.",
-    "education": "Computer Science · Costa Rica"
+    "intro": "I approach software development by understanding the problem, evaluating alternatives, and choosing practical solutions. I value clear reasoning and learning through collaboration.",
+    "diploma": "Diploma in Computer Science",
+    "bachelor": "Bachelor’s in Information Systems Engineering",
+    "licentiate": "Licentiate in Computer Science · In progress",
+    "research": "Applied research: natural language processing (NLP)"
   },
   "skills": {
     "eyebrow": "Expertise",

@@ -589,13 +589,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 credentials: box('#certifications-heading'),
                                 intro: box('.about-intro'),
                                 profileContent: box('.about-education'),
-                                approach: box('.about-approach'),
                                 introWidth: document.querySelector('.about-intro').clientWidth,
                                 introScroll: document.querySelector('.about-intro').scrollWidth,
                                 badges: box('.credential-badges'),
                                 linksTop: box('.credential-badge').top,
                                 columns: getComputedStyle(document.querySelector('.about-layout')).gridTemplateColumns.split(' ').map(parseFloat),
-                                rows: [...document.querySelectorAll('.about-intro, .about-approach, .about-education')].map(el => ({
+                                rows: [...document.querySelectorAll('.about-intro, .about-education, .about-timeline > li')].map(el => ({
                                   width: el.clientWidth, scroll: el.scrollWidth
                                 })),
                                 links: [...document.querySelectorAll('.credential-badge')].map(el => ({
@@ -607,9 +606,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                               };
                             }""")
                             self.assertGreaterEqual(layout["profile"]["top"], layout["eyebrow"]["bottom"] - 1)
-                            self.assertEqual(len(layout["rows"]), 3)
+                            self.assertEqual(len(layout["rows"]), 5)
                             self.assertEqual(page.locator("#about .about-copy").count(), 0)
                             self.assertEqual(page.locator("#about .about-education").count(), 1)
+                            self.assertEqual(page.locator(".about-timeline > li").count(), 3)
                             self.assertEqual(page.locator(".about-university").inner_text(), "Universidad Nacional")
                             self.assertEqual(page.locator(".about-degree .stable-text-variant:not([aria-hidden])").get_attribute("lang"), language)
                             intro = page.locator(".about-intro .stable-text-variant:not([aria-hidden])")
@@ -617,8 +617,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertGreater(len(intro.text_content()), 100)
                             self.assertLessEqual(layout["introScroll"], layout["introWidth"] + 1)
                             self.assertGreaterEqual(layout["intro"]["top"], layout["profile"]["bottom"] - 1)
-                            self.assertGreaterEqual(layout["approach"]["top"], layout["intro"]["bottom"] - 1)
-                            self.assertGreaterEqual(layout["profileContent"]["top"], layout["approach"]["bottom"] - 1)
+                            self.assertGreaterEqual(layout["profileContent"]["top"], layout["intro"]["bottom"] - 1)
                             self.assertEqual(len(layout["links"]), 3)
                             for row in layout["rows"]:
                                 self.assertLessEqual(row["scroll"], row["width"] + 1)

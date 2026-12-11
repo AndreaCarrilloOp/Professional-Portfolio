@@ -25,9 +25,11 @@
   "about": {
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
-    "intro": "Soy desarrolladora de software con enfoque en soluciones confiables y mantenibles, especialmente en desarrollo backend y arquitectura de software.",
-    "approach": "Valoro la simplicidad, las decisiones técnicas fundamentadas y la mejora continua mediante pruebas y automatización.",
-    "education": "Informática · Costa Rica"
+    "intro": "Abordo el desarrollo de software comprendiendo el problema, evaluando alternativas y buscando soluciones prácticas. Valoro el criterio técnico y el aprendizaje a través de la colaboración.",
+    "diploma": "Diplomado en Informática",
+    "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
+    "licentiate": "Licenciatura en Informática · En curso",
+    "research": "Investigación aplicada: procesamiento de lenguaje natural (PLN)"
   },
   "skills": {
     "eyebrow": "Especialidades",

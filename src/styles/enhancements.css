@@ -1140,30 +1140,9 @@ main:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.about-approach {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-body);
-  line-height: var(--leading-copy);
-  overflow-wrap: anywhere;
-}
-
 .about-education {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: var(--section-header-gap);
-  margin-block-start: var(--section-header-gap);
-  min-inline-size: 0;
-}
-
-.about-education > svg {
-  inline-size: var(--credential-art-size);
-  block-size: var(--credential-art-size);
-  flex: none;
-  color: var(--muted);
-}
-
-.about-education > div {
   min-inline-size: 0;
 }
 
@@ -1178,6 +1157,35 @@ main:focus-visible {
   font-size: var(--type-body);
   font-weight: 600;
   line-height: var(--leading-label);
+}
+
+.about-timeline {
+  display: grid;
+  gap: var(--section-header-gap);
+  list-style: none;
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  border-inline-start: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--type-body);
+  line-height: var(--leading-label);
+}
+
+.about-timeline > li {
+  position: relative;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.about-timeline > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--space-5) - 4px);
+  inset-block-start: calc(0.75em - 3px);
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--accent-champagne);
 }
 
 .about-degree {

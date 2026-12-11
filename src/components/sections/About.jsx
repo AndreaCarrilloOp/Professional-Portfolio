@@ -1,4 +1,3 @@
-import { FaGraduationCap } from "react-icons/fa";
 import StableText from "../ui/StableText";
 import SectionHeader from "../ui/SectionHeader";
 import Certifications from "./Certifications";
@@ -15,13 +14,16 @@ function About() {
           />
           <div className="about-body">
             <p className="about-intro"><StableText translationKey="about.intro" /></p>
-            <p className="about-approach"><StableText translationKey="about.approach" /></p>
             <div className="about-education">
-              <FaGraduationCap aria-hidden="true" />
-              <div>
-                <p className="about-university" lang="es">Universidad Nacional</p>
-                <p className="about-degree"><StableText translationKey="about.education" /></p>
-              </div>
+              <h3 className="about-university" id="about-university" lang="es">Universidad Nacional</h3>
+              <ol className="about-timeline" aria-labelledby="about-university" role="list">
+                <li><StableText translationKey="about.diploma" /></li>
+                <li><StableText translationKey="about.bachelor" /></li>
+                <li>
+                  <StableText translationKey="about.licentiate" />
+                  <p className="about-degree"><StableText translationKey="about.research" /></p>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
