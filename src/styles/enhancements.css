@@ -1107,10 +1107,10 @@ main:focus-visible {
   }
 }
 
-/* Editorial profile and credentials: aligned headings and readable rows. */
+/* Editorial profile and credentials: aligned headings and concise profile. */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: start;
   gap: var(--section-gap) clamp(32px, 4vw, 64px);
 }
@@ -1140,42 +1140,50 @@ main:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.about-copy {
-  min-inline-size: 0;
-  margin: 0;
-  color: var(--text);
-}
-
-.about-copy > div {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, 9rem) minmax(0, 1fr);
-  align-items: baseline;
-  gap: var(--section-header-gap) var(--section-gap);
-  min-inline-size: 0;
-  padding-block: 0.75rem;
-}
-
-.about-copy > div + div {
-  border-block-start: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-}
-
-.about-copy > div:last-child {
-  padding-block-end: 0;
-}
-
-.about-copy dt {
-  font-weight: 600;
-  font-size: var(--type-body);
-  line-height: var(--leading-label);
-  overflow-wrap: anywhere;
-}
-
-.about-copy dd {
+.about-approach {
   margin: 0;
   color: var(--muted);
   font-size: var(--type-body);
   line-height: var(--leading-copy);
   overflow-wrap: anywhere;
+}
+
+.about-education {
+  display: flex;
+  align-items: center;
+  gap: var(--section-header-gap);
+  margin-block-start: var(--section-header-gap);
+  min-inline-size: 0;
+}
+
+.about-education > svg {
+  inline-size: var(--credential-art-size);
+  block-size: var(--credential-art-size);
+  flex: none;
+  color: var(--muted);
+}
+
+.about-education > div {
+  min-inline-size: 0;
+}
+
+.about-university,
+.about-degree {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.about-university {
+  color: var(--text);
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: var(--leading-label);
+}
+
+.about-degree {
+  color: var(--muted);
+  font-size: var(--type-metadata);
+  line-height: var(--leading-copy);
 }
 
 #about .certifications-section {
@@ -1239,13 +1247,6 @@ main:focus-visible {
 @media (max-width: 899.98px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 599.98px) {
-  .about-copy > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--section-header-gap);
   }
 }
 

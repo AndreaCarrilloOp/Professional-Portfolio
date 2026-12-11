@@ -25,13 +25,9 @@
   "about": {
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
-    "intro": "Me interesa resolver problemas mediante software, priorizando soluciones mantenibles, decisiones técnicas fundamentadas y calidad del código.",
-    "focusLabel": "Enfoque",
-    "focus": "Backend y arquitectura de software.",
-    "engineeringLabel": "Metodología",
-    "engineering": "Simplicidad, modularidad y pruebas.",
-    "growthLabel": "Prácticas",
-    "growth": "Automatización y mejora continua."
+    "intro": "Soy desarrolladora de software con enfoque en soluciones confiables y mantenibles, especialmente en desarrollo backend y arquitectura de software.",
+    "approach": "Valoro la simplicidad, las decisiones técnicas fundamentadas y la mejora continua mediante pruebas y automatización.",
+    "education": "Informática · Costa Rica"
   },
   "skills": {
     "eyebrow": "Especialidades",

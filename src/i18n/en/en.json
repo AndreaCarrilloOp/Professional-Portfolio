@@ -25,13 +25,9 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About Me",
-    "intro": "I aim to solve problems through software, prioritizing maintainable solutions, well-founded technical decisions, and code quality.",
-    "focusLabel": "Focus",
-    "focus": "Backend and software architecture.",
-    "engineeringLabel": "Methodology",
-    "engineering": "Simplicity, modularity, and testing.",
-    "growthLabel": "Practices",
-    "growth": "Automation and continuous improvement."
+    "intro": "I'm a software developer focused on building reliable and maintainable software, with an emphasis on backend engineering and software architecture.",
+    "approach": "I value simplicity, well-founded technical decisions, and continuous improvement through testing and automation.",
+    "education": "Computer Science · Costa Rica"
   },
   "skills": {
     "eyebrow": "Expertise",
