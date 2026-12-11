@@ -1395,9 +1395,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertIn("linear-gradient", normal[0], selector)
                             self.assertNotEqual(normal[1], "none", selector)
                             # Verify the rendered bevel and 4px molded base, not just any shadow.
-                            self.assertIn("0px 2px 0px", normal[1], selector)
-                            self.assertIn("0px 4px 1px", normal[1], selector)
                             finish = "dark" if (theme == "light") == selector.startswith(".footer") else "light"
+                            bevel = "0px 1px 0px" if finish == "dark" else "0px 2px 0px"
+                            self.assertIn(bevel, normal[1], selector)
+                            self.assertIn("0px 4px 1px", normal[1], selector)
+                            self.assertIn("58%" if finish == "dark" else "42%", normal[0], selector)
                             material = element.evaluate("""el => {
                                 const s = getComputedStyle(el);
                                 const read = key => s.getPropertyValue(key).trim();
@@ -1413,12 +1415,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                             element.hover()
                             hover = element.evaluate("el => getComputedStyle(el).boxShadow")
                             self.assertNotEqual(normal[1], hover, selector)
+                            self.assertIn(bevel, hover, selector)
                             self.assertIn("0px 4px 2px", hover, selector)
                             page.mouse.down()
                             try:
                                 pressed = element.evaluate("el => {const s = getComputedStyle(el); return [s.boxShadow, s.transform]}")
                                 self.assertNotEqual(pressed[0], hover, selector)
                                 self.assertIn("0px 1px 0px", pressed[0], selector)
+                                if finish == "dark":
+                                    self.assertNotIn("0px 2px 3px", pressed[0], selector)
                                 self.assertEqual(pressed[1], "none", selector)
                             finally:
                                 page.mouse.move(0, 0)

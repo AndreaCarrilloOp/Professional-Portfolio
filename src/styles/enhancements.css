@@ -1629,6 +1629,7 @@ main:focus-visible {
 }
 
 :root:not(.dark) .footer {
+  --button-gradient-midpoint: 58%;
   --button-highlight: var(--button-highlight-dark);
   --button-lowlight: var(--button-lowlight-dark);
   --button-hover-weight: var(--button-hover-weight-dark);
@@ -1647,6 +1648,7 @@ main:focus-visible {
 }
 
 .dark .footer {
+  --button-gradient-midpoint: 42%;
   --button-highlight: var(--button-highlight-light);
   --button-lowlight: var(--button-lowlight-light);
   --button-hover-weight: var(--button-hover-weight-light);
@@ -2020,7 +2022,7 @@ main:focus-visible {
     --button-shade: color-mix(in srgb, var(--button-tint) var(--button-state), var(--button-fill));
     background: linear-gradient(180deg,
       color-mix(in srgb, var(--palette-white) var(--button-highlight), var(--button-shade)),
-      var(--button-shade) 42%,
+      var(--button-shade) var(--button-gradient-midpoint),
       color-mix(in srgb, var(--satin-black) var(--button-lowlight), var(--button-shade)));
     color: var(--cta-foreground, var(--text));
     border-color: var(--line);

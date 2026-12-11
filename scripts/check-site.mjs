@@ -813,10 +813,15 @@ test("satin finish reuses existing palette and preserves accessible states", () 
   assert.match(tokens, /--button-relief-hover-light: inset 0 2px 0 color-mix\([^;]+?\), 0 4px 2px/);
   assert.match(tokens, /--button-relief-pressed-light: inset 0 2px 3px color-mix\([^;]+?\), 0 1px 0/);
   assert.match(tokens, /--button-steel-edge: color-mix\(in srgb, var\(--palette-sky\) 44%, var\(--palette-navy\)\)/);
-  assert.match(tokens, /--button-relief-dark: inset 0 2px 0 color-mix\([^;]+?\), 0 4px 1px var\(--button-steel-edge\)/);
-  assert.match(tokens, /--button-relief-hover-dark: inset 0 2px 0 color-mix\([^;]+?\), 0 4px 2px var\(--button-steel-edge\)/);
-  assert.match(tokens, /--button-relief-pressed-dark: inset 0 2px 3px color-mix\([^;]+?\), 0 1px 0 var\(--button-steel-edge\)/);
+  assert.match(tokens, /--button-relief-dark: inset 0 1px 0 color-mix\(in srgb, var\(--palette-sky\) 35%, transparent\), 0 4px 1px var\(--button-steel-edge\)/);
+  assert.match(tokens, /--button-relief-hover-dark: inset 0 1px 0 color-mix\(in srgb, var\(--palette-sky\) 48%, transparent\), 0 4px 2px var\(--button-steel-edge\)/);
+  assert.match(tokens, /--button-relief-pressed-dark: inset 0 1px 0 color-mix\(in srgb, var\(--palette-sky\) 20%, transparent\), 0 1px 0 var\(--button-steel-edge\)/);
   assert.match(tokens, /--button-highlight-dark: 8%;/);
+  assert.match(tokens, /:root\s*\{[\s\S]*?--button-gradient-midpoint: 42%;/);
+  assert.match(tokens, /\.dark\s*\{[^}]*--button-gradient-midpoint: 58%;/);
+  assert.match(css, /:root:not\(\.dark\) \.footer\s*\{[^}]*--button-gradient-midpoint: 58%;/);
+  assert.match(css, /\.dark \.footer\s*\{[^}]*--button-gradient-midpoint: 42%;/);
+  assert.match(css, /var\(--button-shade\) var\(--button-gradient-midpoint\)/);
   assert.match(tokens, /--button-hover-weight-dark: 4%;/);
   assert.match(tokens, /--button-active-weight-dark: 2%;/);
   assert.match(tokens, /\.dark\s*\{[^}]*--button-relief: var\(--button-relief-dark\)/);

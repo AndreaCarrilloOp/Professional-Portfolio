@@ -138,6 +138,7 @@
   --button-lowlight-light: 10%;
   --button-highlight-dark: 8%;
   --button-lowlight-dark: 18%;
+  --button-gradient-midpoint: 42%;
   --button-highlight: var(--button-highlight-light);
   --button-lowlight: var(--button-lowlight-light);
   --button-hover-weight-light: 8%;
@@ -150,9 +151,9 @@
   --button-relief-hover-light: inset 0 2px 0 color-mix(in srgb, var(--palette-white) 50%, transparent), 0 4px 2px color-mix(in srgb, var(--satin-black) 64%, transparent);
   --button-relief-pressed-light: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 40%, transparent), 0 1px 0 color-mix(in srgb, var(--satin-black) 56%, transparent);
   --button-steel-edge: color-mix(in srgb, var(--palette-sky) 44%, var(--palette-navy));
-  --button-relief-dark: inset 0 2px 0 color-mix(in srgb, var(--palette-sky) 68%, transparent), 0 4px 1px var(--button-steel-edge);
-  --button-relief-hover-dark: inset 0 2px 0 color-mix(in srgb, var(--palette-sky) 82%, transparent), 0 4px 2px var(--button-steel-edge);
-  --button-relief-pressed-dark: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 60%, transparent), 0 1px 0 var(--button-steel-edge);
+  --button-relief-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 35%, transparent), 0 4px 1px var(--button-steel-edge);
+  --button-relief-hover-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 48%, transparent), 0 4px 2px var(--button-steel-edge);
+  --button-relief-pressed-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 20%, transparent), 0 1px 0 var(--button-steel-edge);
   --button-relief: var(--button-relief-light);
   --button-relief-hover: var(--button-relief-hover-light);
   --button-relief-pressed: var(--button-relief-pressed-light);
@@ -236,6 +237,7 @@
 
 .dark {
   color-scheme: dark;
+  --button-gradient-midpoint: 58%;
   --button-highlight: var(--button-highlight-dark);
   --button-lowlight: var(--button-lowlight-dark);
   --button-hover-weight: var(--button-hover-weight-dark);
