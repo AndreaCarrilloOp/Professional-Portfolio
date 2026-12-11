@@ -28,6 +28,7 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
   const spanish = json("src/i18n/es/es.json");
   const english = json("src/i18n/en/en.json");
   const keys = [
+    "about.intro",
     "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
@@ -506,7 +507,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<ol className="about-timeline"[\s\S]*?<\/ol>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
+  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>[\s\S]*?<ol className="about-timeline"[\s\S]*?<\/ol>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
   assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*var\(--measure-section\);/);
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
@@ -530,8 +531,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
-  assert.equal(json("src/i18n/es/es.json").about.title, "Formación y desarrollo");
-  assert.equal(json("src/i18n/en/en.json").about.title, "Education & Development");
+  assert.equal(json("src/i18n/es/es.json").about.title, "Sobre mí");
+  assert.equal(json("src/i18n/en/en.json").about.title, "About Me");
 });
 
 test("Hero typing cycles through bilingual roles and preserves layout and controls", () => {
@@ -579,8 +580,8 @@ test("About supports immediate semantic scanning and readable credential links",
   const enhanced = load("src/styles/enhancements.css");
   assert.doesNotMatch(about, /reveal-up|about-card/);
   assert.doesNotMatch(about, /<dl>|<dt>|<dd>|about-copy/);
-  assert.match(about, /<ol className="about-timeline" aria-labelledby="about-heading" role="list">/);
-  assert.match(about, /Universidad Nacional[\s\S]*about.diploma[\s\S]*about.bachelor[\s\S]*about.licentiate[\s\S]*about.researchTitle[\s\S]*about.research[\s\S]*about.developmentTitle[\s\S]*about.development/);
+  assert.match(about, /<ol className="about-timeline" aria-labelledby="about-university" role="list">/);
+  assert.match(about, /about.intro[\s\S]*Universidad Nacional[\s\S]*about.diploma[\s\S]*about.bachelor[\s\S]*about.licentiate[\s\S]*about.research/);
   assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
@@ -594,7 +595,7 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(enhanced, /\.about-degree\s*\{[^}]*color:\s*var\(--muted\)/);
   for (const locale of ["es", "en"]) {
     const copy = json("src/i18n/" + locale + "/" + locale + ".json");
-    for (const key of ["diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]) assert.ok(copy.about[key]);
+    for (const key of ["diploma", "bachelor", "licentiate", "research"]) assert.ok(copy.about[key]);
     assert.equal(copy.certifications.description, undefined);
     assert.equal(copy.certifications.eyebrow, undefined);
   }
@@ -647,8 +648,9 @@ test("About copy stays concise and bilingual", () => {
   const en = json("src/i18n/en/en.json").about;
   assert.deepEqual(Object.keys(es), Object.keys(en));
   for (const copy of [es, en]) {
-    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]);
-    for (const key of ["diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]) assert.ok(copy[key].length > 0 && copy[key].length <= 80);
+    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro", "diploma", "bachelor", "licentiate", "research"]);
+    assert.ok(copy.intro.length >= 100 && copy.intro.length <= 180);
+    for (const key of ["diploma", "bachelor", "licentiate", "research"]) assert.ok(copy[key].length > 0 && copy[key].length <= 80);
   }
 });
 
@@ -774,8 +776,8 @@ test("About and credentials share readable tokens and preserve semantic links", 
   assert.match(components, /\.credential-issuer\s*\{[^}]*font-size: var\(--type-metadata\);/);
   assert.match(components, /\.credential-code\s*\{[^}]*font-size: var\(--type-metadata\);/);
   assert.match(cert, /<ul className="credential-badges" role="list">/);
-  assert.match(json("src/i18n/es/es.json").about.licentiate, /En curso/);
-  assert.match(json("src/i18n/en/en.json").about.licentiate, /In progress/);
+  assert.match(json("src/i18n/es/es.json").about.research, /En curso/);
+  assert.match(json("src/i18n/en/en.json").about.research, /In progress/);
 });
 
 test("skip-link hash restoration preserves the main landmark focus", () => {

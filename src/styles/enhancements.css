@@ -1132,6 +1132,28 @@ main:focus-visible {
   max-inline-size: var(--measure-section);
 }
 
+.about-intro {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-body);
+  line-height: var(--leading-copy);
+  overflow-wrap: anywhere;
+}
+
+.about-university {
+  display: flex;
+  align-items: center;
+  gap: var(--section-header-gap);
+  min-inline-size: 0;
+}
+
+.about-university > svg {
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+  flex: none;
+  color: var(--muted);
+}
+
 .about-milestone,
 .about-degree {
   margin: 0;

@@ -1,6 +1,6 @@
 {
   "nav": {
-    "about": "Education",
+    "about": "About",
     "skills": "Skills",
     "projects": "Projects",
     "contact": "Contact me"
@@ -24,14 +24,12 @@
   },
   "about": {
     "eyebrow": "Professional background",
-    "title": "Education & Development",
+    "title": "About Me",
+    "intro": "My approach to software development combines academic training, applied research, and an interest in understanding how and why systems work.",
     "diploma": "Diploma in Computer Science",
     "bachelor": "Bachelor’s in Information Systems Engineering",
-    "licentiate": "Licentiate in Computer Science · In progress",
-    "researchTitle": "Applied Research",
-    "research": "Natural language processing (NLP)",
-    "developmentTitle": "Independent Development",
-    "development": "Independent projects and ongoing technical training."
+    "licentiate": "Licentiate in Computer Science",
+    "research": "In progress · Applied NLP research"
   },
   "skills": {
     "eyebrow": "Expertise",

@@ -1,6 +1,6 @@
 {
   "nav": {
-    "about": "Formación",
+    "about": "Sobre mí",
     "skills": "Habilidades",
     "projects": "Proyectos",
     "contact": "Contáctame"
@@ -24,14 +24,12 @@
   },
   "about": {
     "eyebrow": "Trayectoria profesional",
-    "title": "Formación y desarrollo",
+    "title": "Sobre mí",
+    "intro": "Mi enfoque de desarrollo de software combina la formación académica, la investigación aplicada y el interés por comprender cómo y por qué funcionan los sistemas.",
     "diploma": "Diplomado en Informática",
     "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
-    "licentiate": "Licenciatura en Informática · En curso",
-    "researchTitle": "Investigación aplicada",
-    "research": "Procesamiento de lenguaje natural (PLN)",
-    "developmentTitle": "Desarrollo independiente",
-    "development": "Proyectos propios y formación técnica continua."
+    "licentiate": "Licenciatura en Informática",
+    "research": "En curso · Investigación aplicada en PLN"
   },
   "skills": {
     "eyebrow": "Especialidades",
