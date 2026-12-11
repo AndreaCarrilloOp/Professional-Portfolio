@@ -1110,7 +1110,7 @@ main:focus-visible {
 /* Editorial profile and credentials: aligned headings and concise profile. */
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   align-items: start;
   gap: var(--section-gap) clamp(32px, 4vw, 64px);
 }

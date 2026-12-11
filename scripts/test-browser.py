@@ -636,7 +636,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                             self.assertEqual(len(set(link["href"] for link in layout["links"])), 3)
                             if width >= 900:
                                 self.assertEqual(len(layout["columns"]), 2)
-                                self.assertAlmostEqual(layout["columns"][0] / sum(layout["columns"]), 0.60, delta=0.002)
+                                self.assertAlmostEqual(layout["columns"][0] / sum(layout["columns"]), 0.55, delta=0.002)
                                 self.assertGreaterEqual(layout["credentials"]["top"], layout["eyebrow"]["bottom"] - 1)
                                 self.assertAlmostEqual(layout["profile"]["bottom"], layout["credentials"]["bottom"], delta=2)
                                 self.assertAlmostEqual(layout["intro"]["top"], layout["linksTop"], delta=2)

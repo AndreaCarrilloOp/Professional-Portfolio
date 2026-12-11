@@ -518,7 +518,7 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.doesNotMatch(header, /headingAs|section-header-center/);
   assert.match(nav, /section\.querySelector\("h1, h2, h3"\)/);
   assert.match(base, /\.section-pad\s*\{[^}]*padding-block:\s*var\(--section-space\)/);
-  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 3fr\) minmax\(0, 2fr\);[^}]*align-items:\s*start;[^}]*gap:\s*var\(--section-gap\) clamp\(32px, 4vw, 64px\);/);
+  assert.match(css, /\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 11fr\) minmax\(0, 9fr\);[^}]*align-items:\s*start;[^}]*gap:\s*var\(--section-gap\) clamp\(32px, 4vw, 64px\);/);
   assert.match(css, /@supports \(grid-template-rows: subgrid\)/);
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
