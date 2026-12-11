@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - improvements
       - maintenance
   pull_request:
   workflow_dispatch:
@@ -44,7 +43,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/portfolio-axe" --no-save --no-package-lock --ignore-scripts axe-core@4.10.3
       - name: Build visual reference
         id: visual_reference
-        if: github.event_name == 'pull_request' || (github.event_name == 'push' && (github.ref_name == 'improvements' || github.ref_name == 'maintenance') && github.event.before != '0000000000000000000000000000000000000000')
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'maintenance' && github.event.before != '0000000000000000000000000000000000000000')
         env:
           # Reviewed 320/390/1366/1920px light/dark captures from run 48447257232:
           # approved CV action and orbit/status updates; keep exact image comparison.
