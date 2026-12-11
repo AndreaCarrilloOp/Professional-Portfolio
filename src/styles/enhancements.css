@@ -597,8 +597,7 @@ main:focus-visible {
 }
 
 .brand,
-.hero-name-last,
-.footer strong {
+.hero-name-last {
   color: var(--primary);
   background: var(--gradient-primary);
   background-clip: text;
@@ -1710,14 +1709,6 @@ main:focus-visible {
   color: var(--footer-muted);
 }
 
-.footer .footer-identity strong {
-  color: var(--footer-text);
-  background: none;
-  background-clip: border-box;
-  -webkit-background-clip: border-box;
-  -webkit-text-fill-color: var(--footer-text);
-}
-
 
 .footer .footer-email svg,
 .footer .footer-socials a svg {
@@ -2152,8 +2143,7 @@ main:focus-visible {
   .footer .footer-contact-title,
   .footer .footer-contact-intro p,
   .footer .footer-identity small,
-  .footer .footer-cv,
-  .footer .footer-identity strong {
+  .footer .footer-cv {
     color: CanvasText;
     -webkit-text-fill-color: CanvasText;
   }
@@ -2201,8 +2191,5 @@ main:focus-visible {
     background: Highlight;
   }
 
-  .footer .footer-identity strong {
-    background: none;
-  }
 }
 
