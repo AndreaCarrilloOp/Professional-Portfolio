@@ -5,14 +5,6 @@
 [build.environment]
   NODE_VERSION = "24"
 
-[dev]
-  command = "pnpm dev"
-  targetPort = 5173
-  port = 8888
-  publish = "dist"
-  framework = "#custom"
-  autoLaunch = false
-
 [[redirects]]
   from = "/*"
   to = "/index.html"

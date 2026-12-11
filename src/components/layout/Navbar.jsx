@@ -1,12 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaMoon, FaSun, FaThLarge } from "react-icons/fa";
+import { FaChevronRight, FaMoon, FaRegPaperPlane, FaSun, FaThLarge, FaTimes } from "react-icons/fa";
 import { NAV_ITEMS } from "../../constants";
 
 function focusSection(section, onComplete) {
   section.scrollIntoView({ block: "start", behavior: "instant" });
   window.requestAnimationFrame(() => {
-    const heading = section.querySelector("h1, h2") || section;
+    const heading = section.querySelector("h1, h2, h3") || section;
+
+    // Keep Skills aligned like the other anchors. Reserve only a few pixels
+    // when the browser clamps both Skills and Contact to the same page end.
+    if (section.id === "skills") {
+      const contact = document.getElementById("contact");
+      if (contact) {
+        const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const contactScroll = Math.min(maxScroll, Math.max(0, window.scrollY + contact.getBoundingClientRect().top - clearance));
+        const remaining = contactScroll - window.scrollY;
+        const visibleRoom = Math.max(0, window.innerHeight - heading.getBoundingClientRect().bottom - 16);
+        const retreat = Math.min(Math.max(0, 4 - remaining), visibleRoom, window.scrollY);
+        if (retreat > 1) window.scrollBy({ top: -retreat, behavior: "instant" });
+      }
+    }
+
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
     onComplete();
@@ -23,15 +39,21 @@ function Navbar({ darkMode, onToggleTheme }) {
   const mobileMenuRef = useRef(null);
   const wasOpenRef = useRef(false);
   const navigatingToSectionRef = useRef(false);
+  const anchorScrollRef = useRef(null);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("main section[id], footer #contact"));
+    const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
     let frame = 0;
 
     const updateNavigation = () => {
       frame = 0;
       setScrolled(window.scrollY > 12);
-      const line = window.innerHeight * 0.35;
+      if (navigatingToSectionRef.current) return;
+      if (anchorScrollRef.current !== null && Math.abs(window.scrollY - anchorScrollRef.current) <= 1) return;
+      anchorScrollRef.current = null;
+      // Match anchor clearance so compact destinations remain active.
+      const clearance = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const line = clearance + 24;
       const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
       const atBottom = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -42,12 +64,16 @@ function Navbar({ darkMode, onToggleTheme }) {
       if (!frame) frame = window.requestAnimationFrame(updateNavigation);
     };
 
+    const onResize = () => {
+      anchorScrollRef.current = null;
+      scheduleUpdate();
+    };
     updateNavigation();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -60,10 +86,16 @@ function Navbar({ darkMode, onToggleTheme }) {
     return () => window.removeEventListener("resize", closeOnResize);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    let outside = [];
     if (open) {
       document.body.style.overflow = "hidden";
+      // Keep the existing close toggle reachable; isolate every other background control.
+      outside = Array.from(document.querySelectorAll(
+        ".app-shell > :not(.nav-shell), .nav-container > :not(.nav-actions), .nav-actions > :not(.bento-button)",
+      )).filter(element => !element.inert);
       firstMobileLinkRef.current?.focus();
+      outside.forEach(element => { element.inert = true; });
     } else {
       document.body.style.overflow = "";
       if (wasOpenRef.current && !navigatingToSectionRef.current) {
@@ -74,6 +106,7 @@ function Navbar({ darkMode, onToggleTheme }) {
     wasOpenRef.current = open;
 
     return () => {
+      outside.forEach(element => { element.inert = false; });
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -95,9 +128,10 @@ function Navbar({ darkMode, onToggleTheme }) {
 
       if (event.key !== "Tab") return;
 
-      const focusableElements = Array.from(
-        mobileMenuRef.current?.querySelectorAll(focusableSelector) ?? [],
-      ).filter((element) => element.offsetParent !== null);
+      const focusableElements = [
+        menuButtonRef.current,
+        ...Array.from(mobileMenuRef.current?.querySelectorAll(focusableSelector) ?? []),
+      ].filter((element) => element && element.offsetParent !== null);
 
       if (focusableElements.length === 0) {
         event.preventDefault();
@@ -120,7 +154,7 @@ function Navbar({ darkMode, onToggleTheme }) {
 
     // Keep keyboard and programmatic focus inside the open modal menu.
     const onFocusIn = (event) => {
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+      if (mobileMenuRef.current && event.target !== menuButtonRef.current && !mobileMenuRef.current.contains(event.target)) {
         firstMobileLinkRef.current?.focus();
       }
     };
@@ -132,6 +166,17 @@ function Navbar({ darkMode, onToggleTheme }) {
       document.removeEventListener("focusin", onFocusIn);
     };
   }, [open]);
+
+  const navigateTo = useCallback((section, id) => {
+    navigatingToSectionRef.current = true;
+    setActiveSection(id);
+    setOpen(false);
+    focusSection(section, () => {
+      anchorScrollRef.current = window.scrollY;
+      setActiveSection(id);
+      navigatingToSectionRef.current = false;
+    });
+  }, []);
 
   useEffect(() => {
     // Coalesce history events so a destination is restored only once per frame.
@@ -148,10 +193,12 @@ function Navbar({ darkMode, onToggleTheme }) {
       const section = document.getElementById(id);
       if (!section) return;
 
-      navigatingToSectionRef.current = true;
-      setOpen(false);
-      setActiveSection(id);
-      focusSection(section, () => { navigatingToSectionRef.current = false; });
+      // The skip link targets the main landmark itself, not its first heading.
+      if (id === "main-content") {
+        section.focus({ preventScroll: true });
+        return;
+      }
+      navigateTo(section, section.closest("main > section[id]")?.id ?? id);
     };
 
     const scheduleRestore = () => {
@@ -165,34 +212,27 @@ function Navbar({ darkMode, onToggleTheme }) {
       window.removeEventListener("hashchange", scheduleRestore);
       window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [navigateTo]);
 
-  const changeLanguage = () => {
-    i18n.changeLanguage(i18n.language?.startsWith("es") ? "en" : "es");
-  };
-
-  const closeMenu = () => setOpen(false);
-  const nextLanguage = i18n.language?.startsWith("es") ? "en" : "es";
+  const nextLanguage = i18n.resolvedLanguage === "es" ? "en" : "es";
+  const changeLanguage = () => i18n.changeLanguage(nextLanguage);
 
   const handleNavClick = (event, id) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const section = document.getElementById(id);
     if (!section) return;
 
     event.preventDefault();
-    navigatingToSectionRef.current = open;
-    setActiveSection(id);
-    closeMenu();
-
     if (window.location.hash !== `#${id}`) {
       window.history.pushState(null, "", `#${id}`);
     }
 
-    focusSection(section, () => { navigatingToSectionRef.current = false; });
+    navigateTo(section, id);
   };
 
   return (
     <header
-      className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""} ${open ? "nav-shell-open" : ""}`}
+      className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""}`}
     >
       <nav className="nav-container" aria-label={t("accessibility.mainNavigation")}>
         <a
@@ -244,7 +284,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             aria-label={darkMode ? t("theme.light") : t("theme.dark")}
           >
             {darkMode ? (
-              <FaSun aria-hidden="true" />
+              <FaSun aria-hidden="true" style={{ color: "var(--accent-champagne)" }} />
             ) : (
               <FaMoon aria-hidden="true" />
             )}
@@ -255,7 +295,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             onClick={changeLanguage}
             aria-label={t("language.switchTo", { language: t(`language.${nextLanguage}`) })}
           >
-            {i18n.language?.startsWith("es") ? "EN" : "ES"}
+            {nextLanguage.toUpperCase()}
           </button>
           <button
             type="button"
@@ -271,7 +311,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             aria-haspopup="dialog"
             ref={menuButtonRef}
           >
-            <FaThLarge aria-hidden="true" />
+            {open ? <FaTimes aria-hidden="true" /> : <FaThLarge aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -302,6 +342,7 @@ function Navbar({ darkMode, onToggleTheme }) {
                 >
                   <Icon aria-hidden="true" />
                   <span>{t(item.labelKey)}</span>
+                  <FaChevronRight className="bento-link-arrow" aria-hidden="true" />
                 </a>
               </li>
             );
@@ -314,7 +355,8 @@ function Navbar({ darkMode, onToggleTheme }) {
           onClick={(event) => handleNavClick(event, "contact")}
           tabIndex={open ? 0 : -1}
         >
-          {t("nav.contact")}
+          <span>{t("nav.contact")}</span>
+          <FaRegPaperPlane className="bento-contact-icon" aria-hidden="true" />
         </a>
       </div>
     </header>

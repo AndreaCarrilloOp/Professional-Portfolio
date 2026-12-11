@@ -3,125 +3,106 @@
     "about": "Sobre mí",
     "skills": "Habilidades",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contáctame"
   },
   "hero": {
     "eyebrow": "Desarrolladora Full Stack",
+    "roleBackend": "Backend y sistemas distribuidos",
+    "roleData": "Datos y automatización",
+    "roleCloud": "Cloud y DevOps",
     "ctaProjects": "Ver proyectos",
-    "ctaContact": "Contactar",
-    "status": "Abierta a oportunidades",
+    "status": "Disponible para oportunidades",
     "descriptionLead": "Desarrollo",
-    "descriptionHighlight": "aplicaciones web de extremo a extremo",
-    "descriptionTail": "desde interfaces y APIs hasta bases de datos, con enfoque en calidad y automatización.",
+    "descriptionHighlight": "aplicaciones web y servicios",
+    "descriptionTail": "que integran datos, lógica de negocio y procesos.",
     "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
-    "socialLabel": "Perfiles profesionales",
-    "pauseAnimation": "Pausar animación de tecnologías",
-    "resumeAnimation": "Reanudar animación de tecnologías",
-    "pause": "Pausar",
-    "resume": "Reanudar"
+    "socialLabel": "Perfiles profesionales y correo",
+    "pauseAnimation": "Pausar animaciones del título, órbita y tecnologías",
+    "resumeAnimation": "Reanudar animaciones del título, órbita y tecnologías"
   },
   "about": {
-    "eyebrow": "Sobre mí",
-    "title": "Desarrollo de software con enfoque práctico",
-    "description": "Soy desarrolladora de software con formación en Sistemas de Información. Trabajo con aplicaciones web, servicios backend y bases de datos.",
-    "approach": "Me enfoco en resolver problemas mediante código mantenible, integración de sistemas, pruebas y documentación."
+    "eyebrow": "Trayectoria profesional",
+    "title": "Sobre mí",
+    "intro": "Valoro comprender el motivo de cada decisión técnica, explorar alternativas y mejorar lo que construyo mediante la práctica y la colaboración.",
+    "diploma": "Diplomado en Informática",
+    "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
+    "licentiate": "Licenciatura en Informática",
+    "research": "En curso · Investigación en procesamiento de lenguaje natural (PLN)"
   },
   "skills": {
-    "eyebrow": "Especialidades",
     "title": "Habilidades técnicas",
-    "description": "Cuatro áreas que resumen mi trabajo en frontend, backend, datos y entrega de software.",
     "frontend": {
       "title": "Frontend",
-      "description": "Interfaces responsive y accesibles."
+      "description": "Interfaces accesibles."
     },
     "backend": {
       "title": "Backend y APIs",
-      "description": "Servicios, lógica de negocio e integración."
+      "description": "Servicios e integración."
     },
     "databases": {
       "title": "Bases de datos",
-      "description": "Modelado SQL, NoSQL y servicios administrados."
+      "description": "Modelado y persistencia."
     },
     "cloud": {
       "title": "Cloud, DevOps y calidad",
-      "description": "Despliegue, automatización y validación de aplicaciones.",
+      "description": "Entrega y verificación.",
       "delivery": "Despliegue y automatización",
-      "testing": "Pruebas",
+      "testing": "Pruebas y validación",
       "versionControl": "Control de versiones"
     }
   },
   "projects": {
-    "eyebrow": "Proyectos",
-    "title": "Proyectos seleccionados",
-    "description": "Cuatro proyectos de desarrollo Full Stack: sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
+    "title": "Proyectos",
     "repo": "GitHub",
-    "demo": "Demo",
-    "evidenceCta": "Ver evidencia técnica",
+    "demo": "Ver demo",
     "roles": {
-      "frontend": "Frontend / UI Developer",
+      "frontend": "Frontend y diseño de interfaces",
       "wasm": "Desarrollo C++ / WebAssembly",
       "distributed": "Sistemas distribuidos"
     },
     "scrabble": {
       "title": "Scrabble · Web Edition",
-      "description": "Juego de palabras con motor de reglas en C++17 adaptado al navegador mediante WebAssembly. Incluye tablero 15 × 15, casillas de bonificación y partidas locales para 2 a 4 jugadores.",
-      "outcome": "Juego disponible en GitHub Pages, con motor compartido entre consola y navegador y pruebas para ambas versiones.",
-      "problem": "Llevar la lógica de un juego académico en C++ al navegador sin duplicar su motor de reglas.",
-      "contribution": "Desarrollo del motor en C++, integración mediante Emscripten y WebAssembly, y construcción de la interfaz web responsive.",
+      "description": "Juego multijugador local con tablero de 15 × 15, validación de reglas y cálculo de puntuaciones en el navegador.",
       "imageAlt": "Captura de Scrabble Web Edition: tablero de 15 × 15 casillas con bonificaciones y formulario de nueva partida para jugadores locales."
-    },
-    "labels": {
-      "problem": "Problema",
-      "contribution": "Aporte",
-      "outcome": "Resultado"
     },
     "viewFullImage": "Ampliar captura",
     "distributedLibrary": {
       "title": "Plataforma de Biblioteca Distribuida",
-      "description": "Arquitectura distribuida con cuatro microfrontends, microservicios independientes y persistencia en PostgreSQL, Cloudflare D1 y Turso.",
-      "problem": "Integrar módulos de libros, autores, editoriales y reseñas que operan como servicios independientes.",
-      "contribution": "Implementación e integración de interfaces web, endpoints serverless, bases de datos independientes y navegación entre entidades.",
-      "outcome": "Plataforma académica desplegada con shell de integración y servicios publicados por separado.",
+      "description": "Plataforma bibliotecaria que integra cuatro microfrontends y servicios independientes mediante una interfaz unificada.",
       "imageAlt": "Vista previa de la plataforma de biblioteca distribuida y su interfaz integrada mediante un shell web."
     },
     "technologiesLabel": "Tecnologías utilizadas",
     "architectureLabel": "Flujo de escritura asíncrona",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Catálogo distribuido con operaciones de lectura en MongoDB y escrituras asíncronas mediante colas RabbitMQ, implementado con Vue 3 y funciones serverless.",
-      "problem": "Gestionar libros, autores y editoriales evitando acoplar las escrituras a la persistencia directa.",
-      "contribution": "Integración de interfaces Vue, endpoints Netlify Functions, tres colas de entidades y procesadores de tareas.",
-      "outcome": "Aplicación publicada con API independiente, mensajería asíncrona y persistencia en MongoDB Atlas."
+      "description": "Catálogo que separa las consultas de las escrituras mediante el procesamiento asíncrono de tareas."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Aplicación web responsiva para organizar un catálogo de productos para mascotas con navegación clara y una experiencia consistente en distintos tamaños de pantalla.",
-      "outcome": "Sitio publicado con estructura clara, navegación simple y experiencia consistente en mobile/desktop.",
-      "problem": "Catálogo estático que necesitaba mejor jerarquía visual, orden de productos y navegación sencilla.",
-      "contribution": "Maquetación responsive, estructura de secciones, componentes visuales reutilizables y publicación en GitHub Pages."
+      "description": "Catálogo web de productos para mascotas con navegación adaptable a distintos dispositivos.",
+      "imageAlt": "Vista de la aplicación web Huellita PetShop, con su catálogo de productos para mascotas."
     },
-    "moreOnGithub": "Ver más proyectos en GitHub"
+    "moreOnGithub": "Ver más proyectos en GitHub",
+    "taskProcessors": "Procesadores de tareas"
   },
   "certifications": {
-    "eyebrow": "Credenciales",
     "title": "Certificaciones",
-    "description": "Credenciales verificables de Microsoft y GitHub.",
     "viewCredential": "Ver credencial"
   },
   "contact": {
     "eyebrow": "Contacto",
     "title": "Conversemos",
-    "description": "Abierta a oportunidades como desarrolladora Full Stack en Costa Rica o remoto.",
+    "descriptionLead": "Abierta a oportunidades de desarrollo de software en",
+    "descriptionTail": "o en modalidad remota.",
     "email": "Correo principal",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "channelsLabel": "Canales de contacto"
   },
   "footer": {
-    "built": "Diseñado y desarrollado con React + Vite",
-    "rights": "Todos los derechos reservados."
+    "downloadCV": "Descargar CV"
   },
   "theme": {
     "light": "Modo claro",
@@ -134,16 +115,17 @@
   },
   "accessibility": {
     "skipToContent": "Saltar al contenido principal",
+    "backToTop": "Volver al inicio",
     "openMenu": "Abrir navegación móvil",
     "closeMenu": "Cerrar navegación móvil",
     "mainNavigation": "Navegación principal",
     "mobileNavigation": "Navegación móvil",
     "externalLink": "abre en una pestaña nueva",
-    "brandHome": "Andrea Carrillo, ir al inicio"
+    "brandHome": "Andrea Carrillo Oporto, ir al inicio"
   },
   "seo": {
     "title": "Andrea Carrillo Oporto | Desarrolladora Full Stack",
-    "description": "Portafolio de Andrea Carrillo Oporto, desarrolladora Full Stack. Proyectos de aplicaciones web, APIs, bases de datos, C++, WebAssembly y microservicios.",
+    "description": "Portafolio de Andrea Carrillo Oporto, desarrolladora Full Stack con enfoque en backend, datos, automatización y sistemas distribuidos. Proyectos y competencias técnicas.",
     "imageAlt": "Portafolio profesional de Andrea Carrillo Oporto",
     "locale": "es_CR"
   }

@@ -1,22 +1,38 @@
-import { useTranslation } from "react-i18next";
+import { FaGraduationCap } from "react-icons/fa";
+import StableText from "../ui/StableText";
 import SectionHeader from "../ui/SectionHeader";
+import Certifications from "./Certifications";
 
 function About() {
-  const { t } = useTranslation();
-
   return (
     <section id="about" className="section-pad" aria-labelledby="about-heading">
-      <div className="content-grid two-columns">
-        <SectionHeader
-          headingId="about-heading"
-          eyebrowKey="about.eyebrow"
-          titleKey="about.title"
-          align="left"
-        />
-        <div className="about-card card reveal-up">
-          <p>{t("about.description")}</p>
-          <p>{t("about.approach")}</p>
+      <div className="about-layout">
+        <div className="about-profile">
+          <SectionHeader
+            headingId="about-heading"
+            eyebrowKey="about.eyebrow"
+            titleKey="about.title"
+          />
+          <div className="about-body">
+            <p className="about-intro"><StableText translationKey="about.intro" /></p>
+            <div className="about-university">
+              <FaGraduationCap aria-hidden="true" />
+              <div>
+                <h3 id="about-university" className="about-milestone" lang="es">Universidad Nacional</h3>
+                <p className="about-degree">Costa Rica</p>
+              </div>
+            </div>
+            <ol className="about-timeline" aria-labelledby="about-university" role="list">
+              <li><StableText translationKey="about.diploma" /></li>
+              <li><StableText translationKey="about.bachelor" /></li>
+              <li>
+                <StableText translationKey="about.licentiate" />
+                <p className="about-degree"><StableText translationKey="about.research" /></p>
+              </li>
+            </ol>
+          </div>
         </div>
+        <Certifications />
       </div>
     </section>
   );

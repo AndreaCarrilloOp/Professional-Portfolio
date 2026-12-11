@@ -11,10 +11,11 @@ import {
 } from "react-icons/fa";
 import {
   SiReact,
-  SiTailwindcss,
+  SiFastapi,
+  SiPostgresql,
+  SiRabbitmq,
+  SiDocker,
   SiJavascript,
-  SiLaravel,
-  SiPhp,
   SiPython,
   SiMysql,
   SiGit,
@@ -37,8 +38,7 @@ const toSrcSet = (variants) =>
 
 const buildResponsiveImage = (key, sizes) => {
   const image = responsiveImages[key];
-  const fallbackVariants = image.webp?.length ? image.webp : image.png;
-  const fallback = fallbackVariants[fallbackVariants.length - 1];
+  const fallback = image.webp[image.webp.length - 1];
 
   return {
     fallback: withBaseUrl(fallback.url),
@@ -46,7 +46,7 @@ const buildResponsiveImage = (key, sizes) => {
     height: fallback.height,
     sizes,
     avifSrcSet: image.avif?.length ? toSrcSet(image.avif) : null,
-    webpSrcSet: image.webp?.length ? toSrcSet(image.webp) : null,
+    webpSrcSet: toSrcSet(image.webp),
   };
 };
 
@@ -66,15 +66,15 @@ export const PROFILE_IMAGE_DARK = {
 };
 
 export const GITHUB_URL = "https://github.com/AndreaCarrilloOp";
-export const LINKEDIN_URL = "https://www.linkedin.com/in/andrea-carrillo-vlk/";
+const LINKEDIN_URL = "https://www.linkedin.com/in/andrea-carrillo-vlk/";
 export const EMAIL = "acarrillo.vlk@gmail.com";
-export const EMAIL_URL = `mailto:${EMAIL}`;
-export const COPYRIGHT_NAME = "Andrea Carrillo";
+const EMAIL_URL = `mailto:${EMAIL}`;
+export const COPYRIGHT_NAME = "Andrea Carrillo Oporto";
 
 export const NAV_ITEMS = [
+  { id: "about", labelKey: "nav.about", href: "#about", icon: FaUser },
   { id: "projects", labelKey: "nav.projects", href: "#projects", icon: FaBriefcase },
   { id: "skills", labelKey: "nav.skills", href: "#skills", icon: FaLayerGroup },
-  { id: "about", labelKey: "nav.about", href: "#about", icon: FaUser },
 ];
 
 export const SOCIAL_LINKS = [
@@ -84,12 +84,13 @@ export const SOCIAL_LINKS = [
 ];
 
 export const TECH_STACK = [
-  { id: "react", label: "React", icon: SiReact },
-  { id: "tailwind", label: "Tailwind CSS", icon: SiTailwindcss },
-  { id: "javascript", label: "JavaScript", icon: SiJavascript },
-  { id: "laravel", label: "Laravel", icon: SiLaravel },
-  { id: "php", label: "PHP", icon: SiPhp },
   { id: "python", label: "Python", icon: SiPython },
+  { id: "fastapi", label: "FastAPI", icon: SiFastapi },
+  { id: "postgresql", label: "PostgreSQL", icon: SiPostgresql },
+  { id: "rabbitmq", label: "RabbitMQ", icon: SiRabbitmq },
+  { id: "docker", label: "Docker", icon: SiDocker },
+  { id: "react", label: "React", icon: SiReact },
+  { id: "javascript", label: "JavaScript", icon: SiJavascript },
   { id: "cpp", label: "C++", icon: TbBrandCpp },
   { id: "mysql", label: "MySQL", icon: SiMysql },
   { id: "git", label: "Git", icon: SiGit },
@@ -98,18 +99,11 @@ export const TECH_STACK = [
 
 export const SKILLS = [
   {
-    id: "frontend",
-    icon: FaCode,
-    titleKey: "skills.frontend.title",
-    descriptionKey: "skills.frontend.description",
-    items: ["React", "Vue", "HTML", "CSS", "Vite", "Figma"],
-  },
-  {
     id: "backend",
     icon: FaCode,
     titleKey: "skills.backend.title",
     descriptionKey: "skills.backend.description",
-    items: ["Python", "FastAPI", "C++", "SQLAlchemy", "API testing", "CTest"],
+    items: ["Python", "FastAPI", "C++", "SQLAlchemy", "RabbitMQ"],
   },
   {
     id: "databases",
@@ -119,13 +113,20 @@ export const SKILLS = [
     items: ["PostgreSQL", "MySQL", "MongoDB Atlas", "SQL Server"],
   },
   {
+    id: "frontend",
+    icon: FaCode,
+    titleKey: "skills.frontend.title",
+    descriptionKey: "skills.frontend.description",
+    items: ["JavaScript", "React", "Vue", "HTML", "CSS", "Vite", "Figma"],
+  },
+  {
     id: "cloud",
     icon: FaCloud,
     titleKey: "skills.cloud.title",
     descriptionKey: "skills.cloud.description",
     groups: [
       { labelKey: "skills.cloud.delivery", items: ["Docker", "Azure", "Netlify", "GitHub Actions"] },
-      { labelKey: "skills.cloud.testing", items: ["pytest", "Postman"] },
+      { labelKey: "skills.cloud.testing", items: ["pytest", "CTest", "Postman", "API testing"] },
       { labelKey: "skills.cloud.versionControl", items: ["Git", "GitHub"] },
     ],
   },
@@ -136,9 +137,6 @@ export const PROJECTS = [
     id: "distributed-library",
     titleKey: "projects.distributedLibrary.title",
     descriptionKey: "projects.distributedLibrary.description",
-    problemKey: "projects.distributedLibrary.problem",
-    contributionKey: "projects.distributedLibrary.contribution",
-    outcomeKey: "projects.distributedLibrary.outcome",
     image: buildResponsiveImage(
       "distributedLibrary",
       "(max-width: 1024px) 100vw, 65vw",
@@ -147,51 +145,43 @@ export const PROJECTS = [
     repo: "https://github.com/AndreaCarrilloOp/library-microfrontends-microservices",
     demo: "https://iframe-shell.vercel.app/",
     year: "2026",
-    roleKey: "projects.roles.distributed",
-    techs: ["Vue 3", "Microservices", "PostgreSQL", "Cloudflare D1"],
+    categoryKey: "projects.roles.distributed",
+    techs: ["Vue 3", "Microservices", "PostgreSQL", "Cloudflare D1", "Turso"],
     featured: true,
-  },
-  {
-    id: "scrabble",
-    titleKey: "projects.scrabble.title",
-    descriptionKey: "projects.scrabble.description",
-    problemKey: "projects.scrabble.problem",
-    contributionKey: "projects.scrabble.contribution",
-    outcomeKey: "projects.scrabble.outcome",
-    image: buildResponsiveImage("scrabble", "(max-width: 1024px) 100vw, 30vw"),
-    imageAltKey: "projects.scrabble.imageAlt",
-    repo: "https://github.com/AndreaCarrilloOp/SCRABBLE",
-    demo: "https://andreacarrilloop.github.io/SCRABBLE/",
-    year: "2024–2026",
-    roleKey: "projects.roles.wasm",
-    techs: ["C++17", "WebAssembly", "Emscripten", "JavaScript"],
   },
   {
     id: "bookstore-rabbitmq",
     titleKey: "projects.bookstore.title",
     descriptionKey: "projects.bookstore.description",
-    problemKey: "projects.bookstore.problem",
-    contributionKey: "projects.bookstore.contribution",
-    outcomeKey: "projects.bookstore.outcome",
     architecture: ["Vue 3", "Netlify Functions", "RabbitMQ", "Task processors", "MongoDB Atlas"],
     repo: "https://github.com/AndreaCarrilloOp/bookstore-RabbitMQ",
     demo: "https://bookstore-rabbitmq.vercel.app/",
     year: "2026",
-    roleKey: "projects.roles.distributed",
+    categoryKey: "projects.roles.distributed",
     techs: ["Vue 3", "RabbitMQ", "MongoDB Atlas", "Serverless"],
+  },
+  {
+    id: "scrabble",
+    titleKey: "projects.scrabble.title",
+    descriptionKey: "projects.scrabble.description",
+    image: buildResponsiveImage("scrabble", "(max-width: 1024px) 100vw, 30vw"),
+    imageAltKey: "projects.scrabble.imageAlt",
+    repo: "https://github.com/AndreaCarrilloOp/SCRABBLE",
+    demo: "https://andreacarrilloop.github.io/SCRABBLE/",
+    year: "2024–2026",
+    categoryKey: "projects.roles.wasm",
+    techs: ["C++17", "WebAssembly", "Emscripten", "JavaScript"],
   },
   {
     id: "petshop",
     titleKey: "projects.petshop.title",
     descriptionKey: "projects.petshop.description",
-    problemKey: "projects.petshop.problem",
-    contributionKey: "projects.petshop.contribution",
-    outcomeKey: "projects.petshop.outcome",
     image: buildResponsiveImage("petshop", "(max-width: 1024px) 100vw, 30vw"),
+    imageAltKey: "projects.petshop.imageAlt",
     repo: "https://github.com/AndreaCarrilloOp/PetShop",
     demo: "https://andreacarrilloop.github.io/PetShop/",
     year: "2025",
-    roleKey: "projects.roles.frontend",
+    categoryKey: "projects.roles.frontend",
     techs: ["Bootstrap", "HTML", "CSS", "JavaScript"],
   },
 ];
@@ -200,25 +190,31 @@ export const CERTIFICATIONS = [
   {
     id: "az900",
     title: "Microsoft Azure Fundamentals",
+    displayTitle: "Azure Fundamentals",
+    issuer: "Microsoft",
     code: "AZ-900",
     badgeImage: "https://images.credly.com/images/be8fcaeb-c769-4858-b567-ffaaa73ce8cf/image.png",
     credentialUrl:
       "https://learn.microsoft.com/api/credentials/share/es-es/ANDREACARRILLOOPORTO-6553/79C80AEA4FDDB812?sharingId=4B17552443EC43C4",
   },
   {
-    id: "gh900",
-    title: "GitHub Foundations",
-    code: "GH-900",
-    badgeImage: "https://images.credly.com/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png",
-    credentialUrl:
-      "https://learn.microsoft.com/api/credentials/share/es-es/ANDREACARRILLOOPORTO-6553/730444074E386CBE?sharingId=4B17552443EC43C4",
-  },
-  {
     id: "sc900",
     title: "Microsoft Security, Compliance, and Identity Fundamentals",
+    displayTitle: "Security, Compliance & Identity Fundamentals",
+    issuer: "Microsoft",
     code: "SC-900",
     badgeImage: "https://images.credly.com/images/fc1352af-87fa-4947-ba54-398a0e63322e/security-compliance-and-identity-fundamentals-600x600.png",
     credentialUrl:
       "https://learn.microsoft.com/es-es/users/andreacarrillooporto-6553/credentials/2dc1174f7d2f1f1b?ref=https%3A%2F%2Fgithub.com%2F",
+  },
+  {
+    id: "gh900",
+    title: "GitHub Foundations",
+    displayTitle: "GitHub Foundations",
+    issuer: "GitHub",
+    code: "GH-900",
+    badgeImage: "https://images.credly.com/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png",
+    credentialUrl:
+      "https://learn.microsoft.com/api/credentials/share/es-es/ANDREACARRILLOOPORTO-6553/730444074E386CBE?sharingId=4B17552443EC43C4",
   },
 ];

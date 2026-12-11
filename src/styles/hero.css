@@ -4,7 +4,7 @@
   align-content: center;
   gap: 0;
   padding-top: clamp(102px, 9vw, 126px);
-  padding-bottom: clamp(34px, 4.5vw, 54px);
+  padding-bottom: var(--section-space);
 }
 
 .hero-grid {
@@ -26,7 +26,6 @@
 }
 
 .hero-title,
-.hero-role,
 .hero-description {
   text-wrap: balance;
 }
@@ -35,22 +34,26 @@
   overflow-wrap: normal;
 }
 
-.hero-role {
-  max-width: 34ch;
-}
-
-.hero-description {
-  max-width: 62ch;
-}
-
 .hero-actions,
 .hero-social-links {
   justify-content: flex-start;
 }
 
+.hero-cta-row {
+  gap: var(--space-3);
+  inline-size: min(100%, 176px);
+  max-inline-size: 100%;
+}
+
+.hero-cta-row .btn {
+  flex: 0 1 176px;
+  min-inline-size: 0;
+}
+
 .hero-visual {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
   display: grid;
   place-items: end center;
   width: min(100%, 540px);
@@ -125,15 +128,38 @@
 .tech-strip {
   position: relative;
   z-index: 4;
-  margin-top: 0;
+  align-self: start;
+}
+
+@media (min-width: 900px) {
+  .hero-copy {
+    /* Reserve the lower-left area for the technology label. */
+    margin-block-end: 42px;
+  }
+
+  .hero-section .tech-strip-header {
+    position: absolute;
+    inset-block-end: calc(100% + 12px);
+    inset-inline-start: var(--tech-inset);
+    width: auto;
+    max-width: 46%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 899.98px) {
+  /* Keep the portrait directly on the upper band boundary. */
+  .tech-strip-header {
+    order: 1;
+    margin-block: 12px 0;
+    padding-inline: var(--tech-inset);
+  }
 }
 
 @media (min-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(390px, 0.96fr);
     gap: clamp(28px, 3.4vw, 48px);
-    min-height: 500px;
-    margin-bottom: 0;
     align-items: end;
     justify-items: stretch;
   }
@@ -144,18 +170,6 @@
     justify-self: start;
     align-self: center;
     padding-bottom: 8px;
-  }
-
-  .hero-title {
-    font-size: clamp(3.35rem, 5vw, 4.75rem);
-  }
-
-  .hero-role {
-    max-width: 31ch;
-  }
-
-  .hero-description {
-    max-width: 560px;
   }
 
   .hero-visual {
@@ -180,21 +194,12 @@
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(470px, 0.96fr);
     gap: clamp(42px, 4.5vw, 64px);
-    min-height: clamp(530px, 43vw, 590px);
   }
 
   .hero-copy {
     width: min(100%, 640px);
     max-width: 640px;
     padding-bottom: clamp(6px, 1vw, 14px);
-  }
-
-  .hero-title {
-    font-size: clamp(4rem, 5.5vw, 5.5rem);
-  }
-
-  .hero-description {
-    max-width: 620px;
   }
 
   .hero-visual {
@@ -215,33 +220,15 @@
 
 @media (min-width: 641px) and (max-width: 899.98px) {
   .hero-section {
-    width: min(var(--content-max), calc(100% - var(--content-gutter)));
     padding-top: 104px;
-    padding-bottom: 40px;
   }
 
   .hero-grid {
     gap: 18px;
-    margin-bottom: 0;
   }
 
   .hero-copy {
     width: min(100%, 680px);
-  }
-
-  .hero-title {
-    font-size: clamp(3.7rem, 9.5vw, 4.9rem);
-  }
-
-  .hero-role {
-    max-width: 34ch;
-    font-size: clamp(1.35rem, 3.4vw, 1.75rem);
-    line-height: 1.24;
-  }
-
-  .hero-description {
-    max-width: 60ch;
-    font-size: 1.05rem;
   }
 
   .hero-actions,
@@ -267,14 +254,11 @@
 
 @media (max-width: 640px) {
   .hero-section {
-    width: calc(100% - 24px);
     padding-top: 92px;
-    padding-bottom: 30px;
   }
 
   .hero-grid {
-    gap: 20px;
-    margin-bottom: 0;
+    gap: var(--space-5);
   }
 
   .hero-copy,
@@ -283,18 +267,11 @@
     width: 100%;
   }
 
-  .status-pill {
-    margin-bottom: 18px;
-    font-size: 0.82rem;
-  }
-
   .hero-title {
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 12px;
-    font-size: clamp(2.55rem, 13vw, 3.8rem);
-    line-height: 0.96;
-    gap: 0.08em;
+    column-gap: 0.08em;
   }
 
   .hero-name-first,
@@ -302,31 +279,6 @@
     display: inline;
   }
 
-  .hero-role {
-    max-width: 28ch;
-    font-size: clamp(1.1rem, 5vw, 1.42rem);
-    line-height: 1.25;
-  }
-
-  .hero-description {
-    max-width: 100%;
-    font-size: 0.97rem;
-    line-height: 1.65;
-  }
-
-  .hero-cta-row {
-    flex-direction: row;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-  }
-
-  .hero-cta-row .btn {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 160px;
-  }
 
   .hero-social-links {
     justify-content: flex-start;
@@ -348,11 +300,6 @@
     transform: scale(1.01);
   }
 
-  .tech-strip {
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-
   .tech-strip-header {
     flex-direction: column;
     align-items: flex-start;
@@ -366,30 +313,16 @@
 
 @media (max-width: 480px) {
   .hero-section {
-    width: calc(100% - 24px);
     padding-top: 88px;
   }
 
-  .hero-title {
-    font-size: clamp(2.35rem, 13.8vw, 3.35rem);
-  }
-
-  .hero-role {
-    max-width: 24ch;
-    font-size: clamp(1.04rem, 5.2vw, 1.26rem);
-  }
-
-  .hero-description {
-    font-size: 0.94rem;
-  }
-
   .hero-cta-row {
-    flex-direction: column;
+    inline-size: 100%;
   }
 
   .hero-cta-row .btn {
     width: 100%;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
   }
 
   .hero-visual {
@@ -404,18 +337,10 @@
 }
 
 @media (max-width: 360px) {
-  .hero-title {
-    font-size: clamp(2.15rem, 14.2vw, 2.85rem);
-  }
-
   .hero-name-first,
   .hero-name-last {
     display: block;
     width: 100%;
-  }
-
-  .hero-role {
-    max-width: 22ch;
   }
 
   .hero-visual {
@@ -428,26 +353,74 @@
   }
 }
 
-@media (max-width: 375px) {
-  .hero-section {
-    width: calc(100% - 20px);
-  }
-}
-
 .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
+.hero-intro {
+  max-width: 100%;
+  margin-block-end: 14px;
+}
+
 .hero-kicker {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--accent-champagne);
   font-size: clamp(0.76rem, 1vw, 0.86rem);
   font-weight: 700;
   letter-spacing: 0.085em;
-  line-height: 1.5;
+  line-height: var(--leading-label);
   text-transform: uppercase;
+}
+
+.hero-role-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero-role-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.hero-role-current,
+.hero-role-static {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-role-static {
+  display: none;
+}
+
+/* Reserve the caret width even when the role is static or wraps on mobile. */
+.hero-role-sizer::after,
+.hero-role-current::after,
+.hero-role-static::after {
+  content: "";
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1em;
+  margin-inline-start: 3px;
+  vertical-align: -0.12em;
+}
+
+.hero-role-current[data-running="true"]::after {
+  background: currentColor;
+}
+
+@media (max-width: 720px), (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .hero-role-current {
+    display: none;
+  }
+
+  .hero-role-static {
+    display: block;
+  }
 }
 
 .hero-copy .hero-title {
@@ -456,7 +429,7 @@
   box-sizing: border-box;
   margin: 0 0 clamp(18px, 2.3vw, 26px);
   padding-inline-end: clamp(8px, 1.1vw, 16px);
-  line-height: 1.05;
+  line-height: 0.98;
   overflow: visible;
 }
 
@@ -470,7 +443,7 @@
 .hero-copy .hero-description {
   max-width: 49ch;
   margin: 0;
-  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  font-size: var(--type-hero-copy);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -480,30 +453,313 @@
 }
 
 .hero-copy .hero-cta-row {
-  margin-top: clamp(22px, 2.6vw, 30px);
+  margin-top: clamp(12px, 1.5vw, 18px);
 }
 
 .hero-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 22px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
-.hero-meta .status-pill {
-  display: inline-flex;
-  align-items: center;
+/* Two aligned orbital arcs sit behind and in front of the portrait.
+   The green status marker is on the foreground path, not in a badge. */
+.availability-orbit {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 8px;
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent-silver);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+/* Keep the existing arc fade, but let the moving marker remain visible. */
+.availability-arc {
+  mask-image: linear-gradient(to right, #000 24.7%, transparent 45.1%);
+  overflow: visible;
+}
+
+/* A faint, short return trace is painted only on the rear path. */
+.availability-arc-rear {
+  mask-image: none;
+  color: var(--accent-silver);
+}
+
+.availability-orbit-back {
+  z-index: 1;
+  opacity: 0.55;
+  stroke-width: 1;
+}
+
+.availability-orbit-front {
+  z-index: 3;
+}
+
+.availability-indicator {
+  fill: var(--status-available);
+  stroke: var(--status-available-outline);
+  stroke-width: 2.5;
+  --availability-radius: 4px;
+  r: var(--availability-radius);
+}
+
+/* SVG radii in user units compensate for the responsive viewBox scale.
+   Keep both markers concentric; the halo stays larger than the core. */
+@container (max-width: 380px) {
+  .availability-indicator { --availability-radius: 5.5px; }
+}
+
+@container (min-width: 381px) and (max-width: 479px) {
+  .availability-indicator { --availability-radius: 4.5px; }
+}
+
+@container (min-width: 520px) {
+  .availability-indicator { --availability-radius: 3.5px; }
+}
+
+.availability-satellite-back {
+  visibility: hidden;
+}
+
+.availability-halo {
+  fill: var(--status-available);
+  stroke: none;
+  opacity: 0;
+}
+
+/* Follow the existing foreground and rear curves, joining their far ends. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (transform: translate(1px, 1px)) {
+    .availability-satellite {
+      animation: availability-travel 8s linear infinite,
+        availability-depth 8s steps(1, end) infinite;
+    }
+
+    .availability-satellite-front {
+      --orbit-front: visible;
+      --orbit-back: hidden;
+    }
+
+    .availability-satellite-back {
+      --orbit-front: hidden;
+      --orbit-back: visible;
+    }
+
+    .availability-indicator {
+      animation: availability-breathe 8s ease-in-out infinite;
+    }
+
+    .availability-halo {
+      animation: availability-glow 8s ease-in-out infinite;
+    }
+
+    /* Without a pause control, mobile motion is brief and does not repeat. */
+    @media (max-width: 720px) {
+      :is(.availability-satellite, .availability-indicator, .availability-halo) {
+        animation-duration: 4.8s;
+        animation-iteration-count: 1;
+      }
+    }
+
+    :is(#home[data-motion-paused], .hero-visual[data-orbit-offscreen]) :is(.availability-satellite, .availability-indicator, .availability-halo) {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Sample the approved cubic path with its original ease-in-out timing.
+   Explicit SVG translations avoid inconsistent CSS motion-path coordinates.
+   Intermediate samples bound interpolation error to sub-pixel scale. */
+@keyframes availability-travel {
+  0%, 48%, 74%, 100% { transform: translate(0, 0); }
+  48.3747% { transform: translate(0.371px, -0.025px); }
+  48.7494% { transform: translate(1.494px, -0.104px); }
+  49.1241% { transform: translate(3.382px, -0.248px); }
+  49.4988% { transform: translate(6.048px, -0.474px); }
+  49.8734% { transform: translate(9.503px, -0.802px); }
+  50.2481% { transform: translate(13.756px, -1.258px); }
+  50.6228% { transform: translate(18.817px, -1.872px); }
+  50.9975% { transform: translate(24.69px, -2.674px); }
+  51.3722% { transform: translate(31.382px, -3.695px); }
+  51.7469% { transform: translate(38.893px, -4.966px); }
+  52.1216% { transform: translate(47.225px, -6.52px); }
+  52.4963% { transform: translate(56.374px, -8.385px); }
+  52.8709% { transform: translate(66.337px, -10.593px); }
+  53.2456% { transform: translate(77.104px, -13.173px); }
+  53.6203% { transform: translate(88.666px, -16.151px); }
+  53.995% { transform: translate(101.007px, -19.556px); }
+  54.3697% { transform: translate(114.111px, -23.414px); }
+  54.7444% { transform: translate(127.954px, -27.752px); }
+  55.1191% { transform: translate(142.511px, -32.595px); }
+  55.4938% { transform: translate(157.749px, -37.968px); }
+  55.8684% { transform: translate(173.633px, -43.897px); }
+  56.2431% { transform: translate(190.116px, -50.41px); }
+  56.6178% { transform: translate(207.147px, -57.545px); }
+  56.9925% { transform: translate(224.658px, -65.345px); }
+  57.3672% { transform: translate(242.574px, -73.861px); }
+  57.7419% { transform: translate(260.799px, -83.157px); }
+  58.1166% { transform: translate(279.211px, -93.325px); }
+  58.4913% { transform: translate(297.64px, -104.5px); }
+  58.8659% { transform: translate(315.825px, -116.908px); }
+  59.2406% { transform: translate(333.265px, -130.982px); }
+  59.428% { transform: translate(341.364px, -138.915px); }
+  59.6153% { transform: translate(348.585px, -147.746px); }
+  59.709% { transform: translate(351.592px, -152.624px); }
+  59.8027% { transform: translate(353.868px, -157.895px); }
+  59.8963% { transform: translate(354.895px, -163.548px); }
+  59.99% { transform: translate(353.926px, -169.203px); }
+  60.0626% { transform: translate(351.623px, -173.034px); }
+  60.1353% { transform: translate(348.325px, -176.073px); }
+  60.2805% { transform: translate(340.296px, -180.089px); }
+  60.4258% { transform: translate(331.554px, -182.321px); }
+  60.5711% { transform: translate(322.585px, -183.483px); }
+  60.8616% { transform: translate(304.468px, -183.875px); }
+  61.1521% { transform: translate(286.366px, -182.652px); }
+  61.4427% { transform: translate(268.384px, -180.369px); }
+  61.7332% { transform: translate(250.57px, -177.309px); }
+  62.3143% { transform: translate(215.581px, -169.487px); }
+  62.8953% { transform: translate(181.639px, -160.01px); }
+  63.4764% { transform: translate(148.96px, -149.348px); }
+  64.0574% { transform: translate(117.743px, -137.828px); }
+  64.6385% { transform: translate(88.178px, -125.685px); }
+  65.2196% { transform: translate(60.447px, -113.075px); }
+  65.8006% { transform: translate(34.715px, -100.123px); }
+  66.3817% { transform: translate(11.143px, -86.919px); }
+  66.9627% { transform: translate(-10.097px, -73.5px); }
+  67.5438% { transform: translate(-28.771px, -59.821px); }
+  67.8343% { transform: translate(-37.027px, -52.832px); }
+  68.1249% { transform: translate(-44.445px, -45.682px); }
+  68.4154% { transform: translate(-50.855px, -38.291px); }
+  68.7059% { transform: translate(-55.911px, -30.536px); }
+  68.8512% { transform: translate(-57.716px, -26.484px); }
+  68.9965% { transform: translate(-58.826px, -22.327px); }
+  69.1417% { transform: translate(-59.01px, -18.163px); }
+  69.287% { transform: translate(-58.088px, -14.237px); }
+  69.4343% { transform: translate(-56.108px, -10.811px); }
+  69.5816% { transform: translate(-53.416px, -8.088px); }
+  69.8761% { transform: translate(-47.169px, -4.409px); }
+  70.1707% { transform: translate(-40.793px, -2.247px); }
+  70.4652% { transform: translate(-34.722px, -0.954px); }
+  71.0544% { transform: translate(-23.952px, 0.238px); }
+  71.6435% { transform: translate(-15.193px, 0.514px); }
+  72.2326% { transform: translate(-8.462px, 0.42px); }
+  72.8218% { transform: translate(-3.723px, 0.222px); }
+  73.4109% { transform: translate(-0.921px, 0.06px); }
+}
+
+/* Switch at the ellipse's right and left joins (43.33% and 93.33%
+   of path length), accounting for the easing of availability-travel. */
+@keyframes availability-depth {
+  0%, 69.287%, 100% { visibility: var(--orbit-front); }
+  59.990% { visibility: var(--orbit-back); }
+}
+
+/* Animate circle geometry instead of an SVG transform origin. The center
+   stays on the satellite path in every browser, including Firefox. */
+@keyframes availability-breathe {
+  0%, 24%, 48%, 74%, 100% { r: var(--availability-radius); }
+  12%, 36%, 87% { r: calc(var(--availability-radius) * 1.25); }
+  61% { r: calc(var(--availability-radius) * 1.1); }
+}
+
+@keyframes availability-glow {
+  0%, 48%, 74%, 100% { opacity: 0; }
+  61% { opacity: 0.25; }
+}
+
+/* Use real, wrapping text by default. Only overlay the decorative curve
+   when the portrait has room for its full rem-scaled width. */
+.hero-visual .hero-availability {
+  position: relative;
+  justify-self: start;
+  z-index: 4;
+  width: 100%;
+  min-inline-size: 0;
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  letter-spacing: 0.025em;
-  white-space: normal;
+  padding: 0 2px 0.25rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: var(--leading-label);
+  overflow-wrap: anywhere;
 }
 
-.hero-meta .status-pill svg {
-  flex: 0 0 auto;
+.availability-readable {
+  display: block;
+}
+
+.availability-text {
+  display: none;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  fill: currentColor;
+  stroke: var(--surface-raised);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke fill;
+  pointer-events: none;
+}
+
+@media (min-width: 75em) and (forced-colors: none) {
+  @container (min-width: 23rem) {
+    .availability-orbit {
+      inset-block-end: 32px;
+    }
+
+    .hero-visual .hero-availability {
+      position: absolute;
+      inset-inline-start: 2px;
+      inset-block-end: 6px;
+      width: 22.5rem;
+      padding: 0;
+    }
+
+    .availability-readable {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .availability-text {
+      display: block;
+      /* The viewBox scales with rem; keep glyphs at 16 user units. */
+      font-size: 16px;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .availability-orbit {
+    stroke: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .availability-arc-rear {
+    color: CanvasText;
+  }
+
+  .availability-indicator {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .hero-visual .hero-availability {
+    color: CanvasText;
+    background: Canvas;
+  }
 }
 
 .hero-meta .hero-social-links {
@@ -514,18 +770,69 @@
   margin: 0;
 }
 
-.hero-meta .hero-social-links .social-link {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  min-height: 44px;
-  border-radius: 14px;
+/* Keep the existing stacked groups until the desktop column can fit both. */
+.hero-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+@media (min-width: 1280px) {
+  .hero-controls {
+    container: hero-controls / inline-size;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 12px;
+    margin-block-start: clamp(12px, 1.5vw, 18px);
+  }
+
+  .hero-copy .hero-controls .hero-cta-row {
+    flex: 0 1 176px;
+    min-inline-size: min(100%, 176px);
+    margin: 0;
+  }
+
+  .hero-controls .hero-meta {
+    flex: 0 0 100%;
+    margin: 0;
+  }
+
+  @container hero-controls (min-width: 352px) {
+    .hero-controls .hero-meta {
+      position: relative;
+      flex: 0 0 auto;
+      width: auto;
+      padding-inline-start: 13px;
+    }
+
+    .hero-controls .hero-meta::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 50%;
+      inline-size: 1px;
+      block-size: 32px;
+      transform: translateY(-50%);
+      background: var(--line);
+      pointer-events: none;
+    }
+
+    .hero-meta .hero-social-links {
+      gap: var(--button-gap);
+    }
+  }
 }
 
 @media (max-width: 640px) {
+  .hero-intro {
+    margin-block-end: 12px;
+  }
+
   .hero-kicker {
-    margin-bottom: 12px;
-    font-size: 0.82rem;
+    font-size: var(--type-label-compact);
     letter-spacing: 0.045em;
   }
 
@@ -535,19 +842,10 @@
 
   .hero-copy .hero-description {
     max-width: 48ch;
-    font-size: 0.97rem;
-    line-height: 1.6;
+    line-height: var(--leading-copy);
   }
 
   .hero-meta {
-    margin-top: 18px;
-    gap: 10px 18px;
-  }
-}
-
-@media (max-width: 375px) {
-  .hero-meta {
-    align-items: flex-start;
-    flex-direction: column;
+    margin-top: 12px;
   }
 }

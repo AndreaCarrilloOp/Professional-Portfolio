@@ -4,7 +4,6 @@
 
   --palette-ink: #121c36;
   --palette-navy: #243865;
-  --palette-steel: #4b2848;
   --palette-sky: #b2c7ec;
   --palette-ice: #96a9bf;
   --satin-silver: #b8c6d6;
@@ -13,7 +12,6 @@
   --palette-light-text: #dce3ee;
   --palette-dark-muted: #b7c7de;
   --palette-dark-card: #24314e;
-  --palette-violet: #c9a7bf;
   --palette-white: #ffffff; 
   --palette-champagne: #d2b77e;
   --palette-bronze: #4b3620;
@@ -29,33 +27,35 @@
   --surface-tint: color-mix(in srgb, var(--palette-ice) 68%, var(--palette-sky));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 96%, transparent);
   --surface-lowlight: color-mix(in srgb, var(--palette-navy) 16%, transparent);
-  --surface-edge: color-mix(in srgb, var(--palette-steel) 70%, var(--satin-silver));
+  --surface-edge: color-mix(in srgb, var(--palette-muted) 70%, var(--satin-silver));
 
   --text: #0c1229;
   --muted: #24334f;
   --line: #314564;
   --primary: #243865;
-  --primary-strong: #4b2848;
-  --primary-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
+  --primary-strong: #121c36;
+  --primary-soft: color-mix(in srgb, var(--palette-muted) 14%, transparent);
   --secondary: #243865;
   --on-primary: #ffffff;
   --focus-ring: #243865;
   --accent-champagne: #4b3620;
+  --status-available: #96c96b;
+  --status-available-outline: #435434;
 
   --accent-blue: #243865;
-  --accent-blue-soft: color-mix(in srgb, var(--palette-steel) 14%, transparent);
+  --accent-blue-soft: color-mix(in srgb, var(--palette-muted) 14%, transparent);
   --accent-cyan: #243865;
   --accent-cyan-soft: color-mix(in srgb, var(--palette-sky) 16%, transparent);
   --accent-teal: #243865;
   --accent-teal-soft: color-mix(in srgb, var(--palette-navy) 13%, transparent);
   --accent-indigo: #243865;
-  --accent-indigo-soft: color-mix(in srgb, var(--palette-steel) 12%, transparent);
-  --accent-violet: #4b2848;
-  --accent-violet-soft: color-mix(in srgb, var(--palette-navy) 12%, transparent);
-  --accent-steel: #4b2848;
+  --accent-indigo-soft: color-mix(in srgb, var(--palette-muted) 12%, transparent);
+  --accent-silver: #24334f;
+  --accent-silver-soft: color-mix(in srgb, var(--palette-navy) 12%, transparent);
+  --accent-steel: #24334f;
   --accent-steel-soft: color-mix(in srgb, var(--satin-silver) 24%, transparent);
 
-  --ambient-primary: color-mix(in srgb, var(--palette-steel) 12%, transparent);
+  --ambient-primary: color-mix(in srgb, var(--palette-muted) 12%, transparent);
   --ambient-secondary: color-mix(in srgb, var(--palette-sky) 10%, transparent);
 
   --satin-silver-gradient: linear-gradient(
@@ -102,9 +102,9 @@
 
   --gradient-primary: linear-gradient(
     135deg,
-    var(--palette-steel) 0%,
+    var(--palette-muted) 0%,
     var(--palette-navy) 54%,
-    var(--palette-steel) 100%
+    var(--palette-muted) 100%
   );
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--palette-navy) 8%, transparent);
   --shadow-md: 0 16px 42px color-mix(in srgb, var(--palette-navy) 12%, transparent);
@@ -112,24 +112,137 @@
   --shadow: var(--shadow-md);
 
   --radius-lg: 24px;
+  --radius-card: 10px;
+  --radius-nav: 18px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-16: 64px;
   --content-max: 1600px;
   --content-readable: 860px;
-  --content-readable-wide: 980px;
-  --content-gutter: clamp(24px, 3.5vw, 64px);
-  --target-size: 48px;
-  --button-radius: 14px;
+  --content-gutter: clamp(var(--space-6), 3.5vw, var(--space-16));
+  --layout-gutter: var(--content-gutter);
+  --section-space: 1rem;
+  --section-gap: 1rem;
+  --section-header-gap: 0.5rem;
+  --target-size: 44px;
+  --action-size: 48px;
+  --hero-action-size: 48px;
+  --button-radius: 10px;
+  --button-gap: var(--space-2);
+  --button-highlight-light: 18%;
+  --button-lowlight-light: 10%;
+  --button-highlight-dark: 8%;
+  --button-lowlight-dark: 18%;
+  --button-gradient-midpoint: 42%;
+  --button-highlight: var(--button-highlight-light);
+  --button-lowlight: var(--button-lowlight-light);
+  --button-hover-weight-light: 8%;
+  --button-active-weight-light: 4%;
+  --button-hover-weight-dark: 4%;
+  --button-active-weight-dark: 2%;
+  --button-hover-weight: var(--button-hover-weight-light);
+  --button-active-weight: var(--button-active-weight-light);
+  --button-relief-light: inset 0 2px 0 color-mix(in srgb, var(--palette-white) 38%, transparent), 0 4px 1px color-mix(in srgb, var(--satin-black) 56%, transparent);
+  --button-relief-hover-light: inset 0 2px 0 color-mix(in srgb, var(--palette-white) 50%, transparent), 0 4px 2px color-mix(in srgb, var(--satin-black) 64%, transparent);
+  --button-relief-pressed-light: inset 0 2px 3px color-mix(in srgb, var(--satin-black) 40%, transparent), 0 1px 0 color-mix(in srgb, var(--satin-black) 56%, transparent);
+  --button-steel-edge: color-mix(in srgb, var(--palette-sky) 44%, var(--palette-navy));
+  --button-relief-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 35%, transparent), 0 4px 1px var(--button-steel-edge);
+  --button-relief-hover-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 48%, transparent), 0 4px 2px var(--button-steel-edge);
+  --button-relief-pressed-dark: inset 0 1px 0 color-mix(in srgb, var(--palette-sky) 20%, transparent), 0 1px 0 var(--button-steel-edge);
+  --button-relief: var(--button-relief-light);
+  --button-relief-hover: var(--button-relief-hover-light);
+  --button-relief-pressed: var(--button-relief-pressed-light);
+  --button-icon-size: 1rem;
+  --social-icon-size: 1.25rem;
   --motion-duration-fast: 180ms;
   --motion-duration-base: 360ms;
   --motion-duration-reveal: 520ms;
   --theme-transition-duration: 340ms;
   --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --type-hero-title: clamp(3.35rem, 5vw, 4.75rem);
+  --type-section-title: clamp(1.85rem, 3.2vw, 3.15rem);
+  --type-card-title: 1.15rem;
+  --type-feature-title: clamp(1.35rem, 2vw, 1.75rem);
+  --type-credentials-title: clamp(1.35rem, 2.1vw, 1.9rem);
+  --type-contact-title: clamp(1.75rem, 2.8vw, 2.55rem);
+  --type-body: 1rem;
+  --type-hero-copy: clamp(1rem, 1.35vw, 1.13rem);
+  --type-feature-copy: clamp(1rem, 1.25vw, 1.08rem);
+  --type-label: 0.825rem;
+  --type-metadata: 0.875rem;
+  --type-control: 0.92rem;
+  --type-label-compact: 0.82rem;
+  --type-control-primary: 0.95rem;
+  --type-tech: 0.86rem;
+  --leading-copy: 1.6;
+  --leading-label: 1.5;
+  --measure-section: 60ch;
+  --measure-project: 58ch;
+  --credential-art-size: 48px;
   --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+/* Preserve the existing optical title sizes at each viewport. */
+@media (min-width: 1280px) {
+  :root { --type-hero-title: clamp(4rem, 5.5vw, 5.5rem); }
+}
+@media (min-width: 641px) and (max-width: 899.98px) {
+  :root { --type-hero-title: clamp(3.7rem, 9.5vw, 4.9rem); }
+}
+@media (max-width: 640px) {
+  :root {
+    --type-hero-title: clamp(2.55rem, 13vw, 3.8rem);
+    --type-hero-copy: 0.97rem;
+  }
+}
+@media (max-width: 480px) {
+  :root { --type-hero-title: clamp(2.35rem, 13.8vw, 3.35rem); }
+}
+@media (max-width: 360px) {
+  :root { --type-hero-title: clamp(2.15rem, 14.2vw, 2.85rem); }
+}
+
+/* Shared outer edges for the navigation and content sections. */
+@media (max-width: 720px) {
+  :root { --layout-gutter: var(--space-6); }
+}
+@media (max-width: 375px) {
+  :root { --layout-gutter: var(--space-5); }
+}
+
+/* Shared vertical rhythm: two adjacent section paddings form the section gap. */
+@media (min-width: 641px) {
+  :root {
+    --section-space: 1.5rem;
+    --section-gap: 1.25rem;
+    --action-size: var(--target-size);
+  }
+}
+
+@media (min-width: 1025px) {
+  :root {
+    --section-space: 2rem;
+    --section-gap: 1.5rem;
+    --hero-action-size: 52px;
+  }
+}
+
 .dark {
   color-scheme: dark;
+  --button-gradient-midpoint: 58%;
+  --button-highlight: var(--button-highlight-dark);
+  --button-lowlight: var(--button-lowlight-dark);
+  --button-hover-weight: var(--button-hover-weight-dark);
+  --button-active-weight: var(--button-active-weight-dark);
+  --button-relief: var(--button-relief-dark);
+  --button-relief-hover: var(--button-relief-hover-dark);
+  --button-relief-pressed: var(--button-relief-pressed-dark);
 
   --bg: #0c1229;
   --surface: #24314e;
@@ -138,7 +251,7 @@
   --surface-raised: #24314e;
   --surface-glass: color-mix(in srgb, var(--palette-dark-card) 90%, transparent);
   --surface-deep: #0c1229;
-  --surface-tint: color-mix(in srgb, var(--palette-violet) 14%, var(--palette-dark-card));
+  --surface-tint: color-mix(in srgb, var(--satin-silver) 14%, var(--palette-dark-card));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 13%, transparent);
   --surface-lowlight: color-mix(in srgb, var(--satin-black) 50%, transparent);
   --surface-edge: color-mix(in srgb, var(--palette-sky) 72%, var(--satin-silver));
@@ -153,6 +266,8 @@
   --on-primary: #0c1229;
   --focus-ring: #dce3ee;
   --accent-champagne: #d2b77e;
+  --status-available: #8daa73;
+  --status-available-outline: #24314e;
 
   --accent-blue: #b2c7ec;
   --accent-blue-soft: color-mix(in srgb, var(--palette-sky) 18%, transparent);
@@ -161,14 +276,14 @@
   --accent-teal: #b8c6d6;
   --accent-teal-soft: color-mix(in srgb, var(--satin-silver) 13%, transparent);
   --accent-indigo: #dce3ee;
-  --accent-indigo-soft: color-mix(in srgb, var(--palette-steel) 20%, transparent);
-  --accent-violet: #c9a7bf;
-  --accent-violet-soft: color-mix(in srgb, var(--palette-sky) 13%, transparent);
+  --accent-indigo-soft: color-mix(in srgb, var(--palette-muted) 20%, transparent);
+  --accent-silver: #b8c6d6;
+  --accent-silver-soft: color-mix(in srgb, var(--palette-sky) 13%, transparent);
   --accent-steel: #dce3ee;
   --accent-steel-soft: color-mix(in srgb, var(--satin-silver) 14%, transparent);
 
   --ambient-primary: color-mix(in srgb, var(--palette-sky) 11%, transparent);
-  --ambient-secondary: color-mix(in srgb, var(--palette-violet) 8%, transparent);
+  --ambient-secondary: color-mix(in srgb, var(--satin-silver) 8%, transparent);
 
   --plastic-inset:
     inset 0 1px 0 var(--surface-highlight),

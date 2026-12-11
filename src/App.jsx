@@ -18,8 +18,8 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
-import Certifications from "./components/sections/Certifications";
 import ConstellationBackground from "./components/ui/ConstellationBackground";
+import BackToTop from "./components/ui/BackToTop";
 
 const THEME_COLORS = {
   light: "#96A9BF",
@@ -103,9 +103,9 @@ function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    const isSpanish = i18n.language?.startsWith("es");
-    document.documentElement.lang = isSpanish ? "es" : "en";
-    document.title = t("seo.title");
+    const language = i18n.resolvedLanguage;
+    document.documentElement.lang = language;
+    const alternateLanguage = language === "es" ? "en" : "es";
 
     const setMeta = (selector, content) => {
       document.querySelector(selector)?.setAttribute("content", content);
@@ -114,16 +114,18 @@ function App() {
     const description = t("seo.description");
     const title = t("seo.title");
     const imageAlt = t("seo.imageAlt");
+    document.title = title;
 
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:locale"]', t("seo.locale"));
+    setMeta('meta[property="og:locale:alternate"]', t("seo.locale", { lng: alternateLanguage }));
     setMeta('meta[property="og:image:alt"]', imageAlt);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image:alt"]', imageAlt);
-  }, [i18n.language, t]);
+  }, [i18n.resolvedLanguage, t]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(".reveal-up");
@@ -165,12 +167,12 @@ function App() {
       <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
       <main id="main-content" tabIndex="-1">
         <Hero darkMode={darkMode} />
+        <About />
         <Projects />
         <Skills />
-        <About />
-        <Certifications />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }

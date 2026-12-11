@@ -3,125 +3,106 @@
     "about": "About",
     "skills": "Skills",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact me"
   },
   "hero": {
     "eyebrow": "Full Stack Developer",
+    "roleBackend": "Backend & Distributed Systems",
+    "roleData": "Data & Automation",
+    "roleCloud": "Cloud & DevOps",
     "ctaProjects": "View Projects",
-    "ctaContact": "Contact Me",
-    "status": "Open to opportunities",
-    "descriptionLead": "I build",
-    "descriptionHighlight": "end-to-end web applications",
-    "descriptionTail": "from interfaces and APIs to databases, with a focus on quality and automation.",
+    "status": "Available for opportunities",
+    "descriptionLead": "I develop",
+    "descriptionHighlight": "web applications and services",
+    "descriptionTail": "that integrate data, business logic, and processes.",
     "techLabel": "TECHNOLOGIES I WORK WITH",
     "techHint": "Swipe to see more",
     "primaryActionsLabel": "Primary portfolio actions",
-    "socialLabel": "Professional profiles",
-    "pauseAnimation": "Pause technology animation",
-    "resumeAnimation": "Resume technology animation",
-    "pause": "Pause",
-    "resume": "Resume"
+    "socialLabel": "Professional profiles and email",
+    "pauseAnimation": "Pause title, orbit and technology animations",
+    "resumeAnimation": "Resume title, orbit and technology animations"
   },
   "about": {
-    "eyebrow": "About Me",
-    "title": "Practical software development",
-    "description": "I am a software developer with an Information Systems background. I work on web applications, backend services, and databases.",
-    "approach": "I focus on solving problems through maintainable code, system integration, testing, and documentation."
+    "eyebrow": "Professional background",
+    "title": "About Me",
+    "intro": "I value understanding the reasoning behind technical decisions, exploring alternatives, and refining what I build through practice and collaboration.",
+    "diploma": "Diploma in Computer Science",
+    "bachelor": "Bachelor’s in Information Systems Engineering",
+    "licentiate": "Licentiate in Computer Science",
+    "research": "In progress · Research in natural language processing (NLP)"
   },
   "skills": {
-    "eyebrow": "Expertise",
     "title": "Technical skills",
-    "description": "Four areas covering frontend, backend, data, and software delivery.",
     "frontend": {
       "title": "Frontend",
-      "description": "Responsive, accessible interfaces."
+      "description": "Accessible interfaces."
     },
     "backend": {
       "title": "Backend & APIs",
-      "description": "Services, business logic, and integration."
+      "description": "Services and integration."
     },
     "databases": {
       "title": "Databases",
-      "description": "SQL and NoSQL modeling, including managed database services."
+      "description": "Data modeling and storage."
     },
     "cloud": {
       "title": "Cloud, DevOps & quality",
-      "description": "Deployment, automation, and application validation.",
+      "description": "Delivery and verification.",
       "delivery": "Deployment and automation",
-      "testing": "Testing",
+      "testing": "Testing and validation",
       "versionControl": "Version control"
     }
   },
   "projects": {
-    "eyebrow": "Projects",
-    "title": "Selected projects",
-    "description": "Four Full Stack projects spanning distributed systems, C++/WebAssembly, asynchronous messaging, and web interfaces.",
+    "title": "Projects",
     "repo": "GitHub",
-    "demo": "Demo",
-    "evidenceCta": "View technical evidence",
+    "demo": "View demo",
     "roles": {
-      "frontend": "Frontend / UI Developer",
+      "frontend": "Frontend & UI development",
       "wasm": "C++ / WebAssembly Development",
       "distributed": "Distributed systems"
     },
     "scrabble": {
       "title": "Scrabble · Web Edition",
-      "description": "Word game powered by a C++17 rules engine adapted for the browser with WebAssembly. Features a 15 × 15 board, bonus squares, and local games for 2–4 players.",
-      "outcome": "Playable on GitHub Pages, sharing its rules engine between console and browser, with tests covering both versions.",
-      "problem": "Bring an academic C++ word game to the browser without duplicating its rules engine.",
-      "contribution": "Built the C++ game engine, integrated Emscripten and WebAssembly, and developed a responsive web interface.",
+      "description": "Local multiplayer word game with a 15 × 15 board, rule validation, and score calculation in the browser.",
       "imageAlt": "Scrabble Web Edition screenshot showing a 15 × 15 board with bonus squares and a local multiplayer new-game form."
-    },
-    "labels": {
-      "problem": "Problem",
-      "contribution": "Contribution",
-      "outcome": "Outcome"
     },
     "viewFullImage": "View full-size screenshot",
     "distributedLibrary": {
       "title": "Distributed Library Platform",
-      "description": "Distributed architecture with four microfrontends, independent microservices, and persistence in PostgreSQL, Cloudflare D1, and Turso.",
-      "problem": "Integrate book, author, publisher, and review modules running as independent services.",
-      "contribution": "Built and integrated web interfaces, serverless endpoints, independent databases, and cross-entity navigation.",
-      "outcome": "Academic platform deployed with an integration shell and individually published services.",
+      "description": "Library platform that integrates four microfrontends and independent services through a unified interface.",
       "imageAlt": "Preview of the distributed library platform integrated through its web application shell."
     },
     "technologiesLabel": "Technologies used",
     "architectureLabel": "Asynchronous write pipeline",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Distributed catalog with reads from MongoDB and asynchronous writes through RabbitMQ queues, built with Vue 3 and serverless functions.",
-      "problem": "Manage books, authors, and publishers without tightly coupling writes to direct database persistence.",
-      "contribution": "Integrated Vue interfaces, Netlify Functions endpoints, three entity queues, and task processors.",
-      "outcome": "Published application with an independent API, asynchronous messaging, and MongoDB Atlas persistence."
+      "description": "Catalog that decouples read operations from writes by processing tasks asynchronously."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Responsive web application for organizing a pet product catalog with clear navigation and a consistent experience across screen sizes.",
-      "outcome": "Published site with clearer structure, simple navigation and consistent mobile/desktop experience.",
-      "problem": "A static catalog needed stronger visual hierarchy, product organization and simple navigation.",
-      "contribution": "Responsive layout, section structure, reusable visual components and GitHub Pages publishing."
+      "description": "Web catalog of pet products with navigation that adapts to different devices.",
+      "imageAlt": "Preview of the Huellita PetShop web application and its pet product catalog."
     },
-    "moreOnGithub": "View more projects on GitHub"
+    "moreOnGithub": "View more projects on GitHub",
+    "taskProcessors": "Task processors"
   },
   "certifications": {
-    "eyebrow": "Credentials",
     "title": "Certifications",
-    "description": "Verifiable credentials from Microsoft and GitHub.",
     "viewCredential": "View credential"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's connect",
-    "description": "Open to Full Stack development opportunities in Costa Rica or remotely.",
+    "descriptionLead": "Open to software development opportunities in",
+    "descriptionTail": "or in remote roles.",
     "email": "Primary email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "channelsLabel": "Contact channels"
   },
   "footer": {
-    "built": "Designed and developed with React + Vite",
-    "rights": "All rights reserved."
+    "downloadCV": "Download CV"
   },
   "theme": {
     "light": "Light mode",
@@ -134,16 +115,17 @@
   },
   "accessibility": {
     "skipToContent": "Skip to main content",
+    "backToTop": "Back to top",
     "openMenu": "Open mobile navigation",
     "closeMenu": "Close mobile navigation",
     "mainNavigation": "Main navigation",
     "mobileNavigation": "Mobile navigation",
     "externalLink": "opens in a new tab",
-    "brandHome": "Andrea Carrillo, go to home"
+    "brandHome": "Andrea Carrillo Oporto, go to home"
   },
   "seo": {
     "title": "Andrea Carrillo Oporto | Full Stack Developer",
-    "description": "Portfolio of Andrea Carrillo Oporto, Full Stack Developer. Projects spanning web applications, APIs, databases, C++, WebAssembly, and microservices.",
+    "description": "Andrea Carrillo Oporto, Full Stack Developer focused on backend, data, automation and distributed systems. Selected projects and technical skills.",
     "imageAlt": "Professional portfolio of Andrea Carrillo Oporto",
     "locale": "en_US"
   }

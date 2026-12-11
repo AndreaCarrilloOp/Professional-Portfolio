@@ -1,7 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaGithub, FaRegPlayCircle } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { GITHUB_URL, PROJECTS } from "../../constants";
 import SectionHeader from "../ui/SectionHeader";
+import StableText from "../ui/StableText";
+import ManagedImage from "../ui/ManagedImage";
 
 function Projects() {
   const { t } = useTranslation();
@@ -10,9 +13,7 @@ function Projects() {
     <section id="projects" className="section-pad" aria-labelledby="projects-heading">
       <SectionHeader
         headingId="projects-heading"
-        eyebrowKey="projects.eyebrow"
         titleKey="projects.title"
-        descriptionKey="projects.description"
       />
       <div className="projects-grid">
         {PROJECTS.map((project) => (
@@ -33,57 +34,36 @@ function Projects() {
                     {project.image.avifSrcSet && (
                       <source type="image/avif" srcSet={project.image.avifSrcSet} sizes={project.image.sizes} />
                     )}
-                    {project.image.webpSrcSet && (
-                      <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
-                    )}
-                    <img
+                    <source type="image/webp" srcSet={project.image.webpSrcSet} sizes={project.image.sizes} />
+                    <ManagedImage
                       src={project.image.fallback}
-                      alt={t(project.imageAltKey || project.titleKey)}
+                      alt={t(project.imageAltKey)}
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
-                      width={project.image.width || undefined}
-                      height={project.image.height || undefined}
-                      sizes={project.image.sizes || undefined}
+                      width={project.image.width}
+                      height={project.image.height}
+                      sizes={project.image.sizes}
                     />
                   </picture>
                 </a>
               ) : (
                 <div className="project-architecture">
-                  <p className="project-architecture-heading">{t("projects.architectureLabel")}</p>
+                  <p className="project-architecture-heading"><StableText translationKey={"projects.architectureLabel"} /></p>
                   <ol className="project-architecture-flow">
                     {project.architecture.map((layer) => (
-                      <li key={layer}>{layer}</li>
+                      <li key={layer}>{layer === "Task processors" ? t("projects.taskProcessors") : layer}</li>
                     ))}
                   </ol>
                 </div>
               )}
             </div>
             <div className="project-content">
+              <h3><StableText translationKey={project.titleKey} /></h3>
               <div className="project-meta">
-                <span>{t(project.roleKey)} · {project.year}</span>
+                <span>{t(project.categoryKey)} · {project.year}</span>
               </div>
-              <h3>{t(project.titleKey)}</h3>
-              <p>{t(project.descriptionKey)}</p>
-              <details className="project-evidence" name="project-evidence">
-                <summary>
-                  <span>{t("projects.evidenceCta")}</span>
-                </summary>
-                <dl className="project-evidence-list">
-                  <div>
-                    <dt>{t("projects.labels.problem")}</dt>
-                    <dd>{t(project.problemKey)}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("projects.labels.contribution")}</dt>
-                    <dd>{t(project.contributionKey)}</dd>
-                  </div>
-                  <div>
-                    <dt>{t("projects.labels.outcome")}</dt>
-                    <dd>{t(project.outcomeKey)}</dd>
-                  </div>
-                </dl>
-              </details>
+              <p><StableText translationKey={project.descriptionKey} /></p>
               <ul className="tag-cloud" aria-label={t("projects.technologiesLabel")}>
                 {project.techs.map((tech) => (
                   <li className="tag" key={tech}>
@@ -104,12 +84,13 @@ function Projects() {
                 )}
                 {project.demo && (
                   <a
+                    className="project-demo-link"
                     href={project.demo}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${t("projects.demo")}: ${t(project.titleKey)}, ${t("accessibility.externalLink")}`}
                   >
-                    <FaExternalLinkAlt aria-hidden="true" /> {t("projects.demo")}
+                    <FaRegPlayCircle aria-hidden="true" /> {t("projects.demo")}
                   </a>
                 )}
               </div>
@@ -127,7 +108,7 @@ function Projects() {
         >
           <FaGithub aria-hidden="true" />
           <span>{t("projects.moreOnGithub")}</span>
-          <FaExternalLinkAlt aria-hidden="true" className="projects-more-external" />
+          <FiArrowUpRight aria-hidden="true" className="projects-more-external" />
         </a>
       </div>
     </section>

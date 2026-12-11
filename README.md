@@ -1,52 +1,24 @@
-# Andrea Carrillo Oporto · Full Stack Developer
+# Andrea Carrillo Oporto · Professional Portfolio
 
-Bilingual professional portfolio showcasing web applications, backend development, and distributed systems.
+Bilingual software development portfolio built with React, Vite and JavaScript.
 
-**[Live portfolio](https://andreacarrillo-portafolio.netlify.app/)** · [GitHub](https://github.com/AndreaCarrilloOp) · [LinkedIn](https://www.linkedin.com/in/andrea-carrillo-vlk/)
+[Live portfolio](https://andreacarrillo-portafolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/andrea-carrillo-vlk/)
 
-## Preview
+## Development
 
-| Light mode | Dark mode |
-| :---: | :---: |
-| ![Portfolio in light mode](docs/screenshots/portfolio-light.webp) | ![Portfolio in dark mode](docs/screenshots/portfolio-dark.webp) |
-
-## Highlights
-
-- **Selected projects:** Distributed Library Platform, SCRABBLE (C++ / WebAssembly), Bookstore RabbitMQ, and Huellita PetShop.
-- **Responsive and bilingual:** mobile-friendly layout, light/dark themes, English and Spanish content.
-- **Accessibility-focused:** semantic HTML, keyboard navigation, visible focus states, and reduced-motion support.
-- **Discoverability:** Open Graph previews, structured data, and search engine metadata.
-
-## Tech stack
-
-**React 19 · Vite 6 · JavaScript · CSS · i18next · React Icons**
-
-Built with **pnpm** and deployed on **Netlify**. Quality checks use ESLint, static tests, and automated browser accessibility checks through GitHub Actions.
-
-## Local development
-
-Requires **Node.js 24** and **pnpm 9.15.0**.
+Requires Node.js 24 and pnpm 9.15.0.
 
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
 pnpm dev
-```
-
-To check and build the project:
-
-```bash
-pnpm check
 pnpm build
-pnpm preview
 ```
 
-Netlify builds with `pnpm build` and publishes the `dist/` directory. Deployment settings are in [`netlify.toml`](netlify.toml).
+Netlify publishes `dist/`. Set `VITE_SITE_URL` only to override the canonical domain. Both CVs are linked in the footer.
+
+Development checks and audits are maintained on the `maintenance` branch. Production releases use selective commits to `main`.
 
 ## License
 
-Source code is available under the [MIT License](LICENSE). Personal photographs, ACO logos/branding, and original portfolio content are excluded from that license.
-
----
-
-Designed and developed by **Andrea Carrillo Oporto**.
+Source code: [MIT](LICENSE). Personal photographs, ACO branding and original portfolio content are excluded.
