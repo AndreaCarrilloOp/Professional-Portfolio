@@ -112,10 +112,20 @@
   --shadow: var(--shadow-md);
 
   --radius-lg: 24px;
+  --radius-card: 10px;
+  --radius-nav: 18px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-16: 64px;
   --content-max: 1600px;
   --content-readable: 860px;
   --content-readable-wide: 980px;
-  --content-gutter: clamp(24px, 3.5vw, 64px);
+  --content-gutter: clamp(var(--space-6), 3.5vw, var(--space-16));
+  --layout-gutter: var(--content-gutter);
   --section-space: 1rem;
   --section-gap: 1rem;
   --section-header-gap: 0.5rem;
@@ -123,7 +133,7 @@
   --action-size: 48px;
   --hero-action-size: 48px;
   --button-radius: 10px;
-  --button-gap: 8px;
+  --button-gap: var(--space-2);
   --button-highlight-light: 18%;
   --button-lowlight-light: 10%;
   --button-highlight-dark: 8%;
@@ -165,6 +175,14 @@
   --type-feature-copy: clamp(1rem, 1.25vw, 1.08rem);
   --type-label: 0.825rem;
   --type-metadata: 0.875rem;
+  --type-control: 0.92rem;
+  --type-label-compact: 0.82rem;
+  --type-control-primary: 0.95rem;
+  --type-tech: 0.86rem;
+  --leading-copy: 1.6;
+  --leading-label: 1.5;
+  --measure-section: 60ch;
+  --measure-project: 58ch;
   --credential-art-size: 48px;
   --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -189,6 +207,14 @@
 }
 @media (max-width: 360px) {
   :root { --type-hero-title: clamp(2.15rem, 14.2vw, 2.85rem); }
+}
+
+/* Shared outer edges for the navigation and content sections. */
+@media (max-width: 720px) {
+  :root { --layout-gutter: var(--space-6); }
+}
+@media (max-width: 375px) {
+  :root { --layout-gutter: var(--space-5); }
 }
 
 /* Shared vertical rhythm: two adjacent section paddings form the section gap. */

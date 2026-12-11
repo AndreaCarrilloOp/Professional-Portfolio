@@ -511,8 +511,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
   assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<dl className="about-copy">[\s\S]*?<\/dl>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
-  assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*60ch;/);
-  assert.match(css, /\.about-intro\s*\{[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*1\.6;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*var\(--measure-section\);/);
+  assert.match(css, /\.about-intro\s*\{[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*var\(--leading-copy\);[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
@@ -833,4 +833,26 @@ test("satin finish reuses existing palette and preserves accessible states", () 
   assert.match(css, /@media \(forced-colors: none\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /outline: 3px solid var\(--focus-ring\)/);
+});
+
+test("design system centralizes outer edges, readable measures and component roles", () => {
+  const tokens = load("src/styles/tokens.css");
+  const base = load("src/styles/base.css");
+  const components = load("src/styles/components.css");
+  const enhanced = load("src/styles/enhancements.css");
+  const hero = load("src/styles/hero.css");
+  assert.match(tokens, /--layout-gutter: var\(--content-gutter\)/);
+  assert.match(tokens, /@media \(max-width: 720px\)\s*\{\s*:root \{ --layout-gutter: var\(--space-6\)/);
+  assert.match(tokens, /@media \(max-width: 375px\)\s*\{\s*:root \{ --layout-gutter: var\(--space-5\)/);
+  assert.match(base, /\.section-pad\s*\{[^}]*width: min\(var\(--content-max\), calc\(100% - var\(--layout-gutter\)\)\)/);
+  assert.match(enhanced, /\.nav-container\s*\{[^}]*width: min\(var\(--content-max\), calc\(100% - var\(--layout-gutter\)\)\)/);
+  assert.doesNotMatch(hero, /\.hero-section\s*\{[^}]*\bwidth:/);
+  assert.doesNotMatch(hero, /\.hero-title\s*\{\s*\}/);
+  assert.match(tokens, /--radius-card: 10px;/);
+  assert.match(tokens, /--radius-nav: 18px;/);
+  assert.match(tokens, /--measure-section: 60ch;/);
+  assert.match(tokens, /--measure-project: 58ch;/);
+  assert.match(components, /\.project-links a\s*\{[^}]*font-size: var\(--type-control\)/);
+  assert.match(enhanced, /\.about-body\s*\{[^}]*max-inline-size: var\(--measure-section\)/);
+  assert.match(enhanced, /\.project-content > p\s*\{[^}]*max-width: var\(--measure-project\)/);
 });

@@ -34,17 +34,13 @@
   overflow-wrap: normal;
 }
 
-.hero-description {
-  max-width: 62ch;
-}
-
 .hero-actions,
 .hero-social-links {
   justify-content: flex-start;
 }
 
 .hero-cta-row {
-  gap: 12px;
+  gap: var(--space-3);
   inline-size: min(100%, 176px);
   max-inline-size: 100%;
 }
@@ -176,13 +172,6 @@
     padding-bottom: 8px;
   }
 
-  .hero-title {
-  }
-
-  .hero-description {
-    max-width: 560px;
-  }
-
   .hero-visual {
     width: 100%;
     max-width: 510px;
@@ -213,13 +202,6 @@
     padding-bottom: clamp(6px, 1vw, 14px);
   }
 
-  .hero-title {
-  }
-
-  .hero-description {
-    max-width: 620px;
-  }
-
   .hero-visual {
     max-width: 570px;
     min-height: clamp(520px, 42vw, 580px);
@@ -238,7 +220,6 @@
 
 @media (min-width: 641px) and (max-width: 899.98px) {
   .hero-section {
-    width: min(var(--content-max), calc(100% - var(--content-gutter)));
     padding-top: 104px;
   }
 
@@ -248,14 +229,6 @@
 
   .hero-copy {
     width: min(100%, 680px);
-  }
-
-  .hero-title {
-  }
-
-  .hero-description {
-    max-width: 60ch;
-    font-size: 1.05rem;
   }
 
   .hero-actions,
@@ -281,12 +254,11 @@
 
 @media (max-width: 640px) {
   .hero-section {
-    width: calc(100% - 24px);
     padding-top: 92px;
   }
 
   .hero-grid {
-    gap: 20px;
+    gap: var(--space-5);
   }
 
   .hero-copy,
@@ -305,12 +277,6 @@
   .hero-name-first,
   .hero-name-last {
     display: inline;
-  }
-
-  .hero-description {
-    max-width: 100%;
-    font-size: 0.97rem;
-    line-height: 1.65;
   }
 
 
@@ -347,15 +313,7 @@
 
 @media (max-width: 480px) {
   .hero-section {
-    width: calc(100% - 24px);
     padding-top: 88px;
-  }
-
-  .hero-title {
-  }
-
-  .hero-description {
-    font-size: 0.94rem;
   }
 
   .hero-cta-row {
@@ -379,9 +337,6 @@
 }
 
 @media (max-width: 360px) {
-  .hero-title {
-  }
-
   .hero-name-first,
   .hero-name-last {
     display: block;
@@ -395,12 +350,6 @@
   .portrait-card {
     width: min(100%, 320px);
     height: clamp(270px, 92vw, 320px);
-  }
-}
-
-@media (max-width: 375px) {
-  .hero-section {
-    width: calc(100% - 20px);
   }
 }
 
@@ -421,7 +370,7 @@
   font-size: clamp(0.76rem, 1vw, 0.86rem);
   font-weight: 700;
   letter-spacing: 0.085em;
-  line-height: 1.5;
+  line-height: var(--leading-label);
   text-transform: uppercase;
 }
 
@@ -738,7 +687,7 @@
   color: var(--text);
   font-size: 1rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: var(--leading-label);
   overflow-wrap: anywhere;
 }
 
@@ -883,7 +832,7 @@
   }
 
   .hero-kicker {
-    font-size: 0.82rem;
+    font-size: var(--type-label-compact);
     letter-spacing: 0.045em;
   }
 
@@ -893,7 +842,7 @@
 
   .hero-copy .hero-description {
     max-width: 48ch;
-    line-height: 1.6;
+    line-height: var(--leading-copy);
   }
 
   .hero-meta {
