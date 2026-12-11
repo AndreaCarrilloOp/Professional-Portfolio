@@ -1660,6 +1660,11 @@ main:focus-visible {
 :root:not(.dark) .footer {
   --button-highlight: var(--button-highlight-dark);
   --button-lowlight: var(--button-lowlight-dark);
+  --button-hover-weight: var(--button-hover-weight-dark);
+  --button-active-weight: var(--button-active-weight-dark);
+  --button-relief: var(--button-relief-dark);
+  --button-relief-hover: var(--button-relief-hover-dark);
+  --button-relief-pressed: var(--button-relief-pressed-dark);
   --footer-background: var(--satin-black);
   --footer-background-raised: var(--palette-dark-card);
   --footer-text: var(--palette-white);
@@ -1673,6 +1678,11 @@ main:focus-visible {
 .dark .footer {
   --button-highlight: var(--button-highlight-light);
   --button-lowlight: var(--button-lowlight-light);
+  --button-hover-weight: var(--button-hover-weight-light);
+  --button-active-weight: var(--button-active-weight-light);
+  --button-relief: var(--button-relief-light);
+  --button-relief-hover: var(--button-relief-hover-light);
+  --button-relief-pressed: var(--button-relief-pressed-light);
   --footer-background: var(--palette-ice);
   --footer-background-raised: var(--satin-silver);
   --footer-text: var(--palette-ink);
@@ -2053,16 +2063,18 @@ main:focus-visible {
     --button-tint: var(--primary-strong);
     --button-highlight: var(--button-highlight-light);
     --button-lowlight: var(--button-lowlight-light);
+    --button-hover-weight: var(--button-hover-weight-light);
+    --button-active-weight: var(--button-active-weight-light);
     --cta-foreground: var(--on-primary);
   }
 
   :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):is(:hover, :focus-visible) {
-    --button-state: 8%;
+    --button-state: var(--button-hover-weight);
     box-shadow: var(--button-relief-hover);
   }
 
   :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top):active {
-    --button-state: 4%;
+    --button-state: var(--button-active-weight);
     box-shadow: var(--button-relief-pressed);
   }
 

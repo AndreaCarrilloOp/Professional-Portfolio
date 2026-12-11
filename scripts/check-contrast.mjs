@@ -147,7 +147,6 @@ for (const [label, foregroundToken, backgroundToken, minimum] of footerPairs) {
 }
 
 // Check every opaque gradient stop for the satin controls in every state.
-const satinStates = [0, 0.08, 0.04];
 const light = themes.light;
 const read = (theme, name) => readHexToken(theme, name);
 const percent = (name) => {
@@ -163,6 +162,7 @@ for (const [label, fill, tint, foregrounds, finish] of [
   ["inverse dark footer", read(light, "palette-dark-card"), read(light, "palette-champagne"), [read(light, "palette-white"), read(light, "palette-champagne")], "dark"],
   ["inverse light footer", read(light, "satin-silver"), read(light, "palette-bronze"), [read(light, "palette-ink"), read(light, "palette-bronze")], "light"],
 ]) {
+  const satinStates = [0, percent("button-hover-weight-" + finish), percent("button-active-weight-" + finish)];
   for (const weight of satinStates) {
     const shade = mixHex(tint, fill, weight);
     const stops = [

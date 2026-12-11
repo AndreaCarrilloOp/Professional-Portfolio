@@ -1397,6 +1397,19 @@ class PortfolioSmokeTests(unittest.TestCase):
                             # Verify the rendered bevel and 4px molded base, not just any shadow.
                             self.assertIn("0px 2px 0px", normal[1], selector)
                             self.assertIn("0px 4px 1px", normal[1], selector)
+                            finish = "dark" if (theme == "light") == selector.startswith(".footer") else "light"
+                            material = element.evaluate("""el => {
+                                const s = getComputedStyle(el);
+                                const read = key => s.getPropertyValue(key).trim();
+                                return {relief: read("--button-relief"), dark: read("--button-relief-dark"),
+                                        light: read("--button-relief-light"), highlight: read("--button-highlight"),
+                                        weight: read("--button-hover-weight")};
+                            }""")
+                            self.assertNotEqual(material["dark"], material["light"], selector)
+                            self.assertEqual(material["relief"], material[finish], selector)
+                            if selector != ".hero-cta-primary":
+                                self.assertEqual(material["highlight"], "8%" if finish == "dark" else "18%", selector)
+                                self.assertEqual(material["weight"], "4%" if finish == "dark" else "8%", selector)
                             element.hover()
                             hover = element.evaluate("el => getComputedStyle(el).boxShadow")
                             self.assertNotEqual(normal[1], hover, selector)
