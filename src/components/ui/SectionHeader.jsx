@@ -1,13 +1,10 @@
 import StableText from "./StableText";
 
-function SectionHeader({ eyebrowKey, titleKey, descriptionKey, headingId }) {
+function SectionHeader({ eyebrowKey, titleKey, headingId }) {
   return (
     <div className="section-header section-header-left">
-      <span className="eyebrow"><StableText translationKey={eyebrowKey} /></span>
+      {eyebrowKey && <span className="eyebrow"><StableText translationKey={eyebrowKey} /></span>}
       <h2 id={headingId} className="section-title"><StableText translationKey={titleKey} /></h2>
-      {descriptionKey && (
-        <p className="section-description"><StableText translationKey={descriptionKey} /></p>
-      )}
     </div>
   );
 }

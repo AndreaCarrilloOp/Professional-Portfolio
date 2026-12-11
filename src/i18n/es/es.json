@@ -13,8 +13,8 @@
     "ctaProjects": "Ver proyectos",
     "status": "Disponible para oportunidades",
     "descriptionLead": "Desarrollo",
-    "descriptionHighlight": "aplicaciones web, APIs y sistemas distribuidos,",
-    "descriptionTail": "con especial interés en backend, datos, automatización y calidad de software.",
+    "descriptionHighlight": "aplicaciones web y servicios",
+    "descriptionTail": "que integran datos, lógica de negocio y procesos.",
     "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
@@ -25,40 +25,36 @@
   "about": {
     "eyebrow": "Trayectoria profesional",
     "title": "Sobre mí",
-    "intro": "Mi enfoque de desarrollo de software combina la formación académica, la investigación aplicada y el interés por comprender cómo y por qué funcionan los sistemas.",
+    "intro": "Valoro comprender el motivo de cada decisión técnica, explorar alternativas y mejorar lo que construyo mediante la práctica y la colaboración.",
     "diploma": "Diplomado en Informática",
     "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
     "licentiate": "Licenciatura en Informática",
-    "research": "En curso · Investigación aplicada en PLN"
+    "research": "En curso · Investigación en procesamiento de lenguaje natural (PLN)"
   },
   "skills": {
-    "eyebrow": "Especialidades",
     "title": "Habilidades técnicas",
-    "description": "Cuatro áreas de trabajo: backend, datos, frontend y entrega de software.",
     "frontend": {
       "title": "Frontend",
-      "description": "Interfaces adaptables y accesibles."
+      "description": "Interfaces accesibles."
     },
     "backend": {
       "title": "Backend y APIs",
-      "description": "Servicios, lógica de negocio e integración."
+      "description": "Servicios e integración."
     },
     "databases": {
       "title": "Bases de datos",
-      "description": "Modelado SQL, NoSQL y bases de datos administradas."
+      "description": "Modelado y persistencia."
     },
     "cloud": {
       "title": "Cloud, DevOps y calidad",
-      "description": "Despliegue, automatización y validación de aplicaciones.",
+      "description": "Entrega y verificación.",
       "delivery": "Despliegue y automatización",
       "testing": "Pruebas y validación",
       "versionControl": "Control de versiones"
     }
   },
   "projects": {
-    "eyebrow": "Portafolio",
     "title": "Proyectos",
-    "description": "Proyectos seleccionados de sistemas distribuidos, C++/WebAssembly, mensajería asíncrona e interfaces web.",
     "repo": "GitHub",
     "demo": "Ver demo",
     "roles": {
@@ -68,24 +64,24 @@
     },
     "scrabble": {
       "title": "Scrabble · Web Edition",
-      "description": "Juego de palabras con motor de reglas C++17 adaptado al navegador con WebAssembly. Tablero de 15 × 15, bonificaciones y partidas locales de 2 a 4 jugadores.",
+      "description": "Juego multijugador local con tablero de 15 × 15, validación de reglas y cálculo de puntuaciones en el navegador.",
       "imageAlt": "Captura de Scrabble Web Edition: tablero de 15 × 15 casillas con bonificaciones y formulario de nueva partida para jugadores locales."
     },
     "viewFullImage": "Ampliar captura",
     "distributedLibrary": {
       "title": "Plataforma de Biblioteca Distribuida",
-      "description": "Arquitectura distribuida con cuatro microfrontends, microservicios independientes y datos en PostgreSQL, Cloudflare D1 y Turso.",
+      "description": "Plataforma bibliotecaria que integra cuatro microfrontends y servicios independientes mediante una interfaz unificada.",
       "imageAlt": "Vista previa de la plataforma de biblioteca distribuida y su interfaz integrada mediante un shell web."
     },
     "technologiesLabel": "Tecnologías utilizadas",
     "architectureLabel": "Flujo de escritura asíncrona",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Catálogo distribuido con lecturas en MongoDB y escrituras asíncronas por colas RabbitMQ, creado con Vue 3 y funciones serverless."
+      "description": "Catálogo que separa las consultas de las escrituras mediante el procesamiento asíncrono de tareas."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Aplicación web adaptable para un catálogo de productos para mascotas, con navegación clara y experiencia consistente en distintas pantallas.",
+      "description": "Catálogo web de productos para mascotas con navegación adaptable a distintos dispositivos.",
       "imageAlt": "Vista de la aplicación web Huellita PetShop, con su catálogo de productos para mascotas."
     },
     "moreOnGithub": "Ver más proyectos en GitHub",
@@ -98,14 +94,14 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Conversemos",
-    "description": "Abierta a oportunidades Full Stack en Costa Rica o en modalidad remota.",
+    "description": "Abierta a oportunidades de desarrollo de software en Costa Rica o en modalidad remota.",
     "email": "Correo principal",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "channelsLabel": "Canales de contacto"
   },
   "footer": {
-    "built": "Diseñado y desarrollado con React + Vite"
+    "downloadCV": "Descargar CV"
   },
   "theme": {
     "light": "Modo claro",

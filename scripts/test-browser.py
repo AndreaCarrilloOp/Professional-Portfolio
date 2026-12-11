@@ -1580,6 +1580,14 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(page.locator(".hero-cta-primary span").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
                         self.assertEqual(page.get_by_role("link", name="Ver proyectos" if language == "es" else "View Projects", exact=True).count(), 1)
                         self.assertEqual(page.locator("#home a[download]").count(), 0)
+                        cv = page.locator(".footer-cv")
+                        filename = f"Andrea-Carrillo-CV-{language.upper()}.pdf"
+                        self.assertEqual(cv.get_attribute("download"), filename)
+                        self.assertTrue(cv.get_attribute("href").endswith("/cv/" + filename))
+                        self.assertEqual(cv.inner_text(), "Descargar CV" if language == "es" else "Download CV")
+                        response = page.request.get(BASE_URL + "/cv/" + filename)
+                        self.assertTrue(response.ok)
+                        self.assertTrue(response.body().startswith(b"%PDF-"))
                         page.locator(".language-button").click()
                 finally:
                     page.close()

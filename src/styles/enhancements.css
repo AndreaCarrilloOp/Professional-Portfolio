@@ -611,8 +611,7 @@ main:focus-visible {
   filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent-cyan) 24%, transparent));
 }
 
-.hero-description strong,
-.section-description strong {
+.hero-description strong {
   color: var(--secondary);
 }
 
@@ -860,7 +859,7 @@ main:focus-visible {
     padding-block: 20px 28px;
   }
 
-  .footer-credit {
+  .footer-cv {
     text-align: left;
   }
 }
@@ -896,7 +895,6 @@ main:focus-visible {
   text-wrap: balance;
 }
 
-.section-description,
 .project-content > p {
   max-width: 68ch;
   line-height: 1.65;
@@ -1015,16 +1013,6 @@ main:focus-visible {
 .section-header .eyebrow {
   color: var(--accent-champagne);
   letter-spacing: 0.065em;
-}
-
-.section-header .section-description {
-  line-height: var(--leading-copy);
-}
-
-.section-header-left .section-description {
-  margin-inline: 0;
-  max-width: var(--measure-section);
-  text-align: left;
 }
 
 .skills-grid .skill-card {
@@ -1718,7 +1706,7 @@ main:focus-visible {
 
 .footer .footer-contact-intro p,
 .footer .footer-identity small,
-.footer .footer-credit {
+.footer .footer-cv {
   color: var(--footer-muted);
 }
 
@@ -2164,7 +2152,7 @@ main:focus-visible {
   .footer .footer-contact-title,
   .footer .footer-contact-intro p,
   .footer .footer-identity small,
-  .footer .footer-credit,
+  .footer .footer-cv,
   .footer .footer-identity strong {
     color: CanvasText;
     -webkit-text-fill-color: CanvasText;

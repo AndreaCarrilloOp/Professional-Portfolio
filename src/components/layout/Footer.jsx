@@ -3,7 +3,9 @@ import { COPYRIGHT_NAME } from "../../constants";
 import Contact from "../sections/Contact";
 
 function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const cvLanguage = i18n.resolvedLanguage === "en" ? "EN" : "ES";
+  const cvFile = `Andrea-Carrillo-CV-${cvLanguage}.pdf`;
   return (
     <footer className="footer">
       <Contact />
@@ -11,7 +13,7 @@ function Footer() {
         <div className="footer-identity">
           <small>© {new Date().getFullYear()} · {COPYRIGHT_NAME}</small>
         </div>
-        <span className="footer-credit">{t("footer.built")}</span>
+        <a className="footer-cv" href={`${import.meta.env.BASE_URL}cv/${cvFile}`} download={cvFile}>{t("footer.downloadCV")}</a>
       </div>
     </footer>
   );

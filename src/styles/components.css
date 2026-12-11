@@ -277,16 +277,6 @@
   margin: 0;
   font-size: var(--type-section-title);
 }
-.section-description {
-  max-width: var(--content-readable-wide);
-  margin: 0 auto;
-  color: var(--muted);
-  line-height: 1.75;
-  font-size: var(--type-section-copy);
-}
-.section-header-left .section-description {
-  margin-left: 0;
-}
 .card {
   border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line));
   border-radius: var(--radius-lg);
@@ -766,14 +756,21 @@
 }
 
 .footer-identity small,
-.footer-credit {
+.footer-cv {
   color: var(--muted);
   line-height: var(--leading-label);
 }
 
-.footer-credit {
+.footer-cv {
   font-size: 0.85rem;
   text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footer-cv:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .footer strong {

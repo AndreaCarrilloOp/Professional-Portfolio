@@ -103,7 +103,7 @@ export const SKILLS = [
     icon: FaCode,
     titleKey: "skills.backend.title",
     descriptionKey: "skills.backend.description",
-    items: ["Python", "FastAPI", "C++", "SQLAlchemy"],
+    items: ["Python", "FastAPI", "C++", "SQLAlchemy", "RabbitMQ"],
   },
   {
     id: "databases",
@@ -117,7 +117,7 @@ export const SKILLS = [
     icon: FaCode,
     titleKey: "skills.frontend.title",
     descriptionKey: "skills.frontend.description",
-    items: ["React", "Vue", "HTML", "CSS", "Vite", "Figma"],
+    items: ["JavaScript", "React", "Vue", "HTML", "CSS", "Vite", "Figma"],
   },
   {
     id: "cloud",
@@ -146,7 +146,7 @@ export const PROJECTS = [
     demo: "https://iframe-shell.vercel.app/",
     year: "2026",
     categoryKey: "projects.roles.distributed",
-    techs: ["Vue 3", "Microservices", "PostgreSQL", "Cloudflare D1"],
+    techs: ["Vue 3", "Microservices", "PostgreSQL", "Cloudflare D1", "Turso"],
     featured: true,
   },
   {

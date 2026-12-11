@@ -13,8 +13,8 @@
     "ctaProjects": "View Projects",
     "status": "Available for opportunities",
     "descriptionLead": "I develop",
-    "descriptionHighlight": "web applications, APIs and distributed systems,",
-    "descriptionTail": "with a focus on backend, data, automation and software quality.",
+    "descriptionHighlight": "web applications and services",
+    "descriptionTail": "that integrate data, business logic, and processes.",
     "techLabel": "TECHNOLOGIES I WORK WITH",
     "techHint": "Swipe to see more",
     "primaryActionsLabel": "Primary portfolio actions",
@@ -25,40 +25,36 @@
   "about": {
     "eyebrow": "Professional background",
     "title": "About Me",
-    "intro": "My approach to software development combines academic training, applied research, and an interest in understanding how and why systems work.",
+    "intro": "I value understanding the reasoning behind technical decisions, exploring alternatives, and refining what I build through practice and collaboration.",
     "diploma": "Diploma in Computer Science",
     "bachelor": "Bachelor’s in Information Systems Engineering",
     "licentiate": "Licentiate in Computer Science",
-    "research": "In progress · Applied NLP research"
+    "research": "In progress · Research in natural language processing (NLP)"
   },
   "skills": {
-    "eyebrow": "Expertise",
     "title": "Technical skills",
-    "description": "Four areas of focus: backend, data, frontend and software delivery.",
     "frontend": {
       "title": "Frontend",
-      "description": "Responsive and accessible interfaces."
+      "description": "Accessible interfaces."
     },
     "backend": {
       "title": "Backend & APIs",
-      "description": "Services, business logic, and integration."
+      "description": "Services and integration."
     },
     "databases": {
       "title": "Databases",
-      "description": "SQL and NoSQL modeling, plus managed databases."
+      "description": "Data modeling and storage."
     },
     "cloud": {
       "title": "Cloud, DevOps & quality",
-      "description": "Application deployment, automation, and validation.",
+      "description": "Delivery and verification.",
       "delivery": "Deployment and automation",
       "testing": "Testing and validation",
       "versionControl": "Version control"
     }
   },
   "projects": {
-    "eyebrow": "Portfolio",
     "title": "Projects",
-    "description": "Selected projects in distributed systems, C++/WebAssembly, asynchronous messaging and web interfaces.",
     "repo": "GitHub",
     "demo": "View demo",
     "roles": {
@@ -68,24 +64,24 @@
     },
     "scrabble": {
       "title": "Scrabble · Web Edition",
-      "description": "Word game with a C++17 rules engine adapted for the browser using WebAssembly. A 15 × 15 board, bonus squares, and local games for 2–4 players.",
+      "description": "Local multiplayer word game with a 15 × 15 board, rule validation, and score calculation in the browser.",
       "imageAlt": "Scrabble Web Edition screenshot showing a 15 × 15 board with bonus squares and a local multiplayer new-game form."
     },
     "viewFullImage": "View full-size screenshot",
     "distributedLibrary": {
       "title": "Distributed Library Platform",
-      "description": "Distributed architecture with four microfrontends, independent microservices, and data in PostgreSQL, Cloudflare D1, and Turso.",
+      "description": "Library platform that integrates four microfrontends and independent services through a unified interface.",
       "imageAlt": "Preview of the distributed library platform integrated through its web application shell."
     },
     "technologiesLabel": "Technologies used",
     "architectureLabel": "Asynchronous write pipeline",
     "bookstore": {
       "title": "Bookstore · RabbitMQ",
-      "description": "Distributed catalog with MongoDB reads and asynchronous writes via RabbitMQ queues, built with Vue 3 and serverless functions."
+      "description": "Catalog that decouples read operations from writes by processing tasks asynchronously."
     },
     "petshop": {
       "title": "Huellita PetShop",
-      "description": "Responsive web application for a catalog of pet products, with clear navigation and a consistent experience across screen sizes.",
+      "description": "Web catalog of pet products with navigation that adapts to different devices.",
       "imageAlt": "Preview of the Huellita PetShop web application and its pet product catalog."
     },
     "moreOnGithub": "View more projects on GitHub",
@@ -98,14 +94,14 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's connect",
-    "description": "Open to Full Stack opportunities in Costa Rica or in remote roles.",
+    "description": "Open to software development opportunities in Costa Rica or in remote roles.",
     "email": "Primary email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "channelsLabel": "Contact channels"
   },
   "footer": {
-    "built": "Designed and developed with React + Vite"
+    "downloadCV": "Download CV"
   },
   "theme": {
     "light": "Light mode",

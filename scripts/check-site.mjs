@@ -29,12 +29,10 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
   const english = json("src/i18n/en/en.json");
   const keys = [
     "about.intro",
-    "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
     "skills.databases.description",
     "skills.cloud.description",
-    "projects.description",
     "projects.scrabble.description",
     "projects.distributedLibrary.description",
     "projects.bookstore.description",
@@ -480,7 +478,11 @@ test("primary section order matches desktop and mobile navigation", () => {
   assert.doesNotMatch(hero, /href="#contact"/);
 });
 
-test("Hero has one localized action and archived PDFs retain integrity", () => {
+test("Hero has one localized action and the footer exposes both localized PDFs", () => {
+  const footer = load("src/components/layout/Footer.jsx");
+  assert.match(footer, /i18n\.resolvedLanguage === "en" \? "EN" : "ES"/);
+  assert.match(footer, /download=\{cvFile\}/);
+  assert.match(footer, /footer\.downloadCV/);
   const hero = load("src/components/sections/Hero.jsx");
   assert.doesNotMatch(hero, /cvLanguage|cvFile|ctaResume|hero-cta-secondary|\bdownload=/);
   assert.match(hero, /href="#projects" className="btn btn-primary hero-cta-primary"/);
@@ -744,7 +746,10 @@ test("professional content and technology lists are coherent in both languages",
   for (const lang of ["es", "en"]) {
     const copy = json("src/i18n/" + lang + "/" + lang + ".json");
     assert.ok(copy.projects.petshop.imageAlt.length > copy.projects.petshop.title.length);
-    assert.ok(!/Cuatro proyectos Full Stack|Four Full Stack projects/.test(copy.projects.description));
+    assert.equal(copy.projects.description, undefined);
+    assert.equal(copy.skills.description, undefined);
+    assert.equal(copy.projects.eyebrow, undefined);
+    assert.equal(copy.skills.eyebrow, undefined);
     assert.ok(copy.projects.taskProcessors);
   }
 });
@@ -854,4 +859,18 @@ test("design system centralizes outer edges, readable measures and component rol
   assert.match(components, /\.project-links a\s*\{[^}]*font-size: var\(--type-control\)/);
   assert.match(enhanced, /\.about-body\s*\{[^}]*max-inline-size: var\(--measure-section\)/);
   assert.match(enhanced, /\.project-content > p\s*\{[^}]*max-width: var\(--measure-project\)/);
+});
+
+test("Content stays concise and the carousel is covered by technical skills", () => {
+  const constants = load("src/constants.js");
+  const stack = constants.split("export const TECH_STACK = [")[1].split("];")[0];
+  const skills = constants.split("export const SKILLS = [")[1].split("];")[0];
+  const labels = [...stack.matchAll(/label: "([^"]+)"/g)].map(match => match[1]);
+  for (const label of labels) assert.ok(skills.includes(JSON.stringify(label)), label);
+  for (const lang of ["es", "en"]) {
+    const copy = json("src/i18n/" + lang + "/" + lang + ".json");
+    assert.ok(copy.footer.downloadCV);
+    assert.equal(copy.footer.built, undefined);
+    assert.match(copy.about.research, lang === "es" ? /procesamiento de lenguaje natural/ : /natural language processing/);
+  }
 });
