@@ -13,18 +13,22 @@ function About() {
             titleKey="about.title"
           />
           <div className="about-body">
-            <p className="about-intro"><StableText translationKey="about.intro" /></p>
-            <div className="about-education">
-              <h3 className="about-university" id="about-university" lang="es">Universidad Nacional</h3>
-              <ol className="about-timeline" aria-labelledby="about-university" role="list">
-                <li><StableText translationKey="about.diploma" /></li>
-                <li><StableText translationKey="about.bachelor" /></li>
-                <li>
-                  <StableText translationKey="about.licentiate" />
-                  <p className="about-degree"><StableText translationKey="about.research" /></p>
-                </li>
-              </ol>
-            </div>
+            <ol className="about-timeline" aria-labelledby="about-heading" role="list">
+              <li>
+                <h3 className="about-milestone" lang="es">Universidad Nacional</h3>
+                <p className="about-degree"><StableText translationKey="about.diploma" /></p>
+                <p className="about-degree"><StableText translationKey="about.bachelor" /></p>
+                <p className="about-degree"><StableText translationKey="about.licentiate" /></p>
+              </li>
+              <li>
+                <h3 className="about-milestone"><StableText translationKey="about.researchTitle" /></h3>
+                <p className="about-degree"><StableText translationKey="about.research" /></p>
+              </li>
+              <li>
+                <h3 className="about-milestone"><StableText translationKey="about.developmentTitle" /></h3>
+                <p className="about-degree"><StableText translationKey="about.development" /></p>
+              </li>
+            </ol>
           </div>
         </div>
         <Certifications />

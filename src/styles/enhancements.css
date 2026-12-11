@@ -1132,27 +1132,13 @@ main:focus-visible {
   max-inline-size: var(--measure-section);
 }
 
-.about-intro {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--type-body);
-  line-height: var(--leading-copy);
-  overflow-wrap: anywhere;
-}
-
-.about-education {
-  display: grid;
-  gap: var(--section-header-gap);
-  min-inline-size: 0;
-}
-
-.about-university,
+.about-milestone,
 .about-degree {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.about-university {
+.about-milestone {
   color: var(--text);
   font-size: var(--type-body);
   font-weight: 600;

@@ -587,14 +587,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 eyebrow: box('#about .eyebrow'),
                                 profile: box('#about-heading'),
                                 credentials: box('#certifications-heading'),
-                                intro: box('.about-intro'),
-                                profileContent: box('.about-education'),
-                                introWidth: document.querySelector('.about-intro').clientWidth,
-                                introScroll: document.querySelector('.about-intro').scrollWidth,
+                                timeline: box('.about-timeline'),
                                 badges: box('.credential-badges'),
                                 linksTop: box('.credential-badge').top,
                                 columns: getComputedStyle(document.querySelector('.about-layout')).gridTemplateColumns.split(' ').map(parseFloat),
-                                rows: [...document.querySelectorAll('.about-intro, .about-education, .about-timeline > li')].map(el => ({
+                                rows: [...document.querySelectorAll('.about-timeline > li')].map(el => ({
                                   width: el.clientWidth, scroll: el.scrollWidth
                                 })),
                                 links: [...document.querySelectorAll('.credential-badge')].map(el => ({
@@ -606,18 +603,16 @@ class PortfolioSmokeTests(unittest.TestCase):
                               };
                             }""")
                             self.assertGreaterEqual(layout["profile"]["top"], layout["eyebrow"]["bottom"] - 1)
-                            self.assertEqual(len(layout["rows"]), 5)
-                            self.assertEqual(page.locator("#about .about-copy").count(), 0)
-                            self.assertEqual(page.locator("#about .about-education").count(), 1)
+                            self.assertEqual(len(layout["rows"]), 3)
+                            self.assertEqual(page.locator("#about .about-copy, #about .about-intro").count(), 0)
+                            self.assertEqual(page.locator("#about .about-timeline").count(), 1)
                             self.assertEqual(page.locator(".about-timeline > li").count(), 3)
-                            self.assertEqual(page.locator(".about-university").inner_text(), "Universidad Nacional")
-                            self.assertEqual(page.locator(".about-degree .stable-text-variant:not([aria-hidden])").get_attribute("lang"), language)
-                            intro = page.locator(".about-intro .stable-text-variant:not([aria-hidden])")
-                            self.assertEqual(intro.get_attribute("lang"), language)
-                            self.assertGreater(len(intro.text_content()), 100)
-                            self.assertLessEqual(layout["introScroll"], layout["introWidth"] + 1)
-                            self.assertGreaterEqual(layout["intro"]["top"], layout["profile"]["bottom"] - 1)
-                            self.assertGreaterEqual(layout["profileContent"]["top"], layout["intro"]["bottom"] - 1)
+                            self.assertEqual(page.locator(".about-milestone").first.inner_text(), "Universidad Nacional")
+                            descriptions = page.locator(".about-degree .stable-text-variant:not([aria-hidden])")
+                            self.assertEqual(descriptions.count(), 5)
+                            for description in descriptions.all():
+                                self.assertEqual(description.get_attribute("lang"), language)
+                            self.assertGreaterEqual(layout["timeline"]["top"], layout["profile"]["bottom"] - 1)
                             self.assertEqual(len(layout["links"]), 3)
                             for row in layout["rows"]:
                                 self.assertLessEqual(row["scroll"], row["width"] + 1)
@@ -638,11 +633,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 self.assertAlmostEqual(layout["columns"][0] / sum(layout["columns"]), 0.55, delta=0.002)
                                 self.assertGreaterEqual(layout["credentials"]["top"], layout["eyebrow"]["bottom"] - 1)
                                 self.assertAlmostEqual(layout["profile"]["bottom"], layout["credentials"]["bottom"], delta=2)
-                                self.assertAlmostEqual(layout["intro"]["top"], layout["linksTop"], delta=2)
+                                self.assertAlmostEqual(layout["timeline"]["top"], layout["linksTop"], delta=2)
                                 self.assertGreater(layout["credentials"]["left"], layout["profile"]["left"])
                             else:
                                 self.assertEqual(len(layout["columns"]), 1)
-                                self.assertGreaterEqual(layout["credentials"]["top"], layout["profileContent"]["bottom"] - 1)
+                                self.assertGreaterEqual(layout["credentials"]["top"], layout["timeline"]["bottom"] - 1)
                 finally:
                     page.close()
 

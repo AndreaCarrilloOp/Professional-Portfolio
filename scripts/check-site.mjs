@@ -28,7 +28,6 @@ test("visible bilingual paragraphs keep comparable text lengths", () => {
   const spanish = json("src/i18n/es/es.json");
   const english = json("src/i18n/en/en.json");
   const keys = [
-    "about.intro",
     "skills.description",
     "skills.frontend.description",
     "skills.backend.description",
@@ -507,9 +506,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<div className="about-education">[\s\S]*?<\/ol>\s*<\/div>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
+  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<ol className="about-timeline"[\s\S]*?<\/ol>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
   assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*var\(--measure-section\);/);
-  assert.match(css, /\.about-intro\s*\{[^}]*color:\s*var\(--text\);[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*var\(--leading-copy\);[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
@@ -522,7 +520,6 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /#about \.certifications-section\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*2 \/ span 2;[^}]*grid-template-rows:\s*subgrid;/);
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(css, /\.about-education\s*\{[^}]*display:\s*grid;/);
   assert.doesNotMatch(css, /\.about-copy\b/);
   assert.match(css, /\.about-timeline\s*\{[^}]*border-inline-start:\s*1px solid var\(--line\);/);
   assert.match(css, /\.about-timeline > li\s*\{[^}]*overflow-wrap:\s*anywhere;/);
@@ -533,8 +530,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(nav, /Number\.parseFloat\(getComputedStyle\(document\.documentElement\)\.scrollPaddingTop\)/);
   assert.match(nav, /const line = clearance \+ 24;/);
   assert.match(nav, /sections\.findLast\(section => section\.getBoundingClientRect\(\)\.top <= line\)/);
-  assert.equal(json("src/i18n/es/es.json").about.title, "Sobre mí");
-  assert.equal(json("src/i18n/en/en.json").about.title, "About Me");
+  assert.equal(json("src/i18n/es/es.json").about.title, "Formación y desarrollo");
+  assert.equal(json("src/i18n/en/en.json").about.title, "Education & Development");
 });
 
 test("Hero typing cycles through bilingual roles and preserves layout and controls", () => {
@@ -582,8 +579,8 @@ test("About supports immediate semantic scanning and readable credential links",
   const enhanced = load("src/styles/enhancements.css");
   assert.doesNotMatch(about, /reveal-up|about-card/);
   assert.doesNotMatch(about, /<dl>|<dt>|<dd>|about-copy/);
-  assert.match(about, /<ol className="about-timeline" aria-labelledby="about-university" role="list">/);
-  assert.match(about, /about.intro[\s\S]*Universidad Nacional[\s\S]*about.diploma[\s\S]*about.bachelor[\s\S]*about.licentiate[\s\S]*about.research/);
+  assert.match(about, /<ol className="about-timeline" aria-labelledby="about-heading" role="list">/);
+  assert.match(about, /Universidad Nacional[\s\S]*about.diploma[\s\S]*about.bachelor[\s\S]*about.licentiate[\s\S]*about.researchTitle[\s\S]*about.research[\s\S]*about.developmentTitle[\s\S]*about.development/);
   assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
@@ -593,11 +590,11 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(css, /\.credential-name\s*\{[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
   assert.match(css, /\.credential-badges\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(enhanced, /\.about-university\s*\{[^}]*font-weight:\s*600;/);
+  assert.match(enhanced, /\.about-milestone\s*\{[^}]*font-weight:\s*600;/);
   assert.match(enhanced, /\.about-degree\s*\{[^}]*color:\s*var\(--muted\)/);
   for (const locale of ["es", "en"]) {
     const copy = json("src/i18n/" + locale + "/" + locale + ".json");
-    for (const key of ["intro", "diploma", "bachelor", "licentiate", "research"]) assert.ok(copy.about[key]);
+    for (const key of ["diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]) assert.ok(copy.about[key]);
     assert.equal(copy.certifications.description, undefined);
     assert.equal(copy.certifications.eyebrow, undefined);
   }
@@ -650,9 +647,8 @@ test("About copy stays concise and bilingual", () => {
   const en = json("src/i18n/en/en.json").about;
   assert.deepEqual(Object.keys(es), Object.keys(en));
   for (const copy of [es, en]) {
-    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro", "diploma", "bachelor", "licentiate", "research"]);
-    assert.ok(copy.intro.length >= 100 && copy.intro.length <= 200);
-    for (const key of ["diploma", "bachelor", "licentiate", "research"]) assert.ok(copy[key].length <= 80);
+    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]);
+    for (const key of ["diploma", "bachelor", "licentiate", "researchTitle", "research", "developmentTitle", "development"]) assert.ok(copy[key].length > 0 && copy[key].length <= 80);
   }
 });
 

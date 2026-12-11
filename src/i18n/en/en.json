@@ -1,6 +1,6 @@
 {
   "nav": {
-    "about": "About",
+    "about": "Education",
     "skills": "Skills",
     "projects": "Projects",
     "contact": "Contact me"
@@ -23,13 +23,15 @@
     "resumeAnimation": "Resume title, orbit and technology animations"
   },
   "about": {
-    "eyebrow": "Professional profile",
-    "title": "About Me",
-    "intro": "I approach software development by understanding the problem, evaluating alternatives, and choosing practical solutions. I value clear reasoning and learning through collaboration.",
+    "eyebrow": "Professional background",
+    "title": "Education & Development",
     "diploma": "Diploma in Computer Science",
     "bachelor": "Bachelor’s in Information Systems Engineering",
     "licentiate": "Licentiate in Computer Science · In progress",
-    "research": "Applied research: natural language processing (NLP)"
+    "researchTitle": "Applied Research",
+    "research": "Natural language processing (NLP)",
+    "developmentTitle": "Independent Development",
+    "development": "Independent projects and ongoing technical training."
   },
   "skills": {
     "eyebrow": "Expertise",

@@ -1,6 +1,6 @@
 {
   "nav": {
-    "about": "Sobre mí",
+    "about": "Formación",
     "skills": "Habilidades",
     "projects": "Proyectos",
     "contact": "Contáctame"
@@ -23,13 +23,15 @@
     "resumeAnimation": "Reanudar animaciones del título, órbita y tecnologías"
   },
   "about": {
-    "eyebrow": "Perfil profesional",
-    "title": "Sobre mí",
-    "intro": "Abordo el desarrollo de software comprendiendo el problema, evaluando alternativas y buscando soluciones prácticas. Valoro el criterio técnico y el aprendizaje a través de la colaboración.",
+    "eyebrow": "Trayectoria profesional",
+    "title": "Formación y desarrollo",
     "diploma": "Diplomado en Informática",
     "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
     "licentiate": "Licenciatura en Informática · En curso",
-    "research": "Investigación aplicada: procesamiento de lenguaje natural (PLN)"
+    "researchTitle": "Investigación aplicada",
+    "research": "Procesamiento de lenguaje natural (PLN)",
+    "developmentTitle": "Desarrollo independiente",
+    "development": "Proyectos propios y formación técnica continua."
   },
   "skills": {
     "eyebrow": "Especialidades",
