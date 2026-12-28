@@ -247,7 +247,7 @@ test("primary sections share vertical rhythm and retain natural content growth",
   const tokens = load("src/styles/tokens.css");
   const components = load("src/styles/components.css");
   assert.match(base, /scroll-padding-top: var\(--nav-clearance\)/);
-  assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: 100svh/);
+  assert.match(base, /@media \(min-width: 1025px\)\s*\{[\s\S]*?main > #home\s*\{[^}]*min-block-size: min\(100svh, 900px\)/);
   assert.doesNotMatch(base, /main > #(?:about|projects|skills)\b/);
   assert.doesNotMatch(base, /main > section\[id\]:not\(#home\)/);
   assert.doesNotMatch(base, /\.footer\s*\{[^}]*min-block-size:/);
@@ -882,6 +882,9 @@ test("Contact flag is decorative and keeps the country in readable text", () => 
   const contact = load("src/components/sections/Contact.jsx");
   assert.match(contact, /<svg className="contact-flag"[^>]*aria-hidden="true" focusable="false">/);
   assert.match(contact, /<span className="contact-location">[\s\S]*?<\/svg>\s*<span className="contact-country">Costa Rica<\/span>\s*<\/span>/);
+  assert.equal((contact.match(/className="contact-location"/g) ?? []).length, 1);
+  assert.match(contact, /<p>\s*\{t\("contact.descriptionLead"\)\}/);
+  assert.match(contact, /\{t\("contact.descriptionTail"\)\}\s*<\/p>/);
   for (const lang of ["es", "en"]) {
     const copy = json("src/i18n/" + lang + "/" + lang + ".json").contact;
     assert.ok(copy.descriptionLead && copy.descriptionTail);

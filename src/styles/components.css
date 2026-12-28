@@ -311,13 +311,6 @@
   font-size: var(--type-control);
   line-height: var(--leading-label);
 }
-
-.skill-card:hover,
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--primary) 44%, var(--line));
-  box-shadow: var(--plastic-inset), var(--shadow-lg), 0 18px 48px color-mix(in srgb, var(--primary) 8%, transparent);
-}
 .skill-icon {
   width: 48px;
   height: 48px;
@@ -344,7 +337,6 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--surface-tint) 86%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 58%, transparent));
   border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
   box-shadow: var(--plastic-inset);
-  color: var(--muted);
   font-size: 0.83rem;
   font-weight: 700;
 }
@@ -443,7 +435,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 12px;
 }
 .project-meta span {
   padding: 6px 10px;
@@ -641,6 +632,9 @@
 }
 
 .contact-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
   white-space: nowrap;
 }
 
@@ -648,8 +642,6 @@
   display: inline-block;
   inline-size: 1em;
   block-size: auto;
-  margin-inline-end: 0.25em;
-  vertical-align: 0.05em;
 }
 
 .footer-contact-actions {

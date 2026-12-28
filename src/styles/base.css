@@ -99,11 +99,11 @@ main,
   scroll-margin-block-start: calc(-1 * var(--nav-clearance));
 }
 
-/* Only the introductory cover has a viewport minimum.
-   All subsequent sections follow their content and the shared rhythm. */
+/* Fill typical desktop viewports without excessive empty space on tall displays.
+   Other sections follow their content and the shared rhythm. */
 @media (min-width: 1025px) {
   main > #home {
-    min-block-size: 100svh;
+    min-block-size: min(100svh, 900px);
   }
 }
 .sr-only {

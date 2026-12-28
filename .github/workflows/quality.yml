@@ -71,6 +71,7 @@ jobs:
               PortfolioSmokeTests.test_satin_button_states \
               PortfolioSmokeTests.test_about_headings_share_a_row_without_content_beside_eyebrow \
               PortfolioSmokeTests.test_hero_primary_action_matches_language \
+              PortfolioSmokeTests.test_tall_hero_and_single_column_project_titles \
               PortfolioSmokeTests.test_availability_orbit_stays_readable_and_inside_portrait \
               PortfolioSmokeTests.test_availability_orbit_moves_and_respects_shared_pause \
               PortfolioSmokeTests.test_availability_orbit_suspends_offscreen || status=1

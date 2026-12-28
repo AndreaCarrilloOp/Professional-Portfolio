@@ -770,7 +770,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                     })""")
                     self.assertEqual([item["id"] for item in layout], ["home", "about", "projects", "skills", "contact"])
                     for item in layout:
-                        minimum = height if item["id"] == "home" and width >= 1025 else 0
+                        minimum = min(height, 900) if item["id"] == "home" and width >= 1025 else 0
                         self.assertAlmostEqual(item["min"], minimum, delta=1, msg=item["id"])
                         self.assertAlmostEqual(item["end"], rhythm * 1.5 if item["id"] == "contact" else rhythm, delta=0.5, msg=item["id"])
                         if item["id"] != "home":
@@ -785,6 +785,36 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertAlmostEqual(page.locator(selector).evaluate("el => parseFloat(getComputedStyle(el).marginBlockEnd)"), inner_gap, delta=0.5)
                     self.assertAlmostEqual(page.locator(".footer-contact-intro").evaluate("el => parseFloat(getComputedStyle(el).rowGap)"), 8, delta=0.5)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                finally:
+                    page.close()
+
+    def test_tall_hero_and_single_column_project_titles(self) -> None:
+        page = self.page_for(1920, height=1200)
+        try:
+            page.evaluate("document.fonts.ready")
+            hero = page.locator("#home")
+            self.assertAlmostEqual(hero.evaluate("el => parseFloat(getComputedStyle(el).minBlockSize)"), 900, delta=1)
+            self.assertLess(hero.bounding_box()["height"], 1200)
+            self.assertGreaterEqual(page.locator("#about").bounding_box()["y"], hero.bounding_box()["height"] - 1)
+        finally:
+            page.close()
+
+        for width in (320, 390, 768):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    for language in ("es", "en"):
+                        if page.locator("html").get_attribute("lang") != language:
+                            page.locator(".language-button").click()
+                        page.wait_for_function("lang => document.documentElement.lang === lang", arg=language)
+                        page.evaluate("document.fonts.ready")
+                        for title in page.locator(".project-content h3").all():
+                            active = title.locator(".stable-text-variant:not([aria-hidden])")
+                            inactive = title.locator(".stable-text-variant[aria-hidden]")
+                            self.assertTrue(active.is_visible())
+                            self.assertEqual(inactive.evaluate("el => getComputedStyle(el).display"), "none")
+                            self.assertAlmostEqual(title.bounding_box()["height"], active.bounding_box()["height"], delta=1)
+                        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
                 finally:
                     page.close()
 
@@ -1613,7 +1643,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(page.locator(".hero-cta-primary span").inner_text(), "Ver proyectos" if language == "es" else "View Projects")
                         self.assertEqual(page.get_by_role("link", name="Ver proyectos" if language == "es" else "View Projects", exact=True).count(), 1)
                         self.assertEqual(page.locator("#home a[download]").count(), 0)
-                        location = page.locator("#contact .stable-text-variant:not([aria-hidden]) .contact-location")
+                        location = page.locator("#contact .contact-location")
                         self.assertEqual(location.count(), 1)
                         country = location.locator(".contact-country")
                         self.assertTrue(country.is_visible())
@@ -1622,6 +1652,12 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(flag.get_attribute("aria-hidden"), "true")
                         self.assertEqual(flag.get_attribute("focusable"), "false")
                         self.assertTrue(flag.is_visible())
+                        description = page.locator("#contact .footer-contact-intro p")
+                        copy = json.loads((ROOT / "src" / "i18n" / language / f"{language}.json").read_text(encoding="utf-8"))["contact"]
+                        self.assertEqual(" ".join(description.inner_text().split()), f'{copy["descriptionLead"]} Costa Rica {copy["descriptionTail"]}')
+                        location.scroll_into_view_if_needed()
+                        self.assertTrue(country.is_visible())
+                        self.assertEqual(country.inner_text().strip(), "Costa Rica")
                         cv = page.locator(".footer-cv")
                         filename = f"Andrea-Carrillo-CV-{language.upper()}.pdf"
                         self.assertEqual(cv.get_attribute("download"), filename)

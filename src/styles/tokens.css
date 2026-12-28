@@ -90,13 +90,6 @@
     var(--plastic-ridge),
     0 22px 42px color-mix(in srgb, var(--palette-navy) 18%, transparent),
     0 6px 12px color-mix(in srgb, var(--palette-navy) 10%, transparent);
-  --plastic-bevel: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--palette-ice) 78%, transparent) 0%,
-    color-mix(in srgb, var(--palette-ice) 30%, transparent) 22%,
-    transparent 50%,
-    color-mix(in srgb, var(--palette-navy) 12%, transparent) 100%
-  );
   --plastic-gloss: linear-gradient(
     180deg,
     color-mix(in srgb, var(--palette-ice) 58%, transparent),
@@ -112,7 +105,6 @@
   );
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--palette-navy) 8%, transparent);
   --shadow-md: 0 16px 42px color-mix(in srgb, var(--palette-navy) 12%, transparent);
-  --shadow-lg: 0 24px 64px color-mix(in srgb, var(--palette-navy) 16%, transparent);
   --shadow: var(--shadow-md);
 
   --radius-lg: 24px;
@@ -306,13 +298,6 @@
     var(--plastic-ridge),
     0 24px 56px color-mix(in srgb, var(--satin-black) 46%, transparent),
     0 6px 14px color-mix(in srgb, var(--satin-black) 30%, transparent);
-  --plastic-bevel: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--palette-ice) 13%, transparent) 0%,
-    color-mix(in srgb, var(--satin-silver) 6%, transparent) 24%,
-    transparent 50%,
-    color-mix(in srgb, var(--satin-black) 30%, transparent) 100%
-  );
   --plastic-gloss: linear-gradient(
     180deg,
     color-mix(in srgb, var(--palette-ice) 13%, transparent),
@@ -323,6 +308,5 @@
   --gradient-primary: var(--satin-silver-gradient);
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--satin-black) 24%, transparent);
   --shadow-md: 0 18px 54px color-mix(in srgb, var(--satin-black) 36%, transparent);
-  --shadow-lg: 0 28px 72px color-mix(in srgb, var(--satin-black) 44%, transparent);
   --shadow: var(--shadow-md);
 }

@@ -13,6 +13,6 @@ The ratio is a perceptual composition guideline, not a literal pixel quota. Ligh
 ## Interface
 
 - Keep the portrait, constellations, orbital availability and Satin Plastic UI as intentional signature elements; no additional decoration.
-- Preserve existing spacing rhythm, typography, responsive layout and reading order. Use readable content and meaningful actions instead of redundant labels.
+- Preserve spacing rhythm, typography, responsive layout and reading order. Limit the introductory viewport minimum to 900px on tall desktops. Single-column project headings use the visible translation’s natural height, and contact location renders once in the current language. Use readable content and meaningful actions instead of redundant labels.
 - Shared animation control pauses the role, orbital status, marquee and canvas; provide static motion treatment on mobile and with reduced-motion preferences.
 - Preserve keyboard focus, native links, bilingual parity, contrast and 44px interactive targets. Validate with static checks, browser smoke tests, axe and visual comparisons in both themes.
