@@ -25,7 +25,8 @@
   --card-alt: color-mix(in srgb, var(--satin-silver) 88%, var(--palette-ice));
   --surface-soft: color-mix(in srgb, var(--palette-ice) 66%, var(--satin-silver));
   --surface-raised: #b8c6d6;
-  --surface-glass: color-mix(in srgb, var(--palette-ice) 90%, transparent);
+  --nav-glass-tint: color-mix(in srgb, var(--card) 68%, var(--palette-white));
+  --nav-glass-opacity: 80%;
   --surface-deep: #96a9bf;
   --surface-tint: color-mix(in srgb, var(--palette-ice) 68%, var(--palette-sky));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 96%, transparent);
@@ -245,7 +246,8 @@
   --card: #24314e;
   --surface-soft: color-mix(in srgb, var(--palette-dark-card) 82%, var(--palette-navy));
   --surface-raised: #24314e;
-  --surface-glass: color-mix(in srgb, var(--palette-dark-card) 90%, transparent);
+  --nav-glass-tint: color-mix(in srgb, var(--surface-deep) 75%, var(--card));
+  --nav-glass-opacity: 85%;
   --surface-deep: #0c1229;
   --surface-tint: color-mix(in srgb, var(--satin-silver) 14%, var(--palette-dark-card));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 13%, transparent);

@@ -135,14 +135,6 @@ main,
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--line));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-glass) 92%, transparent),
-    color-mix(in srgb, var(--card) 78%, transparent)
-  );
-  backdrop-filter: blur(18px);
-  box-shadow: var(--plastic-shadow);
 }
 .brand {
   color: var(--primary);
@@ -234,10 +226,6 @@ main,
 .mobile-bento-menu {
   width: min(430px, calc(100% - 32px));
   margin: 8px auto 0;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, var(--surface-highlight)), color-mix(in srgb, var(--surface) 86%, transparent));
-  box-shadow: var(--plastic-inset), var(--shadow);
-  backdrop-filter: blur(24px);
   transform: translateY(-10px) scale(0.98);
   transform-origin: top center;
   opacity: 0;
@@ -248,6 +236,37 @@ main,
     transform var(--motion-duration-base) var(--motion-ease-standard),
     opacity var(--motion-duration-base) var(--motion-ease-standard),
     max-height var(--motion-duration-base) var(--motion-ease-standard);
+}
+/* A single tinted glass surface for both navigation containers.
+   Opaque first: readable without a supported filter or when transparency is reduced. */
+.nav-container,
+.mobile-bento-menu {
+  border: 1px solid color-mix(in srgb, var(--line) 52%, transparent);
+  background-color: var(--nav-glass-tint);
+  box-shadow: var(--shadow-sm);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-container,
+  .mobile-bento-menu {
+    background-color: color-mix(in srgb, var(--nav-glass-tint) var(--nav-glass-opacity), transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(110%);
+    backdrop-filter: blur(16px) saturate(110%);
+  }
+  @media (max-width: 720px) {
+    .nav-container,
+    .mobile-bento-menu {
+      -webkit-backdrop-filter: blur(12px) saturate(110%);
+      backdrop-filter: blur(12px) saturate(110%);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .nav-container,
+  .mobile-bento-menu {
+    background-color: var(--nav-glass-tint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .mobile-bento-menu-open {
   transform: translateY(0) scale(1);

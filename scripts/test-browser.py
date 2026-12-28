@@ -163,6 +163,26 @@ class PortfolioSmokeTests(unittest.TestCase):
                                         .map(img => img.decode()));
                                     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                                 }""")
+                                if os.environ.get("VISUAL_NAVIGATION_REVIEW") == "1":
+                                    # Capture the intentional menu changes separately, then
+                                    # compare every other pixel with the prior design intact.
+                                    visual_dir.mkdir(parents=True, exist_ok=True)
+                                    version = "before" if url == baseline_url else "after"
+                                    page.screenshot(
+                                        path=str(visual_dir / f"nav-{width}-{theme}-{version}.png"),
+                                        animations="disabled", caret="hide",
+                                    )
+                                    if width <= 390:
+                                        page.locator(".bento-button").click()
+                                        page.locator("#mobile-menu").wait_for(state="visible")
+                                        page.screenshot(
+                                            path=str(visual_dir / f"menu-{width}-{theme}-{version}.png"),
+                                            animations="disabled", caret="hide",
+                                        )
+                                        page.keyboard.press("Escape")
+                                        page.locator("#mobile-menu").wait_for(state="hidden")
+                                    page.add_style_tag(content=".nav-shell { visibility: hidden !important; }")
+                                    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                                 images.append(page.screenshot(
                                     full_page=True, animations="disabled", caret="hide",
                                 ))
@@ -176,6 +196,67 @@ class PortfolioSmokeTests(unittest.TestCase):
         finally:
             server.terminate()
             server.wait(timeout=10)
+
+    def test_navigation_glass_surface(self) -> None:
+        """Glass stays readable and consistent at rest, on scroll, and in the mobile dialog."""
+        for width in (390, 1366):
+            for theme in ("light", "dark"):
+                with self.subTest(width=width, theme=theme):
+                    page = self.browser.new_page(
+                        viewport={"width": width, "height": 800},
+                        reduced_motion="reduce", color_scheme=theme,
+                    )
+                    try:
+                        page.add_init_script(f"localStorage.setItem('theme', '{theme}');")
+                        page.goto(BASE_URL, wait_until="domcontentloaded")
+                        page.locator("#home-heading").wait_for()
+                        page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                        nav = page.locator(".nav-container")
+                        expected_blur = 12 if width <= 720 else 16
+                        expected_alpha = 204 if theme == "light" else 217
+
+                        def surface(locator):
+                            return locator.evaluate("""el => {
+                                const style = getComputedStyle(el);
+                                const context = document.createElement('canvas').getContext('2d');
+                                context.fillStyle = style.backgroundColor;
+                                context.fillRect(0, 0, 1, 1);
+                                return {
+                                    alpha: context.getImageData(0, 0, 1, 1).data[3],
+                                    filter: style.backdropFilter || style.webkitBackdropFilter || 'none',
+                                    image: style.backgroundImage,
+                                    border: style.borderTopWidth,
+                                };
+                            }""")
+
+                        def assert_glass(locator):
+                            result = surface(locator)
+                            self.assertAlmostEqual(result["alpha"], expected_alpha, delta=1)
+                            self.assertIn(f"blur({expected_blur}px)", result["filter"])
+                            self.assertIn("saturate(", result["filter"])
+                            self.assertEqual(result["image"], "none")
+                            self.assertEqual(result["border"], "1px")
+
+                        assert_glass(nav)
+                        page.evaluate("window.scrollTo(0, 400)")
+                        page.locator(".nav-shell-scrolled").wait_for()
+                        assert_glass(nav)
+                        if width <= 720:
+                            page.locator(".bento-button").click()
+                            menu = page.locator("#mobile-menu")
+                            menu.wait_for(state="visible")
+                            assert_glass(menu)
+
+                        # The preference disables the filter and provides an opaque tint.
+                        page.emulate_media(contrast="more")
+                        self.assertTrue(page.evaluate("matchMedia('(prefers-contrast: more)').matches"))
+                        for locator in ([nav, menu] if width <= 720 else [nav]):
+                            result = surface(locator)
+                            self.assertEqual(result["alpha"], 255)
+                            self.assertEqual(result["filter"], "none")
+                            self.assertEqual(result["border"], "2px")
+                    finally:
+                        page.close()
 
     def test_active_section_follows_manual_scroll(self) -> None:
         page = self.page_for(1366)
@@ -1342,6 +1423,24 @@ class PortfolioSmokeTests(unittest.TestCase):
                         "(theme) => document.documentElement.dataset.theme === theme",
                         arg=theme,
                     )
+                    # Audit the settled theme, not the transient blended frame of
+                    # the theme switch. Confirm the architecture label has updated
+                    # to the current semantic accent before running axe.
+                    page.wait_for_function("""() => {
+                        const root = document.documentElement;
+                        if (root.classList.contains('theme-transitioning')) return false;
+                        const label = document.querySelector('.project-architecture-heading');
+                        if (!label) return false;
+                        const context = document.createElement('canvas').getContext('2d');
+                        context.fillStyle = getComputedStyle(root).getPropertyValue('--accent-tertiary').trim();
+                        const expected = context.fillStyle;
+                        context.fillStyle = getComputedStyle(label).color;
+                        return context.fillStyle === expected;
+                    }""")
+                    page.evaluate("""async () => {
+                        await document.fonts.ready;
+                        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                    }""")
                     page.add_script_tag(path=axe_source)
                     result = page.evaluate(
                         """async () => {

@@ -117,6 +117,37 @@ for (const [themeName, block] of Object.entries(themes)) {
   }
 }
 
+// Bound every possible translucent navigation background by compositing the tint
+// over pure black and pure white. Blur/saturation cannot exceed these endpoints.
+for (const [themeName, block] of Object.entries(themes)) {
+  const tint = block.match(/--nav-glass-tint:\s*color-mix\(in srgb, var\(--([a-z-]+)\) (\d+)%, var\(--([a-z-]+)\)\)/);
+  const opacity = block.match(/--nav-glass-opacity:\s*(\d+)%/);
+  const soft = block.match(/--primary-soft:\s*color-mix\(in srgb, var\(--([a-z-]+)\) (\d+)%, transparent\)/);
+  if (!tint || !opacity || !soft) throw new Error("Navigation glass tokens not found: " + themeName);
+  const fill = mixHex(readHexToken(block, tint[1]), readHexToken(block, tint[3]), Number(tint[2]) / 100);
+  const activeRowTint = readHexToken(block, soft[1]);
+  const activeRowWeight = Number(soft[2]) / 100 * 0.65;
+  console.log("\n" + themeName.toUpperCase() + " NAVIGATION GLASS");
+  for (const backdrop of ["#000000", "#ffffff"]) {
+    const background = mixHex(fill, backdrop, Number(opacity[1]) / 100);
+    const activeRow = mixHex(activeRowTint, background, activeRowWeight);
+    for (const [label, token, surface, minimum] of [
+      ["link", "muted", background, 4.5],
+      ["active link", "accent-tertiary", background, 4.5],
+      ["hover/focus text", "text", background, 4.5],
+      ["mobile active/hover text", "text", activeRow, 4.5],
+      ["mobile icon", "primary", background, 3],
+      ["mobile active marker", "accent-tertiary", activeRow, 3],
+      ["focus ring", "focus-ring", background, 3],
+    ]) {
+      const ratio = contrast(readHexToken(block, token), surface);
+      const passes = ratio >= minimum;
+      failed ||= !passes;
+      console.log(`${passes ? "PASS" : "FAIL"}  ${ratio.toFixed(2)}:1  ${label} over ${backdrop} (minimum ${minimum}:1)`);
+    }
+  }
+}
+
 const satinSilver = readHexToken(themes.light, "satin-silver");
 const satinBlack = readHexToken(themes.light, "satin-black");
 const satinRatio = contrast(satinSilver, satinBlack);
