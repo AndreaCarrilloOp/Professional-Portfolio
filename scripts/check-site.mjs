@@ -100,7 +100,7 @@ test("hero carousel stays accessible without duplicated announcements", () => {
   assert.match(hero, /title=\{isMarqueePaused \?/);
   assert.match(css, /\.tech-motion-toggle \{/);
   assert.match(css, /@media \(max-width: 720px\), \(prefers-reduced-motion: reduce\)\s*\{\s*\.tech-motion-toggle\s*\{\s*display: none;/);
-  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role"/);
+  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role constellation-background"/);
   assert.match(hero, /data-motion-paused=\{isMarqueePaused \|\| undefined\}/);
   assert.match(css, /tech-carousel-paused/);
   assert.match(hero, /Math\.ceil\(carousel\.clientWidth \/ sequenceWidth\) \+ 1/);
@@ -210,10 +210,12 @@ test("theme, contrast and reduced-motion fallbacks remain available", () => {
   assert.match(tokens, /--accent-silver:\s*#24334f/);
   assert.match(tokens, /--accent-silver:\s*#b8c6d6/);
   assert.doesNotMatch(tokens, /#4b2848|#c9a7bf|--palette-violet|--accent-violet/i);
-  assert.match(tokens, /--accent-champagne:\s*#4b3620/);
-  assert.match(tokens, /--accent-champagne:\s*#d2b77e/);
-  assert.match(styles, /--footer-accent: var\(--palette-champagne\)/);
-  assert.match(styles, /--footer-accent: var\(--palette-bronze\)/);
+  assert.match(tokens, /--palette-ochre:\s*#50360e/);
+  assert.match(tokens, /--accent-tertiary:\s*var\(--palette-ochre\)/);
+  assert.match(tokens, /--palette-amber:\s*#dda244/);
+  assert.match(tokens, /--accent-tertiary:\s*var\(--palette-amber\)/);
+  assert.match(styles, /--footer-accent: var\(--palette-amber\)/);
+  assert.match(styles, /--footer-accent: var\(--palette-ochre\)/);
   assert.match(tokens, /--bg:\s*#0c1229/);
   assert.match(tokens, /--bg:\s*#96a9bf/);
   assert.match(styles, /prefers-contrast: more/);
@@ -466,7 +468,7 @@ test("primary section order matches desktop and mobile navigation", () => {
   const nav = load("src/components/layout/Navbar.jsx");
   const about = load("src/components/sections/About.jsx");
   const hero = load("src/components/sections/Hero.jsx");
-  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
+  assert.match(app, /<main id="main-content" tabIndex="-1">\s*<Hero darkMode=\{darkMode\} isMarqueePaused=\{motionPaused\} onToggleMotion=\{[^\n]+\} \/>\s*<About \/>\s*<Projects \/>\s*<Skills \/>\s*<\/main>\s*<Footer \/>/);
   const items = constants.match(/export const NAV_ITEMS = \[([\s\S]*?)\];/)?.[1] ?? "";
   assert.deepEqual(Array.from(items.matchAll(/id: "([^"]+)"/g), (match) => match[1]), ["about", "projects", "skills"]);
   assert.match(nav, /<ul className="nav-links">\s*\{NAV_ITEMS\.map/);
@@ -612,7 +614,7 @@ test("Hero uses the shared pause control without a dedicated stop button or empt
   assert.doesNotMatch(role, /<button|FaStop|stopRef|controlRef|hero-typing-stop/);
   assert.match(role, /ref=\{titleRef\} className="hero-kicker"/);
   assert.match(hero, /<HeroTyping paused=\{isMarqueePaused\} \/>/);
-  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role"/);
+  assert.match(hero, /aria-controls="technology-marquee availability-orbit hero-professional-role constellation-background"/);
   assert.doesNotMatch(css.match(/\.hero-intro\s*\{[^}]*\}/)?.[0] ?? "", /grid-template-columns|--target-size/);
   assert.doesNotMatch(satin, /\.tech-motion-toggle|\.hero-typing-stop/);
   for (const lang of ["es", "en"]) {
@@ -879,7 +881,7 @@ test("Content stays concise and the carousel is covered by technical skills", ()
 test("Contact flag is decorative and keeps the country in readable text", () => {
   const contact = load("src/components/sections/Contact.jsx");
   assert.match(contact, /<svg className="contact-flag"[^>]*aria-hidden="true" focusable="false">/);
-  assert.match(contact, /<span className="contact-location">[\s\S]*?<\/svg>\s*Costa Rica\s*<\/span>/);
+  assert.match(contact, /<span className="contact-location">[\s\S]*?<\/svg>\s*<span className="contact-country">Costa Rica<\/span>\s*<\/span>/);
   for (const lang of ["es", "en"]) {
     const copy = json("src/i18n/" + lang + "/" + lang + ".json").contact;
     assert.ok(copy.descriptionLead && copy.descriptionTail);

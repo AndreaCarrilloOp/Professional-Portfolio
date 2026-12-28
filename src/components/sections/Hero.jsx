@@ -12,9 +12,8 @@ import ManagedImage from "../ui/ManagedImage";
 import StableText from "../ui/StableText";
 import HeroTyping from "../ui/HeroTyping";
 
-function Hero({ darkMode }) {
+function Hero({ darkMode, isMarqueePaused, onToggleMotion }) {
   const { t } = useTranslation();
-  const [isMarqueePaused, setMarqueePaused] = useState(false);
   const [marqueeCopies, setMarqueeCopies] = useState(3);
   const carouselRef = useRef(null);
   const sequenceRef = useRef(null);
@@ -34,6 +33,10 @@ function Hero({ darkMode }) {
     };
 
     updateCopies();
+    if (!("ResizeObserver" in window)) {
+      window.addEventListener("resize", updateCopies);
+      return () => window.removeEventListener("resize", updateCopies);
+    }
     const observer = new ResizeObserver(updateCopies);
     observer.observe(carousel);
     observer.observe(sequence);
@@ -247,8 +250,8 @@ function Hero({ darkMode }) {
             className="tech-motion-toggle"
             aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            aria-controls="technology-marquee availability-orbit hero-professional-role"
-            onClick={() => setMarqueePaused((paused) => !paused)}
+            aria-controls="technology-marquee availability-orbit hero-professional-role constellation-background"
+            onClick={onToggleMotion}
           >
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
           </button>

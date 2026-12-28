@@ -24,7 +24,7 @@ function Contact() {
                     <rect y="3" width="30" height="12" fill="#FFFFFF" />
                     <rect y="6" width="30" height="6" fill="#CE1126" />
                   </svg>
-                  Costa Rica
+                  <span className="contact-country">Costa Rica</span>
                 </span>{" "}
                 {translate("contact.descriptionTail")}
               </>

@@ -366,7 +366,7 @@
 
 .hero-kicker {
   margin: 0;
-  color: var(--accent-champagne);
+  color: var(--accent-tertiary);
   font-size: clamp(0.76rem, 1vw, 0.86rem);
   font-weight: 700;
   letter-spacing: 0.085em;

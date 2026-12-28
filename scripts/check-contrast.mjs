@@ -13,10 +13,13 @@ function extractBlock(startMarker, endMarker) {
   return css.slice(start, end);
 }
 
-function readHexToken(block, token) {
-  const match = block.match(new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6})`));
-  if (!match) throw new Error(`Hex token not found: --${token}`);
-  return match[1];
+function readHexToken(block, token, seen = new Set()) {
+  if (seen.has(token)) throw new Error(`Circular color token: --${token}`);
+  seen.add(token);
+  const pattern = new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6}|var\\(--([a-z-]+)\\))`);
+  const match = block.match(pattern) ?? themes.light.match(pattern);
+  if (!match) throw new Error(`Color token not found: --${token}`);
+  return match[2] ? readHexToken(block, match[2], seen) : match[1];
 }
 
 function luminance(hex) {
@@ -56,8 +59,8 @@ const checks = [
   ["alternate light accent / background", "accent-indigo", "bg", 4.5],
   ["silver accent / background", "accent-silver", "bg", 4.5],
   ["steel accent / background", "accent-steel", "bg", 4.5],
-  ["tertiary champagne / background", "accent-champagne", "bg", 4.5],
-  ["tertiary champagne / raised surface", "accent-champagne", "surface-raised", 4.5],
+  ["tertiary stellar amber / background", "accent-tertiary", "bg", 4.5],
+  ["tertiary stellar amber / raised surface", "accent-tertiary", "surface-raised", 4.5],
   ["availability fill / outline", "status-available", "status-available-outline", 3],
   ["text / raised surface", "text", "surface-raised", 4.5],
   ["muted text / raised surface", "muted", "surface-raised", 4.5],
@@ -105,7 +108,7 @@ for (const [themeName, block] of Object.entries(themes)) {
   const surface = readHexToken(block, "surface-raised");
   for (const [state, weight] of [["normal", 0], ["navigation", 0.06], ["hover/focus", 0.10], ["active", 0.15]]) {
     const background = mixHex(primary, surface, weight);
-    for (const [label, token, minimum] of [["text", "text", 4.5], ["champagne", "accent-champagne", 4.5], ["border", weight >= 0.10 ? "primary" : "line", 3]]) {
+    for (const [label, token, minimum] of [["text", "text", 4.5], ["amber control ink", "accent-tertiary-control", 4.5], ["border", weight >= 0.10 ? "primary" : "line", 3]]) {
       const ratio = contrast(readHexToken(block, token), background);
       const passes = ratio >= minimum;
       failed ||= !passes;
@@ -129,11 +132,11 @@ console.log(
 const footerPairs = [
   ["light-page footer text", "palette-white", "satin-black", 4.5],
   ["light-page footer muted", "palette-dark-muted", "satin-black", 4.5],
-  ["light-page footer accent", "palette-champagne", "satin-black", 4.5],
+  ["light-page footer accent", "palette-amber", "satin-black", 4.5],
   ["light-page footer link text", "palette-white", "palette-dark-card", 4.5],
   ["dark-page footer text", "palette-ink", "palette-ice", 4.5],
   ["dark-page footer muted", "palette-muted", "palette-ice", 4.5],
-  ["dark-page footer accent", "palette-bronze", "palette-ice", 4.5],
+  ["dark-page footer accent", "palette-ochre", "palette-ice", 4.5],
   ["dark-page footer link text", "palette-ink", "satin-silver", 4.5],
 ];
 console.log("\nINVERSE FOOTER");
@@ -156,11 +159,11 @@ const percent = (name) => {
 };
 for (const [label, fill, tint, foregrounds, finish] of [
   ...Object.entries(themes).flatMap(([name, block]) => [
-    [name + " secondary", read(block, "surface-raised"), read(block, "primary"), ["text", "primary", "accent-champagne"].map(token => read(block, token)), name],
+    [name + " secondary", read(block, "surface-raised"), read(block, "primary"), ["text", "primary", "accent-tertiary-control"].map(token => read(block, token)), name],
     [name + " primary", read(block, "primary"), read(block, "primary-strong"), [read(block, "on-primary")], "light"],
   ]),
-  ["inverse dark footer", read(light, "palette-dark-card"), read(light, "palette-champagne"), [read(light, "palette-white"), read(light, "palette-champagne")], "dark"],
-  ["inverse light footer", read(light, "satin-silver"), read(light, "palette-bronze"), [read(light, "palette-ink"), read(light, "palette-bronze")], "light"],
+  ["inverse dark footer", read(light, "palette-dark-card"), read(light, "palette-amber"), [read(light, "palette-white"), read(light, "palette-amber-ink")], "dark"],
+  ["inverse light footer", read(light, "satin-silver"), read(light, "palette-ochre"), [read(light, "palette-ink"), read(light, "palette-ochre")], "light"],
 ]) {
   const satinStates = [0, percent("button-hover-weight-" + finish), percent("button-active-weight-" + finish)];
   for (const weight of satinStates) {

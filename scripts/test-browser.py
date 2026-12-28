@@ -49,7 +49,9 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             await_preview()
             cls.playwright = sync_playwright().start()
-            cls.browser = getattr(cls.playwright, os.environ.get("PLAYWRIGHT_BROWSER", "chromium")).launch(headless=True)
+            browser = getattr(cls.playwright, os.environ.get("PLAYWRIGHT_BROWSER", "chromium"))
+            executable = os.environ.get("PLAYWRIGHT_EXECUTABLE_PATH")
+            cls.browser = browser.launch(headless=True, **({"executable_path": executable} if executable else {}))
         except Exception:
             cls.server.terminate()
             cls.server.wait(timeout=10)
@@ -211,6 +213,37 @@ class PortfolioSmokeTests(unittest.TestCase):
             self.assertEqual(page.evaluate("window.canvasDraws"), count)
         finally:
             page.close()
+
+    def test_constellation_respects_shared_pause_and_mobile_static_mode(self) -> None:
+        for width in (1366, 390):
+            with self.subTest(width=width):
+                page = self.browser.new_page(
+                    viewport={"width": width, "height": 800},
+                    reduced_motion="no-preference",
+                )
+                try:
+                    page.add_init_script("""(() => {
+                        window.canvasDraws = 0;
+                        const original = CanvasRenderingContext2D.prototype.clearRect;
+                        CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+                            window.canvasDraws++;
+                            return original.apply(this, args);
+                        };
+                    })()""")
+                    page.goto(BASE_URL)
+                    page.wait_for_function("window.canvasDraws > 0")
+                    if width > 720:
+                        page.wait_for_function("window.canvasDraws > 2")
+                        page.locator(".tech-motion-toggle").click()
+                    page.wait_for_timeout(150)
+                    count = page.evaluate("window.canvasDraws")
+                    page.wait_for_timeout(200)
+                    self.assertEqual(page.evaluate("window.canvasDraws"), count)
+                    if width > 720:
+                        page.locator(".tech-motion-toggle").click()
+                        page.wait_for_function("(count) => window.canvasDraws > count", arg=count)
+                finally:
+                    page.close()
 
     def test_content_without_intersection_observer(self) -> None:
         page = self.browser.new_page(reduced_motion="no-preference")
@@ -423,7 +456,7 @@ class PortfolioSmokeTests(unittest.TestCase):
             track = desktop.locator(".tech-track")
             control = desktop.locator(".tech-motion-toggle")
             self.assertEqual(control.count(), 1)
-            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee availability-orbit hero-professional-role")
+            self.assertEqual(control.get_attribute("aria-controls"), "technology-marquee availability-orbit hero-professional-role constellation-background")
             self.assertGreaterEqual(control.bounding_box()["width"], 44)
             self.assertGreaterEqual(control.bounding_box()["height"], 44)
             initial_label = control.get_attribute("aria-label")
@@ -1582,7 +1615,9 @@ class PortfolioSmokeTests(unittest.TestCase):
                         self.assertEqual(page.locator("#home a[download]").count(), 0)
                         location = page.locator("#contact .stable-text-variant:not([aria-hidden]) .contact-location")
                         self.assertEqual(location.count(), 1)
-                        self.assertEqual(location.inner_text().strip(), "Costa Rica")
+                        country = location.locator(".contact-country")
+                        self.assertTrue(country.is_visible())
+                        self.assertEqual(country.inner_text().strip(), "Costa Rica")
                         flag = location.locator("svg.contact-flag")
                         self.assertEqual(flag.get_attribute("aria-hidden"), "true")
                         self.assertEqual(flag.get_attribute("focusable"), "false")

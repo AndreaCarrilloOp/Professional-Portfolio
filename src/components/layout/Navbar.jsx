@@ -284,7 +284,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             aria-label={darkMode ? t("theme.light") : t("theme.dark")}
           >
             {darkMode ? (
-              <FaSun aria-hidden="true" style={{ color: "var(--accent-champagne)" }} />
+              <FaSun aria-hidden="true" style={{ color: "var(--accent-tertiary-control)" }} />
             ) : (
               <FaMoon aria-hidden="true" />
             )}

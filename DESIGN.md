@@ -1,0 +1,18 @@
+# Nebulosa de Medianoche
+
+## Color
+
+| Role | Reference | Use |
+| --- | --- | --- |
+| Primary · 60% | `#0C1229` midnight blue | Dark background, primary hierarchy and inverse surfaces |
+| Secondary · 30% | `#B2C7EC` ice blue | Supporting surfaces, gradients and text hierarchy; light theme inverts blue roles |
+| Tertiary · 10% | `#DDA244` stellar amber | Selective accents, technology icons, highlights, stellar details |
+
+The ratio is a perceptual composition guideline, not a literal pixel quota. Light-mode amber text uses `#50360E` (ochre); illuminated dark satin controls use `#E7BA70` (amber ink) to retain readable contrast. The availability green and focus indicators remain semantic exceptions. Define colors in `src/styles/tokens.css`, use semantic aliases, and preserve contrast across inverse footer surfaces and interactive states.
+
+## Interface
+
+- Keep the portrait, constellations, orbital availability and Satin Plastic UI as intentional signature elements; no additional decoration.
+- Preserve existing spacing rhythm, typography, responsive layout and reading order. Use readable content and meaningful actions instead of redundant labels.
+- Shared animation control pauses the role, orbital status, marquee and canvas; provide static motion treatment on mobile and with reduced-motion preferences.
+- Preserve keyboard focus, native links, bilingual parity, contrast and 44px interactive targets. Validate with static checks, browser smoke tests, axe and visual comparisons in both themes.

@@ -62,6 +62,7 @@ function applyDocumentTheme(darkMode) {
 function App() {
   const { i18n, t } = useTranslation();
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
+  const [motionPaused, setMotionPaused] = useState(false);
   const themeTransitionRef = useRef(false);
 
   useLayoutEffect(() => {
@@ -163,10 +164,10 @@ function App() {
       <a className="skip-link" href="#main-content">
         {t("accessibility.skipToContent")}
       </a>
-      <ConstellationBackground darkMode={darkMode} />
+      <ConstellationBackground darkMode={darkMode} paused={motionPaused} />
       <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
       <main id="main-content" tabIndex="-1">
-        <Hero darkMode={darkMode} />
+        <Hero darkMode={darkMode} isMarqueePaused={motionPaused} onToggleMotion={() => setMotionPaused((paused) => !paused)} />
         <About />
         <Projects />
         <Skills />

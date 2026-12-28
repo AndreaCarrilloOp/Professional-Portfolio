@@ -1,4 +1,5 @@
-/* Brand palette and semantic theme tokens. */
+/* Nebulosa de Medianoche: 60% dominant blue, 30% cool supporting surfaces,
+   10% selective stellar amber. Semantic status colors remain independent. */
 :root {
   color-scheme: light;
 
@@ -12,9 +13,11 @@
   --palette-light-text: #dce3ee;
   --palette-dark-muted: #b7c7de;
   --palette-dark-card: #24314e;
-  --palette-white: #ffffff; 
-  --palette-champagne: #d2b77e;
-  --palette-bronze: #4b3620;
+  --palette-white: #ffffff;
+  --palette-amber: #dda244;
+  /* Lighter amber ink for text over illuminated satin controls. */
+  --palette-amber-ink: #e7ba70;
+  --palette-ochre: #50360e;
 
   --bg: #96a9bf;
   --surface: color-mix(in srgb, var(--palette-ice) 55%, var(--satin-silver));
@@ -38,7 +41,8 @@
   --secondary: #243865;
   --on-primary: #ffffff;
   --focus-ring: #243865;
-  --accent-champagne: #4b3620;
+  --accent-tertiary: var(--palette-ochre);
+  --accent-tertiary-control: var(--palette-ochre);
   --status-available: #96c96b;
   --status-available-outline: #435434;
 
@@ -265,7 +269,8 @@
   --secondary: #b7c7de;
   --on-primary: #0c1229;
   --focus-ring: #dce3ee;
-  --accent-champagne: #d2b77e;
+  --accent-tertiary: var(--palette-amber);
+  --accent-tertiary-control: var(--palette-amber-ink);
   --status-available: #8daa73;
   --status-available-outline: #24314e;
 

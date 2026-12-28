@@ -12,7 +12,6 @@ const LIGHT_PALETTE = {
   line: [36, 56, 101],
   glow: [231, 212, 170], // luminous golden champagne
   glowEdge: [231, 212, 170],
-  sparkle: [75, 54, 32], // dark bronze for occasional highlighted stars
   lineAlpha: 0.34,
   glowAlpha: 0.08,
   hoverGlowAlpha: 0.6,
@@ -25,7 +24,6 @@ const DARK_PALETTE = {
   line: [184, 198, 214],
   glow: [178, 199, 236],
   glowEdge: [0, 0, 0], // preserve the original transparent endpoint
-  sparkle: [210, 183, 126], // muted champagne for occasional highlighted stars
   lineAlpha: 0.14,
   glowAlpha: 0.1,
   hoverGlowAlpha: 0.175,
@@ -111,18 +109,29 @@ function interpolatePalette(from, to, progress) {
 }
 
 function getTargetPalette(darkMode) {
-  return darkMode ? DARK_PALETTE : LIGHT_PALETTE;
+  const token = darkMode ? "--palette-amber" : "--palette-ochre";
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  const sparkle = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
+  return { ...(darkMode ? DARK_PALETTE : LIGHT_PALETTE), sparkle };
 }
 
-export default function ConstellationBackground({ darkMode = true }) {
+export default function ConstellationBackground({ darkMode = true, paused = false }) {
   const canvasRef = useRef(null);
-  const currentPaletteRef = useRef(getTargetPalette(darkMode));
+  const currentPaletteRef = useRef(null);
+  if (currentPaletteRef.current === null) currentPaletteRef.current = getTargetPalette(darkMode);
   const paletteTransitionRef = useRef(null);
+  const pausedRef = useRef(paused);
+  const syncMotionRef = useRef(null);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    syncMotionRef.current?.();
+  }, [paused]);
 
   useEffect(() => {
     const targetPalette = getTargetPalette(darkMode);
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+    const reduceMotion = pausedRef.current || window.matchMedia(
+      "(max-width: 720px), (prefers-reduced-motion: reduce)",
     ).matches;
 
     if (reduceMotion) {
@@ -164,7 +173,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     if (!context) return undefined;
 
     const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      "(max-width: 720px), (prefers-reduced-motion: reduce)",
     );
 
     const forcedColorsQuery = window.matchMedia("(forced-colors: active)");
@@ -178,7 +187,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     let particles = [];
     let isRunning = false;
     let needsResize = true;
-    let prefersReducedMotion = reducedMotionQuery.matches;
+    let prefersReducedMotion = reducedMotionQuery.matches || pausedRef.current;
     const colors = { palette: null, line: "", glow: "", glowEdge: "", point: "", sparkle: "" };
     const pointer = { x: 0, y: 0, inside: false, strength: 0 };
     const canInteract = () => mouseHoverQuery.matches && !prefersReducedMotion && canDraw();
@@ -393,8 +402,12 @@ export default function ConstellationBackground({ darkMode = true }) {
       start();
     };
 
-    const handleReducedMotionChange = (event) => {
-      prefersReducedMotion = event.matches;
+    const handleReducedMotionChange = () => {
+      prefersReducedMotion = reducedMotionQuery.matches || pausedRef.current;
+      if (prefersReducedMotion && paletteTransitionRef.current) {
+        currentPaletteRef.current = paletteTransitionRef.current.to;
+        paletteTransitionRef.current = null;
+      }
       resetPointer();
       handleVisibility();
     };
@@ -408,6 +421,7 @@ export default function ConstellationBackground({ darkMode = true }) {
       handleVisibility();
     };
 
+    syncMotionRef.current = handleReducedMotionChange;
     handleVisibility();
 
     window.addEventListener("resize", handleResize);
@@ -425,6 +439,7 @@ export default function ConstellationBackground({ darkMode = true }) {
     forcedColorsQuery.addEventListener("change", handleResize);
 
     return () => {
+      syncMotionRef.current = null;
       stop();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", handlePointerMove);
@@ -444,6 +459,7 @@ export default function ConstellationBackground({ darkMode = true }) {
 
   return (
     <canvas
+      id="constellation-background"
       ref={canvasRef}
       className="constellation-canvas"
       aria-hidden="true"
