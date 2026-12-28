@@ -45,9 +45,9 @@ jobs:
         id: visual_reference
         if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'maintenance' && github.event.before != '0000000000000000000000000000000000000000')
         env:
-          # Reviewed 320/390/1366/1920px light/dark captures in Chromium 143:
-          # stellar amber, bilingual copy and CV access; keep exact image comparison.
-          BASE_REF: ${{ github.ref_name == 'maintenance' && '667d11e54c8eb087755217221cc1800f3c2324fb' || github.event.pull_request.base.sha || github.event.before }}
+          # Reviewed 320/390/1366/1920px light/dark captures in Chromium 141:
+          # compact mobile titles and contact rendering; tall desktop also reviewed.
+          BASE_REF: ${{ github.ref_name == 'maintenance' && 'da2922efa5c8c819d637e4a122b4c38cd75b9b08' || github.event.pull_request.base.sha || github.event.before }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" "$BASE_REF"
           pnpm --dir "$RUNNER_TEMP/portfolio-baseline" install --frozen-lockfile
