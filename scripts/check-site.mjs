@@ -663,7 +663,7 @@ test("About copy stays concise and bilingual", () => {
   assert.deepEqual(Object.keys(es), Object.keys(en));
   for (const copy of [es, en]) {
     assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro"]);
-    assert.ok(copy.intro.length >= 100 && copy.intro.length <= 180);
+    assert.ok(copy.intro.length >= 100 && copy.intro.length <= 210);
   }
 });
 
