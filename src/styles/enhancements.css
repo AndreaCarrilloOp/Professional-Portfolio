@@ -102,13 +102,8 @@ main:focus-visible {
   .bento-link {
     min-height: 78px;
   }
-  .tech-strip-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-  }
   .tech-swipe-hint {
-    display: inline-flex;
+    display: block;
   }
   .tech-carousel {
     overflow-x: auto;
@@ -621,13 +616,9 @@ main:focus-visible {
   --tech-inset: max(12px, calc((100vw - var(--content-max)) / 2), calc(var(--content-gutter) / 2));
 }
 
-.hero-section .tech-strip-header,
 .hero-section .tech-strip-row {
   width: 100%;
   min-width: 0;
-}
-
-.hero-section .tech-strip-row {
   padding-inline: var(--tech-inset);
 }
 

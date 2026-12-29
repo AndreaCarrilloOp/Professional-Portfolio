@@ -467,6 +467,15 @@ class PortfolioSmokeTests(unittest.TestCase):
                     carousel = page.locator(".tech-carousel")
                     self.assertEqual(carousel.count(), 1)
                     self.assertEqual(carousel.get_attribute("tabindex"), "0")
+                    language = page.locator("html").get_attribute("lang")
+                    name = "Tecnologías" if language.startswith("es") else "Technologies"
+                    self.assertEqual(page.get_by_role("region", name=name, exact=True).count(), 1)
+                    self.assertEqual(page.locator(".tech-strip-header, #technology-label").count(), 0)
+                    hint = page.locator(".tech-swipe-hint")
+                    self.assertEqual(hint.is_visible(), width <= 720)
+                    if width <= 720:
+                        band = page.locator(".tech-strip-row").bounding_box()
+                        self.assertGreaterEqual(hint.bounding_box()["y"], band["y"] + band["height"] - 1)
                     overflow = page.evaluate(
                         "() => document.documentElement.scrollWidth - window.innerWidth"
                     )
@@ -1858,6 +1867,8 @@ class PortfolioSmokeTests(unittest.TestCase):
                     page.locator("#home-heading").wait_for()
                     for language in (expected, "en" if expected == "es" else "es"):
                         page.wait_for_function("lang => document.documentElement.lang === lang", arg=language)
+                        carousel_name = "Tecnologías" if language == "es" else "Technologies"
+                        self.assertEqual(page.get_by_role("region", name=carousel_name, exact=True).count(), 1)
                         other = "en" if language == "es" else "es"
                         seo = json.loads((ROOT / "src" / "i18n" / language / f"{language}.json").read_text(encoding="utf-8"))["seo"]
                         other_seo = json.loads((ROOT / "src" / "i18n" / other / f"{other}.json").read_text(encoding="utf-8"))["seo"]

@@ -433,6 +433,9 @@ test("hero carousel preserves the portrait band boundaries with a transparent tr
   assert.match(enhancements, /\.footer \.footer-contact\s*\{\s*border-bottom-color:\s*color-mix\(in srgb, var\(--footer-border\) 60%, transparent\);/);
   assert.match(chip, /background:\s*var\(--surface-raised\);/);
   assert.match(hero, /\.hero-section\s*\{[^}]*gap:\s*0;/);
+  assert.doesNotMatch(components + hero + enhancements, /\.tech-strip-header\b|Reserve the lower-left area for the technology label/);
+  assert.match(enhancements, /\.tech-swipe-hint\s*\{[^}]*display:\s*block;/);
+  assert.match(components, /\.tech-swipe-hint\s*\{[^}]*display:\s*none;[^}]*margin-block-start:\s*var\(--space-3\);/);
   assert.match(enhancements, /\.hero-section \.tech-strip\s*\{[^}]*width:\s*100vw;/);
   assert.match(enhancements, /\.hero-section \.tech-strip-row\s*\{[^}]*padding-inline:\s*var\(--tech-inset\);/);
 });
@@ -750,12 +753,15 @@ test("professional content and technology lists are coherent in both languages",
   assert.match(hero, /<h1 id="home-heading"[^>]*aria-label=\{COPYRIGHT_NAME\}/);
   assert.match(hero, /<ul[\s\S]*?className="tech-sequence" role="list"/);
   assert.match(hero, /<li className="tech-chip"/);
-  assert.match(hero, /aria-labelledby="technology-label"/);
+  assert.match(hero, /role="region"\s*aria-label=\{t\("hero.techLabel"\)\}/);
+  assert.doesNotMatch(hero, /tech-strip-header|technology-label/);
+  assert.match(hero, /<\/button>\s*<\/div>\s*<small className="tech-swipe-hint">\{t\("hero.techHint"\)\}<\/small>/);
   assert.match(constants, /id: "distributed-library"[\s\S]*?id: "bookstore-rabbitmq"[\s\S]*?id: "scrabble"[\s\S]*?id: "petshop"/);
   assert.match(constants, /id: "backend"[\s\S]*?id: "databases"[\s\S]*?id: "frontend"/);
   assert.match(projects, /alt=\{t\(project.imageAltKey\)\}/);
   for (const lang of ["es", "en"]) {
     const copy = json("src/i18n/" + lang + "/" + lang + ".json");
+    assert.equal(copy.hero.techLabel, lang === "es" ? "Tecnologías" : "Technologies");
     assert.ok(copy.projects.petshop.imageAlt.length > copy.projects.petshop.title.length);
     assert.equal(copy.projects.description, undefined);
     assert.equal(copy.skills.description, undefined);

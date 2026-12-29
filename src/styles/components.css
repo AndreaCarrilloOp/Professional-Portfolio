@@ -107,26 +107,14 @@
   width: 100%;
   background: transparent;
 }
-.tech-strip-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin: 0;
-}
-.tech-strip-header > span {
-  display: block;
-  color: var(--muted);
-  font-size: var(--type-label-compact);
-  font-weight: 700;
-  letter-spacing: 0.055em;
-}
 .tech-swipe-hint {
   display: none;
   color: var(--muted);
   font-size: var(--type-label-compact);
   font-weight: 700;
-  white-space: nowrap;
+  margin-block-start: var(--space-3);
+  padding-inline: var(--tech-inset);
+  overflow-wrap: anywhere;
 }
 
 .tech-strip-row {

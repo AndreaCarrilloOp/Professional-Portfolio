@@ -128,31 +128,6 @@
 }
 
 @media (min-width: 900px) {
-  .hero-copy {
-    /* Reserve the lower-left area for the technology label. */
-    margin-block-end: 42px;
-  }
-
-  .hero-section .tech-strip-header {
-    position: absolute;
-    inset-block-end: calc(100% + 12px);
-    inset-inline-start: var(--tech-inset);
-    width: auto;
-    max-width: 46%;
-    margin: 0;
-  }
-}
-
-@media (max-width: 899.98px) {
-  /* Keep the portrait directly on the upper band boundary. */
-  .tech-strip-header {
-    order: 1;
-    margin-block: 12px 0;
-    padding-inline: var(--tech-inset);
-  }
-}
-
-@media (min-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(390px, 0.96fr);
     gap: clamp(28px, 3.4vw, 48px);
@@ -296,15 +271,6 @@
     transform: scale(1.01);
   }
 
-  .tech-strip-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .tech-swipe-hint {
-    display: block;
-  }
 }
 
 @media (max-width: 480px) {

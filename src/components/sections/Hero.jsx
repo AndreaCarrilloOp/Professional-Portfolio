@@ -207,10 +207,6 @@ function Hero({ darkMode, isMarqueePaused, onToggleMotion }) {
       <div
         className="tech-strip"
       >
-        <div className="tech-strip-header">
-          <span id="technology-label">{t("hero.techLabel")}</span>
-          <small className="tech-swipe-hint">{t("hero.techHint")}</small>
-        </div>
         <div className="tech-strip-row">
           <div
             id="technology-marquee"
@@ -218,7 +214,7 @@ function Hero({ darkMode, isMarqueePaused, onToggleMotion }) {
             className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
             tabIndex={0}
             role="region"
-            aria-labelledby="technology-label"
+            aria-label={t("hero.techLabel")}
             onBlur={(event) => {
               if (!window.matchMedia("(hover: none), (max-width: 720px), (prefers-reduced-motion: reduce)").matches) {
                 event.currentTarget.scrollLeft = 0;
@@ -254,6 +250,7 @@ function Hero({ darkMode, isMarqueePaused, onToggleMotion }) {
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
           </button>
         </div>
+        <small className="tech-swipe-hint">{t("hero.techHint")}</small>
       </div>
     </section>
   );
