@@ -25,11 +25,7 @@
   "about": {
     "eyebrow": "Trayectoria profesional",
     "title": "Sobre mí",
-    "intro": "Valoro el diseño de soluciones mantenibles, la integración de servicios y el análisis de datos. Busco comprender cada decisión técnica y mejorar lo que construyo.",
-    "diploma": "Diplomado en Informática",
-    "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
-    "licentiate": "Licenciatura en Informática",
-    "research": "En curso · Investigación en procesamiento de lenguaje natural (PLN)"
+    "intro": "Valoro el diseño de soluciones mantenibles, la integración de servicios y el análisis de datos. Busco comprender cada decisión técnica y mejorar lo que construyo."
   },
   "skills": {
     "title": "Habilidades técnicas",

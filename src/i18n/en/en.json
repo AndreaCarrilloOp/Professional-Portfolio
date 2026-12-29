@@ -25,11 +25,7 @@
   "about": {
     "eyebrow": "Professional background",
     "title": "About Me",
-    "intro": "I value designing maintainable solutions, integrating services, and analyzing data. I seek to understand every technical decision and improve what I build.",
-    "diploma": "Diploma in Computer Science",
-    "bachelor": "Bachelor’s in Information Systems Engineering",
-    "licentiate": "Licentiate in Computer Science",
-    "research": "In progress · Research in natural language processing (NLP)"
+    "intro": "I value designing maintainable solutions, integrating services, and analyzing data. I seek to understand every technical decision and improve what I build."
   },
   "skills": {
     "title": "Technical skills",

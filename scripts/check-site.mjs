@@ -523,9 +523,9 @@ test("About is compact, bilingual and responsive without separating credentials"
   const nav = load("src/components/layout/Navbar.jsx");
   const base = load("src/styles/base.css");
   const css = load("src/styles/enhancements.css");
-  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<div className="about-body">\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>[\s\S]*?<ol className="about-timeline"[\s\S]*?<\/ol>\s*<\/div>\s*<\/div>\s*<Certifications \/>/);
-  assert.match(css, /\.about-body\s*\{[^}]*max-inline-size:\s*var\(--measure-section\);/);
-  assert.match(css, /\.about-body,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
+  assert.match(about, /<div className="about-layout">\s*<div className="about-profile">\s*<SectionHeader[\s\S]*?\/>\s*<p className="about-intro"><StableText translationKey="about.intro" \/><\/p>\s*<\/div>\s*<Certifications \/>/);
+  assert.match(css, /\.about-intro\s*\{[^}]*max-inline-size:\s*var\(--measure-section\);/);
+  assert.match(css, /\.about-intro,\s*#about \.credential-badges\s*\{[^}]*padding-block-start:\s*calc\(var\(--section-gap\) - var\(--section-header-gap\)\);[^}]*align-self:\s*start;/);
   assert.doesNotMatch(about, /about-card/);
   assert.match(certifications, /<h3 id="certifications-heading" className="section-title"><StableText translationKey="certifications.title" \/><\/h3>/);
   assert.match(header, /<h2 id=\{headingId\}/);
@@ -538,8 +538,8 @@ test("About is compact, bilingual and responsive without separating credentials"
   assert.match(css, /#about \.about-profile \.section-title,\s*#about \.certifications-section \.section-title\s*\{[^}]*align-self:\s*end;/);
   assert.match(css, /@media \(max-width: 899\.98px\)\s*\{\s*\.about-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
   assert.doesNotMatch(css, /\.about-copy\b/);
-  assert.match(css, /\.about-timeline\s*\{[^}]*border-inline-start:\s*1px solid var\(--line\);/);
-  assert.match(css, /\.about-timeline > li\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+  assert.doesNotMatch(css, /\.about-(?:body|university|timeline|milestone|degree)\b/);
+  assert.match(css, /\.about-intro\s*\{[^}]*overflow-wrap:\s*anywhere;/);
   assert.doesNotMatch(css, /#about \.certifications-section\s*\{[^}]*padding-block-start:\s*var\(--section-gap\)/);
 
   assert.match(css, /#about \.certifications-section \.section-title\s*\{[^}]*font-size:\s*var\(--type-credentials-title\)/);
@@ -596,8 +596,8 @@ test("About supports immediate semantic scanning and readable credential links",
   const enhanced = load("src/styles/enhancements.css");
   assert.doesNotMatch(about, /reveal-up|about-card/);
   assert.doesNotMatch(about, /<dl>|<dt>|<dd>|about-copy/);
-  assert.match(about, /<ol className="about-timeline" aria-labelledby="about-university" role="list">/);
-  assert.match(about, /about.intro[\s\S]*Universidad Nacional[\s\S]*about.diploma[\s\S]*about.bachelor[\s\S]*about.licentiate[\s\S]*about.research/);
+  assert.doesNotMatch(about, /about-(?:body|university|timeline|milestone|degree)|FaGraduationCap|Universidad Nacional/);
+  assert.equal((about.match(/translationKey="about\.intro"/g) ?? []).length, 1);
   assert.match(cert, /<span className="credential-name" lang="en">\{displayTitle\}<\/span>/);
   assert.match(cert, /href=\{credentialUrl\}[\s\S]*rel="noopener noreferrer"/);
   assert.match(cert, /src=\{badgeImage\}/);
@@ -607,11 +607,9 @@ test("About supports immediate semantic scanning and readable credential links",
   assert.match(css, /\.credential-name\s*\{[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.credential-badge:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus-ring\)/);
   assert.match(css, /\.credential-badges\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
-  assert.match(enhanced, /\.about-milestone\s*\{[^}]*font-weight:\s*600;/);
-  assert.match(enhanced, /\.about-degree\s*\{[^}]*color:\s*var\(--muted\)/);
+  assert.match(enhanced, /\.about-intro\s*\{[^}]*font-size:\s*var\(--type-body\);[^}]*line-height:\s*var\(--leading-copy\);/);
   for (const locale of ["es", "en"]) {
     const copy = json("src/i18n/" + locale + "/" + locale + ".json");
-    for (const key of ["diploma", "bachelor", "licentiate", "research"]) assert.ok(copy.about[key]);
     assert.equal(copy.certifications.description, undefined);
     assert.equal(copy.certifications.eyebrow, undefined);
   }
@@ -664,9 +662,8 @@ test("About copy stays concise and bilingual", () => {
   const en = json("src/i18n/en/en.json").about;
   assert.deepEqual(Object.keys(es), Object.keys(en));
   for (const copy of [es, en]) {
-    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro", "diploma", "bachelor", "licentiate", "research"]);
+    assert.deepEqual(Object.keys(copy), ["eyebrow", "title", "intro"]);
     assert.ok(copy.intro.length >= 100 && copy.intro.length <= 180);
-    for (const key of ["diploma", "bachelor", "licentiate", "research"]) assert.ok(copy[key].length > 0 && copy[key].length <= 80);
   }
 });
 
@@ -795,8 +792,6 @@ test("About and credentials share readable tokens and preserve semantic links", 
   assert.match(components, /\.credential-issuer\s*\{[^}]*font-size: var\(--type-metadata\);/);
   assert.match(components, /\.credential-code\s*\{[^}]*font-size: var\(--type-metadata\);/);
   assert.match(cert, /<ul className="credential-badges" role="list">/);
-  assert.match(json("src/i18n/es/es.json").about.research, /En curso/);
-  assert.match(json("src/i18n/en/en.json").about.research, /In progress/);
 });
 
 test("skip-link hash restoration preserves the main landmark focus", () => {
@@ -871,7 +866,7 @@ test("design system centralizes outer edges, readable measures and component rol
   assert.match(tokens, /--measure-section: 60ch;/);
   assert.match(tokens, /--measure-project: 58ch;/);
   assert.match(components, /\.project-links a\s*\{[^}]*font-size: var\(--type-control\)/);
-  assert.match(enhanced, /\.about-body\s*\{[^}]*max-inline-size: var\(--measure-section\)/);
+  assert.match(enhanced, /\.about-intro\s*\{[^}]*max-inline-size: var\(--measure-section\)/);
   assert.match(enhanced, /\.project-content > p\s*\{[^}]*max-width: var\(--measure-project\)/);
 });
 
@@ -885,7 +880,6 @@ test("Content stays concise and the carousel is covered by technical skills", ()
     const copy = json("src/i18n/" + lang + "/" + lang + ".json");
     assert.ok(copy.footer.downloadCV);
     assert.equal(copy.footer.built, undefined);
-    assert.match(copy.about.research, lang === "es" ? /procesamiento de lenguaje natural/ : /natural language processing/);
   }
 });
 
