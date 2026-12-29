@@ -345,7 +345,7 @@ test("availability uses layered orbital paths and adaptable bilingual text", () 
   assert.match(hero, /<textPath href="#availability-text-curve" startOffset="3%">\{t\("hero.status"\)\}<\/textPath>/);
   assert.doesNotMatch(css, /\.hero-availability::(?:before|after)\b/);
   assert.match(css, /\.hero-visual\s*\{[^}]*container-type:\s*inline-size;/);
-  assert.match(css, /\.hero-visual \.hero-availability\s*\{[^}]*position:\s*relative;[^}]*width:\s*100%;[^}]*font-size:\s*1rem;[^}]*font-weight:\s*600;[^}]*overflow-wrap:\s*anywhere;/);
+  assert.match(css, /\.hero-visual \.hero-availability\s*\{[^}]*position:\s*relative;[^}]*width:\s*100%;[^}]*color:\s*var\(--muted\);[^}]*font-size:\s*var\(--type-metadata\);[^}]*font-weight:\s*500;[^}]*overflow-wrap:\s*anywhere;/);
   assert.match(css, /\.availability-text\s*\{[^}]*display:\s*none;[^}]*fill:\s*currentColor;[^}]*stroke:\s*var\(--surface-raised\);[^}]*paint-order:\s*stroke fill;/);
   assert.match(css, /@media \(min-width: 75em\) and \(forced-colors: none\)\s*\{\s*@container \(min-width: 23rem\)\s*\{\s*\.availability-orbit\s*\{\s*inset-block-end:\s*32px;\s*\}\s*\.hero-visual \.hero-availability\s*\{[^}]*position:\s*absolute;[^}]*width:\s*22\.5rem;/);
   assert.match(css, /\.availability-readable\s*\{[^}]*position:\s*absolute;[^}]*clip:\s*rect\(0, 0, 0, 0\);/);

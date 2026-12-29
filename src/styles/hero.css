@@ -684,9 +684,9 @@
   min-inline-size: 0;
   margin: 0;
   padding: 0 2px 0.25rem;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--type-metadata);
+  font-weight: 500;
   line-height: var(--leading-label);
   overflow-wrap: anywhere;
 }
@@ -735,8 +735,8 @@
 
     .availability-text {
       display: block;
-      /* The viewBox scales with rem; keep glyphs at 16 user units. */
-      font-size: 16px;
+      /* The rem-scaled viewBox maps 14 user units to the metadata scale. */
+      font-size: 14px;
     }
   }
 }

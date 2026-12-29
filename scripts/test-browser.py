@@ -1086,8 +1086,19 @@ class PortfolioSmokeTests(unittest.TestCase):
         self.assertEqual(curved.get_attribute("aria-hidden"), "true")
         self.assertEqual(curved.locator("textPath").text_content(), expected)
         self.assertEqual(curved.is_visible(), curved_expected)
-        self.assertEqual(status.evaluate("el => getComputedStyle(el).fontWeight"), "600")
-        self.assertEqual(status.evaluate("el => getComputedStyle(el).fontSize"), page.locator("html").evaluate("el => getComputedStyle(el).fontSize"))
+        self.assertEqual(status.evaluate("el => getComputedStyle(el).fontWeight"), "500")
+        root_size = page.locator("html").evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+        self.assertAlmostEqual(status.evaluate("el => parseFloat(getComputedStyle(el).fontSize)"), root_size * 0.875, delta=0.05)
+        self.assertEqual(status.evaluate("el => getComputedStyle(el).opacity"), "1")
+        self.assertTrue(status.evaluate("""el => {
+            if (matchMedia('(forced-colors: active)').matches) return true;
+            const cs = getComputedStyle(el);
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.fillStyle = cs.getPropertyValue('--muted').trim();
+            const muted = ctx.fillStyle;
+            ctx.fillStyle = cs.color;
+            return ctx.fillStyle === muted;
+        }"""))
         self.assertEqual(status.evaluate("el => getComputedStyle(el, '::before').content"), "none")
         self.assertEqual(status.evaluate("el => getComputedStyle(el).backgroundImage"), "none")
         visible = curved.locator("text") if curved_expected else active
@@ -1102,6 +1113,7 @@ class PortfolioSmokeTests(unittest.TestCase):
         self.assertLessEqual(box["y"] + box["height"], band["y"] + 1)
         if curved_expected:
             self.assertEqual(curved.get_attribute("viewBox"), "0 0 360 44")
+            self.assertAlmostEqual(curved.evaluate("el => parseFloat(getComputedStyle(el).fontSize) * el.getScreenCTM().a"), root_size * 0.875, delta=0.05)
             self.assertEqual(curved.locator("textPath").get_attribute("startOffset"), "3%")
             self.assertTrue(curved.evaluate("el => el.querySelector('text').getComputedTextLength() <= el.querySelector('path').getTotalLength() * 0.97"))
             self.assertEqual(curved.evaluate("el => getComputedStyle(el).strokeWidth"), "3px")
