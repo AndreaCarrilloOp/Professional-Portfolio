@@ -145,48 +145,6 @@ main,
   line-height: 1;
   text-shadow: 0 0 22px color-mix(in srgb, var(--primary) 42%, transparent);
 }
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.88rem;
-  font-weight: 700;
-  transition: var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 17px;
-  right: 17px;
-  bottom: 2px;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  opacity: 0;
-  transform: scaleX(0.4);
-  transition: var(--motion-duration-fast) var(--motion-ease-standard);
-}
-.nav-link-active::after,
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
-.nav-link-active {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-soft) 86%, var(--surface-highlight)), color-mix(in srgb, var(--surface-raised) 72%, transparent));
-  box-shadow: var(--plastic-inset);
-}
-.nav-link:hover,
-.nav-link:focus-visible {
-  background: linear-gradient(180deg, var(--primary-soft), color-mix(in srgb, var(--surface-raised) 68%, transparent));
-  box-shadow: var(--plastic-inset);
-}
 .nav-actions {
   display: flex;
   gap: var(--button-gap);
@@ -246,24 +204,34 @@ main,
   box-shadow: var(--shadow-sm);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-container,
-  .mobile-bento-menu {
-    background-color: color-mix(in srgb, var(--nav-glass-tint) var(--nav-glass-opacity), transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(110%);
-    backdrop-filter: blur(16px) saturate(110%);
-  }
-  @media (max-width: 720px) {
+  @media (prefers-contrast: no-preference) {
     .nav-container,
     .mobile-bento-menu {
-      -webkit-backdrop-filter: blur(12px) saturate(110%);
-      backdrop-filter: blur(12px) saturate(110%);
+      --nav-glass-blur: 16px;
+      background-color: color-mix(in srgb, var(--nav-glass-tint) var(--nav-glass-opacity), transparent);
+      -webkit-backdrop-filter: blur(var(--nav-glass-blur)) saturate(110%);
+      backdrop-filter: blur(var(--nav-glass-blur)) saturate(110%);
+    }
+    @media (max-width: 720px) {
+      .nav-container,
+      .mobile-bento-menu {
+        --nav-glass-blur: 12px;
+      }
     }
   }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+/* Independent preference overrides keep unsupported media features isolated. */
+@media (prefers-reduced-transparency: reduce) {
   .nav-container,
   .mobile-bento-menu {
     background-color: var(--nav-glass-tint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .nav-container,
+  .mobile-bento-menu {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -272,7 +240,10 @@ main,
   transform: translateY(0) scale(1);
   opacity: 1;
   pointer-events: auto;
-  max-height: 420px;
+  max-height: min(var(--menu-max-height, 420px), calc(100vh - var(--nav-clearance) - 8px));
+  max-height: min(var(--menu-max-height, 420px), calc(100dvh - var(--nav-clearance) - 8px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 .bento-handle {
   display: none;

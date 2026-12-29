@@ -231,8 +231,11 @@ function Navbar({ darkMode, onToggleTheme }) {
   };
 
   return (
-    <header
+    <div
       className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""}`}
+      role={open ? "dialog" : "banner"}
+      aria-label={open ? t("accessibility.mobileNavigation") : undefined}
+      aria-modal={open ? true : undefined}
     >
       <nav className="nav-container" aria-label={t("accessibility.mainNavigation")}>
         <a
@@ -319,9 +322,6 @@ function Navbar({ darkMode, onToggleTheme }) {
       <div
         id="mobile-menu"
         className={`mobile-bento-menu ${open ? "mobile-bento-menu-open" : ""}`}
-        aria-label={t("accessibility.mobileNavigation")}
-        role="dialog"
-        aria-modal="true"
         hidden={!open}
         ref={mobileMenuRef}
       >
@@ -359,7 +359,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <FaRegPaperPlane className="bento-contact-icon" aria-hidden="true" />
         </a>
       </div>
-    </header>
+    </div>
   );
 }
 

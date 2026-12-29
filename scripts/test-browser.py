@@ -163,26 +163,6 @@ class PortfolioSmokeTests(unittest.TestCase):
                                         .map(img => img.decode()));
                                     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                                 }""")
-                                if os.environ.get("VISUAL_NAVIGATION_REVIEW") == "1":
-                                    # Capture the intentional menu changes separately, then
-                                    # compare every other pixel with the prior design intact.
-                                    visual_dir.mkdir(parents=True, exist_ok=True)
-                                    version = "before" if url == baseline_url else "after"
-                                    page.screenshot(
-                                        path=str(visual_dir / f"nav-{width}-{theme}-{version}.png"),
-                                        animations="disabled", caret="hide",
-                                    )
-                                    if width <= 390:
-                                        page.locator(".bento-button").click()
-                                        page.locator("#mobile-menu").wait_for(state="visible")
-                                        page.screenshot(
-                                            path=str(visual_dir / f"menu-{width}-{theme}-{version}.png"),
-                                            animations="disabled", caret="hide",
-                                        )
-                                        page.keyboard.press("Escape")
-                                        page.locator("#mobile-menu").wait_for(state="hidden")
-                                    page.add_style_tag(content=".nav-shell { visibility: hidden !important; }")
-                                    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                                 images.append(page.screenshot(
                                     full_page=True, animations="disabled", caret="hide",
                                 ))
@@ -204,7 +184,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                 with self.subTest(width=width, theme=theme):
                     page = self.browser.new_page(
                         viewport={"width": width, "height": 800},
-                        reduced_motion="reduce", color_scheme=theme,
+                        reduced_motion="reduce", color_scheme=theme, contrast="no-preference",
                     )
                     try:
                         page.add_init_script(f"localStorage.setItem('theme', '{theme}');")
@@ -223,6 +203,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 context.fillRect(0, 0, 1, 1);
                                 return {
                                     alpha: context.getImageData(0, 0, 1, 1).data[3],
+                                    color: style.backgroundColor,
                                     filter: style.backdropFilter || style.webkitBackdropFilter || 'none',
                                     image: style.backgroundImage,
                                     border: style.borderTopWidth,
@@ -247,14 +228,35 @@ class PortfolioSmokeTests(unittest.TestCase):
                             menu.wait_for(state="visible")
                             assert_glass(menu)
 
-                        # The preference disables the filter and provides an opaque tint.
+                        surfaces = [nav, menu] if width <= 720 else [nav]
+
+                        def assert_opaque():
+                            for locator in surfaces:
+                                result = surface(locator)
+                                self.assertEqual(result["alpha"], 255, result)
+                                self.assertEqual(result["filter"], "none", result)
+                                self.assertEqual(result["border"], "2px", result)
+
+                        # Verify live preference changes, including restoring normal glass.
+                        # Two frames allow media/style recalculation without weakening the assertions.
                         page.emulate_media(contrast="more")
                         self.assertTrue(page.evaluate("matchMedia('(prefers-contrast: more)').matches"))
-                        for locator in ([nav, menu] if width <= 720 else [nav]):
-                            result = surface(locator)
-                            self.assertEqual(result["alpha"], 255)
-                            self.assertEqual(result["filter"], "none")
-                            self.assertEqual(result["border"], "2px")
+                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        assert_opaque()
+                        page.emulate_media(contrast="no-preference")
+                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        for locator in surfaces:
+                            assert_glass(locator)
+
+                        # Verify high contrast from the initial render as well.
+                        page.emulate_media(contrast="more")
+                        page.reload(wait_until="domcontentloaded")
+                        page.locator("#home-heading").wait_for()
+                        page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                        if width <= 720:
+                            page.locator(".bento-button").click()
+                            menu.wait_for(state="visible")
+                        assert_opaque()
                     finally:
                         page.close()
 
@@ -597,9 +599,13 @@ class PortfolioSmokeTests(unittest.TestCase):
         try:
             trigger = page.locator(".bento-button")
             trigger.click()
-            dialog = page.locator("#mobile-menu")
-            self.assertTrue(dialog.is_visible())
+            dialog = page.get_by_role("dialog")
+            menu = page.locator("#mobile-menu")
+            self.assertTrue(menu.is_visible())
             self.assertEqual(dialog.get_attribute("aria-modal"), "true")
+            # The close control and all navigation destinations belong to the same accessible modal.
+            self.assertEqual(dialog.locator(".bento-button").count(), 1)
+            self.assertEqual(dialog.locator("#mobile-menu").count(), 1)
             self.assertEqual(trigger.get_attribute("aria-expanded"), "true")
             self.assertTrue(
                 page.locator('.bento-link[href="#about"]').evaluate(
@@ -620,7 +626,8 @@ class PortfolioSmokeTests(unittest.TestCase):
             page.keyboard.press("Shift+Tab")
             self.assertTrue(last.evaluate("el => document.activeElement === el"))
             page.keyboard.press("Escape")
-            dialog.wait_for(state="hidden")
+            menu.wait_for(state="hidden")
+            self.assertEqual(dialog.count(), 0)
             for selector in ("main", "footer", ".skip-link", ".back-to-top", ".brand", ".language-button", ".icon-button"):
                 self.assertFalse(page.locator(selector).evaluate("el => el.inert"), selector)
             self.assertEqual(trigger.get_attribute("aria-expanded"), "false")
@@ -629,6 +636,68 @@ class PortfolioSmokeTests(unittest.TestCase):
             )
         finally:
             page.close()
+
+    def test_mobile_menu_short_viewport(self) -> None:
+        # Landscape and viewport equivalents of 200%/400% desktop zoom.
+        for width, height in ((568, 320), (640, 400), (320, 200)):
+            with self.subTest(width=width, height=height):
+                page = self.page_for(width, height)
+                try:
+                    trigger = page.locator(".bento-button")
+                    trigger.click()
+                    menu = page.locator("#mobile-menu")
+                    menu.wait_for(state="visible")
+                    bounds = menu.bounding_box()
+                    self.assertLessEqual(bounds["y"] + bounds["height"], height + 1)
+                    self.assertEqual(menu.evaluate("el => getComputedStyle(el).overflowY"), "auto")
+                    last = page.locator(".bento-contact-cta")
+                    last.focus()
+                    last.scroll_into_view_if_needed()
+                    item = last.bounding_box()
+                    self.assertLessEqual(item["y"] + item["height"], height + 1)
+                    page.keyboard.press("Tab")
+                    self.assertTrue(trigger.evaluate("el => document.activeElement === el"))
+                    page.keyboard.press("Escape")
+                    menu.wait_for(state="hidden")
+                    page.wait_for_function("document.activeElement?.classList.contains('bento-button')")
+                finally:
+                    page.close()
+
+    def test_scroll_performance_diagnostics(self) -> None:
+        """Report observed frame timings; shared CI hardware is not a performance gate."""
+        for width, motion in ((1366, "no-preference"), (1366, "reduce"), (390, "no-preference")):
+            with self.subTest(width=width, motion=motion):
+                page = self.page_for(width, reduced_motion=motion)
+                try:
+                    page.evaluate("() => document.fonts.ready")
+                    result = page.evaluate("""async () => {
+                        const times = [];
+                        const end = Math.min(900, document.documentElement.scrollHeight - innerHeight);
+                        await new Promise(resolve => {
+                            let start, previous;
+                            function tick(now) {
+                                if (start === undefined) start = now;
+                                if (previous !== undefined) times.push(now - previous);
+                                previous = now;
+                                const progress = Math.min((now - start) / 900, 1);
+                                window.scrollTo({ top: Math.round(end * progress), behavior: 'instant' });
+                                if (progress < 1) requestAnimationFrame(tick);
+                                else resolve();
+                            }
+                            requestAnimationFrame(tick);
+                        });
+                        const sorted = times.slice().sort((a, b) => a - b);
+                        const percentile = q => Math.round(sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))] * 10) / 10;
+                        const canvas = document.querySelector('.constellation-canvas');
+                        return { frames: times.length, p50_ms: percentile(.5), p95_ms: percentile(.95),
+                                 over_50ms: times.filter(t => t > 50).length,
+                                 canvas_pixels: canvas.width * canvas.height,
+                                 nav_filter: getComputedStyle(document.querySelector('.nav-container')).backdropFilter };
+                    }""")
+                    print("Scroll frame diagnostics:", json.dumps({"width": width, "motion": motion, **result}), flush=True)
+                    self.assertGreater(result["frames"], 0)
+                finally:
+                    page.close()
 
     def test_history_back_forward_and_deep_links(self) -> None:
         page = self.page_for(1366)
@@ -1478,6 +1547,33 @@ class PortfolioSmokeTests(unittest.TestCase):
                         result["violations"], [],
                         f"axe-core violations in {theme} theme:\\n{failures}",
                     )
+                finally:
+                    page.close()
+
+    def test_axe_mobile_dialog(self) -> None:
+        axe_source = os.environ.get("AXE_SOURCE")
+        if not axe_source:
+            self.skipTest("Set AXE_SOURCE to a pinned axe-core/axe.min.js to run this audit")
+        for theme in ("light", "dark"):
+            with self.subTest(theme=theme):
+                page = self.browser.new_page(viewport={"width": 390, "height": 800},
+                                             reduced_motion="reduce", color_scheme=theme)
+                try:
+                    page.add_init_script(f"localStorage.setItem('theme', '{theme}');")
+                    page.goto(BASE_URL, wait_until="domcontentloaded")
+                    page.locator("#home-heading").wait_for()
+                    page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                    page.locator(".bento-button").click()
+                    page.get_by_role("dialog").wait_for()
+                    page.add_script_tag(path=axe_source)
+                    result = page.evaluate("""async () => {
+                        await document.fonts.ready;
+                        const report = await window.axe.run(document, {
+                            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+                        });
+                        return report.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => ({target: n.target, summary: n.failureSummary})) }));
+                    }""")
+                    self.assertEqual(result, [], json.dumps(result, ensure_ascii=False, indent=2))
                 finally:
                     page.close()
 

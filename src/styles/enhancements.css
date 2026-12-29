@@ -48,12 +48,6 @@ main:focus-visible {
 }
 
 @media (max-width: 1100px) {
-  .nav-link span {
-    display: none;
-  }
-  .nav-link {
-    padding: 10px;
-  }
   .tech-track {
     animation-duration: 20s;
   }
@@ -63,9 +57,6 @@ main:focus-visible {
 @media (max-width: 1024px) {
   .card {
     backdrop-filter: blur(12px);
-  }
-  .nav-links {
-    display: none;
   }
   .bento-button {
     display: inline-flex;
@@ -222,10 +213,6 @@ main:focus-visible {
 }
 
 
-.nav-link,
-.nav-link-active,
-.nav-link:hover,
-.nav-link:focus-visible,
 .icon-button,
 .language-button,
 .bento-button,
@@ -280,16 +267,6 @@ main:focus-visible {
   border-radius: 14px;
   background: color-mix(in srgb, var(--primary-soft) 56%, transparent);
   text-shadow: none;
-}
-
-.nav-link::after {
-  left: 50%;
-  right: auto;
-  bottom: 5px;
-  width: 18px;
-  height: 3px;
-  transform: translateX(-50%) scaleX(0.55);
-  background: color-mix(in srgb, var(--primary) 88%, var(--secondary));
 }
 
 .icon-button,
@@ -368,7 +345,7 @@ main:focus-visible {
 
   .mobile-bento-menu {
     width: min(100% - 20px, 430px);
-    max-height: 520px;
+    --menu-max-height: 520px;
   }
 
   .bento-link {
@@ -419,51 +396,6 @@ main:focus-visible {
 }
 
 
-.nav-links {
-  position: relative;
-  padding: 4px;
-  gap: 2px;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
-  border-radius: var(--radius-pill);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface-highlight) 58%, transparent);
-}
-
-.dark .nav-links {
-  border-color: color-mix(in srgb, var(--primary) 22%, var(--line));
-}
-
-.nav-link {
-  min-height: 38px;
-  padding: 8px 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  box-shadow: none;
-}
-
-.nav-link::after {
-  display: none;
-}
-
-.nav-link-active,
-.nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--text);
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--primary-soft) 82%, var(--surface-highlight)),
-      color-mix(in srgb, var(--surface-raised) 76%, transparent));
-  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--palette-navy) 8%, transparent);
-}
-
-.dark .nav-link-active,
-.dark .nav-link:hover,
-.dark .nav-link:focus-visible {
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--satin-black) 22%, transparent);
-}
-
 .nav-actions {
   padding-left: 2px;
 }
@@ -475,23 +407,9 @@ main:focus-visible {
       color-mix(in srgb, var(--surface-raised) 72%, transparent));
 }
 
-@media (max-width: 1100px) and (min-width: 1025px) {
-  .nav-link {
-    padding-inline: 11px;
-  }
-
-  .nav-link span {
-    display: inline;
-  }
-}
-
 .nav-container {
   width: min(var(--content-max), calc(100% - var(--layout-gutter)));
   padding-inline: clamp(16px, 2vw, 30px);
-}
-
-.nav-links {
-  margin-inline: auto;
 }
 
 .brand,
@@ -625,12 +543,6 @@ main:focus-visible {
 
 
 
-.nav-links {
-  border-color: color-mix(in srgb, var(--accent-cyan) 16%, var(--line));
-}
-.nav-link-active,
-.nav-link:hover,
-.nav-link:focus-visible,
 .bento-link-active,
 .bento-link:hover,
 .bento-link:focus-visible {
@@ -922,16 +834,6 @@ main:focus-visible {
   .section-header .section-title {
     max-width: 100%;
   }
-}
-
-/* Keep keyboard focus rings immediate; never animate outline width. */
-.nav-link {
-  transition-property: color, background-color, border-color, box-shadow;
-}
-
-.nav-link:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 4px;
 }
 
 .nav-contact-cta {
@@ -1300,6 +1202,7 @@ main:focus-visible {
 .nav-links,
 .dark .nav-links {
   --nav-item-gap: clamp(28px, 2.9vw, 48px);
+  position: relative;
   display: flex;
   gap: var(--nav-item-gap);
   align-items: center;
@@ -1333,6 +1236,9 @@ main:focus-visible {
 
 .nav-links .nav-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: var(--target-size);
   padding: 10px 14px 12px;
   border: 0;
@@ -1349,6 +1255,8 @@ main:focus-visible {
 }
 
 .nav-links .nav-link::after {
+  content: "";
+  position: absolute;
   display: block;
   inset-inline: 14px;
   left: 14px;
@@ -1870,8 +1778,15 @@ main:focus-visible {
 
 @media (prefers-contrast: more) {
   .nav-container,
+  .mobile-bento-menu {
+    --nav-glass-opacity: 100%;
+    background-color: var(--nav-glass-tint);
+  }
+
+  .nav-container,
   .mobile-bento-menu,
   :where(.skill-card, .project-card) {
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-width: 2px;
     border-color: var(--line);

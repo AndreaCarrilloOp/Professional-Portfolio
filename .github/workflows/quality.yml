@@ -41,28 +41,11 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
       - name: Install pinned axe-core
         run: npm install --prefix "$RUNNER_TEMP/portfolio-axe" --no-save --no-package-lock --ignore-scripts axe-core@4.10.3
-      - name: Review intentional glass navigation change
-        id: navigation_review
-        if: github.event_name == 'push' && github.ref_name == 'maintenance' && github.event.before == '769379ae9f898f261749a3095f8d666a8c04c016'
-        run: |
-          git worktree add --detach "$RUNNER_TEMP/portfolio-before-glass" 769379ae9f898f261749a3095f8d666a8c04c016
-          pnpm --dir "$RUNNER_TEMP/portfolio-before-glass" install --frozen-lockfile
-          pnpm --dir "$RUNNER_TEMP/portfolio-before-glass" build
-          VISUAL_BASELINE_DIST="$RUNNER_TEMP/portfolio-before-glass/dist" VISUAL_NAVIGATION_REVIEW=1 python scripts/test-browser.py PortfolioSmokeTests.test_visual_regression
-      - name: Upload navigation comparison
-        if: ${{ !cancelled() && steps.navigation_review.outcome != 'skipped' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: navigation-comparison
-          path: artifacts/screenshots/regression/
-          if-no-files-found: ignore
-          retention-days: 3
       - name: Build visual reference
         id: visual_reference
         if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'maintenance' && github.event.before != '0000000000000000000000000000000000000000')
         env:
-          # Fixed reference for this intentional navigation revision. The first
-          # push also compares the non-navigation pixels to the preceding design.
+          # Keep the approved normal-mode visual reference across maintenance changes.
           BASE_REF: ${{ github.ref_name == 'maintenance' && 'cefd7afed0aa3ae666e0239519d186969e81becc' || github.event.pull_request.base.sha || github.event.before }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/portfolio-baseline" "$BASE_REF"
@@ -84,6 +67,8 @@ jobs:
               PortfolioSmokeTests.test_skip_link_remains_keyboard_accessible_at_large_text \
               PortfolioSmokeTests.test_theme_and_language_controls \
               PortfolioSmokeTests.test_navigation_glass_surface \
+              PortfolioSmokeTests.test_mobile_menu_focus_trap_and_escape \
+              PortfolioSmokeTests.test_mobile_menu_short_viewport \
               PortfolioSmokeTests.test_responsive_button_geometry \
               PortfolioSmokeTests.test_satin_button_states \
               PortfolioSmokeTests.test_about_headings_share_a_row_without_content_beside_eyebrow \
