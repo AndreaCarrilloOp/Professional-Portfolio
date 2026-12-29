@@ -1812,6 +1812,16 @@ main:focus-visible {
   }
 }
 
+/* Match the media preference even when an engine does not invalidate its
+   media-query styles immediately during a live contrast preference change. */
+:where(.nav-shell[data-high-contrast="true"]) :is(.nav-container, .mobile-bento-menu) {
+  background-color: var(--nav-glass-tint);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 2px solid var(--line);
+  box-shadow: none;
+}
+
 /* Satin Plastic UI: one opaque finish for tactile controls, not navigation text or tags. */
 @media (forced-colors: none) {
   :is(.hero-cta-row .btn-primary, .hero-social-links .social-link, .nav-actions :is(.icon-button, .language-button, .bento-button, .nav-contact-cta), .mobile-bento-menu .bento-contact-cta, .projects-grid .project-links a, .footer .footer-email, .footer .footer-socials a, .app-shell .back-to-top) {

@@ -68,6 +68,9 @@ test("navigation and contact retain accessible landmarks and keyboard handling",
   assert.match(nav, /aria-controls="mobile-menu"/);
   assert.match(nav, /role=\{open \? "dialog" : "banner"\}/);
   assert.match(nav, /aria-modal=\{open \? true : undefined\}/);
+  assert.match(nav, /matchMedia\("\(prefers-contrast: more\)"\)/);
+  assert.match(nav, /data-high-contrast=\{highContrast \? "true" : undefined\}/);
+  assert.match(load("src/styles/enhancements.css"), /\[data-high-contrast="true"\]/);
   assert.match(contact, /id="contact"/);
   assert.match(footer, /<Contact \/>/);
   assert.doesNotMatch(app, /<Contact \/>/);

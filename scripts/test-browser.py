@@ -238,13 +238,13 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 self.assertEqual(result["border"], "2px", result)
 
                         # Verify live preference changes, including restoring normal glass.
-                        # Two frames allow media/style recalculation without weakening the assertions.
+                        # Wait for the real preference listener, then inspect actual computed styles.
                         page.emulate_media(contrast="more")
                         self.assertTrue(page.evaluate("matchMedia('(prefers-contrast: more)').matches"))
-                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        page.wait_for_function("document.querySelector('.nav-shell')?.dataset.highContrast === 'true'", timeout=5000)
                         assert_opaque()
                         page.emulate_media(contrast="no-preference")
-                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        page.wait_for_function("!document.querySelector('.nav-shell')?.hasAttribute('data-high-contrast')", timeout=5000)
                         for locator in surfaces:
                             assert_glass(locator)
 
@@ -253,6 +253,7 @@ class PortfolioSmokeTests(unittest.TestCase):
                         page.reload(wait_until="domcontentloaded")
                         page.locator("#home-heading").wait_for()
                         page.wait_for_function("(theme) => document.documentElement.dataset.theme === theme", arg=theme)
+                        page.wait_for_function("document.querySelector('.nav-shell')?.dataset.highContrast === 'true'", timeout=5000)
                         if width <= 720:
                             page.locator(".bento-button").click()
                             menu.wait_for(state="visible")

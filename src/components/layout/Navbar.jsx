@@ -34,12 +34,21 @@ function Navbar({ darkMode, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [highContrast, setHighContrast] = useState(() => window.matchMedia("(prefers-contrast: more)").matches);
   const menuButtonRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const wasOpenRef = useRef(false);
   const navigatingToSectionRef = useRef(false);
   const anchorScrollRef = useRef(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-contrast: more)");
+    const syncContrast = () => setHighContrast(preference.matches);
+    syncContrast();
+    preference.addEventListener("change", syncContrast);
+    return () => preference.removeEventListener("change", syncContrast);
+  }, []);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
@@ -233,6 +242,7 @@ function Navbar({ darkMode, onToggleTheme }) {
   return (
     <div
       className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""}`}
+      data-high-contrast={highContrast ? "true" : undefined}
       role={open ? "dialog" : "banner"}
       aria-label={open ? t("accessibility.mobileNavigation") : undefined}
       aria-modal={open ? true : undefined}
