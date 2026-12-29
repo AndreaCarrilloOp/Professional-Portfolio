@@ -177,6 +177,32 @@ class PortfolioSmokeTests(unittest.TestCase):
             server.terminate()
             server.wait(timeout=10)
 
+    def test_manrope_typography_loads_locally(self) -> None:
+        for width in (320, 1366):
+            with self.subTest(width=width):
+                page = self.page_for(width)
+                try:
+                    result = page.evaluate("""async () => {
+                        const faces = await document.fonts.load('750 48px Manrope', 'Andrea Carrillo Oporto · Ingeniería');
+                        await document.fonts.ready;
+                        const heading = document.querySelector('#home-heading');
+                        return {
+                            loaded: faces.some(face => face.family.replaceAll('"', '') === 'Manrope' && face.status === 'loaded'),
+                            body: getComputedStyle(document.body).fontFamily,
+                            heading: getComputedStyle(heading).fontFamily,
+                            weight: getComputedStyle(heading).fontWeight,
+                            local: performance.getEntriesByType('resource').some(entry =>
+                                entry.name.includes('manrope-latin-variable') && new URL(entry.name).origin === location.origin),
+                        };
+                    }""")
+                    self.assertTrue(result["loaded"], result)
+                    self.assertIn("Manrope", result["body"])
+                    self.assertIn("Manrope", result["heading"])
+                    self.assertEqual(result["weight"], "750")
+                    self.assertTrue(result["local"], result)
+                finally:
+                    page.close()
+
     def test_navigation_glass_surface(self) -> None:
         """Glass stays readable and consistent at rest, on scroll, and in the mobile dialog."""
         for width in (390, 1366):

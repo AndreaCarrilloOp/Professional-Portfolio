@@ -66,6 +66,7 @@ jobs:
               PortfolioSmokeTests.test_history_back_forward_and_deep_links \
               PortfolioSmokeTests.test_skip_link_remains_keyboard_accessible_at_large_text \
               PortfolioSmokeTests.test_theme_and_language_controls \
+              PortfolioSmokeTests.test_manrope_typography_loads_locally \
               PortfolioSmokeTests.test_navigation_glass_surface \
               PortfolioSmokeTests.test_mobile_menu_focus_trap_and_escape \
               PortfolioSmokeTests.test_mobile_menu_short_viewport \

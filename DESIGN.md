@@ -10,6 +10,12 @@
 
 The ratio is a perceptual composition guideline, not a literal pixel quota. Light-mode amber text uses `#50360E` (ochre); illuminated dark satin controls use `#E7BA70` (amber ink) to retain readable contrast. The availability green and focus indicators remain semantic exceptions. Define colors in `src/styles/tokens.css`, use semantic aliases, and preserve contrast across inverse footer surfaces and interactive states.
 
+## Typography
+
+- Manrope Variable (v4.505, SIL OFL 1.1) is the main and display family; IBM Plex Mono remains reserved for technical metadata. The single Latin/Latin Extended WOFF2 covers English and Spanish, loaded locally with `font-display: swap`.
+- Preserve the existing responsive type scale; use weight 750 for the hero name, 700 for strong headings and 400 for body copy. Avoid uppercase decorative text and unnecessary typography families.
+- Source: [Google Fonts Manrope](https://github.com/google/fonts/tree/main/ofl/manrope), upstream font blob `75274da58537d6123b14f2cd0c355ad4681fc2b3`. The distributed license is `public/fonts/Manrope-OFL.txt`.
+
 ## Interface
 
 - Keep the portrait, constellations, orbital availability and Satin Plastic UI as intentional signature elements; no additional decoration.

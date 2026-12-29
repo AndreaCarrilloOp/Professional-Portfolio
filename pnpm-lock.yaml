@@ -11,9 +11,6 @@ importers:
       '@fontsource/ibm-plex-mono':
         specifier: 5.1.0
         version: 5.1.0
-      '@fontsource/ibm-plex-sans':
-        specifier: 5.2.8
-        version: 5.2.8
       i18next:
         specifier: ^25.1.2
         version: 25.3.0
@@ -64,9 +61,6 @@ importers:
 packages:
   '@fontsource/ibm-plex-mono@5.1.0':
     resolution: {integrity: sha512-XKsZNyRCj6tz8zlatHmniSoLVephMD5GQG2sXgcaEb8DkUO+O61r28uTlIMEZuoZXtP4c4STvL+KUlJM5jZOEg==}
-
-  '@fontsource/ibm-plex-sans@5.2.8':
-    resolution: {integrity: sha512-eztSXjDhPhcpxNIiGTgMebdLP9qS4rWkysuE1V7c+DjOR0qiezaiDaTwQE7bTnG5HxAY/8M43XKDvs3cYq6ZYQ==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -1109,8 +1103,6 @@ packages:
 
 snapshots:
   '@fontsource/ibm-plex-mono@5.1.0': {}
-
-  '@fontsource/ibm-plex-sans@5.2.8': {}
 
   '@babel/code-frame@7.29.7':
     dependencies:

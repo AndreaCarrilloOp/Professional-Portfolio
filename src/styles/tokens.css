@@ -1,3 +1,12 @@
+/* Manrope variable, self-hosted. License: public/fonts/Manrope-OFL.txt. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-variable.woff2") format("woff2");
+}
+
 /* Nebulosa de Medianoche: 60% dominant blue, 30% cool supporting surfaces,
    10% selective stellar amber. Semantic status colors remain independent. */
 :root {
@@ -180,8 +189,8 @@
   --measure-section: 60ch;
   --measure-project: 58ch;
   --credential-art-size: 48px;
-  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
