@@ -1104,8 +1104,14 @@ class PortfolioSmokeTests(unittest.TestCase):
         visible = curved.locator("text") if curved_expected else active
         box = visible.bounding_box()
         visual = page.locator(".hero-visual").bounding_box()
-        band = page.locator(".tech-strip").bounding_box()
+        band = page.locator(".tech-strip-row").bounding_box()
+        portrait = page.locator(".portrait-image").bounding_box()
+        card = page.locator(".portrait-card").bounding_box()
         self.assertIsNotNone(box)
+        self.assertTrue(status.evaluate("el => Boolean(el.closest('.portrait-card'))"))
+        self.assertAlmostEqual(portrait["y"] + portrait["height"], band["y"], delta=1)
+        self.assertGreaterEqual(box["y"], card["y"] - 1)
+        self.assertLessEqual(box["y"] + box["height"], card["y"] + card["height"] + 1)
         self.assertGreater(box["width"], 0)
         self.assertGreater(box["height"], 0)
         self.assertGreaterEqual(box["x"], visual["x"] - 2)
@@ -1121,10 +1127,12 @@ class PortfolioSmokeTests(unittest.TestCase):
         else:
             self.assertEqual(status.locator(".availability-readable").evaluate("el => getComputedStyle(el).position"), "static")
             self.assertTrue(active.evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
-            self.assertGreaterEqual(box["y"], page.locator(".portrait-card").bounding_box()["y"] + page.locator(".portrait-card").bounding_box()["height"] - 1)
+            if not page.evaluate("matchMedia('(forced-colors: active)').matches"):
+                self.assertEqual(active.evaluate("el => getComputedStyle(el).webkitTextStrokeWidth"), "3px")
+                self.assertTrue(active.evaluate("el => getComputedStyle(el).paintOrder.startsWith('stroke')"))
 
     def test_availability_orbit_stays_readable_and_inside_portrait(self) -> None:
-        for width in (320, 390, 640, 768, 1366, 1920):
+        for width in (320, 390, 640, 768, 900, 1199, 1200, 1366, 1920):
             with self.subTest(width=width):
                 page = self.page_for(width)
                 try:
@@ -1164,12 +1172,10 @@ class PortfolioSmokeTests(unittest.TestCase):
                                 const distance = Math.min(...rects.map(r => Math.hypot(Math.max(r.left-p.x, 0, p.x-r.right), Math.max(r.top-p.y, 0, p.y-r.bottom))));
                                 const portrait = visual.querySelector('.portrait-image').getBoundingClientRect();
                                 const band = document.querySelector('.tech-strip').getBoundingClientRect();
-                                return {distance, gap: band.top - portrait.bottom, labelHeight: el.getBoundingClientRect().height,
-                                        curved: getComputedStyle(curved).display !== 'none'};
+                                return {distance, gap: band.top - portrait.bottom};
                             }""")
                             self.assertLessEqual(proximity["distance"], 32, proximity)
-                            self.assertGreaterEqual(proximity["gap"], -1, proximity)
-                            self.assertLessEqual(proximity["gap"], 2 if proximity["curved"] else proximity["labelHeight"] + 2, proximity)
+                            self.assertAlmostEqual(proximity["gap"], 0, delta=1, msg=str(proximity))
                             rear = page.locator(".availability-orbit-back")
                             front = page.locator(".availability-orbit-front")
                             self.assertEqual(rear.get_attribute("aria-hidden"), "true")
@@ -1430,10 +1436,11 @@ class PortfolioSmokeTests(unittest.TestCase):
                     band = page.locator(".tech-strip").bounding_box()
                     self.assertIsNotNone(portrait)
                     self.assertIsNotNone(band)
-                    self.assertLessEqual(
+                    self.assertAlmostEqual(
                         portrait["y"] + portrait["height"],
-                        band["y"] + 1,
-                        f"Portrait overlaps technology strip at {width}px",
+                        band["y"],
+                        delta=1,
+                        msg=f"Portrait must meet the technology strip at {width}px",
                     )
 
                     name = page.locator(".footer-identity small")
