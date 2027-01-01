@@ -13,23 +13,19 @@
     "ctaProjects": "View Projects",
     "status": "Available for opportunities",
     "descriptionLead": "I develop",
-    "descriptionHighlight": "web applications and services",
-    "descriptionTail": "that integrate data, business logic, and processes.",
-    "techLabel": "TECHNOLOGIES I WORK WITH",
+    "descriptionHighlight": "web applications and backend services",
+    "descriptionTail": "that integrate data and automate processes.",
+    "techLabel": "Technologies",
     "techHint": "Swipe to see more",
     "primaryActionsLabel": "Primary portfolio actions",
     "socialLabel": "Professional profiles and email",
-    "pauseAnimation": "Pause title, orbit and technology animations",
-    "resumeAnimation": "Resume title, orbit and technology animations"
+    "pauseAnimation": "Pause all Hero and constellation animations",
+    "resumeAnimation": "Resume Hero and constellation animations"
   },
   "about": {
     "eyebrow": "Professional background",
     "title": "About Me",
-    "intro": "I value understanding the reasoning behind technical decisions, exploring alternatives, and refining what I build through practice and collaboration.",
-    "diploma": "Diploma in Computer Science",
-    "bachelor": "Bachelor’s in Information Systems Engineering",
-    "licentiate": "Licentiate in Computer Science",
-    "research": "In progress · Research in natural language processing (NLP)"
+    "intro": "I develop backend applications and services, integrate systems, and automate processes. My approach combines maintainable software design with technical decisions tailored to each project’s needs."
   },
   "skills": {
     "title": "Technical skills",
@@ -94,7 +90,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's connect",
-    "descriptionLead": "Open to software development opportunities in",
+    "descriptionLead": "Available for software development opportunities in",
     "descriptionTail": "or in remote roles.",
     "email": "Primary email",
     "github": "GitHub",

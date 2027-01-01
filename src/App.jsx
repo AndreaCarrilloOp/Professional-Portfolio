@@ -1,6 +1,3 @@
-import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-600.css";
-import "@fontsource/ibm-plex-sans/latin-700.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./i18n/i18n";
 import "./styles/tokens.css";
@@ -62,6 +59,7 @@ function applyDocumentTheme(darkMode) {
 function App() {
   const { i18n, t } = useTranslation();
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
+  const [motionPaused, setMotionPaused] = useState(false);
   const themeTransitionRef = useRef(false);
 
   useLayoutEffect(() => {
@@ -163,10 +161,10 @@ function App() {
       <a className="skip-link" href="#main-content">
         {t("accessibility.skipToContent")}
       </a>
-      <ConstellationBackground darkMode={darkMode} />
+      <ConstellationBackground darkMode={darkMode} paused={motionPaused} />
       <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
       <main id="main-content" tabIndex="-1">
-        <Hero darkMode={darkMode} />
+        <Hero darkMode={darkMode} isMarqueePaused={motionPaused} onToggleMotion={() => setMotionPaused((paused) => !paused)} />
         <About />
         <Projects />
         <Skills />

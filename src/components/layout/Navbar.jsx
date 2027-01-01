@@ -34,12 +34,21 @@ function Navbar({ darkMode, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [highContrast, setHighContrast] = useState(() => window.matchMedia("(prefers-contrast: more)").matches);
   const menuButtonRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const wasOpenRef = useRef(false);
   const navigatingToSectionRef = useRef(false);
   const anchorScrollRef = useRef(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-contrast: more)");
+    const syncContrast = () => setHighContrast(preference.matches);
+    syncContrast();
+    preference.addEventListener("change", syncContrast);
+    return () => preference.removeEventListener("change", syncContrast);
+  }, []);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("main > section[id], footer #contact"));
@@ -231,8 +240,12 @@ function Navbar({ darkMode, onToggleTheme }) {
   };
 
   return (
-    <header
+    <div
       className={`nav-shell ${scrolled ? "nav-shell-scrolled" : ""}`}
+      data-high-contrast={highContrast ? "true" : undefined}
+      role={open ? "dialog" : "banner"}
+      aria-label={open ? t("accessibility.mobileNavigation") : undefined}
+      aria-modal={open ? true : undefined}
     >
       <nav className="nav-container" aria-label={t("accessibility.mainNavigation")}>
         <a
@@ -284,7 +297,7 @@ function Navbar({ darkMode, onToggleTheme }) {
             aria-label={darkMode ? t("theme.light") : t("theme.dark")}
           >
             {darkMode ? (
-              <FaSun aria-hidden="true" style={{ color: "var(--accent-champagne)" }} />
+              <FaSun aria-hidden="true" style={{ color: "var(--accent-tertiary-control)" }} />
             ) : (
               <FaMoon aria-hidden="true" />
             )}
@@ -319,9 +332,6 @@ function Navbar({ darkMode, onToggleTheme }) {
       <div
         id="mobile-menu"
         className={`mobile-bento-menu ${open ? "mobile-bento-menu-open" : ""}`}
-        aria-label={t("accessibility.mobileNavigation")}
-        role="dialog"
-        aria-modal="true"
         hidden={!open}
         ref={mobileMenuRef}
       >
@@ -359,7 +369,7 @@ function Navbar({ darkMode, onToggleTheme }) {
           <FaRegPaperPlane className="bento-contact-icon" aria-hidden="true" />
         </a>
       </div>
-    </header>
+    </div>
   );
 }
 

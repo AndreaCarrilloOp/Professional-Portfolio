@@ -15,20 +15,16 @@ function Contact() {
           <span className="eyebrow"><StableText translationKey="contact.eyebrow" /></span>
           <h2 id="contact-heading" className="footer-contact-title"><StableText translationKey="contact.title" /></h2>
           <p>
-            <StableText renderText={(translate) => (
-              <>
-                {translate("contact.descriptionLead")}{" "}
-                <span className="contact-location">
-                  <svg className="contact-flag" viewBox="0 0 30 18" width="15" height="9" aria-hidden="true" focusable="false">
-                    <rect width="30" height="18" fill="#002B7F" />
-                    <rect y="3" width="30" height="12" fill="#FFFFFF" />
-                    <rect y="6" width="30" height="6" fill="#CE1126" />
-                  </svg>
-                  Costa Rica
-                </span>{" "}
-                {translate("contact.descriptionTail")}
-              </>
-            )} />
+            {t("contact.descriptionLead")}{" "}
+            <span className="contact-location">
+              <svg className="contact-flag" viewBox="0 0 30 18" width="15" height="9" aria-hidden="true" focusable="false">
+                <rect width="30" height="18" fill="#002B7F" />
+                <rect y="3" width="30" height="12" fill="#FFFFFF" />
+                <rect y="6" width="30" height="6" fill="#CE1126" />
+              </svg>
+              <span className="contact-country">Costa Rica</span>
+            </span>{" "}
+            {t("contact.descriptionTail")}
           </p>
         </div>
         <div className="footer-contact-actions">

@@ -12,9 +12,8 @@ import ManagedImage from "../ui/ManagedImage";
 import StableText from "../ui/StableText";
 import HeroTyping from "../ui/HeroTyping";
 
-function Hero({ darkMode }) {
+function Hero({ darkMode, isMarqueePaused, onToggleMotion }) {
   const { t } = useTranslation();
-  const [isMarqueePaused, setMarqueePaused] = useState(false);
   const [marqueeCopies, setMarqueeCopies] = useState(3);
   const carouselRef = useRef(null);
   const sequenceRef = useRef(null);
@@ -34,6 +33,10 @@ function Hero({ darkMode }) {
     };
 
     updateCopies();
+    if (!("ResizeObserver" in window)) {
+      window.addEventListener("resize", updateCopies);
+      return () => window.removeEventListener("resize", updateCopies);
+    }
     const observer = new ResizeObserver(updateCopies);
     observer.observe(carousel);
     observer.observe(sequence);
@@ -130,48 +133,46 @@ function Hero({ darkMode }) {
 
         <div className="hero-visual" ref={orbitRef}>
           <div id="availability-orbit" className="portrait-card">
-            <div className="portrait-card-shell">
-              <svg
-                className="availability-orbit availability-orbit-back"
-                viewBox="0 -80 440 208"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <svg className="availability-arc availability-arc-rear" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">
-                  <defs>
-                    <linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">
-                      <stop offset="24.7%" stopColor="currentColor" />
-                      <stop offset="45.1%" stopColor="currentColor" stopOpacity="0" />
-                      <stop offset="76%" stopColor="currentColor" stopOpacity="0" />
-                      <stop offset="97%" stopColor="currentColor" stopOpacity="0.6" />
-                      <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M240 72.5 C353.771 29.698 437.046 -27.386 426 -55 C414.954 -82.614 313.771 -70.302 200 -27.5 C86.229 15.302 2.954 72.386 14 100" stroke="url(#availability-rear-fade)" vectorEffect="non-scaling-stroke" />
-                </svg>
-                <g className="availability-satellite availability-satellite-back">
-                  <circle className="availability-indicator" cx="72.083" cy="114.225" r="4" vectorEffect="non-scaling-stroke" />
-                </g>
+            <svg
+              className="availability-orbit availability-orbit-back"
+              viewBox="0 -80 440 208"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <svg className="availability-arc availability-arc-rear" x="0" y="-80" width="440" height="208" viewBox="0 -80 440 208">
+                <defs>
+                  <linearGradient id="availability-rear-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">
+                    <stop offset="24.7%" stopColor="currentColor" />
+                    <stop offset="45.1%" stopColor="currentColor" stopOpacity="0" />
+                    <stop offset="76%" stopColor="currentColor" stopOpacity="0" />
+                    <stop offset="97%" stopColor="currentColor" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M240 72.5 C353.771 29.698 437.046 -27.386 426 -55 C414.954 -82.614 313.771 -70.302 200 -27.5 C86.229 15.302 2.954 72.386 14 100" stroke="url(#availability-rear-fade)" vectorEffect="non-scaling-stroke" />
               </svg>
-              <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
-                <source
-                  type="image/webp"
-                  srcSet={profileImage.webpSrcSet}
-                  sizes={profileImage.sizes}
-                />
-                <ManagedImage
-                  className="portrait-image"
-                  src={profileImage.fallback}
-                  alt={COPYRIGHT_NAME}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  width={profileImage.width}
-                  height={profileImage.height}
-                  onError={handleProfileImageError}
-                />
-              </picture>
-            </div>
+              <g className="availability-satellite availability-satellite-back">
+                <circle className="availability-indicator" cx="72.083" cy="114.225" r="4" vectorEffect="non-scaling-stroke" />
+              </g>
+            </svg>
+            <picture className="theme-profile-image" key={darkMode ? "profile-dark" : "profile-light"}>
+              <source
+                type="image/webp"
+                srcSet={profileImage.webpSrcSet}
+                sizes={profileImage.sizes}
+              />
+              <ManagedImage
+                className="portrait-image"
+                src={profileImage.fallback}
+                alt={COPYRIGHT_NAME}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                width={profileImage.width}
+                height={profileImage.height}
+                onError={handleProfileImageError}
+              />
+            </picture>
             <svg
               className="availability-orbit availability-orbit-front"
               viewBox="0 -80 440 208"
@@ -186,30 +187,26 @@ function Hero({ darkMode }) {
                 <circle className="availability-indicator" cx="72.083" cy="114.225" r="4" vectorEffect="non-scaling-stroke" />
               </g>
             </svg>
+            <p className="hero-availability">
+              <span className="availability-readable">
+                <StableText translationKey="hero.status" />
+              </span>
+              <svg className="availability-text" viewBox="0 0 360 44" aria-hidden="true" focusable="false">
+                <defs>
+                  <path id="availability-text-curve" d="M6 24 Q145 45 350 14" />
+                </defs>
+                <text textAnchor="start">
+                  <textPath href="#availability-text-curve" startOffset="3%">{t("hero.status")}</textPath>
+                </text>
+              </svg>
+            </p>
           </div>
-          <p className="hero-availability">
-            <span className="availability-readable">
-              <StableText translationKey="hero.status" />
-            </span>
-            <svg className="availability-text" viewBox="0 0 360 44" aria-hidden="true" focusable="false">
-              <defs>
-                <path id="availability-text-curve" d="M6 24 Q145 45 350 14" />
-              </defs>
-              <text textAnchor="start">
-                <textPath href="#availability-text-curve" startOffset="3%">{t("hero.status")}</textPath>
-              </text>
-            </svg>
-          </p>
         </div>
       </div>
 
       <div
         className="tech-strip"
       >
-        <div className="tech-strip-header">
-          <span id="technology-label">{t("hero.techLabel")}</span>
-          <small className="tech-swipe-hint">{t("hero.techHint")}</small>
-        </div>
         <div className="tech-strip-row">
           <div
             id="technology-marquee"
@@ -217,7 +214,7 @@ function Hero({ darkMode }) {
             className={`tech-carousel ${isMarqueePaused ? "tech-carousel-paused" : ""}`}
             tabIndex={0}
             role="region"
-            aria-labelledby="technology-label"
+            aria-label={t("hero.techLabel")}
             onBlur={(event) => {
               if (!window.matchMedia("(hover: none), (max-width: 720px), (prefers-reduced-motion: reduce)").matches) {
                 event.currentTarget.scrollLeft = 0;
@@ -247,12 +244,13 @@ function Hero({ darkMode }) {
             className="tech-motion-toggle"
             aria-label={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
             title={isMarqueePaused ? t("hero.resumeAnimation") : t("hero.pauseAnimation")}
-            aria-controls="technology-marquee availability-orbit hero-professional-role"
-            onClick={() => setMarqueePaused((paused) => !paused)}
+            aria-controls="technology-marquee availability-orbit hero-professional-role constellation-background"
+            onClick={onToggleMotion}
           >
             {isMarqueePaused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
           </button>
         </div>
+        <small className="tech-swipe-hint">{t("hero.techHint")}</small>
       </div>
     </section>
   );

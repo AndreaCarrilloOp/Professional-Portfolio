@@ -66,7 +66,6 @@
 }
 
 .portrait-card,
-.portrait-card-shell,
 .theme-profile-image,
 .portrait-card picture,
 .portrait-card img,
@@ -76,6 +75,9 @@
 
 .portrait-card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   width: min(100%, 540px);
   height: clamp(340px, 72vw, 510px);
   min-height: 0;
@@ -89,15 +91,9 @@
   isolation: isolate;
 }
 
-.portrait-card-shell {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
 .portrait-card picture {
   position: absolute;
+  grid-area: 1 / 1 / -1 / -1;
   inset: auto 0 0;
   z-index: 2;
   display: block;
@@ -129,31 +125,6 @@
   position: relative;
   z-index: 4;
   align-self: start;
-}
-
-@media (min-width: 900px) {
-  .hero-copy {
-    /* Reserve the lower-left area for the technology label. */
-    margin-block-end: 42px;
-  }
-
-  .hero-section .tech-strip-header {
-    position: absolute;
-    inset-block-end: calc(100% + 12px);
-    inset-inline-start: var(--tech-inset);
-    width: auto;
-    max-width: 46%;
-    margin: 0;
-  }
-}
-
-@media (max-width: 899.98px) {
-  /* Keep the portrait directly on the upper band boundary. */
-  .tech-strip-header {
-    order: 1;
-    margin-block: 12px 0;
-    padding-inline: var(--tech-inset);
-  }
 }
 
 @media (min-width: 900px) {
@@ -300,15 +271,6 @@
     transform: scale(1.01);
   }
 
-  .tech-strip-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .tech-swipe-hint {
-    display: block;
-  }
 }
 
 @media (max-width: 480px) {
@@ -366,7 +328,7 @@
 
 .hero-kicker {
   margin: 0;
-  color: var(--accent-champagne);
+  color: var(--accent-tertiary);
   font-size: clamp(0.76rem, 1vw, 0.86rem);
   font-weight: 700;
   letter-spacing: 0.085em;
@@ -468,8 +430,10 @@
    The green status marker is on the foreground path, not in a badge. */
 .availability-orbit {
   position: absolute;
+  /* Anchor both arcs immediately above the legend, even when the text wraps. */
+  grid-area: 1 / 1 / 2 / -1;
   inset-inline-start: 0;
-  inset-block-end: 8px;
+  inset-block-end: 0;
   inline-size: 100%;
   block-size: auto;
   display: block;
@@ -674,25 +638,30 @@
   61% { opacity: 0.25; }
 }
 
-/* Use real, wrapping text by default. Only overlay the decorative curve
-   when the portrait has room for its full rem-scaled width. */
+/* The legend occupies the portrait's lower grid row, not a row between
+   the portrait and the technology band. Keep the real wrapping text by default. */
 .hero-visual .hero-availability {
+  grid-area: 2 / 1;
   position: relative;
   justify-self: start;
   z-index: 4;
   width: 100%;
+  max-inline-size: 22.5rem;
   min-inline-size: 0;
   margin: 0;
   padding: 0 2px 0.25rem;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--type-metadata);
+  font-weight: 500;
   line-height: var(--leading-label);
   overflow-wrap: anywhere;
 }
 
 .availability-readable {
   display: block;
+  /* Match the curved legend's contrast halo without adding a badge. */
+  -webkit-text-stroke: 3px var(--surface-raised);
+  paint-order: stroke fill;
 }
 
 .availability-text {
@@ -712,13 +681,12 @@
 @media (min-width: 75em) and (forced-colors: none) {
   @container (min-width: 23rem) {
     .availability-orbit {
-      inset-block-end: 32px;
+      /* Retain the desktop alignment with the 44-unit curved legend. */
+      inset-block-end: -1.125rem;
     }
 
     .hero-visual .hero-availability {
-      position: absolute;
-      inset-inline-start: 2px;
-      inset-block-end: 6px;
+      margin: 0 0 0.375rem 2px;
       width: 22.5rem;
       padding: 0;
     }
@@ -735,8 +703,8 @@
 
     .availability-text {
       display: block;
-      /* The viewBox scales with rem; keep glyphs at 16 user units. */
-      font-size: 16px;
+      /* The rem-scaled viewBox maps 14 user units to the metadata scale. */
+      font-size: 14px;
     }
   }
 }
@@ -759,6 +727,10 @@
   .hero-visual .hero-availability {
     color: CanvasText;
     background: Canvas;
+  }
+
+  .availability-readable {
+    -webkit-text-stroke: 0;
   }
 }
 

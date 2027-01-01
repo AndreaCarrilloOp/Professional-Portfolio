@@ -1,4 +1,14 @@
-/* Brand palette and semantic theme tokens. */
+/* Manrope variable, self-hosted. License: public/fonts/Manrope-OFL.txt. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-variable.woff2") format("woff2");
+}
+
+/* Nebulosa de Medianoche: 60% dominant blue, 30% cool supporting surfaces,
+   10% selective stellar amber. Semantic status colors remain independent. */
 :root {
   color-scheme: light;
 
@@ -12,9 +22,11 @@
   --palette-light-text: #dce3ee;
   --palette-dark-muted: #b7c7de;
   --palette-dark-card: #24314e;
-  --palette-white: #ffffff; 
-  --palette-champagne: #d2b77e;
-  --palette-bronze: #4b3620;
+  --palette-white: #ffffff;
+  --palette-amber: #dda244;
+  /* Lighter amber ink for text over illuminated satin controls. */
+  --palette-amber-ink: #e7ba70;
+  --palette-ochre: #50360e;
 
   --bg: #96a9bf;
   --surface: color-mix(in srgb, var(--palette-ice) 55%, var(--satin-silver));
@@ -22,7 +34,8 @@
   --card-alt: color-mix(in srgb, var(--satin-silver) 88%, var(--palette-ice));
   --surface-soft: color-mix(in srgb, var(--palette-ice) 66%, var(--satin-silver));
   --surface-raised: #b8c6d6;
-  --surface-glass: color-mix(in srgb, var(--palette-ice) 90%, transparent);
+  --nav-glass-tint: color-mix(in srgb, var(--card) 68%, var(--palette-white));
+  --nav-glass-opacity: 80%;
   --surface-deep: #96a9bf;
   --surface-tint: color-mix(in srgb, var(--palette-ice) 68%, var(--palette-sky));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 96%, transparent);
@@ -38,7 +51,8 @@
   --secondary: #243865;
   --on-primary: #ffffff;
   --focus-ring: #243865;
-  --accent-champagne: #4b3620;
+  --accent-tertiary: var(--palette-ochre);
+  --accent-tertiary-control: var(--palette-ochre);
   --status-available: #96c96b;
   --status-available-outline: #435434;
 
@@ -86,13 +100,6 @@
     var(--plastic-ridge),
     0 22px 42px color-mix(in srgb, var(--palette-navy) 18%, transparent),
     0 6px 12px color-mix(in srgb, var(--palette-navy) 10%, transparent);
-  --plastic-bevel: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--palette-ice) 78%, transparent) 0%,
-    color-mix(in srgb, var(--palette-ice) 30%, transparent) 22%,
-    transparent 50%,
-    color-mix(in srgb, var(--palette-navy) 12%, transparent) 100%
-  );
   --plastic-gloss: linear-gradient(
     180deg,
     color-mix(in srgb, var(--palette-ice) 58%, transparent),
@@ -108,7 +115,6 @@
   );
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--palette-navy) 8%, transparent);
   --shadow-md: 0 16px 42px color-mix(in srgb, var(--palette-navy) 12%, transparent);
-  --shadow-lg: 0 24px 64px color-mix(in srgb, var(--palette-navy) 16%, transparent);
   --shadow: var(--shadow-md);
 
   --radius-lg: 24px;
@@ -183,8 +189,8 @@
   --measure-section: 60ch;
   --measure-project: 58ch;
   --credential-art-size: 48px;
-  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -249,7 +255,8 @@
   --card: #24314e;
   --surface-soft: color-mix(in srgb, var(--palette-dark-card) 82%, var(--palette-navy));
   --surface-raised: #24314e;
-  --surface-glass: color-mix(in srgb, var(--palette-dark-card) 90%, transparent);
+  --nav-glass-tint: color-mix(in srgb, var(--surface-deep) 75%, var(--card));
+  --nav-glass-opacity: 85%;
   --surface-deep: #0c1229;
   --surface-tint: color-mix(in srgb, var(--satin-silver) 14%, var(--palette-dark-card));
   --surface-highlight: color-mix(in srgb, var(--palette-ice) 13%, transparent);
@@ -265,7 +272,8 @@
   --secondary: #b7c7de;
   --on-primary: #0c1229;
   --focus-ring: #dce3ee;
-  --accent-champagne: #d2b77e;
+  --accent-tertiary: var(--palette-amber);
+  --accent-tertiary-control: var(--palette-amber-ink);
   --status-available: #8daa73;
   --status-available-outline: #24314e;
 
@@ -301,13 +309,6 @@
     var(--plastic-ridge),
     0 24px 56px color-mix(in srgb, var(--satin-black) 46%, transparent),
     0 6px 14px color-mix(in srgb, var(--satin-black) 30%, transparent);
-  --plastic-bevel: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--palette-ice) 13%, transparent) 0%,
-    color-mix(in srgb, var(--satin-silver) 6%, transparent) 24%,
-    transparent 50%,
-    color-mix(in srgb, var(--satin-black) 30%, transparent) 100%
-  );
   --plastic-gloss: linear-gradient(
     180deg,
     color-mix(in srgb, var(--palette-ice) 13%, transparent),
@@ -318,6 +319,5 @@
   --gradient-primary: var(--satin-silver-gradient);
   --shadow-sm: 0 8px 20px color-mix(in srgb, var(--satin-black) 24%, transparent);
   --shadow-md: 0 18px 54px color-mix(in srgb, var(--satin-black) 36%, transparent);
-  --shadow-lg: 0 28px 72px color-mix(in srgb, var(--satin-black) 44%, transparent);
   --shadow: var(--shadow-md);
 }

@@ -13,23 +13,19 @@
     "ctaProjects": "Ver proyectos",
     "status": "Disponible para oportunidades",
     "descriptionLead": "Desarrollo",
-    "descriptionHighlight": "aplicaciones web y servicios",
-    "descriptionTail": "que integran datos, lógica de negocio y procesos.",
-    "techLabel": "TECNOLOGÍAS CON LAS QUE TRABAJO",
+    "descriptionHighlight": "aplicaciones web y servicios backend",
+    "descriptionTail": "que integran datos y automatizan procesos.",
+    "techLabel": "Tecnologías",
     "techHint": "Desliza para ver más",
     "primaryActionsLabel": "Acciones principales del portafolio",
     "socialLabel": "Perfiles profesionales y correo",
-    "pauseAnimation": "Pausar animaciones del título, órbita y tecnologías",
-    "resumeAnimation": "Reanudar animaciones del título, órbita y tecnologías"
+    "pauseAnimation": "Pausar todas las animaciones del Hero y las constelaciones",
+    "resumeAnimation": "Reanudar las animaciones del Hero y las constelaciones"
   },
   "about": {
     "eyebrow": "Trayectoria profesional",
     "title": "Sobre mí",
-    "intro": "Valoro comprender el motivo de cada decisión técnica, explorar alternativas y mejorar lo que construyo mediante la práctica y la colaboración.",
-    "diploma": "Diplomado en Informática",
-    "bachelor": "Bachillerato en Ingeniería en Sistemas de Información",
-    "licentiate": "Licenciatura en Informática",
-    "research": "En curso · Investigación en procesamiento de lenguaje natural (PLN)"
+    "intro": "Desarrollo aplicaciones y servicios backend, integro sistemas y automatizo procesos. Mi enfoque combina el diseño de software mantenible con decisiones técnicas según las necesidades de cada proyecto."
   },
   "skills": {
     "title": "Habilidades técnicas",
@@ -94,7 +90,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Conversemos",
-    "descriptionLead": "Abierta a oportunidades de desarrollo de software en",
+    "descriptionLead": "Disponible para oportunidades de desarrollo de software en",
     "descriptionTail": "o en modalidad remota.",
     "email": "Correo principal",
     "github": "GitHub",
